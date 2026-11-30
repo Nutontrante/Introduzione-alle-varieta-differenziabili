@@ -2736,33 +2736,46 @@
         $f \geq 0$ su $M$
         \end{osservazione}
     \section{Partizioni dell'unità}
-        In questa sezione ci occupiamo di stabilire l'esistenza di particolari famiglie di funzioni differenziabili su una qualsiasi varietà di classe $C^{\infty}$ il cui utilizzo più importante è quello di permettere l'estensione a tutta la varietà di oggetti differenziabili definiti localmente.
+        In questa sezione ci occupiamo di stabilire l'esistenza di particolari famiglie di funzioni differenziabili su una qualsiasi varietà 
+        di classe $C^{\infty}$ il cui utilizzo più importante è quello di permettere l'estensione a tutta la varietà di oggetti differenziabili definiti 
+        localmente.
 
-        Data una famiglia $\textcolor{red}{\{f_i \colon M \to \mathbb{R}\}_{i \in I}}$ di funzioni differenziabili tali che la famiglia dei supporti $\{\supp(f_i)\}$ è localmente finita si definisce la \textcolor{red}{somma}
+        Sia $M$ varietà differenziabile, data una famiglia $\textcolor{red}{\{f_i \colon M \to \mathbb{R}\}_{i \in I}}$ di funzioni differenziabili tali 
+        che la famiglia dei supporti $\{\supp(f_i)\}$ è localmente finita si definisce la \textcolor{red}{somma}
         \[
-        \textcolor{red}{\sum_{i \in I} f_i}
+        \color{red} \sum_{i \in I} f_i \colon M \to \mathbb{R}
         \]
         ponendo
         \[
-        \textcolor{red}{\left(\sum_{i \in I} f_i\right)(x) := \sum_{i \in S_x} f_i(x)} \qquad \text{dove } S_x := \{i \in I \colon f_i(x) \neq 0\}
+        \textcolor{red}{\left(\sum_{i \in I} f_i\right)(x) := \sum_{i \in S_x} f_i(x)} \textcolor{blu}{\, = \left(\sum_{\substack{i \in I \\ f_i(x) \neq 0}} f_i (x) \right)} \qquad \text{dove } S_x := \{i \in I \colon f_i(x) \neq 0\}
         \]
-        Si osserva che questa definizione è ben posta in quanto per ogni $x \in M$ l'insieme di indici $S_x$ è finito e quindi la somma al secondo membro è la somma di un numero finito di numeri. Ciò perché dato un intorno aperto $W$ di $x$ che incontra al più un numero finito di supporti delle $f_i$ si ha
+        Si osserva che questa definizione è ben posta in quanto per ogni $x \in M$ l'insieme di indici 
+        \textcolor{red}{$S_x$ è finito} e quindi la somma al secondo membro è la somma di un numero finito di numeri. 
+        \begin{proof}
+        \mbox{}
+
+        \textcolor{violet}{dovrebbe discendere dal fatto che la varietà è paracompatta}
+
+        Ciò perché dato un intorno aperto $W$ di $x$ che incontra al più un numero finito di supporti delle $f_i$ si ha
         \[
-        W \cap \supp(f_i) = \emptyset
+        W \cap \supp(f_i) = \emptyset \quad  \forall i \in I \setminus F
         \]
-        per ogni $i \in I \setminus F$ dove $F \subset I$ è un opportuno insieme finito. Pertanto
-        \[
-        f_i(x) = 0 \quad \forall i \in I \setminus F
-        \]
-        e quindi
-        \[
-        S_x \subset F
-        \]
-        Inoltre $\sum_{i \in I} f_i$ è una funzione differenziabile perché considerato lo stesso intorno $W$ di cui sopra si ha
+        $F \subset I$ è un opportuno insieme finito
+         $\Rightarrow f_i(x) = 0 \quad \forall i \in I \setminus F \Rightarrow S_x \subset F$ \textcolor{violet}{(che è finito)}
+
+        \textcolor{blu}{(In realtà $S_y \subset F$ per ogni $y \in W$)}
+        
+        \end{proof}
+        Inoltre $\displaystyle \sum_{i \in I} f_i$ è una funzione differenziabile 
+        \begin{proof}
+        \mbox{}
+
+        perché considerato lo stesso intorno $W$ di cui sopra si ha
         \[
         \left(\sum_{i \in I} f_i\right)\Big|_W = \sum_{i \in F} f_{i|_W}
         \]
-        in quanto $S_x \subset F$ per ogni $x \in W$.
+        in quanto $S_x \subset F$ per ogni $x \in W$
+        \end{proof}
         \newpage
         \begin{proposizione}
         \label{prop:supporto_somma_localmente_finita}
