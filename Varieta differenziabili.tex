@@ -2751,21 +2751,22 @@
         \textcolor{blu}{$F|_{\varphi(U)} \colon \varphi(U) \to \mathbb{R}$ ha le stesse proprietà di $F$}
 
         Definisco \textcolor{red}{$f = F|_{\varphi(U)} \circ \varphi \colon U \to \mathbb{R}$} 
-        \textcolor{blu}{composizione di $C^\infty$ con il diffeomorfismo $\varphi$} $\Rightarrow f \in C^\infty$
+        \textcolor{violet}{composizione di $C^\infty$ con il diffeomorfismo $\varphi$} $\Rightarrow f \in C^\infty$
         \begin{align*}
-        \{f \neq 0\} &= \varphi^{-1}\big(\{F \neq 0\}\big) = \varphi^{-1}\big(B_r(\varphi(p))\big) = D_r(p) \\
-        \supp(f) &= \overline{\{f \neq 0\}}^{\,U} = \overline{D_r(p)}^{\,U} 
-        \textcolor{violet}{\overset{\varphi^{-1} \text{ omeomorfismo}}{=}} \varphi^{-1}\big(\overline{B_r(\varphi(p))}\big)
+        \textcolor{violet}{\{f \neq 0\}} & \textcolor{violet}{= \varphi^{-1}\big(\{F \neq 0\}\big) = \varphi^{-1}\big(B_r(\varphi(p))\big) = D_r(p)} \\
+        \supp(f) & \textcolor{violet}{= \overline{\{f \neq 0\}}^{\,U}} = \supp(F \circ \varphi) = \varphi^{-1}(\supp(F)) \\
+         &\textcolor{violet}{= \varphi^{-1}\big(\overline{B_r(\varphi(p))}\big)} = \overline{D_r(p)}^{\textcolor{violet}{\,U}} 
         \end{align*}
      
         \textcolor{blu}{(è ovvio che $f|_{D_r(p)}>0$ poiché $F|_{B_r(\varphi(p))}>0$)}
         
-        \textcolor{violet}{$\overline{B_r(\varphi(p))}$ è compatto $\textcolor{violet}{\overset{\varphi^{-1} \text{ omeomorfismo}}{\Rightarrow}}\supp(f)$ è compatto}
+        \textcolor{violet}{$\overline{B_r(\varphi(p))}$ è compatto 
+        $\textcolor{violet}{\overset{\varphi^{-1} \text{ omeomorfismo}}{\Rightarrow}}\supp(f)$ è compatto}
 
-        \textcolor{orange}{$M$ è $T_2$ e $\supp(f)$ è compatto} $\overset{\eqref{eq:relazione_tra_supporto_compatto_e_chiusura_dei_punti_dove_la_funzione_non_si_annulla_nelle_ipotesi_T2} }{\Rightarrow} 
-        \supp(f)=\overline{\{x\in U \mid f(x)\neq 0\}}=\overline{D_r(p)}$ (chiusura in $M$)
+        \textcolor{violet}{$M$ è $T_2$ e $\supp(f)$ è compatto $\overset{\eqref{eq:relazione_tra_supporto_compatto_e_chiusura_dei_punti_dove_la_funzione_non_si_annulla_nelle_ipotesi_T2} }{\Rightarrow}$} 
+        $\supp(f)$ \textcolor{violet}{$=\overline{\{x\in U \mid f(x)\neq 0\}}$} $=\overline{D_r(p)}$ \textcolor{violet}{(chiusura in $M$)}
 
-        In particolare $\supp(F)$è un compatto in $M$ per cui
+        In particolare $\supp(f)$ è un compatto in $M$ per cui
         l'estensione banale $f \colon M \to \mathbb{R}$ di $f \colon U \to \mathbb{R}$ è $C^\infty$ con lo stesso supporto, pertanto 
         ha le proprietà richieste.
         \end{proof}
