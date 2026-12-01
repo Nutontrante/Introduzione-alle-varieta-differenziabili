@@ -2678,13 +2678,14 @@
         \[ \supp(F) = \supp(f) \quad \text{prendo } C= \supp(f) \]
         \end{osservazione}
         \newpage
-        La proposizione seguente mostra come costruire dei modelli di funzioni differenziabili su $\mathbb{R}^n$ il cui supporto è una sfera chiusa.
+        La proposizione seguente mostra come costruire dei modelli di funzioni differenziabili su
+        $\mathbb{R}^n$ il cui supporto è una sfera chiusa.
         \begin{proposizione}
         \label{prop:costruzione_di_funzioni_diff_su_Rn_il_cui_supporto_sfera_chiusa}
         \mbox{}
 
         Sia $n \geq 1$, $a \in \mathbb{R}^n$ e $r>0$ allora esiste $F \colon \mathbb{R}^n \to \mathbb{R}$ differenziabile di classe $C^\infty$
-        tale che $f|_{B_r(a)}>0$ e $\supp(F) = \overline{B_r(a)}$
+        tale che $F|_{B_r(a)}>0$ e $\supp(F) = \overline{B_r(a)}$
         \end{proposizione}
         \begin{proof}
         \mbox{}
@@ -2694,14 +2695,30 @@
             0 & \text{ se } t \leq 0 
         \end{cases}$
 
-        Definisco \textcolor{red}{$F(x)=\textcolor{blu}{\overbrace{\textcolor{red}{h}}^{\text{è } C^\infty}}( \, \, \textcolor{blu}{\underbrace{\textcolor{red}{r^2-\norm{x-a}^2}}_{\text{costante}}} \, \, )$} è $C^\infty$
+        Definisco \textcolor{red}{$F(x)=\textcolor{blu}{\overbrace{\textcolor{red}{h}}^{\text{è } C^\infty}}( \, \, \textcolor{blu}{\underbrace{\textcolor{red}{r^2-\norm{x-a}^2}}_{\substack{\text{polinomio in } x \\ \text{quindi } C^\infty}}} \, \, )$} è $C^\infty$ 
+        
+        \textcolor{violet}{per vedere che $h$ è $C^\infty$: per $t>0$ si ha per induzione
+        $h^{(k)}(t)=P_k\!\left(\tfrac{1}{t}\right)e^{-\frac{1}{t}}$ con $P_k$ polinomio;
+        posto $s=\tfrac{1}{t}$, per $t\to 0^+$ si ha $s \to +\infty$ e
+        $P_k(s)\,e^{-s} \xrightarrow[s\to+\infty]{} 0$ (l'esponenziale domina ogni polinomio);
+        per $t<0$ le derivate sono $0$; quindi $h^{(k)}(0)=0$ per ogni $k$
+        e tutte le derivate sono continue in $0$}
 
         $F(x)=0 \iff r^2 - \norm{x-a}^2 \leq 0 \iff \norm{x-a}^2 \geq r^2$
 
-        $F(x) \neq 0 \iff \norm{x-a}^2 < r^2 \iff x \in B_r(a)$
+        $F(x) \neq 0 \;\overset{\textcolor{violet}{h(t)\neq 0 \iff t>0}}{\iff}\; r^2 - \norm{x-a}^2 > 0 
+        \;\iff \; \norm{x-a}^2 < r^2 
+        \iff \norm{x-a} < r \iff x \in B_r(a)$
 
-        $\supp(F) = \overline{\, \left\{x \in \mathbb{R}^n \mid F(x) \neq 0 \right\} \,} = B_r(a)$
+        \textcolor{violet}{inoltre per $x \in B_r(a)$ si ha $r^2-\norm{x-a}^2>0 \Rightarrow$ 
+        $F(x)=e^{-\frac{1}{r^2-\norm{x-a}^2}}>0 \Rightarrow F>0$ su $B_r(a)$}
+
+        $\supp(F) = \overline{\, \left\{x \in \mathbb{R}^n \mid F(x) \neq 0 \right\} \,} = \overline{B_r(a)}$
         \end{proof}
+        \textcolor{violet}{In parole: una funzione liscia strettamente positiva dentro la palla e nulla fuori,
+        il raccordo avviene sul bordo, dove $F$ vale $0$ e tutte le derivate si annullano, quindi è liscia anche lì. 
+        Una funzione continua a "scalino" non basterebbe perché non sarebbe $C^\infty$}
+        \newpage
         \begin{proposizione}
         \mbox{}
 
@@ -2709,13 +2726,17 @@
         allora $\exists F \in \mathcal{F}(M)$ \textcolor{violet}{\eqref{eq:spazio_di_funzioni_differenziabili_definite_su_varieta}} tale che 
         \begin{equation}
         \label{eq:funzioni_diff_positive_su_uno_sferoide_con_supporto_contenuto_nella_chiusura}
-        F>0 \text{ su } D_r(p) \quad \supp(F) \subset \overline{D_r(p)}
+        F>0 \text{ su } D_r(p) \quad \supp(F) = \overline{D_r(p)}
         \end{equation}
         \end{proposizione}
         \begin{proof}
         \mbox{}
 
-        Per definizione $\exists (U, \varphi)$ carta locale tale che $p \in U$ e $\overline{B_r(\varphi(p))} \subset \varphi(U)$ e $D_r(p)=\varphi^{-1}(B_r(\varphi(p)))$
+        Per definizione \textcolor{violet}{di sferoide} 
+        \textcolor{orange}{$\exists (U, \varphi)$ carta locale tale che $p \in U$ e 
+        $\overline{B_r(\varphi(p))} \subset \varphi(U)$} e 
+        
+        \textcolor{orange}{$D_r(p)=\varphi^{-1}(B_r(\varphi(p)))$}
 
         Considero \textcolor{violet}{per la prop \ref{prop:costruzione_di_funzioni_diff_su_Rn_il_cui_supporto_sfera_chiusa}} 
         \textcolor{red}{$F \colon \mathbb{R}^n \to \mathbb{R}$} di classe $C^\infty$ tale che \textcolor{red}{$F|_{B_r(\varphi(p))}>0$} e 
