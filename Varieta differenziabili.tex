@@ -2788,7 +2788,11 @@
         dei supporti sia localmente finita.}
 
         Sia $M$ varietà differenziabile, data una famiglia $\textcolor{red}{\{f_i \colon M \to \mathbb{R}\}_{i \in I}}$ di funzioni differenziabili tali 
-        che la famiglia dei supporti $\{\supp(f_i)\}$ è localmente finita si definisce la \textcolor{red}{somma}
+        che la famiglia dei supporti $\{\supp(f_i)\}$ è localmente finita 
+
+        \textcolor{violet}{$( \forall x \in M \quad \exists W \in \mathcal{U}(x) \text{ aperto} \quad \exists F \subset I \text{ finito} \quad \text{t.c.} \quad \forall i \in I \setminus F \quad W \cap \operatorname{supp}(f_i) = \emptyset)$}
+
+        si definisce la \textcolor{red}{somma}
         \[
         \color{red} \sum_{i \in I} f_i \colon M \to \mathbb{R}
         \]
@@ -2801,9 +2805,8 @@
         \begin{proof}
         \mbox{}
 
-        \textcolor{violet}{dovrebbe discendere dal fatto che la varietà è paracompatta}
-
-        Ciò perché dato un intorno aperto $W$ di $x$ che incontra al più un numero finito di supporti delle $f_i$ si ha
+        Fissato $x \in M$ \textcolor{violet}{$\overset{\substack{ \{\supp(f_i)\} \\ \text{localmente finita} }}{\Rightarrow}$} $\exists W \in \mathcal{U}(x)$ aperto 
+        che incontra al più un numero finito di supporti delle $f_i$ si ha
         \[
         W \cap \supp(f_i) = \emptyset \quad  \forall i \in I \setminus F
         \]
