@@ -2790,7 +2790,14 @@
         Sia $M$ varietà differenziabile, data una famiglia $\textcolor{red}{\{f_i \colon M \to \mathbb{R}\}_{i \in I}}$ di funzioni differenziabili tali 
         che la famiglia dei supporti $\{\supp(f_i)\}$ è localmente finita 
 
-        \textcolor{violet}{$( \forall x \in M \quad \exists W \in \mathcal{U}(x) \text{ aperto} \quad \exists F \subset I \text{ finito} \quad \text{t.c.} \quad \forall i \in I \setminus F \quad W \cap \operatorname{supp}(f_i) = \emptyset)$}
+        \textcolor{violet}{$\begin{aligned}
+        \forall x \in M \quad \exists W \in \mathcal{U}(x) \text{ aperto} \quad \exists F \subset I \text{ finito t.c.} \quad 
+        &\forall i \in I \setminus F \quad W \cap \supp(f_i) = \emptyset \\
+        \overset{\{f_i \neq 0\} \subset \supp(f_i)}{\Longrightarrow} \quad 
+        &\forall i \in I \setminus F \quad W \cap \{f_i \neq 0\} = \emptyset \\
+        \iff \quad 
+        &\forall i \in I \setminus F \quad f_i|_W = 0
+        \end{aligned}$}
 
         si definisce la \textcolor{red}{somma}
         \[
@@ -2816,17 +2823,39 @@
         \textcolor{blu}{(In realtà $S_y \subset F$ per ogni $y \in W$)}
         
         \end{proof}
+        \newpage
         Inoltre $\displaystyle \sum_{i \in I} f_i$ è una funzione differenziabile 
         \begin{proof}
         \mbox{}
 
         perché considerato lo stesso intorno $W$ di cui sopra si ha
         \[
-        \left(\sum_{i \in I} f_i\right)\Big|_W = \sum_{i \in F} f_{i|_W}
+        \left(\sum_{i \in I} f_i\right)\Big|_W = \sum_{i \in F} f_i |_W
         \]
         in quanto $S_x \subset F$ per ogni $x \in W$
+
+        \textcolor{violet}{
+        \begin{gather*}
+        \forall i \in F \quad f_i \in \mathcal{F}(M) 
+        \;\overset{\substack{W \text{ sottovarietà} \\ \text{aperta di } M}}{\Longrightarrow}\; 
+        f_i|_W \in \mathcal{F}(W) \\[1ex]
+        \overset{\substack{\mathcal{F}(W) \text{ spazio vettoriale reale} \\ \text{(chiuso per somme finite, } F \text{ finito)}}}{\Longrightarrow} \;
+        \left(\sum_{i \in I} f_i\right)\Big|_W = \sum_{i \in F} f_i|_W \in \mathcal{F}(W) \quad (\forall x \in M) \\[1ex]
+        \overset{\text{Prop. \ref{prop:funzione_differenziabile_definita_su_una_varieta_a_valori_reali_equivalenza_con_aperti}}}{\Longrightarrow} \;
+        \sum_{i \in I} f_i \in \mathcal{F}(M)
+        \end{gather*}
+        }
         \end{proof}
         \newpage
+        \textcolor{violet}{La prossima proposizione risponde a una domanda:" dove vive (cioè dove non è identicamente nulla) la
+        somma $\sum_{i \in I} f_i$ rispetto ai singoli addendi $f_i$?" }
+        
+        \textcolor{violet}{In generale quando sommi funzioni qualsiasi, possono verificarsi cancellazioni 
+        (ad esempio $f_1(x) = 1$ e $f_2(x) = -1$ danno somma $0$ quindi il supporto della somma si restringe 
+        rispetto all'unione dei singoli supporti).}
+        
+        \textcolor{violet}{Qui invece, le funzioni hanno tutte segno concorde ($f_i \geq 0$), quindi non possono cancellarsi 
+        a vicenda: questa è l'idea centrale del risultato.}
         \begin{proposizione}
         \label{prop:supporto_somma_localmente_finita}
         \mbox{}
@@ -2841,6 +2870,8 @@
         \end{proposizione}
 
         \begin{proof}
+        \mbox{}
+
         Posto $f = \sum_{i \in I} f_i$ abbiamo per ogni $x \in M$
         \[
         f(x) = 0 \iff \sum_{i \in S_x} f_i(x) = 0 \iff \forall i \in S_x \ f_i(x) = 0 \iff \forall i \in I \ f_i(x) = 0
