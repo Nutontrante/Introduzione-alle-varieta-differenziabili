@@ -2642,8 +2642,14 @@
         \end{proof}
         \end{osservazione}
         \begin{osservazione}
+        \label{oss:relazione_tra_supporto_compatto_e_chiusura_dei_punti_dove_la_funzione_non_si_annulla_nelle_ipotesi_T2}
+        \mbox{}
+
         $f \colon A \to \mathbb{R}$ con $A \subset X$ aperto se $X$ è $T_2$ e $\supp(f)$ è compatto allora 
-        \[ \supp(f) = \overline{\left\{x \in A \mid f(x) \neq 0\right\}}^A \overset{\textcolor{violet}{ \text{rich. }\ref{ric:chiusura_in_aperto_hausdorff}}}{=} \overline{\left\{x \in A \mid f(x) \neq 0\right\}} \]  
+        \begin{equation}
+        \label{eq:relazione_tra_supporto_compatto_e_chiusura_dei_punti_dove_la_funzione_non_si_annulla_nelle_ipotesi_T2}
+        \supp(f) = \overline{\left\{x \in A \mid f(x) \neq 0\right\}}^A \overset{\textcolor{violet}{ \text{rich. }\ref{ric:chiusura_in_aperto_hausdorff}}}{=} \overline{\left\{x \in A \mid f(x) \neq 0\right\}} 
+        \end{equation}
         \end{osservazione}
         \newpage
         \begin{osservazione}
@@ -2723,10 +2729,10 @@
         \mbox{}
 
         Sia $M$ varietà differenziabile $p \in M$ e $D_r(p)$ sferoide di centro $p$
-        allora $\exists F \in \mathcal{F}(M)$ \textcolor{violet}{\eqref{eq:spazio_di_funzioni_differenziabili_definite_su_varieta}} tale che 
+        allora $\exists f \in \mathcal{F}(M)$ \textcolor{violet}{\eqref{eq:spazio_di_funzioni_differenziabili_definite_su_varieta}} tale che 
         \begin{equation}
-        \label{eq:funzioni_diff_positive_su_uno_sferoide_con_supporto_contenuto_nella_chiusura}
-        F>0 \text{ su } D_r(p) \quad \supp(F) = \overline{D_r(p)}
+        \label{eq:funzioni_diff_positive_su_uno_sferoide_con_supporto_uguale_alla_chiusura}
+        f>0 \text{ su } D_r(p) \quad \supp(f) = \overline{D_r(p)}
         \end{equation}
         \end{proposizione}
         \begin{proof}
@@ -2744,16 +2750,28 @@
 
         \textcolor{blu}{$F|_{\varphi(U)} \colon \varphi(U) \to \mathbb{R}$ ha le stesse proprietà di $F$}
 
-        Considero \textcolor{red}{$f = F \circ \varphi$} \textcolor{blu}{(diffeomorfismo)} è $C^\infty$
-        inoltre $\supp(f)=supp(F \circ \varphi)=\varphi^{-1}(\supp(F)) = \overline{D_r(p)}$ \textcolor{blu}{(è ovvio che $f|_{D_r(p)}>0$
-        poiché $F|_{B_r(\varphi(p))}>0$)}
+        Definisco \textcolor{red}{$f = F|_{\varphi(U)} \circ \varphi \colon U \to \mathbb{R}$} 
+        \textcolor{blu}{composizione di $C^\infty$ con il diffeomorfismo $\varphi$} $\Rightarrow f \in C^\infty$
+        \begin{align*}
+        \{f \neq 0\} &= \varphi^{-1}\big(\{F \neq 0\}\big) = \varphi^{-1}\big(B_r(\varphi(p))\big) = D_r(p) \\
+        \supp(f) &= \overline{\{f \neq 0\}}^{\,U} = \overline{D_r(p)}^{\,U} 
+        \textcolor{violet}{\overset{\varphi^{-1} \text{ omeomorfismo}}{=}} \varphi^{-1}\big(\overline{B_r(\varphi(p))}\big)
+        \end{align*}
+     
+        \textcolor{blu}{(è ovvio che $f|_{D_r(p)}>0$ poiché $F|_{B_r(\varphi(p))}>0$)}
+        
+        \textcolor{violet}{$\overline{B_r(\varphi(p))}$ è compatto $\textcolor{violet}{\overset{\varphi^{-1} \text{ omeomorfismo}}{\Rightarrow}}\supp(f)$ è compatto}
 
-        In particolare $\supp(f)$ è un compatto in $M$ per cui l'estensione banale 
-        $f \colon M \to \mathbb{R}$ di $f \colon U \to \mathbb{R}$ è $C^\infty$ con lo stesso supporto pertanto ha le proprietà richieste.
+        \textcolor{orange}{$M$ è $T_2$ e $\supp(f)$ è compatto} $\overset{\eqref{eq:relazione_tra_supporto_compatto_e_chiusura_dei_punti_dove_la_funzione_non_si_annulla_nelle_ipotesi_T2} }{\Rightarrow} 
+        \supp(f)=\overline{\{x\in U \mid f(x)\neq 0\}}=\overline{D_r(p)}$ (chiusura in $M$)
+
+        In particolare $\supp(F)$è un compatto in $M$ per cui
+        l'estensione banale $f \colon M \to \mathbb{R}$ di $f \colon U \to \mathbb{R}$ è $C^\infty$ con lo stesso supporto, pertanto 
+        ha le proprietà richieste.
         \end{proof}
         \begin{osservazione}
         Ogni funzione $f \in \mathcal{F}(M)$ \textcolor{violet}{(continua)} che soddisfi la
-        \eqref{eq:funzioni_diff_positive_su_uno_sferoide_con_supporto_contenuto_nella_chiusura} è non negativa ovvero
+        \eqref{eq:funzioni_diff_positive_su_uno_sferoide_con_supporto_uguale_alla_chiusura} è non negativa ovvero
         $f \geq 0$ su $M$
         \end{osservazione}
     \section{Partizioni dell'unità}
