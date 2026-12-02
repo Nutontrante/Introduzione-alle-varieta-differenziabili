@@ -2872,20 +2872,37 @@
         \begin{proof}
         \mbox{}
 
-        Posto $f = \sum_{i \in I} f_i$ abbiamo per ogni $x \in M$
+        Posto $\displaystyle \textcolor{red}{f = \sum_{i \in I} f_i}$ abbiamo per ogni $x \in M$:
+        
         \[
-        f(x) = 0 \iff \sum_{i \in S_x} f_i(x) = 0 \iff \forall i \in S_x \ f_i(x) = 0 \iff \forall i \in I \ f_i(x) = 0
+        \begin{aligned}
+        f(x) = 0 
+        &\iff \sum_{i \in S_x} f_i(x) = 0 
+        \mathrel{\overset{\mathclap{\textcolor{orange}{f_i(x) \geq 0}}}{\iff}} \forall i \in S_x \quad f_i(x) = 0 \\
+        &\mathrel{\overset{\mathclap{\textcolor{violet}{\substack{\text{def. di } S_x \\ f_i(x)=0 \\ \forall i \notin S_x}}}}{\iff}} \quad \forall i \in I \quad f_i(x) = 0
+        \end{aligned}
         \]
-        dove la seconda equivalenza è giustificata dal fatto che \textcolor{orange}{$f_i(x) \geq 0$ per ogni $i$}. Pertanto
+        
+        dove la seconda equivalenza è giustificata dal fatto che \textcolor{orange}{$f_i(x) \geq 0$ per ogni $i$}. 
+        
+        Pertanto
         \[
         \{x \in M \colon f(x) \neq 0\} = \bigcup_{i \in I} \{x \in M \colon f_i(x) \neq 0\}
         \]
-        e siccome la famiglia costituita dagli insiemi $\{x \in M \colon f_i(x) \neq 0\}$ è \textcolor{orange}{localmente finita} applicando la Prop. 1.4 si conclude che
+        Siccome la famiglia costituita dagli insiemi $\{x \in M \colon f_i(x) \neq 0\}$ è \textcolor{orange}{localmente finita}
+
+        \textcolor{violet}{(poiché $\{x \in M \mid f_i(x) \neq 0\} \subset \supp(f_i)$ e $\{\supp(f_i)\}_{i \in I}$ è localmente finita)}
+         
+        applicando la prop. \ref{prop:proprieta_famiglie_localmente_finite} si conclude che:
         \[
-        \supp(f) = \overline{\bigcup_{i \in I} \{x \in M \colon f_i(x) \neq 0\}} = \bigcup_{i \in I} \overline{\{x \in M \colon f_i(x) \neq 0\}} = \bigcup_{i \in I} \supp(f_i)
+        \supp(f) 
+        = \overline{\bigcup_{i \in I} \{x \in M \colon f_i(x) \neq 0\}} 
+        \;\overset{\text{\eqref{eq:chiusura_unione_localmente_finita}}}{=}\; 
+        \bigcup_{i \in I} \overline{\{x \in M \colon f_i(x) \neq 0\}} 
+        = \bigcup_{i \in I} \supp(f_i)
         \]
         \end{proof}
-
+        \newpage
         \begin{osservazione}
         \label{oss:inclusione_supporto_somma_generale}
         \mbox{}
@@ -2896,6 +2913,11 @@
         \supp\left(\sum_{i \in I} f_i\right) \subset \bigcup_{i \in I} \supp(f_i)
         \end{equation}
         La dimostrazione è simile a quella precedente.
+        
+        \textcolor{violet}{\textbf{Controesempio all'uguaglianza.} Su $M = \mathbb{R}$, considerate le funzioni costanti $f_1(x) = 1$ e $f_2(x) = -1$ (i cui supporti $\{ \mathbb{R}, \mathbb{R} \}$ formano una famiglia finita, dunque localmente finita), si ha $f_1 + f_2 = 0$, per cui:}
+        \[
+        \textcolor{violet}{\supp(f_1 + f_2) = \emptyset \subsetneq \mathbb{R} = \supp(f_1) \cup \supp(f_2).}
+        \]
         \end{osservazione}
         \newpage
         Nel seguito considerata una famiglia di funzioni $\{f_i\}_{i \in I}$ come sopra si scriverà semplicemente
