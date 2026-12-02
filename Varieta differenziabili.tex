@@ -2935,12 +2935,14 @@
         Si chiama \textcolor{red}{partizione dell'unità} su $M$ ogni famiglia di funzioni differenziabili 
         $\textcolor{red}{\{f_i \colon M \to \mathbb{R}\}_{i \in I}}$ soddisfacente i seguenti requisiti:
         \begin{enumerate}
-            \item Per ogni $i$ si ha $\displaystyle \textcolor{red}{f_i \geq 0}$
-            \item La famiglia dei supporti $\displaystyle \textcolor{red}{\{\supp(f_i)\}_{i \in I}}$ è \textcolor{red}{localmente finita}
-            \item $\displaystyle \textcolor{red}{\sum_{i \in I} f_i = 1}$
+            \item $\forall i \in I$ si ha $\displaystyle f_i \geq 0$
+            \item La famiglia dei supporti $\displaystyle \{\supp(f_i)\}_{i \in I}$ è localmente finita 
+            
+            \textcolor{violet}{È il requisito tecnico che rende ben definita e differenziabile la somma $\sum_{i \in I} f_i$
+            trasformandola punto per punto (e localmente su un intorno $W$) in una somma finita. }
+            \item $\displaystyle \sum_{i \in I} f_i = 1$
         \end{enumerate}
         \end{definizione}
-
         Proveremo nel seguito l'esistenza di partizioni dell'unità per qualsiasi varietà. 
         
         \textcolor{blu}{Più precisamente mostreremo che ad ogni ricoprimento aperto è
@@ -2952,9 +2954,9 @@
         Sia $\mathcal{A} = \{U_\alpha\}_{\alpha \in I}$ un ricoprimento aperto di una varietà. 
         
         Una partizione dell'unità $\textcolor{red}{\{f_\alpha\}_{\alpha \in I}}$ indicizzata su $I$ si dice
-        \textcolor{red}{subordinata a $\mathcal{A}$} se per ogni $\alpha \in I$ si ha
+        \textcolor{red}{subordinata a $\mathcal{A}$} se:
         \[
-        \textcolor{red}{\supp(f_\alpha) \subset U_\alpha}
+        \color{red} \forall \alpha \in I \quad \supp(f_\alpha) \subset U_\alpha
         \]
         \end{definizione}
         \newpage
@@ -2968,41 +2970,64 @@
         \end{lemma}
 
         \begin{proof}
-        Fissiamo una partizione dell'unità \textcolor{orange}{$\{f_i\}_{i \in J}$ subordinata a $\mathcal{B}$}. Per ogni $i \in J$ abbiamo $\supp(f_i) \subset V_i$ per cui esiste un indice $\alpha \in I$ tale che
+        \mbox{}
+
+        Fissiamo una partizione dell'unità \textcolor{orange}{$\{f_i\}_{i \in J}$ subordinata a $\mathcal{B}$}.  
+        
+        \textcolor{orange}{$\forall i \in J$ abbiamo $\supp(f_i) \subset V_i$} per cui \textcolor{violet}{(per la definizione di raffinamento)} 
+        esiste un indice $\alpha \in I$ tale che
         \[
         \supp(f_i) \subset V_i \subset U_\alpha
         \]
-        Fissiamo uno di tali indici $\alpha$ denotato con $\psi(i)$. In questo modo resta definita un'applicazione
-        \[
-        \psi \colon J \longrightarrow I
-        \]
-        con la proprietà che
-        \[
-        \supp(f_i) \subset U_{\psi(i)}
-        \]
+        Fissiamo uno di tali indici $\alpha$ denotato con $\psi(i)$ \textcolor{violet}{(tra i possibili aperti $U_\alpha$ che contengono $V_i$, ne scegliamo uno solo per ciascun $i \in J$)}
+        
+        In questo modo resta definita un'applicazione
+        $\psi \colon J \to I$ con la proprietà che $\supp(f_i) \subset U_{\psi(i)}$ 
+        \textcolor{violet}{le controimmagini $\{\psi^{-1}(\alpha)\}_{\alpha \in I}$ partizionano così $J$ in insiemi a due a due
+        disgiunti evitando di contare più volte la stessa $f_i$ nella somma finale.} 
+        
+        \textcolor{violet}{Potrebbe esistere un'altra funzione $f_k$ il
+        cui supporto è contenuto anche in $U_\alpha$ ma per la quale $\psi$ ha scelto un altro indice
+        $\beta \neq \alpha$ (con $\supp(f_k) \subset V_k \subset U_\beta$) e in quel caso $f_k$ finisce nella somma di $g_\beta$ non in quella di $g_\alpha$.}
+
         Ciò premesso per ogni $\alpha \in I$ definiamo la funzione
         \[
-        g_\alpha := \sum_{i \in \psi^{-1}(\alpha)} f_i
+        \color{red} g_\alpha := \sum_{i \in \psi^{-1}(\alpha)} f_i
         \]
-        dove nel caso in cui $\psi^{-1}(\alpha) = \emptyset$ intendiamo $g_\alpha = 0$. Affermiamo che $\{g_\alpha\}_{\alpha \in I}$ è una partizione dell'unità subordinata ad $\mathcal{A}$. Cominciamo con l'osservare che per costruzione e in forza della \textcolor{hotpink}{Prop. \ref{prop:supporto_somma_localmente_finita}}
+        \textcolor{violet}{Perché la somma $g_\alpha = \sum_{i \in \psi^{-1}(\alpha)} f_i$ è ben definita e differenziabile?
+        Perché $\{\operatorname{supp}(f_i)\}_{i \in J}$ è localmente finita quindi lo è a maggior ragione anche una sua
+        sottofamiglia $\{\operatorname{supp}(f_i)\}_{i \in \psi^{-1}(\alpha)}$}
+
+        dove nel caso in cui $\psi^{-1}(\alpha) = \emptyset$ intendiamo $g_\alpha = 0$. 
+        
+        Affermiamo che $\{g_\alpha\}_{\alpha \in I}$ è una partizione dell'unità subordinata ad $\mathcal{A}$. 
+        
+        Cominciamo con l'osservare che per costruzione e in forza della \eqref{eq:supporto_somma_localmente_finita}
         \[
-        \supp(g_\alpha) = \bigcup_{i \in \psi^{-1}(\alpha)} \supp(f_i) \subset U_\alpha
+        \color{celeste} \supp(g_\alpha) = \bigcup_{i \in \psi^{-1}(\alpha)} \supp(f_i) \subset U_\alpha
         \]
         Da ciò segue anche che la famiglia $\{\supp(g_\alpha)\}$ al pari di $\{\supp(f_i)\}$ è localmente finita; infatti fissato un punto $p \in M$ consideriamo un suo intorno aperto $W$ tale che
         \[
         W \cap \supp(f_i) = \emptyset \quad \forall i \in J \setminus F
         \]
-        dove $F \subset J$ è un insieme finito. Consideriamo quindi il sottoinsieme finito $\psi(F)$ di $I$; è chiaro che se $\alpha \in I$ e $\alpha \notin \psi(F)$ allora per ogni $i \in \psi^{-1}(\alpha)$ deve aversi $i \notin F$. Quindi per ogni $\alpha \in I \setminus \psi(F)$ abbiamo
+        dove $F \subset J$ è un insieme finito, consideriamo quindi il sottoinsieme finito $\psi(F)$ di $I$
+        
+        è chiaro che se
+        $\alpha \in I$ e $\alpha \notin \psi(F) \Rightarrow \forall i \in \psi^{-1}(\alpha)$ deve aversi $i \notin F$. 
+        
+        Quindi per ogni $\alpha \in I \setminus \psi(F)$ abbiamo
         \[
         W \cap \supp(g_\alpha) = \bigcup_{i \in \psi^{-1}(\alpha)} \left(W \cap \supp(f_i)\right) = \emptyset
         \]
+        \textcolor{violet}{Questo dimostra che la famiglia $\{\supp(g_\alpha)\}$ è localmente finita.}
+
         Infine risulta
         \[
         \sum_{\alpha \in I} g_\alpha = \sum_{\alpha \in I} \sum_{i \in \psi^{-1}(\alpha)} f_i = \sum_{i \in J} f_i = 1
         \]
         in quanto l'unione degli insiemi di indici $\psi^{-1}(\alpha)$ al variare di $\alpha$ in $I$ coincide con $J$.
         \end{proof}
-
+        \newpage
         Proveremo ora il seguente importante risultato
 
         \begin{teorema}[Esistenza di partizioni dell'unità]
