@@ -2885,6 +2885,7 @@
         
         dove la seconda equivalenza è giustificata dal fatto che \textcolor{orange}{$f_i(x) \geq 0$ per ogni $i$}. 
         
+        \textcolor{violet}{Possiamo negare l'affermazione precedente e ottenere $f(x) \neq 0 \iff \exists i \in I \text{ tale che } f_i(x) \neq 0$}
         Pertanto
         \[
         \{x \in M \colon f(x) \neq 0\} = \bigcup_{i \in I} \{x \in M \colon f_i(x) \neq 0\}
@@ -2959,6 +2960,8 @@
         \color{red} \forall \alpha \in I \quad \supp(f_\alpha) \subset U_\alpha
         \]
         \end{definizione}
+        \textcolor{violet}{Ci occuperemo dell'esistenza di queste partizioni dell'unità subordinate a un ricoprimento aperto
+        di una varietà.}
         \newpage
         Il Lemma seguente permette di particolarizzare il tipo di ricoprimento su cui fare la prova
 
@@ -2992,8 +2995,19 @@
 
         Ciò premesso per ogni $\alpha \in I$ definiamo la funzione
         \[
-        \color{red} g_\alpha := \sum_{i \in \psi^{-1}(\alpha)} f_i
+        \color{red} g_\alpha := \sum_{\substack{i \in \psi^{-1}(\alpha) \\ \textcolor{violet}{\psi(i) = \alpha} }} f_i
         \]
+        \textcolor{violet}{Esempio per capire Siano $J=\{1,2,3,4\}$ e $I=\{a,b\}$ con
+        $\supp(f_1),\supp(f_2),\supp(f_3)\subset U_a$ e} 
+        
+        \textcolor{violet}{$\supp(f_3),\supp(f_4)\subset U_b$ così
+        $f_3$ può andare sia in $a$ sia in $b$: bisogna sceglierne uno solo.
+        \[
+        \text{Con } \psi(1)=\psi(2)=\psi(3)=a \text{ e } \psi(4)=b \text{ si ha } g_a=f_1+f_2+f_3 \text{ e } g_b=f_4 \]
+        con $\psi(3)=b$ si ha invece $g_a=f_1+f_2$ e $g_b=f_3+f_4$.
+        In entrambi i casi $g_a+g_b=f_1+f_2+f_3+f_4=1$, mentre inserendo $f_3$ in entrambe le somme
+        la conteremmo due volte.}
+
         \textcolor{violet}{Perché la somma $g_\alpha = \sum_{i \in \psi^{-1}(\alpha)} f_i$ è ben definita e differenziabile?
         Perché $\{\operatorname{supp}(f_i)\}_{i \in J}$ è localmente finita quindi lo è a maggior ragione anche una sua
         sottofamiglia $\{\operatorname{supp}(f_i)\}_{i \in \psi^{-1}(\alpha)}$}
@@ -3012,8 +3026,11 @@
         \]
         dove $F \subset J$ è un insieme finito, consideriamo quindi il sottoinsieme finito $\psi(F)$ di $I$
         
+        \textcolor{violet}{$\psi(F)=\{\,k\in I \mid \exists\, j\in F \text{ tale che } \psi(j)=k\,\}$}
+        
         è chiaro che se
-        $\alpha \in I$ e $\alpha \notin \psi(F) \Rightarrow \forall i \in \psi^{-1}(\alpha)$ deve aversi $i \notin F$. 
+        $\alpha \in I$ e $\alpha \notin \psi(F) \Rightarrow \forall i \in \psi^{-1}(\alpha)$ deve aversi $i \notin F$ 
+        \textcolor{violet}{per $i \in \psi^{-1}(\alpha) \quad W \cap \supp(f_i) = \emptyset$} 
         
         Quindi per ogni $\alpha \in I \setminus \psi(F)$ abbiamo
         \[
@@ -3023,7 +3040,7 @@
 
         Infine risulta
         \[
-        \sum_{\alpha \in I} g_\alpha = \sum_{\alpha \in I} \sum_{i \in \psi^{-1}(\alpha)} f_i = \sum_{i \in J} f_i = 1
+        \sum_{\alpha \in I} g_\alpha = \sum_{\alpha \in I} \,\, \sum_{i \in \psi^{-1}(\alpha)} f_i = \sum_{i \in J} f_i = 1
         \]
         in quanto l'unione degli insiemi di indici $\psi^{-1}(\alpha)$ al variare di $\alpha$ in $I$ coincide con $J$.
         \end{proof}
@@ -3038,6 +3055,8 @@
         \end{teorema}
 
         \begin{proof}
+        \mbox{}
+
         Fissiamo un ricoprimento aperto $\{U_\alpha\}_{\alpha \in I}$ e consideriamo un suo raffinamento $\mathcal{B} = \{D_{r_i}(p_i)\}_{i \in \mathbb{N}}$ numerabile localmente finito costituito da sferoidi per cui anche $\{D_{r_i/2}(p_i)\}_{i \in \mathbb{N}}$ è un ricoprimento di $M$. Stante il \textcolor{orange}{Lemma \ref{lem:partizione_unita_raffinamento}} basta costruire una partizione dell'unità $\{g_i\}_{i \in \mathbb{N}}$ subordinata a $\mathcal{B}$. Per ogni $i \in \mathbb{N}$ scegliamo una funzione $h_i \in \mathfrak{F}(M)$ tale che
         \[
         h_i > 0 \text{ su } D_{r_i/2}(p_i) \qquad \supp(h_i) = \overline{D_{r_i/2}(p_i)}
