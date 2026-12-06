@@ -2773,7 +2773,10 @@
         \begin{osservazione}
         Ogni funzione $f \in \mathcal{F}(M)$ \textcolor{violet}{(continua)} che soddisfi la
         \eqref{eq:funzioni_diff_positive_su_uno_sferoide_con_supporto_uguale_alla_chiusura} è non negativa ovvero
-        $f \geq 0$ su $M$
+        \begin{equation}
+        \label{eq:oss_funzioni_positive_sulla_varieta}
+        f \geq 0 \text{ su } M
+        \end{equation}
         \end{osservazione}
     \section{Partizioni dell'unità}
         In questa sezione ci occupiamo di stabilire l'esistenza di particolari famiglie di funzioni differenziabili su una qualsiasi varietà 
@@ -3051,30 +3054,53 @@
         \label{th:esistenza_partizioni_unita}
         \mbox{}
 
-        Ogni ricoprimento aperto $\textcolor{red}{\mathcal{A} = \{U_\alpha\}_{\alpha \in I}}$ di una varietà differenziabile ammette una \textcolor{red}{partizione dell'unità $\{f_\alpha\}_{\alpha \in I}$ subordinata ad esso}.
+        Ogni ricoprimento aperto $\textcolor{red}{\mathcal{A} = \{U_\alpha\}_{\alpha \in I}}$ di una varietà differenziabile
+        ammette una \textcolor{red}{partizione dell'unità $\{f_\alpha\}_{\alpha \in I}$ subordinata ad esso}.
         \end{teorema}
 
         \begin{proof}
         \mbox{}
 
-        Fissiamo un ricoprimento aperto $\{U_\alpha\}_{\alpha \in I}$ e consideriamo un suo raffinamento $\mathcal{B} = \{D_{r_i}(p_i)\}_{i \in \mathbb{N}}$ numerabile localmente finito costituito da sferoidi per cui anche $\{D_{r_i/2}(p_i)\}_{i \in \mathbb{N}}$ è un ricoprimento di $M$. Stante il \textcolor{orange}{Lemma \ref{lem:partizione_unita_raffinamento}} basta costruire una partizione dell'unità $\{g_i\}_{i \in \mathbb{N}}$ subordinata a $\mathcal{B}$. Per ogni $i \in \mathbb{N}$ scegliamo una funzione $h_i \in \mathfrak{F}(M)$ tale che
+        Fissiamo un ricoprimento aperto $\{U_\alpha\}_{\alpha \in I}$ e consideriamo
+        \textcolor{violet}{(per il Teorema \ref{th:varieta_topologica_paracompatta})}
+        un suo raffinamento $\mathcal{B} = \{D_{r_i}(p_i)\}_{i \in \mathbb{N}}$ numerabile localmente finito 
+        costituito da sferoidi per cui anche $\{D_{r_i/2}(p_i)\}_{i \in \mathbb{N}}$ è un ricoprimento di $M$. 
+        
+        Stante il \textcolor{orange}{Lemma \ref{lem:partizione_unita_raffinamento}} basta costruire una partizione dell'unità 
+        $\{g_i\}_{i \in \mathbb{N}}$ subordinata a $\mathcal{B}$. 
+        
+        Per ogni $i \in \mathbb{N}$ scegliamo \textcolor{violet}{(per la proposizione relativa alla \eqref{eq:funzioni_diff_positive_su_uno_sferoide_con_supporto_uguale_alla_chiusura})} una funzione $h_i \in \mathfrak{F}(M)$ tale che
         \[
         h_i > 0 \text{ su } D_{r_i/2}(p_i) \qquad \supp(h_i) = \overline{D_{r_i/2}(p_i)}
         \]
-        Poiché la famiglia $\overline{D_{r_i/2}(p_i)}$ è \textcolor{orange}{localmente finita} è ben definita la funzione differenziabile $h := \sum_i h_i$; siccome $\{D_{r_i/2}(p_i)\}$ è un ricoprimento aperto di $M$ è immediato che $h > 0$ su $M$. Poniamo allora per ogni $i \in \mathbb{N}$
+        \textcolor{violet}{In particolare $h_i \geq 0$ su $M$ per \eqref{eq:oss_funzioni_positive_sulla_varieta}}
+
+        Poiché la famiglia $\overline{D_{r_i/2}(p_i)}$ è \textcolor{orange}{localmente finita} è
+        ben definita \textcolor{violet}{(cioè è una somma finita come abbiamo già osservato all'inizio di questa sezione)} 
+        la funzione differenziabile $h := \sum_i h_i$; siccome $\{D_{r_i/2}(p_i)\}$ è un ricoprimento aperto di $M$ 
+        è immediato che $h > 0$ su $M$. 
+        
+        Poniamo allora per ogni $i \in \mathbb{N}$
         \[
         g_i := \frac{h_i}{h}
         \]
-        È chiaro che
+        È chiaro \textcolor{violet}{(essendo $h > 0$ ovunque, $g_i(x) \neq 0 \iff h_i(x) \neq 0$)} che
         \[
         \supp(g_i) = \supp(h_i) = \overline{D_{r_i/2}(p_i)} \subset D_{r_i}(p_i)
         \]
+        \textcolor{violet}{(Qui si vede il motivo del raggio dimezzato nel Teorema \ref{th:varieta_topologica_paracompatta}: la 
+        subordinazione a $\mathcal{B}$ (Def.~\ref{def:partizione_unita_subordinata}) richiede che il chiuso $\supp(g_i)$ sia
+        contenuto nell'aperto $D_{r_i}(p_i)$; se avessimo costruito $h_i$ direttamente su $D_{r_i}(p_i)$, avremmo ottenuto
+        $\supp(g_i) = \overline{D_{r_i}(p_i)} \not\subset D_{r_i}(p_i)$. 
+        Allo stesso tempo serve che $\{D_{r_i/2}(p_i)\}_{i \in \mathbb{N}}$ resti un ricoprimento di
+         $M$ per garantire $h > 0$ ovunque.)}
+
         inoltre per ogni $x \in M$ abbiamo
         \[
-        \sum_{i \in \mathbb{N}} g_i(x) = \frac{\sum_i h_i(x)}{h(x)} = 1
+        \sum_{i \in \mathbb{N}} g_i(x) = \frac{\sum_i h_i(x)}{h(x)} \textcolor{violet}{= \frac{h(x)}{h(x)}} = 1
         \]
         \end{proof}
-
+        \newpage
         Come primo esempio di utilizzo delle partizioni dell'unità mostriamo
 
         \begin{corollario}[Esistenza di funzioni bump]
