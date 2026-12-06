@@ -3203,20 +3203,37 @@
 
     \section{Estensione di funzioni differenziabili}
 
-        In questo paragrafo mostriamo una tecnica standard di utilizzo delle partizioni dell'unità per costruire funzioni differenziabili su tutta la varietà a partire da dati di natura locale. Questa tecnica sarà applicata al problema dell'estensione di funzioni differenziabili dapprima definite su un chiuso in accordo con la definizione seguente
+        In questo paragrafo mostriamo una tecnica standard di utilizzo delle partizioni dell'unità per costruire 
+        funzioni differenziabili su tutta la varietà a partire da dati di natura locale. Questa tecnica sarà applicata
+        al problema dell'estensione di funzioni differenziabili dapprima definite su un chiuso in accordo con la definizione seguente
+
+        \textcolor{violet}{Sappiamo già cosa significa per una funzione essere differenziabile su un aperto $A \subset M$, perché ogni aperto è una sottovarietà aperta di
+        $M$ ed eredita quindi le carte locali. Su un sottoinsieme chiuso generico $C \subset M$ questo approccio non funziona: $C$ non è in 
+        generale una varietà differenziabile (si pensi in $\mathbb{R}^2$ a un quadrato chiuso), poiché nei punti di frontiera non esiste un intorno in
+        $C$ omeomorfo a un aperto di $\mathbb{R}^n$. Serve quindi un criterio diverso per parlare di differenziabilità su un chiuso.}
 
         \begin{definizione}[Funzione differenziabile su un chiuso]
         \label{def:funzione_differenziabile_su_chiuso}
         \mbox{}
 
-        Sia $\textcolor{red}{C \subset M}$ un chiuso di una varietà differenziabile. Una funzione $\textcolor{red}{f \colon C \to \mathbb{R}}$ si dice \textcolor{red}{differenziabile} se per ogni punto $p \in C$ esiste una funzione $f_p \colon V_p \to \mathbb{R}$ differenziabile definita su un intorno aperto $V_p$ di $p$ tale che
+        Sia $\textcolor{red}{C \subset M}$ un chiuso di una varietà differenziabile, una funzione $\textcolor{red}{f \colon C \to \mathbb{R}}$ si
+        dice \textcolor{red}{differenziabile} se per ogni punto \textcolor{red}{$p \in C$ esiste una funzione $f_p \colon V_p \to \mathbb{R}$} differenziabile definita su un intorno aperto $V_p$ di $p$ tale che
         \[
         \textcolor{red}{f_p|_{V_p \cap C} = f|_{V_p \cap C}}
         \]
         \end{definizione}
 
-        Osserviamo che la restrizione $F|_C \colon C \to \mathbb{R}$ di una funzione differenziabile $F \in \mathfrak{F}(M)$ è una funzione differenziabile secondo questa definizione. Proveremo ora che ogni funzione differenziabile sul chiuso $C$ si ottiene in questo modo più precisamente
+        \textcolor{violet}{Si noti la natura puramente locale della Definizione \ref{def:funzione_differenziabile_su_chiuso}: essa garantisce 
+        tante estensioni locali $f_p \colon V_p \to \mathbb{R}$, ma su un'eventuale intersezione $V_p \cap V_q$ le funzioni $f_p$ e $f_q$
+        devono coincidere solo sui punti di $C$ (dove valgono entrambe $f$), mentre fuori da $C$ possono assumere valori diversi. Non è quindi possibile 
+        ottenere un'estensione globale semplicemente "incollandole" a tratti: servirà una partizione dell'unità per fonderle in modo differenziabile.}
 
+        Osserviamo che la restrizione $F|_C \colon C \to \mathbb{R}$ di una funzione differenziabile
+        $F \in \mathcal{F}(M)$ è una funzione differenziabile secondo questa definizione. 
+        Proveremo ora che ogni funzione differenziabile sul chiuso $C$ si ottiene in questo modo più precisamente
+
+
+        \newpage
         \begin{teorema}[Estensione di funzioni differenziabili su un chiuso]
         \label{th:estensione_funzioni_differenziabili_chiuso}
         \mbox{}
