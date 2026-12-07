@@ -157,16 +157,18 @@
 
         Sia $f \in \mathcal{F}(p)$ pertanto $f : A \to \mathbb{R}$ differenziabile, $A$ intorno aperto di $p$
 
-        $\overset{\text{Lez di Lotta}}{\Rightarrow}$ Esiste $W$ intorno aperto di $p$ $W \subset A$ ed esiste
-        $\tilde{f} : M \to \mathbb{R}$ differenziabile tale che $\tilde{f}|_W = f|_W$ e $\supp(\tilde{f}) \subset A$
+        $\overset{\textcolor{hotpink}{\substack{\text{corollario } \ref{cor:estensione_locale_funzione_aperto} \\ \text{estensione locale} \\ 
+        \text{di funzioni diff.} \\ \text{su aperti}}}}{\Rightarrow}$ Esiste $W$ intorno aperto di $p$ $W \subset A$ ed esiste
+        $\tilde{f} : M \to \mathbb{R}$ differenziabile \textcolor{violet}{$(\tilde{f} \in \mathcal{F}(M))$} tale che $\tilde{f}|_W = f|_W$ e $\supp(\tilde{f}) \subset A$
 
-        Poiché $\tilde{f}, f \in \mathcal{F}(p)$ coincidono su un intorno aperto di $p$, per il punto 2 si ha:
+        Poiché $\tilde{f}, f \in \mathcal{F}(p)$ coincidono su un intorno aperto di $p$, per il punto \textcolor{black}{2} si ha:
         \[
         u(\tilde{f}) = u(f) \quad \text{e} \quad v(\tilde{f}) = v(f).
         \]
-        Per ipotesi $\textcolor{orange}{u(\tilde{f}) = v(\tilde{f})}$. Pertanto $u(f) = v(f)$.
-
-        \textcolor{violet}{da rivedere la 3}
+        Per ipotesi $\textcolor{orange}{u(\tilde{f}) = v(\tilde{f})}$ \textcolor{violet}{(perché $\tilde{f} \in \mathcal{F}(M)$)} e pertanto
+        \[
+        u(f) \overset{\textcolor{black}{2.}}{=} u(\tilde{f}) \overset{\textcolor{orange}{\text{ip.}}}{=} v(\tilde{f}) \overset{\textcolor{black}{2.}}{=} v(f).
+        \]
         \end{enumerate}
         \end{proof}
 
