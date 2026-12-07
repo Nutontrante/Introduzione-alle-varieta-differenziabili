@@ -3282,14 +3282,14 @@
         la sua estensione banale a $M$ (ottenuta ponendo $(g_p \cdot f_p)(x) = 0$ per $x \notin V_p$) che denotiamo ancora con
         \textcolor{celeste}{$g_p \cdot f_p \colon M \to \mathbb{R}$} è differenziabile \textcolor{violet}{(estensione banale di prodotti locali)}. 
         
-        Per tale funzione abbiamo \textcolor{celeste}{$\supp(g_p \cdot f_p) \subset \supp(g_p)$}.
+        Per tale funzione abbiamo \textcolor{celeste}{$\supp(g_p \cdot f_p) \subset \supp(g_p)$} \textcolor{violet}{$\subset V_p$}.
          
         In particolare la famiglia dei supporti di queste funzioni al variare di $p$ in $C$ è una famiglia \textcolor{orange}{localmente finita}; consideriamo
         quindi la funzione \textcolor{violet}{(definizione della funzione globale)}
         \[
         \color{red} F = \sum_{p \in C} g_p \cdot f_p
         \]
-        Essa soddisfa le condizioni richieste.\textcolor{violet}{(verifica delle due tesi prima $F(x)=f(x) \, \forall x \in C$
+        Essa soddisfa le condizioni richieste.\textcolor{violet}{(verifica delle due tesi prima $F(x)=f(x) \quad \forall x \in C$
         e poi $\supp(F) \subset A$)} 
         
         Infatti notiamo che per ogni $x \in C$ si ha
@@ -3301,7 +3301,7 @@
         F(x) = \left(\sum_{p \in C} g_p(x)\right) \cdot f(x)
         \overset{\textcolor{violet}{\substack{\sum_{p \in C} g_p(x) + g_o(x) = 1 \\ \text{(Def.~\ref{def:partizione_unita})}}}}{=}
         (1 - g_o(x)) f(x)
-        \overset{\textcolor{violet}{\substack{x \in C \Rightarrow x \notin M \setminus C \\ \Rightarrow x \notin \supp(g_o) \Rightarrow g_o(x) = 0}}}{=}
+        \overset{\textcolor{violet}{\substack{x \in C \Rightarrow x \notin M \setminus C \\ \Rightarrow x \notin \supp(g_o) \\ \Rightarrow g_o(x) = 0}}}{=}
         f(x)
         \]
         essendo $g_o(x) = 0$ per ogni $x \in C$ \textcolor{violet}{(poiché $\supp(g_o) \subset M \setminus C$)}. 
@@ -3345,6 +3345,6 @@
         \[
         F|_K = f|_K \qquad \text{e} \qquad \supp(F) \subset A
         \]
-        Posto $W = \Int(K)$ ho $W \in \mathcal{U}(p)$ \textcolor{violet}{(con $W \subset K \subset A$)} e $F|_W = f|_W$.
+        Posto \textcolor{celeste}{$W = \Int(K)$} ho $W \in \mathcal{U}(p)$ \textcolor{violet}{(con $W \subset K \subset A$)} e $F|_W = f|_W$.
         \end{proof}
     \section{Funzioni bump su varietà differenziabili}
