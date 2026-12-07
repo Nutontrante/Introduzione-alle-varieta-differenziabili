@@ -3263,13 +3263,14 @@
 
         Per ogni $p \in C$ fissiamo una funzione differenziabile $f_p \colon V_p \to \mathbb{R}$ per cui vale la Def. \ref{def:funzione_differenziabile_su_chiuso}. 
         
-        Possiamo supporre che l'intorno aperto $V_p$ di $p$ su cui è definita $f_p$ sia contenuto in $A$ a meno di sostituirlo con $A \cap V_p$. 
+        Possiamo supporre che l'intorno aperto $V_p$ di $p$ su cui è definita $f_p$ sia \textcolor{orange}{contenuto in $A$}
+        a meno di sostituirlo con $A \cap V_p$. 
         
         Consideriamo quindi il seguente ricoprimento aperto di $M$
         \[
         \mathcal{A} = \{V_p\}_{p \in C} \cup \{M \setminus C\}
         \]
-        Sia \textcolor{orange}{$\{g_p\}_{p \in C} \cup \{g_o\}$ una partizione dell'unità subordinata ad esso} dove
+        Sia \textcolor{violet}{(per il Teorema \ref{th:esistenza_partizioni_unita})} \textcolor{orange}{$\{g_p\}_{p \in C} \cup \{g_o\}$ una partizione dell'unità subordinata ad esso} dove
         
         $\supp(g_p) \subset V_p$ e $\supp(g_o) \subset M \setminus C$. 
         
@@ -3277,11 +3278,11 @@
         che \textcolor{blu}{(denotiamo più semplicemente come $g_p \cdot f_p \colon V_p \to \mathbb{R}$)}
         ha supporto contenuto nel supporto di $g_p$ che è un chiuso di $M$ contenuto in $V_p$ e quindi 
         la sua estensione banale a $M$ (ottenuta ponendo $(g_p \cdot f_p)(x) = 0$ per $x \notin V_p$) che denotiamo ancora con
-        $g_p \cdot f_p \colon M \to \mathbb{R}$ è differenziabile \textcolor{violet}{(estensione banale di prodotti locali)}. 
+        \textcolor{celeste}{$g_p \cdot f_p \colon M \to \mathbb{R}$} è differenziabile \textcolor{violet}{(estensione banale di prodotti locali)}. 
         
-        Per tale funzione abbiamo $\supp(g_p \cdot f_p) \subset \supp(g_p)$. 
+        Per tale funzione abbiamo \textcolor{celeste}{$\supp(g_p \cdot f_p) \subset \supp(g_p)$}.
          
-        In particolare la famiglia dei supporti di queste funzioni al variare di $p$ in $C$ è una famiglia localmente finita; consideriamo
+        In particolare la famiglia dei supporti di queste funzioni al variare di $p$ in $C$ è una famiglia \textcolor{orange}{localmente finita}; consideriamo
         quindi la funzione \textcolor{violet}{(definizione della funzione globale)}
         \[
         \color{red} F = \sum_{p \in C} g_p \cdot f_p
@@ -3295,19 +3296,27 @@
         \]
         in quanto vanno considerati solo gli addendi per cui $(g_p \cdot f_p)(x) \neq 0$ e quindi quelli per cui $x \in V_p$ per i quali risulta $f_p(x) = f(x)$ stante la Def. \ref{def:funzione_differenziabile_su_chiuso}. Quindi
         \[
-        F(x) = \left(\sum_{p \in C} g_p(x)\right) \cdot f(x) = (1 - g_o(x)) f(x) = f(x)
+        F(x) = \left(\sum_{p \in C} g_p(x)\right) \cdot f(x)
+        \overset{\textcolor{violet}{\substack{\sum_{p \in C} g_p(x) + g_o(x) = 1 \\ \text{(Def.~\ref{def:partizione_unita})}}}}{=}
+        (1 - g_o(x)) f(x)
+        \overset{\textcolor{violet}{\substack{x \in C \Rightarrow x \notin M \setminus C \\ \Rightarrow x \notin \supp(g_o) \Rightarrow g_o(x) = 0}}}{=}
+        f(x)
         \]
-        essendo $g_o(x) = 0$ per ogni $x \in C$. 
+        essendo $g_o(x) = 0$ per ogni $x \in C$ \textcolor{violet}{(poiché $\supp(g_o) \subset M \setminus C$)}. 
         
         Infine
         \[
-        \supp(F) \subset \bigcup_{p \in C} \supp(g_p \cdot f_p) \subset \bigcup_{p \in C} \supp(g_p) \subset \bigcup_{p \in C} V_p \subset A
+        \supp(F) \overset{\textcolor{violet}{\eqref{eq:inclusione_supporto_somma_generale}}}{\subset} \bigcup_{p \in C} \supp(g_p \cdot f_p) \subset \bigcup_{p \in C} \supp(g_p) \subset \bigcup_{p \in C} V_p \overset{\textcolor{violet}{V_p \subset A}}{\subset} A
         \]
         \end{proof}
+        \newpage
+        Concludiamo considerando il problema dell'estensione a tutta la varietà di una funzione differenziabile $f \colon A \to \mathbb{R}$ definita
+        su un aperto in generale non è possibile costruire una funzione $F \in \mathcal{F}(M)$ per cui $F|_A = f$; si pensi ad esempio al caso
+        di $f = \ln \colon (0, +\infty) \to \mathbb{R}$ che non può estendersi ad una funzione continua $F \colon \mathbb{R} \to \mathbb{R}$. 
+          
+        Vale comunque il seguente risultato rilevante
 
-        Concludiamo considerando il problema dell'estensione a tutta la varietà di una funzione differenziabile $f \colon A \to \mathbb{R}$ definita su un aperto in generale non è possibile costruire una funzione $F \in \mathfrak{F}(M)$ per cui $F|_A = f$; si pensi ad esempio al caso di $f = \ln \colon (0, +\infty) \to \mathbb{R}$ che non può estendersi ad una funzione continua $F \colon \mathbb{R} \to \mathbb{R}$. Vale comunque il seguente risultato rilevante
-
-        \begin{corollario}
+        \begin{corollario}[Estensione locale di funzioni differenziabili su aperti]
         \label{cor:estensione_locale_funzione_aperto}
         \mbox{}
 
@@ -3318,6 +3327,9 @@
         \end{corollario}
 
         \begin{proof}
-        Considerato un intorno compatto $K$ di $p$ contenuto in $A$ e posto $W = \operatorname{Int}(K)$ per costruire $F$ è sufficiente applicare il \textcolor{orange}{Teorema \ref{th:estensione_funzioni_differenziabili_chiuso}} alla restrizione $f \colon K \to \mathbb{R}$ di $f$ a $K$.
+        \mbox{}
+
+        Considerato un intorno compatto $K$ di $p$ contenuto in $A$ e posto $W = \Int(K)$ per costruire $F$ è sufficiente applicare
+        il \textcolor{hotpink}{Teorema \ref{th:estensione_funzioni_differenziabili_chiuso}} alla restrizione $f \colon K \to \mathbb{R}$ di $f$ a $K$.
         \end{proof}
     \section{Funzioni bump su varietà differenziabili}
