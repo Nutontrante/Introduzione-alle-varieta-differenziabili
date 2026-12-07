@@ -3069,7 +3069,9 @@
         Stante il \textcolor{orange}{Lemma \ref{lem:partizione_unita_raffinamento}} basta costruire una partizione dell'unità 
         $\{g_i\}_{i \in \mathbb{N}}$ subordinata a $\mathcal{B}$. 
         
-        Per ogni $i \in \mathbb{N}$ scegliamo \textcolor{violet}{(per la proposizione relativa alla \eqref{eq:funzioni_diff_positive_su_uno_sferoide_con_supporto_uguale_alla_chiusura})} una funzione $h_i \in \mathfrak{F}(M)$ tale che
+        Per ogni $i \in \mathbb{N}$ scegliamo
+        \textcolor{violet}{(per la proposizione relativa alla \eqref{eq:funzioni_diff_positive_su_uno_sferoide_con_supporto_uguale_alla_chiusura})} 
+        una funzione $h_i \in \mathcal{F}(M)$ tale che
         \[
         h_i > 0 \text{ su } D_{r_i/2}(p_i) \qquad \supp(h_i) = \overline{D_{r_i/2}(p_i)}
         \]
@@ -3077,12 +3079,12 @@
 
         Poiché la famiglia $\overline{D_{r_i/2}(p_i)}$ è \textcolor{orange}{localmente finita} è
         ben definita \textcolor{violet}{(cioè è una somma finita come abbiamo già osservato all'inizio di questa sezione)} 
-        la funzione differenziabile $h := \sum_i h_i$; siccome $\{D_{r_i/2}(p_i)\}$ è un ricoprimento aperto di $M$ 
-        è immediato che $h > 0$ su $M$. 
+        la funzione differenziabile $\displaystyle h := \sum_i h_i$ siccome $\{D_{r_i/2}(p_i)\}$ è un ricoprimento aperto di $M$ 
+        è immediato che $h > 0$ su $M$ \textcolor{violet}{(non si annulla mai)}. 
         
         Poniamo allora per ogni $i \in \mathbb{N}$
         \[
-        g_i := \frac{h_i}{h}
+        \color{red} g_i := \frac{h_i}{h}
         \]
         È chiaro \textcolor{violet}{(essendo $h > 0$ ovunque, $g_i(x) \neq 0 \iff h_i(x) \neq 0$)} che
         \[
@@ -3091,8 +3093,8 @@
         \textcolor{violet}{(Qui si vede il motivo del raggio dimezzato nel Teorema \ref{th:varieta_topologica_paracompatta}: la 
         subordinazione a $\mathcal{B}$ (Def.~\ref{def:partizione_unita_subordinata}) richiede che il chiuso $\supp(g_i)$ sia
         contenuto nell'aperto $D_{r_i}(p_i)$; se avessimo costruito $h_i$ direttamente su $D_{r_i}(p_i)$, avremmo ottenuto
-        $\supp(g_i) = \overline{D_{r_i}(p_i)} \not\subset D_{r_i}(p_i)$. 
-        Allo stesso tempo serve che $\{D_{r_i/2}(p_i)\}_{i \in \mathbb{N}}$ resti un ricoprimento di
+        $\supp(g_i) = \overline{D_{r_i}(p_i)} \not\subset D_{r_i}(p_i)$ allo stesso tempo
+        serve che $\{D_{r_i/2}(p_i)\}_{i \in \mathbb{N}}$ resti un ricoprimento di
         $M$ per garantire $h > 0$ ovunque.)}
 
         inoltre per ogni $x \in M$ abbiamo
@@ -3320,7 +3322,10 @@
         \label{cor:estensione_locale_funzione_aperto}
         \mbox{}
 
-        Sia $\textcolor{red}{f \colon A \to \mathbb{R}}$ una funzione differenziabile definita su un aperto $A$ della varietà differenziabile $M$. Allora per ogni punto $p \in A$ esistono un intorno aperto $\textcolor{red}{W}$ di $p$ contenuto in $A$ e una funzione differenziabile $\textcolor{red}{F \colon M \to \mathbb{R}}$ tali che
+        Sia $\textcolor{red}{f \colon A \to \mathbb{R}}$ una funzione differenziabile definita su un 
+        aperto $A$ della varietà differenziabile $M$. 
+        Allora per ogni punto \textcolor{red}{$p \in A$ esistono} un intorno aperto $\textcolor{red}{W}$ di $p$ contenuto in $A$ e una 
+        funzione differenziabile $\textcolor{red}{F \colon M \to \mathbb{R}}$ tali che
         \[
         \textcolor{red}{F|_W = f|_W \qquad \supp(F) \subset A}
         \]
@@ -3329,7 +3334,17 @@
         \begin{proof}
         \mbox{}
 
-        Considerato un intorno compatto $K$ di $p$ contenuto in $A$ e posto $W = \Int(K)$ per costruire $F$ è sufficiente applicare
-        il \textcolor{hotpink}{Teorema \ref{th:estensione_funzioni_differenziabili_chiuso}} alla restrizione $f \colon K \to \mathbb{R}$ di $f$ a $K$.
+        Fissato $p \in A$ considero un intorno compatto $K$ di $p$ con $K \subset A$ \textcolor{violet}{esiste per la \eqref{eq:M_varieta_topologica_intorni_compatti_sistema_fondamentale_di_intorni}}.
+
+        Allora $f|_K$ è differenziabile sul chiuso $K$ \textcolor{violet}{($K$ è chiuso perché compatto in $M$ che è $T_2$, e
+        $f|_K$ soddisfa la Def.~\ref{def:funzione_differenziabile_su_chiuso} prendendo $V_q = A$ e $f_q = f$ per ogni $q \in K$
+        avendosi $f|_{A \cap K} = f|_K$)}
+        
+        quindi per il \textcolor{hotpink}{Teorema \ref{th:estensione_funzioni_differenziabili_chiuso}} esiste $F \colon M \to \mathbb{R}$
+        differenziabile tale che
+        \[
+        F|_K = f|_K \qquad \text{e} \qquad \supp(F) \subset A
+        \]
+        Posto $W = \Int(K)$ ho $W \in \mathcal{U}(p)$ \textcolor{violet}{(con $W \subset K \subset A$)} e $F|_W = f|_W$.
         \end{proof}
     \section{Funzioni bump su varietà differenziabili}
