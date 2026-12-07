@@ -3227,33 +3227,69 @@
         tante estensioni locali $f_p \colon V_p \to \mathbb{R}$, ma su un'eventuale intersezione $V_p \cap V_q$ le funzioni $f_p$ e $f_q$
         devono coincidere solo sui punti di $C$ (dove valgono entrambe $f$), mentre fuori da $C$ possono assumere valori diversi. Non è quindi possibile 
         ottenere un'estensione globale semplicemente "incollandole" a tratti: servirà una partizione dell'unità per fonderle in modo differenziabile.}
+        \begin{osservazione}
+        \label{oss:ogni_funzione_differenziabile_su_una_varieta_ristretta_ad_un_chiuso_rimane_diff}
+        \mbox{}
 
         Osserviamo che la restrizione $F|_C \colon C \to \mathbb{R}$ di una funzione differenziabile
         $F \in \mathcal{F}(M)$ è una funzione differenziabile secondo questa definizione. 
         Proveremo ora che ogni funzione differenziabile sul chiuso $C$ si ottiene in questo modo più precisamente
-
+        \end{osservazione}
 
         \newpage
         \begin{teorema}[Estensione di funzioni differenziabili su un chiuso]
         \label{th:estensione_funzioni_differenziabili_chiuso}
         \mbox{}
 
-        Sia $\textcolor{red}{f \colon C \to \mathbb{R}}$ una funzione differenziabile definita su un chiuso $C$ di una varietà $M$. Per ogni aperto $A$ contenente $C$ esiste una funzione differenziabile $\textcolor{red}{F \colon M \to \mathbb{R}}$ tale che
+        Sia $\textcolor{red}{f \colon C \to \mathbb{R}}$ una funzione differenziabile definita su un chiuso $C$ di una varietà $M$. 
+        
+        Per ogni aperto $A$ contenente $C$ esiste una funzione differenziabile $\textcolor{red}{F \colon M \to \mathbb{R}}$ tale che
         \[
         \textcolor{red}{F|_C = f \qquad \supp(F) \subset A}
         \]
         \end{teorema}
+        \textcolor{violet}{Questo teorema ci assicura non solo come dice l'osservazione \ref{oss:ogni_funzione_differenziabile_su_una_varieta_ristretta_ad_un_chiuso_rimane_diff}
+        che la restrizione $F|_C$ di una funzione globale $F \in \mathcal{F}(M)$ è differenziabile su $C$.}
 
+        \textcolor{violet}{Questo teorema ci dice che ogni funzione $f \colon C \to \mathbb{R}$ differenziabile sul chiuso
+        $C$ nel senso della Definizione \ref{def:funzione_differenziabile_su_chiuso} ammette almeno una estensione globale $F \in \mathcal{F}(M)$.}
+
+        \textcolor{violet}{In più, il teorema dà un controllo sul supporto: fissato un qualunque aperto $A$ che contiene
+        $C$ (anche strettissimo attorno a $C$), possiamo fare in modo che $F$ si annulli completamente fuori da $A$ 
+        (più precisamente, $\supp(F) \subset A$).
+        È quindi un'estensione globale localizzabile quanto si vuole intorno a $C$}
         \begin{proof}
-        Per ogni $p \in C$ fissiamo una funzione differenziabile $f_p \colon V_p \to \mathbb{R}$ per cui vale la Def. \ref{def:funzione_differenziabile_su_chiuso}. Possiamo supporre che l'intorno aperto $V_p$ di $p$ su cui è definita $f_p$ sia contenuto in $A$ a meno di sostituirlo con $A \cap V_p$. Consideriamo quindi il seguente ricoprimento aperto di $M$
+        \mbox{}
+
+        Per ogni $p \in C$ fissiamo una funzione differenziabile $f_p \colon V_p \to \mathbb{R}$ per cui vale la Def. \ref{def:funzione_differenziabile_su_chiuso}. 
+        
+        Possiamo supporre che l'intorno aperto $V_p$ di $p$ su cui è definita $f_p$ sia contenuto in $A$ a meno di sostituirlo con $A \cap V_p$. 
+        
+        Consideriamo quindi il seguente ricoprimento aperto di $M$
         \[
         \mathcal{A} = \{V_p\}_{p \in C} \cup \{M \setminus C\}
         \]
-        Sia \textcolor{orange}{$\{g_p\}_{p \in C} \cup \{g_o\}$ una partizione dell'unità subordinata ad esso} dove $\supp(g_p) \subset V_p$ e $\supp(g_o) \subset M \setminus C$. Per ogni $p \in C$ la funzione differenziabile $g_p|_{V_p} \cdot f_p \colon V_p \to \mathbb{R}$ che denotiamo più semplicemente come $g_p \cdot f_p \colon V_p \to \mathbb{R}$ ha supporto contenuto nel supporto di $g_p$ che è un chiuso di $M$ contenuto in $V_p$ e quindi la sua estensione banale a $M$ (ottenuta ponendo $(g_p \cdot f_p)(x) = 0$ per $x \notin V_p$) che denotiamo ancora con $g_p \cdot f_p \colon M \to \mathbb{R}$ è differenziabile. Per tale funzione abbiamo $\supp(g_p \cdot f_p) \subset \supp(g_p)$. In particolare la famiglia dei supporti di queste funzioni al variare di $p$ in $C$ è una famiglia localmente finita; consideriamo quindi la funzione
+        Sia \textcolor{orange}{$\{g_p\}_{p \in C} \cup \{g_o\}$ una partizione dell'unità subordinata ad esso} dove
+        
+        $\supp(g_p) \subset V_p$ e $\supp(g_o) \subset M \setminus C$. 
+        
+        Per ogni $p \in C$ la funzione differenziabile $g_p|_{V_p} \cdot f_p \colon V_p \to \mathbb{R}$ 
+        che \textcolor{blu}{(denotiamo più semplicemente come $g_p \cdot f_p \colon V_p \to \mathbb{R}$)}
+        ha supporto contenuto nel supporto di $g_p$ che è un chiuso di $M$ contenuto in $V_p$ e quindi 
+        la sua estensione banale a $M$ (ottenuta ponendo $(g_p \cdot f_p)(x) = 0$ per $x \notin V_p$) che denotiamo ancora con
+        $g_p \cdot f_p \colon M \to \mathbb{R}$ è differenziabile \textcolor{violet}{(estensione banale di prodotti locali)}. 
+        
+        Per tale funzione abbiamo $\supp(g_p \cdot f_p) \subset \supp(g_p)$. 
+         
+        In particolare la famiglia dei supporti di queste funzioni al variare di $p$ in $C$ è una famiglia localmente finita; consideriamo
+        quindi la funzione \textcolor{violet}{(definizione della funzione globale)}
         \[
-        F = \sum_{p \in C} g_p \cdot f_p
+        \color{red} F = \sum_{p \in C} g_p \cdot f_p
         \]
-        Essa soddisfa le condizioni richieste. Infatti notiamo che per ogni $x \in C$ si ha
+        Essa soddisfa le condizioni richieste.\textcolor{violet}{(verifica delle due tesi prima $F(x)=f(x) \, \forall x \in C$
+        e poi $\supp(F) \subset A$)} 
+        
+        Infatti notiamo che per ogni $x \in C$ si ha
         \[
         F(x) = \sum_{p \in C} g_p(x) f_p(x) = \sum_{p \in C} g_p(x) \cdot f(x)
         \]
@@ -3261,7 +3297,9 @@
         \[
         F(x) = \left(\sum_{p \in C} g_p(x)\right) \cdot f(x) = (1 - g_o(x)) f(x) = f(x)
         \]
-        essendo $g_o(x) = 0$ per ogni $x \in C$. Infine
+        essendo $g_o(x) = 0$ per ogni $x \in C$. 
+        
+        Infine
         \[
         \supp(F) \subset \bigcup_{p \in C} \supp(g_p \cdot f_p) \subset \bigcup_{p \in C} \supp(g_p) \subset \bigcup_{p \in C} V_p \subset A
         \]
