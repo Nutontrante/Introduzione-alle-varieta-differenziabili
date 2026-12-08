@@ -279,28 +279,46 @@
         \end{osservazione}
         \newpage
         \begin{lemma}[Dimensione dello spazio tangente]
+        \label{lem:dimensione_spazio_tangente}
         \mbox{}
 
-        Sia $M$ varietà differenziabile, $\dim M = n \geq 1$. Siano $p \in M$, $A$ intorno aperto di $p$, $f : A \to \mathbb{R}$ funzione differenziabile. Sia $(U, \varphi)$ carta locale di $M$, $p \in U$. Siano $x^1, \dots, x^n : U \to \mathbb{R}$ le funzioni coordinate locali. Poniamo $\varphi(p) = (x^1(p), \dots, x^n(p)) = (c^1, \dots, c^n) = c$.
-        Allora esiste $W$ intorno aperto di $p$ tale che $W \subset U \cap A$, ed esistono $n$ funzioni differenziabili $f_1, \dots, f_n : W \to \mathbb{R}$ tali che
+        Sia $M$ varietà differenziabile $\dim M = n \geq 1 \quad p \in M$, $A$ intorno aperto di $p$, 
+        $f \colon A \to \mathbb{R}$ funzione differenziabile e sia $(U, \varphi)$ carta locale di $M$, $p \in U$ e 
+        siano $x^1, \dots, x^n : U \to \mathbb{R}$ le funzioni coordinate locali. 
+        
+        Poniamo $\varphi(p) = (x^1(p), \dots, x^n(p)) = (c^1, \dots, c^n) = c$ \textcolor{blu}{($c^i = x^i(p)$)}
+
+        $\Rightarrow \textcolor{red}{\exists W}$ intorno aperto di $p$ tale che 
+        \textcolor{red}{$W \subset U \cap A$}, ed esistono \textcolor{red}{$n$ funzioni differenziabili}
+        
+        \textcolor{red}{$f_1, \dots, f_n : W \to \mathbb{R}$}
+        tali che
         \[
-        \forall q \in W \quad f(q) = f(p) + \sum_{i=1}^n (x^i(q) - c^i) f_i(q) \qquad \text{e} \qquad f_i(p) = \left( \frac{\partial f}{\partial x^i} \right)_p.
+        \color{red} \forall q \in W \quad f(q) = f(p) + \sum_{i=1}^n (x^i(q) - c^i) f_i(q) \qquad \text{e} \qquad f_i(p) = \left( \frac{\partial f}{\partial x^i} \right)_p.
         \]
         \end{lemma}
-
+        \textcolor{violet}{(Lemma di Hadamard: è una formula di Taylor al primo ordine in forma esatta, senza resto $o(\cdot)$, in
+        cui le funzioni $f_i \in C^\infty(W)$ assorbono il resto
+        nel teorema seguente permetterà di applicare la regola di Leibniz a un generico $v \in T_p M$.)}
         \begin{teorema}[Dimensione dello spazio tangente]
+        \label{th:dimensione_spazio_tangente}
         \mbox{}
 
-        Sia $M$ varietà differenziabile di dimensione $n \geq 1$. Sia $p \in M$. Allora $\dim T_p M = n$.
+        Sia $M$ varietà differenziabile di dimensione $n \geq 1 \quad p \in M \Rightarrow \dim T_p M = n$.
+
         In particolare, se $(U, \varphi)$ è una carta locale, $p \in U$, allora
         \[
         \textcolor{red}{\left\{ \left( \frac{\partial}{\partial x^1} \right)_p, \dots, \left( \frac{\partial}{\partial x^n} \right)_p \right\}}
         \]
-        è \textcolor{red}{base} di $T_p M$, detta \textcolor{red}{base coordinata} di $T_p M$ associata alla carta $(U, \varphi)$.
+        è \textcolor{red}{base} di $T_p M$, detta \textcolor{red}{base coordinata di $T_p M$ associata alla carta $(U, \varphi)$}.
         \end{teorema}
 
         \begin{proof}
-        Sia $(U, \varphi)$ carta locale, $p \in U$. Siano $x^1, \dots, x^n : U \to \mathbb{R}$ funzioni coordinate locali. Consideriamo i vettori tangenti a $M$ in $p$
+        \mbox{}
+
+        Sia $(U, \varphi)$ carta locale, $p \in U$ e siano $x^1, \dots, x^n : U \to \mathbb{R}$ funzioni coordinate locali. 
+        
+        Consideriamo i vettori tangenti a $M$ in $p$
         \[
         \left( \frac{\partial}{\partial x^1} \right)_p, \dots, \left( \frac{\partial}{\partial x^n} \right)_p
         \]
@@ -311,44 +329,63 @@
         \[
         \underbrace{\sum_{i=1}^n a^i \left( \frac{\partial}{\partial x^i} \right)_p}_{=: \, v} = 0.
         \]
-        Allora $\forall f \in \mathcal{F}(p) \; v(f) = 0$. In particolare, $\forall j = 1, \dots, n$, $x^j \in \mathcal{F}(p) \implies v(x^j) = 0$, cioè:
+        \textcolor{violet}{Devo dimostrare $a^1= \dots = a^n = 0$}
+
+        Allora $\forall f \in \mathcal{F}(p) \quad v(f) = 0$. 
+        
+        In particolare $\forall j = 1, \dots, n \quad x^j \in \mathcal{F}(p) \, \textcolor{violet}{(\text{Esempio } \ref{es:funzioni_coordinate_locali_differenziabili})} \Rightarrow v(x^j) = 0$, cioè:
         \[
-        \sum_{i=1}^n a^i \left( \frac{\partial}{\partial x^i} \right)_p (x^j) = 0 \implies \sum_{i=1}^n a^i \delta_{ij} = 0 \implies a^j = 0.
+        \sum_{i=1}^n a^i \left( \frac{\partial}{\partial x^i} \right)_p (x^j) = 0
+        \;\overset{\textcolor{violet}{\eqref{eq:derivata_coordinate_locali_delta_kronecker}}}{\Rightarrow}\;
+        \sum_{i=1}^n a^i \delta_{ij} = 0 \Rightarrow a^j = 0.
         \]
 
-        \item \textbf{Proviamo che i vettori generano $T_p M$:} Sia $v \in T_p M$, $v : \mathcal{F}(p) \to \mathbb{R}$. Sia $f \in \mathcal{F}(p)$, con $f : A \to \mathbb{R}$ differenziabile, $A$ intorno aperto di $p$.
-        Per il lemma, $\exists W$ intorno aperto di $p$, $W \subset U \cap A$, ed $\exists f_1, \dots, f_n : W \to \mathbb{R}$ funzioni differenziabili tali che
+        \item \textbf{Proviamo che i vettori generano $T_p M$:} Sia $v \in T_p M$, $v : \mathcal{F}(p) \to \mathbb{R}$. Sia $f \in \mathcal{F}(p)$, 
+        con $f : A \to \mathbb{R}$ differenziabile, $A$ intorno aperto di $p$.
+
+        Per il \textcolor{hotpink}{Lemma \ref{lem:dimensione_spazio_tangente}} $\exists W$ intorno aperto di $p$, $W \subset U \cap A$, ed $\exists f_1, \dots, f_n : W \to \mathbb{R}$ 
+        funzioni differenziabili tali che
         \[
-        \forall q \in W \quad f(q) = f(p) + \sum_{i=1}^n f_i(q) (x^i(q) - c^i) \qquad \text{e} \qquad f_i(p) = \left( \frac{\partial f}{\partial x^i} \right)_p.
+        \forall q \in W \quad f(q) = f(p) + \sum_{i=1}^n f_i(q) (x^i(q) - c^i) \qquad \text{e} \qquad f_i(p) = \left( \frac{\partial f}{\partial x^i} \right)_p
         \]
-        Pertanto, $f|_W = f(p) + \sum_{i=1}^n f_i (x^i|_W - c^i)$. Applicando $v$ (e ricordando che $v$ coincide sul germe di $f|_W$ e che $v$ si annulla sulle costanti):
+        Pertanto $\displaystyle f|_W = f(p) + \sum_{i=1}^n f_i (x^i|_W - c^i)$. 
+        
+        Applicando $v$ 
         \begin{align*}
-        v(f) &= \sum_{i=1}^n \left[ f_i(p) \, v(x^i - c^i) + v(f_i) (x^i(p) - c^i) \right] \\
-        &= \sum_{i=1}^n \left( \frac{\partial f}{\partial x^i} \right)_p v(x^i) = \sum_{i=1}^n v(x^i) \left( \frac{\partial}{\partial x^i} \right)_p (f).
+        v(f) &\overset{\textcolor{violet}{\substack{\text{Prop.~\ref{prop:proprieta_vettori_tangenti}} \\ \text{punto 2}}}}{=} \textcolor{verde}{v(f|_W)}
+        \overset{\textcolor{violet}{\text{linearità}}}{=} \textcolor{violet}{\underbrace{\textcolor{verde}{v(f(p))}}_{\substack{= 0 \\ \text{(Prop.~\ref{prop:proprieta_vettori_tangenti}, 1)}}}} + \textcolor{verde}{\sum_{i=1}^n v\bigl(f_i (x^i|_W - c^i)\bigr)} \\
+        &\overset{\textcolor{violet}{\text{Leibniz}}}{=} \sum_{i=1}^n \Bigl[ f_i(p) \, \textcolor{violet}{\underbrace{\textcolor{verde}{v(x^i|_W - c^i)}}_{\substack{=\, v(x^i|_W) - v(c^i) \\ =\, v(x^i) \\ \text{(Prop.~\ref{prop:proprieta_vettori_tangenti},\, 1, 2)}}}} + v(f_i) \textcolor{violet}{\underbrace{\textcolor{verde}{(x^i(p) - c^i)}}_{=\, c^i - c^i \,=\, 0}} \Bigr] \\
+        &\overset{\textcolor{violet}{\text{Lemma~\ref{lem:dimensione_spazio_tangente}}}}{=} \sum_{i=1}^n \left( \frac{\partial f}{\partial x^i} \right)_p v(x^i) = \sum_{i=1}^n v(x^i) \left( \frac{\partial}{\partial x^i} \right)_p (f)
         \end{align*}
         Pertanto:
         \[
-        v = \sum_{i=1}^n v(x^i) \left( \frac{\partial}{\partial x^i} \right)_p.
+        v = \sum_{i=1}^n v(x^i) \left( \frac{\partial}{\partial x^i} \right)_p
         \]
         \end{itemize}
-        Si noti che la $i$-esima componente di $v$ nella base coordinata è data da $v(x^i)$. In particolare:
+        \end{proof}
+        \begin{osservazione}
+        \label{oss:componenti_vettore_base_coordinata}
+        \mbox{}
+
+        Si noti che la $i$-esima componente di $v$ nella base coordinata è data da $v(x^i)$.
+
+        In particolare:
         \[
         v = 0 \iff \forall i = 1, \dots, n \quad v(x^i) = 0.
         \]
-        \end{proof}
-
+        \end{osservazione}
 
     \section{Matrici di passaggio tra basi coordinate}
 
-        Sia $M$ varietà differenziabile di dimensione $n \geq 1$. Sia $p \in M$.
-        Siano $(U, \varphi)$, $(U', \varphi')$ carte locali di $M$ tali che $p \in U \cap U'$.
-        Siano $x^1, \dots, x^n : U \to \mathbb{R}$ coordinate locali di $(U, \varphi)$ e $x'^1, \dots, x'^n : U' \to \mathbb{R}$ coordinate locali di $(U', \varphi')$, con
+        Sia $M$ varietà differenziabile di dimensione $n \geq 1 \quad p \in M$ e
+        siano $(U, \varphi)$, $(U', \varphi')$ carte locali di $M$ tali che $p \in U \cap U' \quad x^1, \dots, x^n : U \to \mathbb{R}$ coordinate locali
+        di $(U, \varphi)$ e $x'^{\, 1}, \dots, x'^{\, n} : U' \to \mathbb{R}$ coordinate locali di $(U', \varphi')$ con
         \[
-        x^i = p_i \circ \varphi, \qquad x'^i = p_i \circ \varphi' \qquad \forall i = 1, \dots, n.
+        x^i = p_i \circ \varphi \qquad x'^{\, i} = p_i \circ \varphi' \qquad \forall i = 1, \dots, n.
         \]
         Siano
         \[
-        \mathcal{B} = \left\{ \left( \frac{\partial}{\partial x^i} \right)_p \right\}_{1 \leq i \leq n}, \qquad \mathcal{B}' = \left\{ \left( \frac{\partial}{\partial x'^i} \right)_p \right\}_{1 \leq i \leq n}
+        \mathcal{B} = \left\{ \left( \frac{\partial}{\partial x^i} \right)_p \right\}_{1 \leq i \leq n} \qquad \mathcal{B}' = \left\{ \left( \frac{\partial}{\partial x'^i} \right)_p \right\}_{1 \leq i \leq n}
         \]
         le basi coordinate di $T_p M$ relative alle carte $(U, \varphi)$ e $(U', \varphi')$.
 
