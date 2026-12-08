@@ -174,14 +174,13 @@
 
 
     \section{Vettori tangenti coordinati}
-        \textcolor{violet}{Qua inizia la lezione 16 della Dileo parte $2$ e mi sono fermato con Dileo}
+        \textcolor{violet}{Qua inizia la lezione 16 della Dileo parte $2$}
+        \begin{definizione}
+        \mbox{}
 
         Sia $M$ varietà differenziabile di dimensione $n$ e siano $p \in M$ e $(U, \varphi)$ carta locale tale che $p \in U$, con $\varphi : U \to \varphi(U) \subset \mathbb{R}^n$ diffeomorfismo.
         
         Siano $x^1, \dots, x^n : U \to \mathbb{R}$ le funzioni coordinate locali della carta $(U, \varphi)$: $x^i = p_i \circ \varphi : U \to \mathbb{R}$.
-
-        \begin{definizione}
-        \mbox{}
 
         Sia $i = 1, \dots, n$ e definiamo un'applicazione
         \[
@@ -189,16 +188,21 @@
         \]
         nel modo seguente:
         
-        Se $f \in \mathcal{F}(p) \Rightarrow f : A \to \mathbb{R}$ è funzione differenziabile su $A$ intorno aperto di $p$. 
+        {\color{blu} Se $f \in \mathcal{F}(p) \Rightarrow f : A \to \mathbb{R}$ è funzione differenziabile su $A$ intorno aperto di $p$ 
+        \textcolor{violet}{(quindi abbiamo due introni aperti di $p$ cioè $A$ e $U$)} $\Rightarrow f \in \mathcal{F}(A)$ e 
+        $(U \cap A, \, (\varphi|_{U \cap A})_\# )$ è una carta su $A$
         
-        Per definizione di funzione differenziabile \ref{def:funzione_differenziabile_definita_su_una_varieta}, considerata la carta locale $(U, \varphi)$ \textcolor{celeste}{la funzione}
+        Per definizione di funzione differenziabile \ref{def:funzione_differenziabile_definita_su_una_varieta}  
+        \textcolor{celeste}{ la funzione}
         \[
         \color{celeste} f \circ \varphi^{-1} : \varphi(U \cap A) \subset \mathbb{R}^n \to \mathbb{R} \qquad \left( \varphi(U \cap A) \xrightarrow{\varphi^{-1}} U \cap A \xrightarrow{f} \mathbb{R} \right) \text{ è differenziabile}
         \]
+        \textcolor{violet}{funzione differenziabile su un aperto di $\mathbb{R}^n$ quindi è parzialmente
+        derivabile rispetto alle $n$ variabili reali}}
         
         Poniamo quindi:
         \[
-        \textcolor{red}{\left( \frac{\partial}{\partial x^i} \right)_p (f) = \frac{\partial (f \circ \varphi^{-1})}{\partial u^i} (\varphi(p))}
+        \textcolor{red}{\left( \frac{\partial}{\partial x^i} \right)_p (f) := \frac{\partial (f \circ \varphi^{-1})}{\partial u^i} (\varphi(p))}
         \]
         \textcolor{blu}{(derivata parziale di $f \circ \varphi^{-1}$ rispetto alla variabile $u^i$ nel punto $\varphi(p)$)}.
 
