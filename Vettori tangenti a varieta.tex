@@ -209,10 +209,12 @@
         \textcolor{violet}{(porti $f$ in $\mathbb{R}^n$ tramite $\varphi^{-1}$ e poi calcoli la derivata parziale rispetto a $u^i$ nel punto $\varphi(p)$ come in Analisi 3)}
         \end{definizione}
         \newpage
+        \textcolor{violet}{Mostriamo che l'applicazione appena definita è un vettore tangente in $p$ a $M$ poi 
+        con un teorema proveremo che formano una base}
         \begin{proposizione}
         \mbox{}
 
-        $\displaystyle \forall i = 1, \dots, n \quad \textcolor{red}{\left( \frac{\partial}{\partial x^i} \right)_p} \in T_p M$.
+        $\displaystyle \forall i = 1, \dots, n \quad \textcolor{red}{\left( \frac{\partial}{\partial x^i} \right)_p \in T_p M}$
         \end{proposizione}
 
         \begin{proof}
@@ -244,8 +246,8 @@
         \begin{align*}
         \left( \frac{\partial}{\partial x^i} \right)_p (f \cdot g) &= \frac{\partial ((f \cdot g) \circ \varphi^{-1})}{\partial u^i} (\varphi(p)) \\
         &= \frac{\partial ((f \circ \varphi^{-1}) \cdot (g \circ \varphi^{-1}))}{\partial u^i} (\varphi(p)) \\
-        &= (f \circ \varphi^{-1})(\varphi(p)) \cdot \frac{\partial (g \circ \varphi^{-1})}{\partial u^i} (\varphi(p)) + \frac{\partial (f \circ \varphi^{-1})}{\partial u^i} (\varphi(p)) \cdot (g \circ \varphi^{-1})(\varphi(p)) \\
-        &= f(p) \cdot \left( \frac{\partial}{\partial x^i} \right)_p (g) + \left( \frac{\partial}{\partial x^i} \right)_p (f) \cdot g(p).
+        &\overset{\textcolor{violet}{\substack{ \text{derivata} \\ \text{prodotto} \\ \text{classica}}}}{=} (f \circ \varphi^{-1})(\varphi(p)) \cdot \frac{\partial (g \circ \varphi^{-1})}{\partial u^i} (\varphi(p)) + \frac{\partial (f \circ \varphi^{-1})}{\partial u^i} (\varphi(p)) \cdot (g \circ \varphi^{-1})(\varphi(p)) \\
+        &= f(p) \cdot \left( \frac{\partial}{\partial x^i} \right)_p (g) + \left( \frac{\partial}{\partial x^i} \right)_p (f) \cdot g(p)
         \end{align*}
         \end{proof}
 
@@ -297,13 +299,22 @@
         
         \textcolor{red}{$f_1, \dots, f_n : W \to \mathbb{R}$}
         tali che
-        \[
-        \color{red} \forall q \in W \quad f(q) = f(p) + \sum_{i=1}^n (x^i(q) - c^i) f_i(q) \qquad \text{e} \qquad f_i(p) = \left( \frac{\partial f}{\partial x^i} \right)_p.
-        \]
+        \begin{equation}
+        \label{eq:lemma_dimensione_spazio_tangente_1}
+        \color{red} \forall q \in W \quad f(q) = f(p) + \sum_{i=1}^n (x^i(q) - c^i) f_i(q)  
+        \end{equation}
+        e
+        \begin{equation}
+        \label{eq:lemma_dimensione_spazio_tangente_2}
+        \color{red} f_i(p) = \left( \frac{\partial f}{\partial x^i} \right)_p
+        \end{equation}
         \end{lemma}
+        \textcolor{blu}{\eqref{eq:lemma_dimensione_spazio_tangente_1} si riscrive come $\displaystyle f|_W = f(p) + \sum_{i=1}^n (x^i|_W - c^i) f_i$}
+
         \textcolor{violet}{(Lemma di Hadamard: è una formula di Taylor al primo ordine in forma esatta, senza resto $o(\cdot)$, in
         cui le funzioni $f_i \in C^\infty(W)$ assorbono il resto
         nel teorema seguente permetterà di applicare la regola di Leibniz a un generico $v \in T_p M$.)}
+        \newpage
         \begin{teorema}[Dimensione dello spazio tangente]
         \label{th:dimensione_spazio_tangente}
         \mbox{}
@@ -331,7 +342,7 @@
         \begin{itemize}
         \item \textbf{Lineare indipendenza:} Siano $a^1, \dots, a^n \in \mathbb{R}$ tali che
         \[
-        \underbrace{\sum_{i=1}^n a^i \left( \frac{\partial}{\partial x^i} \right)_p}_{=: \, v} = 0.
+        \underbrace{\sum_{i=1}^n a^i \left( \frac{\partial}{\partial x^i} \right)_p}_{=: \, v \in T_p M} = 0.
         \]
         \textcolor{violet}{Devo dimostrare $a^1= \dots = a^n = 0$}
 
@@ -347,14 +358,12 @@
         \item \textbf{Proviamo che i vettori generano $T_p M$:} Sia $v \in T_p M$, $v : \mathcal{F}(p) \to \mathbb{R}$. Sia $f \in \mathcal{F}(p)$, 
         con $f : A \to \mathbb{R}$ differenziabile, $A$ intorno aperto di $p$.
 
-        Per il \textcolor{hotpink}{Lemma \ref{lem:dimensione_spazio_tangente}} $\exists W$ intorno aperto di $p$, $W \subset U \cap A$, ed $\exists f_1, \dots, f_n : W \to \mathbb{R}$ 
+        Per il \textcolor{red}{Lemma \ref{lem:dimensione_spazio_tangente}} $\exists W$ intorno aperto di $p$, $W \subset U \cap A$, ed $\exists f_1, \dots, f_n : W \to \mathbb{R}$ 
         funzioni differenziabili tali che
         \[
         \forall q \in W \quad f(q) = f(p) + \sum_{i=1}^n f_i(q) (x^i(q) - c^i) \qquad \text{e} \qquad f_i(p) = \left( \frac{\partial f}{\partial x^i} \right)_p
         \]
-        Pertanto $\displaystyle f|_W = f(p) + \sum_{i=1}^n f_i (x^i|_W - c^i)$. 
-        
-        Applicando $v$ 
+        \textcolor{blu}{Pertanto $\displaystyle f|_W = f(p) + \sum_{i=1}^n f_i (x^i|_W - c^i)$} 
         \begin{align*}
         v(f) &\overset{\textcolor{violet}{\substack{\text{Prop.~\ref{prop:proprieta_vettori_tangenti}} \\ \text{punto 2}}}}{=} \textcolor{verde}{v(f|_W)}
         \overset{\textcolor{violet}{\text{linearità}}}{=} \textcolor{violet}{\underbrace{\textcolor{verde}{v(f(p))}}_{\substack{= 0 \\ \text{(Prop.~\ref{prop:proprieta_vettori_tangenti}, 1)}}}} + \textcolor{verde}{\sum_{i=1}^n v\bigl(f_i (x^i|_W - c^i)\bigr)} \\
