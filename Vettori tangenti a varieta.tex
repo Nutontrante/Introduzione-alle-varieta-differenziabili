@@ -453,14 +453,15 @@
         $\varphi' \circ \varphi^{-1}$ nel punto $\varphi(p)$}
 
     \section{Spazio tangente di uno spazio vettoriale reale}
-
+        \textcolor{violet}{Cerchiamo di capire tra gli esempi di varietà differenziabile che conosciamo quale sia lo spazio tangente in un punto.}
         \begin{proposizione}
         \label{prop:spazio_tangente_spazio_vettoriale_canonico}
         \mbox{}
 
-        Sia $\textcolor{red}{V}$ spazio vettoriale reale, $\dim V = n \geq 1$, munito di struttura di varietà differenziabile di dimensione $n$. Allora $\forall b \in V$ esiste un isomorfismo canonico
+        Sia $V$ spazio vettoriale reale, $\dim V = n \geq 1$, munito di struttura di varietà differenziabile di dimensione $n$ allora
+         $\forall b \in V$ esiste un isomorfismo canonico:
         \[
-        \phi : T_b V \longrightarrow V.
+        \phi : T_b V \longrightarrow V
         \]
         \end{proposizione}
         {\color{violet}
@@ -560,8 +561,11 @@
         \sum_{i=1}^n \textcolor{celeste}{a^i_j} \,
         \phi' \left( \left( \frac{\partial}{\partial x'^{\, i}} \right)_b \right) \\
         &\overset{\textcolor{violet}{\eqref{eq:spazio_tangente_spazio_vettoriale_canonico_dim_1}}}{=} \sum_{i=1}^n \textcolor{celeste}{a^i_j} e'_i
-        = e_j = \phi \left( \left( \frac{\partial}{\partial x^j} \right)_b \right).
+        = e_j = \phi \left( \left( \frac{\partial}{\partial x^j} \right)_b \right)
         \end{align*}
         Poiché $\phi$ e $\phi'$ coincidono su una base di $T_b V$
-        $\Rightarrow \textcolor{red}{\phi' = \phi}$.
+        $\Rightarrow \textcolor{red}{\phi' = \phi}$
         \end{proof}
+        \textcolor{violet}{(In altre parole, lo spazio tangente in un punto di uno spazio vettoriale coincide con lo spazio stesso in quel punto 
+        è coerente anche con quanto visto all'inizio del corso \eqref{eq:definizione_spazio_tangente_in_un_punto_a_Rn} 
+        infatti $\left\{p\right\} \times \mathbb{R}^n \cong \mathbb{R}^n$)}
