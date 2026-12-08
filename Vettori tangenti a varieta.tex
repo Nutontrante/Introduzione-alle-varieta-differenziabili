@@ -358,9 +358,10 @@
         &\overset{\textcolor{violet}{\text{Lemma~\ref{lem:dimensione_spazio_tangente}}}}{=} \sum_{i=1}^n \left( \frac{\partial f}{\partial x^i} \right)_p v(x^i) = \sum_{i=1}^n v(x^i) \left( \frac{\partial}{\partial x^i} \right)_p (f)
         \end{align*}
         Pertanto:
-        \[
+        \begin{equation}
+        \label{eq:sviluppo_vettore_base_coordinata}
         v = \sum_{i=1}^n v(x^i) \left( \frac{\partial}{\partial x^i} \right)_p
-        \]
+        \end{equation}
         \end{itemize}
         \end{proof}
         \begin{osservazione}
@@ -385,27 +386,55 @@
         \]
         Siano
         \[
-        \mathcal{B} = \left\{ \left( \frac{\partial}{\partial x^i} \right)_p \right\}_{1 \leq i \leq n} \qquad \mathcal{B}' = \left\{ \left( \frac{\partial}{\partial x'^i} \right)_p \right\}_{1 \leq i \leq n}
+        \mathcal{B} = \left\{ \left( \frac{\partial}{\partial x^i} \right)_p \right\}_{1 \leq i \leq n} \qquad \mathcal{B}' = \left\{ \left( \frac{\partial}{\partial x'^{\, i}} \right)_p \right\}_{1 \leq i \leq n}
         \]
-        le basi coordinate di $T_p M$ relative alle carte $(U, \varphi)$ e $(U', \varphi')$.
+        le basi coordinate di $T_p M$ \textcolor{violet}{(Teorema \ref{th:dimensione_spazio_tangente})} relative alle carte $(U, \varphi)$ e $(U', \varphi')$.
 
-        Determiniamo la matrice di passaggio dalla base $\mathcal{B}'$ alla base $\mathcal{B}$:
+        Determiniamo la matrice di passaggio dalla base $\mathcal{B}'$
+        alla base $\mathcal{B}$
+        \textcolor{violet}{(la $j$-esima colonna di $M_{\mathcal{B}' \mathcal{B}}$
+        raccoglie le componenti di $\left(\frac{\partial}{\partial x^j}\right)_p$
+        rispetto a $\mathcal{B}'$)}:
         \[
-        \forall j = 1, \dots, n \qquad \left( \frac{\partial}{\partial x^j} \right)_p = \sum_{i=1}^n a^i_j \left( \frac{\partial}{\partial x'^i} \right)_p.
+        \forall j = 1, \dots, n \qquad
+        \left( \frac{\partial}{\partial x^j} \right)_p
+        = \sum_{i=1}^n \textcolor{celeste}{a^i_j}
+        \left( \frac{\partial}{\partial x'^{\, i}} \right)_p
         \]
-        Per quanto visto precedemente, la $i$-esima componente rispetto alla base $\mathcal{B}'$ è data dalla valutazione su $x'^i$:
+        Per quanto visto precedentemente
+        \textcolor{violet}{(\eqref{eq:sviluppo_vettore_base_coordinata}
+        e Oss.~\ref{oss:componenti_vettore_base_coordinata})},
+        la $i$-esima componente rispetto alla base $\mathcal{B}'$ è data
+        dalla valutazione su $x'^{\, i}$:
+
+        {\color{violet}
+        Infatti, applicando la \eqref{eq:sviluppo_vettore_base_coordinata}
+        al vettore $v = \left(\frac{\partial}{\partial x^j}\right)_p$
+        nella base $\mathcal{B}'$, si ha:
+        \[
+        \left( \frac{\partial}{\partial x^j} \right)_p
+        = \sum_{i=1}^n
+        \left( \frac{\partial}{\partial x^j} \right)_p (x'^{\, i})
+        \left( \frac{\partial}{\partial x'^{\, i}} \right)_p
+        \]
+        e per unicità delle componenti rispetto a $\mathcal{B}'$ segue:}
         \begin{align*}
-        a^i_j &= \left( \frac{\partial}{\partial x^j} \right)_p (x'^i) = \left( \frac{\partial x'^i}{\partial x^j} \right)_p \\
-        &= \frac{\partial (x'^i \circ \varphi^{-1})}{\partial u^j} (\varphi(p)) \\
-        &= \frac{\partial (p_i \circ \varphi' \circ \varphi^{-1})}{\partial u^j} (\varphi(p)).
+        \textcolor{celeste}{a^i_j} &=
+        \left( \frac{\partial}{\partial x^j} \right)_p (x'^{\, i})
+        = \left( \frac{\partial x'^{\, i}}{\partial x^j} \right)_p 
+        = \frac{\partial (x'^{\, i} \circ \varphi^{-1})}{\partial u^j}
+        (\varphi(p)) \\
+        &= \frac{\partial (p_i \circ \varphi' \circ \varphi^{-1})}
+        {\partial u^j} (\varphi(p)).
         \end{align*}
         Poiché $\varphi' \circ \varphi^{-1} : \varphi(U \cap U') \to \varphi'(U \cap U')$ è diffeomorfismo, $p_i \circ \varphi' \circ \varphi^{-1} : \varphi(U \cap U') \to \mathbb{R}$ è la $i$-esima funzione componente di $\varphi' \circ \varphi^{-1}$.
 
-        Pertanto $a^i_j = \left( \frac{\partial x'^i}{\partial x^j} \right)_p$ è il coefficiente di posto $(i, j)$ della matrice Jacobiana della funzione di transizione $\varphi' \circ \varphi^{-1}$ nel punto $\varphi(p)$.
+        Pertanto $\textcolor{celeste}{a^i_j = \left( \frac{\partial x'^{\, i}}{\partial x^j} \right)_p}$ 
+        \textcolor{celeste}{è il coefficiente di posto $(i, j)$ della matrice Jacobiana della funzione di transizione $\varphi' \circ \varphi^{-1}$ nel punto $\varphi(p)$}.
 
         Pertanto:
         \[
-        \left( \frac{\partial}{\partial x^j} \right)_p = \sum_{i=1}^n \left( \frac{\partial x'^i}{\partial x^j} \right)_p \left( \frac{\partial}{\partial x'^i} \right)_p, \qquad M_{\mathcal{B}' \mathcal{B}} = J(\varphi' \circ \varphi^{-1})_{\varphi(p)}.
+        \textcolor{red}{\left( \frac{\partial}{\partial x^j} \right)_p = \sum_{i=1}^n \left( \frac{\partial x'^{\, i}}{\partial x^j} \right)_p \left( \frac{\partial}{\partial x'^{\, i}} \right)_p  \qquad M_{\mathcal{B}' \mathcal{B}} = J(\varphi' \circ \varphi^{-1})_{\varphi(p)}}
         \]
 
 
@@ -416,10 +445,18 @@
 
         Sia $\textcolor{red}{V}$ spazio vettoriale reale, $\dim V = n \geq 1$, munito di struttura di varietà differenziabile di dimensione $n$. Allora $\forall b \in V$ esiste un isomorfismo canonico
         \[
-        \Phi : T_b V \longrightarrow V.
+        \phi : T_b V \longrightarrow V.
         \]
         \end{proposizione}
-
+        {\color{violet}
+        Qui $V$ in $T_b V$ è visto come varietà differenziabile e $b \in V$
+        come punto, quindi:
+        \[
+        T_b V = \bigl\{ v : \mathcal{F}(b) \to \mathbb{R} \;\big|\;
+        v \text{ è un vettore tangente in } b \text{ a } V \bigr\}.
+        \]
+        L'isomorfismo $\phi : T_b V \to V$ è detto canonico perché
+        non dipende dalla scelta della base di $V$.}
         \begin{proof}
         \mbox{}
         
