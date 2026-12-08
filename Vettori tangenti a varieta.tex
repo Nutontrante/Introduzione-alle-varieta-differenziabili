@@ -187,30 +187,54 @@
         \[
         \textcolor{red}{\left( \frac{\partial}{\partial x^i} \right)_p : \mathcal{F}(p) \to \mathbb{R}}
         \]
-        nel modo seguente: se $f \in \mathcal{F}(p)$, allora $f : A \to \mathbb{R}$ è funzione differenziabile su $A$ intorno aperto di $p$. Per definizione di funzione differenziabile, considerata la carta locale $(U, \varphi)$, la funzione
+        nel modo seguente:
+        
+        Se $f \in \mathcal{F}(p) \Rightarrow f : A \to \mathbb{R}$ è funzione differenziabile su $A$ intorno aperto di $p$. 
+        
+        Per definizione di funzione differenziabile \ref{def:funzione_differenziabile_definita_su_una_varieta}, considerata la carta locale $(U, \varphi)$ \textcolor{celeste}{la funzione}
         \[
-        f \circ \varphi^{-1} : \varphi(U \cap A) \subset \mathbb{R}^n \to \mathbb{R} \qquad \left( \varphi(U \cap A) \xrightarrow{\varphi^{-1}} U \cap A \xrightarrow{f} \mathbb{R} \right)
+        \color{celeste} f \circ \varphi^{-1} : \varphi(U \cap A) \subset \mathbb{R}^n \to \mathbb{R} \qquad \left( \varphi(U \cap A) \xrightarrow{\varphi^{-1}} U \cap A \xrightarrow{f} \mathbb{R} \right) \text{ è differenziabile}
         \]
-        è differenziabile. Poniamo quindi:
+        
+        Poniamo quindi:
         \[
         \textcolor{red}{\left( \frac{\partial}{\partial x^i} \right)_p (f) = \frac{\partial (f \circ \varphi^{-1})}{\partial u^i} (\varphi(p))}
         \]
         \textcolor{blu}{(derivata parziale di $f \circ \varphi^{-1}$ rispetto alla variabile $u^i$ nel punto $\varphi(p)$)}.
-        \end{definizione}
 
+        \textcolor{violet}{(porti $f$ in $\mathbb{R}^n$ tramite $\varphi^{-1}$ e poi calcoli la derivata parziale rispetto a $u^i$ nel punto $\varphi(p)$ come in Analisi 3)}
+        \end{definizione}
+        \newpage
         \begin{proposizione}
         \mbox{}
 
-        $\forall i = 1, \dots, n \quad \textcolor{red}{\left( \frac{\partial}{\partial x^i} \right)_p} \in T_p M$.
+        $\displaystyle \forall i = 1, \dots, n \quad \textcolor{red}{\left( \frac{\partial}{\partial x^i} \right)_p} \in T_p M$.
         \end{proposizione}
 
         \begin{proof}
+        \mbox{}
+
         Bisogna verificare che $\forall f, g \in \mathcal{F}(p)$ e $\forall \lambda \in \mathbb{R}$:
         \begin{enumerate}
-        \item $\left( \frac{\partial}{\partial x^i} \right)_p (f + g) = \left( \frac{\partial}{\partial x^i} \right)_p (f) + \left( \frac{\partial}{\partial x^i} \right)_p (g)$
-        \item $\left( \frac{\partial}{\partial x^i} \right)_p (\lambda f) = \lambda \left( \frac{\partial}{\partial x^i} \right)_p (f)$
-        \item $\left( \frac{\partial}{\partial x^i} \right)_p (f \cdot g) = f(p) \left( \frac{\partial}{\partial x^i} \right)_p (g) + \left( \frac{\partial}{\partial x^i} \right)_p (f) \cdot g(p)$
+        \item $\displaystyle \left( \frac{\partial}{\partial x^i} \right)_p (f + g) = \left( \frac{\partial}{\partial x^i} \right)_p (f) + \left( \frac{\partial}{\partial x^i} \right)_p (g)$
+        \item $\displaystyle \left( \frac{\partial}{\partial x^i} \right)_p (\lambda f) = \lambda \left( \frac{\partial}{\partial x^i} \right)_p (f)$
+        \item $\displaystyle \left( \frac{\partial}{\partial x^i} \right)_p (f \cdot g) = f(p) \left( \frac{\partial}{\partial x^i} \right)_p (g) + \left( \frac{\partial}{\partial x^i} \right)_p (f) \cdot g(p)$
         \end{enumerate}
+        {\color{violet}
+        Verifichiamo la 1:
+        \begin{align*}
+        \left( \frac{\partial}{\partial x^i} \right)_p (f + g) &= \frac{\partial ((f + g) \circ \varphi^{-1})}{\partial u^i} (\varphi(p)) \\
+        &= \frac{\partial ((f \circ \varphi^{-1}) + (g \circ \varphi^{-1}))}{\partial u^i} (\varphi(p)) \\
+        &= \frac{\partial (f \circ \varphi^{-1})}{\partial u^i} (\varphi(p)) + \frac{\partial (g \circ \varphi^{-1})}{\partial u^i} (\varphi(p)) \\
+        &= \left( \frac{\partial}{\partial x^i} \right)_p (f) + \left( \frac{\partial}{\partial x^i} \right)_p (g)
+        \end{align*}
+
+        Verifichiamo la 2:
+        \begin{align*}
+        \left( \frac{\partial}{\partial x^i} \right)_p (\lambda f) &= \frac{\partial ((\lambda f) \circ \varphi^{-1})}{\partial u^i} (\varphi(p)) = \frac{\partial (\lambda (f \circ \varphi^{-1}))}{\partial u^i} (\varphi(p)) \\
+        &= \lambda \frac{\partial (f \circ \varphi^{-1})}{\partial u^i} (\varphi(p)) = \lambda \left( \frac{\partial}{\partial x^i} \right)_p (f)
+        \end{align*}
+        }
 
         Verifichiamo la 3:
         \begin{align*}
@@ -229,19 +253,31 @@
         \textcolor{red}{\left( \frac{\partial f}{\partial x^i} \right)_p := \left( \frac{\partial}{\partial x^i} \right)_p (f)} \qquad i = 1, \dots, n
         \]
         detta \textcolor{red}{derivata parziale} di $f$ in $p$ rispetto alla $i$-esima coordinata locale $x^i$ della carta $(U, \varphi)$.
+
+        \textcolor{violet}{Oggetti diversi: $\left( \frac{\partial}{\partial x^i} \right)_p$ è un \textbf{vettore tangente} (cioè un'applicazione
+        $\mathcal{F}(p) \to \mathbb{R}$), mentre $\left( \frac{\partial f}{\partial x^i} \right)_p$ è \textbf{un numero reale} (il risultato della
+        valutazione su $f$); la notazione richiama quella classica di Analisi 3 per la derivata parziale di $f$ rispetto alla
+        $i$-esima coordinata locale $x^i$.}
+
+        \textcolor{violet}{Anche se nel simbolo compare solo $x^i$, il numero $\left( \frac{\partial f}{\partial x^i} \right)_p$ dipende da tutta la carta $(U, \varphi)$ }
         \end{definizione}
 
         \begin{osservazione}
         \mbox{}
 
-        Sia $(U, \varphi)$ una carta locale di $M$ di coordinate locali $x^1, \dots, x^n : U \to \mathbb{R}$. Sia $p \in U$. Per ogni $j = 1, \dots, n$, $x^j \in \mathcal{F}(p)$. Si può quindi applicare il vettore tangente $\left( \frac{\partial}{\partial x^i} \right)_p$ alla funzione $x^j$:
-        \begin{align*}
-        \left( \frac{\partial x^j}{\partial x^i} \right)_p &= \left( \frac{\partial}{\partial x^i} \right)_p (x^j) = \frac{\partial (x^j \circ \varphi^{-1})}{\partial u^i} (\varphi(p)) \\
-        &= \frac{\partial (p_j \circ \varphi \circ \varphi^{-1})}{\partial u^i} (\varphi(p)) \\
-        &= \frac{\partial p_j}{\partial u^i} (\varphi(p)) = \frac{\partial u^j}{\partial u^i} (\varphi(p)) = \delta_{ij}.
-        \end{align*}
+        Sia $(U, \varphi)$ una carta locale di $M$ di coordinate locali $x^1, \dots, x^n : U \to \mathbb{R}$ e sia $p \in U$. 
+        
+        Per ogni $j = 1, \dots, n \quad x^j \in \mathcal{F}(p)$ \textcolor{violet}{(per l'Esempio \ref{es:funzioni_coordinate_locali_differenziabili})}
+        si può quindi applicare il vettore tangente $\left( \frac{\partial}{\partial x^i} \right)_p$ alla funzione $x^j$:
+        \begin{align}
+        \left( \frac{\partial x^j}{\partial x^i} \right)_p &= \left( \frac{\partial}{\partial x^i} \right)_p (x^j) 
+        = \frac{\partial (x^j \circ \varphi^{-1})}{\partial u^i} (\varphi(p)) 
+        = \frac{\partial (p_j \circ \varphi \circ \varphi^{-1})}{\partial u^i} (\varphi(p)) \nonumber \\
+        &= \frac{\partial p_j}{\partial u^i} (\varphi(p)) = \frac{\partial u^j}{\partial u^i} (\varphi(p)) = \delta_{ij}
+        \label{eq:derivata_coordinate_locali_delta_kronecker}
+        \end{align}
         \end{osservazione}
-
+        \newpage
         \begin{lemma}[Dimensione dello spazio tangente]
         \mbox{}
 
