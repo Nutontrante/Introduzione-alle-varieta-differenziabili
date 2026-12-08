@@ -433,14 +433,16 @@
         \textcolor{celeste}{è il coefficiente di posto $(i, j)$ della matrice Jacobiana della funzione di transizione $\varphi' \circ \varphi^{-1}$ nel punto $\varphi(p)$}.
 
         Pertanto:
-        \[
-        \textcolor{red}{\left( \frac{\partial}{\partial x^j} \right)_p = \sum_{i=1}^n \left( \frac{\partial x'^{\, i}}{\partial x^j} \right)_p \left( \frac{\partial}{\partial x'^{\, i}} \right)_p  \qquad M_{\mathcal{B}' \mathcal{B}} = J(\varphi' \circ \varphi^{-1})_{\varphi(p)}}
-        \]
+        \begin{equation}
+        \label{eq:cambio_di_base_tra_basi_coordinate}
+        \color{red} \left( \frac{\partial}{\partial x^j} \right)_p = \sum_{i=1}^n \left( \frac{\partial x'^{\, i}}{\partial x^j} \right)_p \left( \frac{\partial}{\partial x'^{\, i}} \right)_p  \qquad M_{\mathcal{B}' \mathcal{B}} = J(\varphi' \circ \varphi^{-1})_{\varphi(p)}
+        \end{equation}
 
 
     \section{Spazio tangente di uno spazio vettoriale reale}
 
         \begin{proposizione}
+        \label{prop:spazio_tangente_spazio_vettoriale_canonico}
         \mbox{}
 
         Sia $\textcolor{red}{V}$ spazio vettoriale reale, $\dim V = n \geq 1$, munito di struttura di varietà differenziabile di dimensione $n$. Allora $\forall b \in V$ esiste un isomorfismo canonico
@@ -459,47 +461,94 @@
         non dipende dalla scelta della base di $V$.}
         \begin{proof}
         \mbox{}
+
+        La struttura è definita dall'atlante $\{(V, \varphi)\}$, dove
+        $\mathcal{B} = \{e_1, \dots, e_n\}$ è base di $V$ e
+        $\varphi : V \to \mathbb{R}^n$ è l'isomorfismo che manda
+        $\mathcal{B}$ nella base canonica di $\mathbb{R}^n$:
+        \[
+        \forall v \in V \qquad v = \sum_{i=1}^n x^i e_i \qquad
+        \varphi(v) = (x^1, \dots, x^n)
+        \]
+        Le coordinate locali di $(V, \varphi)$ sono
+        \[
+        x^i = p_i \circ \varphi : V \longrightarrow \mathbb{R} \qquad
+        v = \sum_{j=1}^n x^j e_j \longmapsto x^i
+        \]
+        Allora $\displaystyle \left\{ \left( \frac{\partial}{\partial x^i} \right)_b
+        \right\}_{i=1, \dots, n}$ è base di $T_b V$
+        \textcolor{violet}{(Teorema \ref{th:dimensione_spazio_tangente})}.
+
+        Considero $\phi : T_b V \to V$ l'isomorfismo
+        \textcolor{violet}{(lineare)} tale che
+        \[
+        \forall i = 1, \dots, n \qquad
+        \phi \left( \left( \frac{\partial}{\partial x^i} \right)_b \right) = e_i
+        \]
+        Bisogna provare che $\phi$ è canonico, nel senso che non dipende
+        dalla base.
+
+        Sia $\mathcal{B}' = \{e'_1, \dots, e'_n\}$ un'altra base di $V$ e
+        sia $(V, \varphi')$ la relativa carta con
+        \[
+        \varphi' : V \longrightarrow \mathbb{R}^n \qquad
+        v = \sum_{i=1}^n x'^{\, i} e'_i \longmapsto (x'^{\, 1}, \dots, x'^{\, n})
+        \]
+        e coordinate locali $x'^{\, i} = p_i \circ \varphi' : V \to \mathbb{R}$.
+
+        Allora $\displaystyle \left\{ \left( \frac{\partial}{\partial x'^{\, i}} \right)_b
+        \right\}_{i=1, \dots, n}$ è base di $T_b V$ \textcolor{violet}{(Teorema \ref{th:dimensione_spazio_tangente})}.
         
-        Sia $\mathcal{B} = \{e_1, \dots, e_n\}$ base di $V$, e sia $\varphi : V \to \mathbb{R}^n$ l'isomorfismo tale che
+        Considero
+        $\phi' : T_b V \to V$ l'isomorfismo tale che
+        \begin{equation}
+        \label{eq:spazio_tangente_spazio_vettoriale_canonico_dim_1}
+        \forall i = 1, \dots, n \qquad
+        \phi' \left( \left( \frac{\partial}{\partial x'^{\, i}} \right)_b
+        \right) = e'_i
+        \end{equation}
+        Per la formula di cambio base coordinata \textcolor{violet}{\eqref{eq:cambio_di_base_tra_basi_coordinate}}
         \[
-        v = x^i e_i \longmapsto (x^1, \dots, x^n).
+        \forall j = 1, \dots, n \qquad
+        \left( \frac{\partial}{\partial x^j} \right)_b
+        = \sum_{i=1}^n \textcolor{celeste}{\left( \frac{\partial x'^{\, i}}
+        {\partial x^j} \right)_b} \left( \frac{\partial}{\partial x'^{\, i}}
+        \right)_b
         \]
-        Consideriamo su $V$ la struttura differenziabile definita dall'atlante $\{(V, \varphi)\}$ \textcolor{blu}{(è stato provato che la struttura non dipende dalla base $\mathcal{B}$)}.
+        dove $\displaystyle \textcolor{celeste}{\left( \frac{\partial x'^{\, i}}{\partial x^j}
+        \right)_b}$ è il coefficiente di posto $(i, j)$ della matrice
+        Jacobiana di $\varphi' \circ \varphi^{-1}$
+        
+        in $\varphi(b)$ \textcolor{violet}{($= J(\varphi' \circ \varphi^{-1})_{\varphi(b)}$)}.
 
-        Le funzioni coordinate locali nella carta $(V, \varphi)$ sono $x^i = p_i \circ \varphi : V \to \mathbb{R}$, $v = x^k e_k \longmapsto x^i$.
-        Sia $\left\{ \left( \frac{\partial}{\partial x^i} \right)_b \right\}_{1 \leq i \leq n}$ la base coordinata di $T_b V$ relativa alla carta $(V, \varphi)$.
+        \textcolor{violet}{(Qui siamo bloccati: applicando subito $\phi'$ 
+        otterremmo $\displaystyle \sum_{i=1}^n \textcolor{celeste}{\left(\frac{\partial x'^{\, i}}
+        {\partial x^j}\right)_b} e'_i$ ma da una derivata parziale di analisi
+        non possiamo ancora risalire al vettore $e_j$. Per sbloccarci dobbiamo
+        capire chi è davvero la funzione $\varphi' \circ \varphi^{-1}$ sotto la
+        Jacobiana.)}
 
-        Sia $\Phi_{\mathcal{B}} : T_b V \to V$ l'isomorfismo tale che
-        \[
-        \forall i = 1, \dots, n \qquad \Phi_{\mathcal{B}} \left( \left( \frac{\partial}{\partial x^i} \right)_b \right) = e_i.
-        \]
-        Verifichiamo che l'isomorfismo $\Phi_{\mathcal{B}}$ non dipende dalla base $\mathcal{B}$, ed è quindi canonico.
+        Ma $\varphi' \circ \varphi^{-1} = L_A \colon \mathbb{R}^n \to \mathbb{R}^n \quad x \mapsto Ax$ dove 
+        $A = M_{\mathcal{B}' \mathcal{B}} = (\textcolor{celeste}{a^i_j})$
+        
+        \textcolor{violet}{(passaggio chiave: poiché $L_A$ è lineare, la sua
+        Jacobiana $J(L_A)_{\varphi(b)}$ coincide con $A$ stessa; questo
+        identifica la derivata parziale
+        $\displaystyle \textcolor{celeste}{\left(\frac{\partial x'^{\, i}}{\partial x^j}\right)_b}$
+        con il coefficiente algebrico $\textcolor{celeste}{a^i_j}$ di
+        $\displaystyle e_j = \sum_{i=1}^n \textcolor{celeste}{a^i_j} e'_i$)}.
 
-        Sia $\mathcal{B}' = \{e'_1, \dots, e'_n\}$ un'altra base di $V$, e $(V, \varphi')$ la carta su $V$ definita da $\mathcal{B}'$, ovvero $\varphi' : V \to \mathbb{R}^n$, $v = x'^i e'_i \longmapsto (x'^1, \dots, x'^n)$.
-        Sia $\left\{ \left( \frac{\partial}{\partial x'^i} \right)_b \right\}_{1 \leq i \leq n}$ la base coordinata di $T_b V$, e $\Phi_{\mathcal{B}'} : T_b V \to V$ l'isomorfismo tale che
-        \[
-        \forall i = 1, \dots, n \qquad \Phi_{\mathcal{B}'} \left( \left( \frac{\partial}{\partial x'^i} \right)_b \right) = e'_i.
-        \]
-        Dobbiamo verificare che $\Phi_{\mathcal{B}} = \Phi_{\mathcal{B}'}$.
-
-        Sappiamo che
-        \[
-        \left( \frac{\partial}{\partial x^j} \right)_b = \sum_{i=1}^n \left( \frac{\partial x'^i}{\partial x^j} \right)_b \left( \frac{\partial}{\partial x'^i} \right)_b,
-        \]
-        dove $\left( \frac{\partial x'^i}{\partial x^j} \right)_b$ è il coefficiente di posto $(i, j)$ della matrice Jacobiana della funzione di transizione $\varphi' \circ \varphi^{-1}$ in $\varphi(b)$.
-
-        Si ha $\varphi' \circ \varphi^{-1} = L_A : X \in \mathbb{R}^n \longmapsto AX$, dove $A = M_{\mathcal{B}', \mathcal{B}}$ (cioè $e_j = a^i_j e'_i$):
-        \[
-        X = (x^1, \dots, x^n) \xrightarrow{\varphi^{-1}} v = x^i e_i \xrightarrow{\varphi'} X' = (x'^1, \dots, x'^n) \quad \text{t.c. } v = x'^i e'_i, \; x'^i = a^i_j x^j.
-        \]
-        La matrice Jacobiana di $L_A$ è $A$. Pertanto:
-        \[
-        \left( \frac{\partial}{\partial x^j} \right)_b = a^i_j \left( \frac{\partial}{\partial x'^i} \right)_b.
-        \]
-        Applicando $\Phi_{\mathcal{B}'}$:
+        Dunque $\forall j = 1, \dots, n$:
         \begin{align*}
-        \Phi_{\mathcal{B}'} \left( \left( \frac{\partial}{\partial x^j} \right)_b \right) &= a^i_j \, \Phi_{\mathcal{B}'} \left( \left( \frac{\partial}{\partial x'^i} \right)_b \right) \\
-        &= a^i_j e'_i = e_j = \Phi_{\mathcal{B}} \left( \left( \frac{\partial}{\partial x^j} \right)_b \right) \qquad \forall j = 1, \dots, n.
+        \phi' \left( \left( \frac{\partial}{\partial x^j} \right)_b \right)
+        &= \phi' \left( \sum_{i=1}^n \textcolor{celeste}{a^i_j}
+        \left( \frac{\partial}{\partial x'^{\, i}} \right)_b \right) 
+        \overset{\textcolor{violet}{\text{lin.}}}{=}
+        \sum_{i=1}^n \textcolor{celeste}{a^i_j} \,
+        \phi' \left( \left( \frac{\partial}{\partial x'^{\, i}} \right)_b \right) \\
+        &\overset{\textcolor{violet}{\eqref{eq:spazio_tangente_spazio_vettoriale_canonico_dim_1}}}{=} \sum_{i=1}^n \textcolor{celeste}{a^i_j} e'_i
+        = e_j = \phi \left( \left( \frac{\partial}{\partial x^j} \right)_b \right).
         \end{align*}
-        Pertanto $\Phi_{\mathcal{B}'} = \Phi_{\mathcal{B}}$.
+        Poiché $\phi$ e $\phi'$ coincidono su una base di $T_b V$
+        $\Rightarrow \textcolor{red}{\phi' = \phi}$.
         \end{proof}
