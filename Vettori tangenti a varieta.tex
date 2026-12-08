@@ -405,9 +405,8 @@
 
         Determiniamo la matrice di passaggio dalla base $\mathcal{B}'$
         alla base $\mathcal{B}$
-        \textcolor{violet}{(la $j$-esima colonna di $M_{\mathcal{B}' \mathcal{B}}$
-        raccoglie le componenti di $\left(\frac{\partial}{\partial x^j}\right)_p$
-        rispetto a $\mathcal{B}'$)}:
+        \textcolor{violet}{(quindi il $j$-esimo vettore della base $\mathcal{B}$ 
+        si esprime come combinazione lineare dei vettori della base $\mathcal{B}'$ con coefficienti $a^i_j$)}
         \[
         \forall j = 1, \dots, n \qquad
         \left( \frac{\partial}{\partial x^j} \right)_p
@@ -417,7 +416,7 @@
         Per quanto visto precedentemente
         \textcolor{violet}{(\eqref{eq:sviluppo_vettore_base_coordinata}
         e Oss.~\ref{oss:componenti_vettore_base_coordinata})},
-        la $i$-esima componente rispetto alla base $\mathcal{B}'$ è data
+        \textcolor{celeste}{la $i$-esima componente rispetto alla base $\mathcal{B}'$} è data
         dalla valutazione su $x'^{\, i}$:
 
         {\color{violet}
@@ -450,7 +449,8 @@
         \label{eq:cambio_di_base_tra_basi_coordinate}
         \color{red} \left( \frac{\partial}{\partial x^j} \right)_p = \sum_{i=1}^n \left( \frac{\partial x'^{\, i}}{\partial x^j} \right)_p \left( \frac{\partial}{\partial x'^{\, i}} \right)_p  \qquad M_{\mathcal{B}' \mathcal{B}} = J(\varphi' \circ \varphi^{-1})_{\varphi(p)}
         \end{equation}
-
+        \textcolor{violet}{La matrice di passaggio $M_{\mathcal{B}' \mathcal{B}}$ è la matrice Jacobiana della funzione di transizione 
+        $\varphi' \circ \varphi^{-1}$ nel punto $\varphi(p)$}
 
     \section{Spazio tangente di uno spazio vettoriale reale}
 
