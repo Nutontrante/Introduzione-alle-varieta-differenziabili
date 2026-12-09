@@ -1238,3 +1238,166 @@
             \]
         \end{enumerate}
         \end{proof}
+    \section{Spazio tangente di un aperto}
+        \begin{proposizione}[Spazio tangente di un aperto]
+        \label{prop:spazio_tangente_aperto}
+        \mbox{}
+
+        Sia $M$ varietà differenziabile $\dim M = n \geq 1$. Sia \textcolor{red}{$A \subset M$}
+        aperto e sia \textcolor{red}{$j \colon A \to M$} l'iniezione canonica
+        \textcolor{violet}{(differenziabile per la
+        Prop.~\ref{prop:ingezione_canonica_tra_aperto_e_varieta_differenziabile})}.
+
+        Allora $\forall p \in A$ \textcolor{red}{$(dj)_p \colon T_p A \longrightarrow T_p M$}
+        è un isomorfismo.
+
+        \textcolor{blu}{(Si potranno quindi identificare \textcolor{red}{$T_p A \equiv T_p M$})}
+        \end{proposizione}
+
+        \begin{proof}
+        \mbox{}
+
+        Poiché $A$ è varietà differenziabile di dimensione $n$ si ha
+        \[
+        \dim(T_p A) = \dim(T_p M) = n
+        \]
+        Pertanto è sufficiente dimostrare che $(dj)_p \colon T_p A \to T_p M$ è iniettivo.
+
+        Sia $v \in T_p A$ t.c. $(dj)_p(v) = 0$. Dobbiamo verificare che $v = 0$.
+        È sufficiente provare che $v(f) = 0$ per ogni funzione differenziabile
+        $f \colon A \to \mathbb{R}$ \textcolor{blu}{(si ricordi che due vettori tangenti a
+        una varietà, in questo caso $A$, coincidono se coincidono sulle funzioni differenziabili
+        sull'intera varietà \textcolor{violet}{Prop.~\ref{prop:proprieta_vettori_tangenti}})}.
+
+        Sia dunque $f \colon A \to \mathbb{R}$ differenziabile
+        \textcolor{violet}{(poiché $A$ è intorno aperto di $p$ in $M$ si ha $f \in \mathcal{F}(p)$)}:
+        \[
+        0 = (dj)_p(v)(f) = v(f \circ j) = v(f)
+        \]
+        \end{proof}
+    \section{Spazio tangente di una varietà prodotto}
+        \begin{proposizione}[Spazio tangente di una varietà prodotto]
+        \label{prop:spazio_tangente_varieta_prodotto}
+        \mbox{}
+
+        Siano $M_1$ e $M_2$ varietà differenziabili. Si considerino la varietà prodotto
+        \textcolor{red}{$M_1 \times M_2$} \textcolor{violet}{(Prop.~\ref{prop:Varieta_prodotto})}
+        e le applicazioni differenziabili
+        \textcolor{violet}{(Prop.~\ref{prop:proiezioni-prodotto-differenziabili})}
+        \begin{align*}
+        \pi_1 \colon M_1 \times M_2 &\longrightarrow M_1 & (p, q) &\longmapsto p \\
+        \pi_2 \colon M_1 \times M_2 &\longrightarrow M_2 & (p, q) &\longmapsto q
+        \end{align*}
+        Sia $(p, q) \in M_1 \times M_2$ e si considerino i differenziali
+        \begin{align*}
+        (d\pi_1)_{(p,q)} &\colon T_{(p,q)}(M_1 \times M_2) \longrightarrow T_p M_1 \\
+        (d\pi_2)_{(p,q)} &\colon T_{(p,q)}(M_1 \times M_2) \longrightarrow T_q M_2
+        \end{align*}
+        Si definisce
+        \[
+        \color{red}
+        \begin{aligned}
+        \alpha \colon T_{(p,q)}(M_1 \times M_2) &\longrightarrow T_p M_1 \times T_q M_2 \\
+        v &\longmapsto \bigl((d\pi_1)_{(p,q)}(v), (d\pi_2)_{(p,q)}(v)\bigr)
+        \end{aligned}
+        \]
+        Allora $\alpha$ è un isomorfismo di spazi vettoriali.
+        \end{proposizione}
+
+        \begin{proof}
+        \mbox{}
+
+        Poiché gli spazi vettoriali hanno la stessa dimensione
+        \textcolor{violet}{($\dim T_{(p,q)}(M_1 \times M_2) = m + n = \dim T_p M_1 + \dim T_q M_2$
+        e $\alpha$ è lineare per la Prop.~\ref{prop:linearita_differenziale_applicazione})}
+        è sufficiente provare che $\alpha$ è iniettivo.
+
+        Sia $v \in T_{(p,q)}(M_1 \times M_2)$ t.c. $\alpha(v) = 0$:
+        \[
+        \Rightarrow (d\pi_1)_{(p,q)}(v) = 0 \qquad (d\pi_2)_{(p,q)}(v) = 0
+        \]
+        Sia $(U, \varphi)$ carta locale di $M_1$ \textcolor{violet}{(in $p$)} con
+        $x^1, \dots, x^m \colon U \to \mathbb{R}$ coordinate locali di $M_1$.
+
+        Sia $(V, \psi)$ carta locale di $M_2$ \textcolor{violet}{(in $q$)} con
+        $y^1, \dots, y^n \colon V \to \mathbb{R}$ coordinate locali di $M_2$.
+
+        Allora $(U \times V, \varphi \times \psi)$ è carta locale di $M_1 \times M_2$:
+        \begin{align*}
+        U \times V &\xrightarrow{\;\pi_1\;} U \xrightarrow{\;x^i\;} \mathbb{R} \\
+        U \times V &\xrightarrow{\;\pi_2\;} V \xrightarrow{\;y^j\;} \mathbb{R}
+        \end{align*}
+        Le funzioni $x'^i = x^i \circ \pi_1$ e $y'^j = y^j \circ \pi_2$ sono le coordinate
+        locali della carta $(U \times V, \varphi \times \psi)$.
+
+        Per provare che $v = 0$ è sufficiente provare
+        \textcolor{violet}{(Oss.~\ref{oss:componenti_vettore_base_coordinata})} che
+        $v(x'^i) = 0$ e $v(y'^j) = 0$ \textcolor{violet}{($\forall i = 1, \dots, m$,
+        $\forall j = 1, \dots, n$)}:
+        \begin{align*}
+        v(x'^i) &= v(x^i \circ \pi_1) = (d\pi_1)_{(p,q)}(v)(x^i) = 0 \\
+        v(y'^j) &= v(y^j \circ \pi_2) = (d\pi_2)_{(p,q)}(v)(y^j) = 0
+        \end{align*}
+        \end{proof}
+    \section{Matrice associata al differenziale rispetto a basi coordinate}
+        \begin{proposizione}[Matrice associata al differenziale rispetto a basi coordinate]
+        \label{prop:matrice_associata_differenziale}
+        \mbox{}
+
+        Sia \textcolor{red}{$\mu \colon M \to N$} applicazione differenziabile
+        \textcolor{violet}{($\dim M = m$ e $\dim N = n$)}.
+
+        Sia $p \in M$ e siano \textcolor{red}{$(U, \varphi)$} carta locale di $M$ in $p$ e
+        \textcolor{red}{$(V, \psi)$} carta locale di $N$ tale che
+        \textcolor{red}{$\mu(U) \subset V$}. Si consideri l'applicazione differenziabile
+        \[
+        \textcolor{red}{\psi \circ \mu \circ \varphi^{-1} \colon \varphi(U) \subset \mathbb{R}^m
+        \longrightarrow \psi(V) \subset \mathbb{R}^n}
+        \]
+        Si considerino inoltre il differenziale di $\mu$ in $p$
+        \[
+        \textcolor{red}{(d\mu)_p \colon T_p M \longrightarrow T_{\mu(p)} N}
+        \]
+        e le basi coordinate di $T_p M$ e $T_{\mu(p)} N$ relative alle carte $(U, \varphi)$
+        e $(V, \psi)$:
+        \[
+        \mathcal{B} = \left\{ \left(\frac{\partial}{\partial x^i}\right)_p \right\}_{1 \leq i \leq m}
+        \qquad
+        \mathcal{B}' = \left\{ \left(\frac{\partial}{\partial y^i}\right)_{\mu(p)} \right\}_{1 \leq i \leq n}
+        \]
+        dove
+        \begin{align*}
+        x^1, \dots, x^m \colon U \longrightarrow \mathbb{R} &\qquad \text{sono coordinate locali di } (U, \varphi) \\
+        y^1, \dots, y^n \colon V \longrightarrow \mathbb{R} &\qquad \text{sono coordinate locali di } (V, \psi)
+        \end{align*}
+        Allora la matrice associata all'applicazione lineare $(d\mu)_p$ rispetto alle basi
+        $\mathcal{B}$ e $\mathcal{B}'$ coincide con la matrice Jacobiana di
+        $\psi \circ \mu \circ \varphi^{-1}$ nel punto $\varphi(p)$ ovvero
+        \begin{equation}
+        \label{eq:matrice_associata_differenziale}
+        \color{red} M_{\mathcal{B}', \mathcal{B}}\bigl((d\mu)_p\bigr)
+        = J(\psi \circ \mu \circ \varphi^{-1})_{\varphi(p)}
+        \end{equation}
+        \end{proposizione}
+
+        \begin{proof}
+        \mbox{}
+
+        Sia $\displaystyle A = M_{\mathcal{B}', \mathcal{B}}\bigl((d\mu)_p\bigr)
+        = (a^i_j)_{\substack{1 \leq i \leq n \\ 1 \leq j \leq m}}$:
+        \[
+        \forall j = 1, \dots, m \qquad
+        (d\mu)_p\left(\left(\frac{\partial}{\partial x^j}\right)_p\right)
+        = \sum_{i=1}^n a^i_j \left(\frac{\partial}{\partial y^i}\right)_{\mu(p)}
+        \]
+        La componente $a^i_j$ è data da
+        \textcolor{violet}{(Oss.~\ref{oss:componenti_vettore_base_coordinata})}:
+        \begin{align*}
+        a^i_j &= (d\mu)_p\left(\left(\frac{\partial}{\partial x^j}\right)_p\right)(y^i)
+        = \left(\frac{\partial}{\partial x^j}\right)_p (y^i \circ \mu) \\
+        &= \frac{\partial (y^i \circ \mu \circ \varphi^{-1})}{\partial u^j}\bigl(\varphi(p)\bigr) \\
+        &= \frac{\partial (p_i \circ \psi \circ \mu \circ \varphi^{-1})}{\partial u^j}\bigl(\varphi(p)\bigr)
+        \end{align*}
+        \textcolor{violet}{(che è il coefficiente di posto $(i, j)$ della matrice Jacobiana
+        $J(\psi \circ \mu \circ \varphi^{-1})_{\varphi(p)}$).}
+        \end{proof}
