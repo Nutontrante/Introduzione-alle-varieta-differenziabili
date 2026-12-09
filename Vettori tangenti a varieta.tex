@@ -757,7 +757,6 @@
         \end{osservazione}
 
     \section{Spazio cotangente}
-
         \begin{definizione}[Spazio cotangente]
         \label{def:spazio_cotangente}
         \mbox{}
@@ -766,37 +765,42 @@
         \[
         \textcolor{red}{T_p^* M = \{ \omega \colon T_p M \longrightarrow \mathbb{R} \mid \omega \text{ è } \mathbb{R}\text{-lineare} \}}
         \]
+        {\color{violet} $\mathbb{R}$-lineare significa lineare rispetto agli scalari
+        reali: $\forall \lambda, \mu \in \mathbb{R}$ $\forall u, v \in T_p M$ si ha
+
+        $\omega(\lambda u + \mu v) = \lambda \omega(u) + \mu \omega(v)$ }
+
         $T_p^* M$ è uno spazio vettoriale reale con $\dim T_p^* M = n$.
 
-        Gli elementi di $T_p^* M$ sono detti \textcolor{red}{1-forme} o \textcolor{red}{covettori} o \textcolor{red}{vettori covarianti}.
+        Gli elementi di $T_p^* M$ sono detti \textcolor{red}{1-forme} o \textcolor{red}{covettori} o \textcolor{red}{vettori covarianti} 
+        \textcolor{violet}{(prevalentemente 1-forme)}
         \end{definizione}
 
-        \begin{esempio}
-        \label{es:differenziale_funzione_in_p}
+        \begin{esempio}[1-forma in un punto]
+        \label{es:1_forma_in_un_punto}
         \mbox{}
 
-        Sia $f \in \mathcal{F}(p)$. Definiamo
+        Sia $f \in \mathcal{F}(p)$ definiamo l'applicazione
         \[
         (df)_p \colon T_p M \longrightarrow \mathbb{R}
         \]
-        tale che $\forall v \in T_p M$
-        \[
-        (df)_p(v) = v(f)
-        \]
+        tale che $\forall v \in T_p M \quad (df)_p(v) = v(f)$
         \end{esempio}
-
+        \textcolor{violet}{Proviamo che l'applicazione definita nell'esempio \ref{es:1_forma_in_un_punto} è effettivamente una 1-forma.}
         \begin{proposizione}
         \label{prop:differenziale_e_covettore}
         \mbox{}
 
-        $(df)_p \in T_p^* M$.
+        $\forall f \in \mathcal{F}(p) \quad (df)_p \in T_p^* M$
         \end{proposizione}
 
         \begin{proof}
+        \mbox{}
+
         Mostriamo che $(df)_p$ è $\mathbb{R}$-lineare. $\forall \lambda, \mu \in \mathbb{R}$ $\forall u, v \in T_p M$
         \begin{align*}
-        (df)_p(\lambda u + \mu v) &= (\lambda u + \mu v)(f) \\
-        &= \lambda u(f) + \mu v(f) \\
+        (df)_p(\lambda u + \mu v) &= (\lambda u + \mu v)(f) 
+        = \lambda u(f) + \mu v(f) \\
         &= \lambda (df)_p(u) + \mu (df)_p(v)
         \end{align*}
         \end{proof}
@@ -805,22 +809,28 @@
         \label{def:differenziale_di_f_in_p}
         \mbox{}
 
-        La 1-forma $\textcolor{red}{(df)_p}$ è detta \textcolor{red}{differenziale di $f$ in $p$}.
+        La \textcolor{red}{1-forma $(df)_p$} \textcolor{violet}{(definita nell'esempio \ref{es:1_forma_in_un_punto})} è detta \textcolor{red}{differenziale di $f$ in $p$}.
         \end{definizione}
 
-        Sia $(U, \varphi)$ una carta locale di $M$ con $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ funzioni coordinate locali e sia $p \in U$. Allora
-        \[
-        \forall i = 1, \dots, n \qquad x^i \in \mathcal{F}(p) \qquad (dx^i)_p \in T_p^* M
-        \]
-
+        Sia $(U, \varphi)$ una carta locale di $M$ con $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ funzioni coordinate locali e sia $p \in U$. 
+        Allora
+        $\forall i = 1, \dots, n \quad x^i \in \mathcal{F}(p)$ \textcolor{violet}{(abbiamo visto nell'esempio 
+        \ref{es:funzioni_coordinate_locali_differenziabili} che sono differenziabili)} 
+        \textcolor{blu}{quindi dalla proposizione \ref{prop:differenziale_e_covettore} si può considerare la 1-forma }  $(dx^i)_p \in T_p^* M$
+    
+        \textcolor{violet}{Abbiamo ottenuto quindi una famiglia di $n$ 1-forme e dimostriamo che forma una base di $T_p^* M$}
+        \newpage
         \begin{proposizione}
         \label{prop:base_duale_spazio_cotangente}
         \mbox{}
 
-        $\{(dx^i)_p\}_{i=1, \dots, n}$ è base di $T_p^* M$ e coincide con la base duale di $\left\{\left(\frac{\partial}{\partial x^i}\right)_p\right\}_{i=1, \dots, n}$.
+        $\displaystyle \{(dx^i)_p\}_{i=1, \dots, n}$ è base di $T_p^* M$ e coincide con la base duale di 
+        $\displaystyle \left\{\left(\frac{\partial}{\partial x^i}\right)_p\right\}_{i=1, \dots, n}$.
         \end{proposizione}
 
         \begin{proof}
+        \mbox{}
+
         È sufficiente provare che $\forall i, j = 1, \dots, n$
         \[
         (dx^i)_p\left(\left(\frac{\partial}{\partial x^j}\right)_p\right) = \delta_{ij}
