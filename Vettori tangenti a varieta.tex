@@ -569,7 +569,7 @@
         \textcolor{violet}{(In altre parole, lo spazio tangente in un punto di uno spazio vettoriale coincide con lo spazio stesso in quel punto 
         è coerente anche con quanto visto all'inizio del corso \eqref{eq:definizione_spazio_tangente_in_un_punto_a_Rn} 
         infatti $\left\{p\right\} \times \mathbb{R}^n \cong \mathbb{R}^n$)}
-    \section{Vettori tangenti}
+    \section{Vettori tangenti solo tangenti a \texorpdfstring{$\mathbb{R}^n$}{\mathbb{R}n}}
         Siano $\mathbb{R}^n$ e $b \in \mathbb{R}^n$ \textcolor{violet}{(l'isomorfismo canonico della proposizione \ref{prop:spazio_tangente_spazio_vettoriale_canonico}
         ci permette di fare un'osservazione significativa sul ruolo dei vettori tangenti in un punto a $\mathbb{R}^n$)}
 
@@ -623,50 +623,109 @@
         = v(f)
         \end{align*}
         \end{proof}
-        \newpage
-        Sia $M$ una varietà differenziabile $\dim M = n$ e sia $(U, \varphi)$ una carta locale con $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ funzioni coordinate locali. Per $p \in U$ consideriamo
+    \section{Derivate parziali di funzioni su varietà}
+        \textcolor{violet}{C'è una precisazione da fare proprio sui vettori coordinati}
+
+        Sia $M$ una varietà differenziabile $\dim M = n$ e sia $(U, \varphi)$ una carta locale
+        con $p \in U$ e
+        
+        $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ funzioni coordinate locali.
+
+        Per $i = 1, \dots, n$ consideriamo \textcolor{violet}{(il vettore tangente coordinato)}
         \[
         \left(\frac{\partial}{\partial x^i}\right)_p \colon \mathcal{F}(p) \longrightarrow \mathbb{R}
         \]
+        definito da
         \[
-        \left(\frac{\partial f}{\partial x^i}\right)_p = \left(\frac{\partial}{\partial x^i}\right)_p (f) = \frac{\partial (f \circ \varphi^{-1})}{\partial u^i}\bigl(\varphi(p)\bigr)
+        \left(\frac{\partial}{\partial x^i}\right)_p (f)
+        = \frac{\partial (f \circ \varphi^{-1})}{\partial u^i}\bigl(\varphi(p)\bigr)
         \]
-        Sia $f \colon A \longrightarrow \mathbb{R}$ con $A$ aperto t.c. $U \cap A \neq \emptyset$. Definiamo la funzione
+
+        \begin{definizione}[Derivata parziale rispetto a una coordinata locale]
+        \label{def:derivata_parziale_coordinata_locale}
+        \mbox{}
+
+        Se $(U, \varphi)$ è una carta locale di $M$ in $p$ di coordinate locali
+        $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ e $f \in \mathcal{F}(p)$ porremo
         \[
-        \frac{\partial f}{\partial x^i} \colon U \cap A \longrightarrow \mathbb{R} \qquad p \longmapsto \left(\frac{\partial}{\partial x^i} f\right)_p
+        \textcolor{red}{\left(\frac{\partial f}{\partial x^i}\right)_p := \left(\frac{\partial}{\partial x^i}\right)_p (f)} \qquad i = 1, \dots, n
+        \]
+        detta \textcolor{red}{derivata parziale di $f$ in $p$ rispetto alla $i$-esima coordinata locale $x^i$}
+        della carta $(U, \varphi)$.
+        \end{definizione}
+
+        Sia $f \colon A \to \mathbb{R}$ differenziabile con $A$ aperto di $M$ t.c. $U \cap A \neq \emptyset$
+        e definiamo la funzione
+        \[
+        \frac{\partial f}{\partial x^i} \colon U \cap A \to \mathbb{R} \qquad p \mapsto \left(\frac{\partial f}{\partial x^i}\right)_p
         \]
 
         \begin{proposizione}
         \label{prop:differenziabilita_derivata_parziale_locale}
         \mbox{}
 
-        La funzione $\frac{\partial f}{\partial x^i}$ è differenziabile.
+        La funzione $\displaystyle \frac{\partial f}{\partial x^i}$ è differenziabile.
         \end{proposizione}
 
         \begin{proof}
-        È sufficiente provare che
-        \[
-        \frac{\partial f}{\partial x^i} \circ \varphi^{-1} \colon \varphi(U \cap A) \subset \mathbb{R}^n \longrightarrow \mathbb{R}
-        \]
-        è differenziabile. Sia $x = \varphi(q)$ con $q \in U \cap A$ e $x \in \varphi(U \cap A)$:
-        \begin{align*}
-        \left(\frac{\partial f}{\partial x^i} \circ \varphi^{-1}\right)(x) &= \frac{\partial f}{\partial x^i}(q) \\
-        &= \frac{\partial (f \circ \varphi^{-1})}{\partial u^i}\bigl(\varphi(q)\bigr) \\
-        &= \frac{\partial (f \circ \varphi^{-1})}{\partial u^i}(x)
-        \end{align*}
-        Abbiamo ottenuto
-        \[
-        \frac{\partial f}{\partial x^i} \circ \varphi^{-1} = \frac{\partial (f \circ \varphi^{-1})}{\partial u^i}
-        \]
-        Poiché $f \circ \varphi^{-1} \colon \underbrace{\varphi(U \cap A)}_{\subset \mathbb{R}^n} \longrightarrow \mathbb{R}$ è differenziabile \textcolor{violet}{(perché $f$ è differenziabile)} lo è anche la sua derivata parziale.
-        \end{proof}
-
-        \begin{richiamo}[Domanda]
-        \label{ric:verifica_differenziabilita_su_aperto}
         \mbox{}
 
-        Se $f \colon M \longrightarrow \mathbb{R}$ è differenziabile allora $f \circ \varphi^{-1} \colon \varphi(U) \longrightarrow \mathbb{R}$ è differenziabile. Nel nostro caso $f \colon U \cap A \longrightarrow \mathbb{R}$ implica $f \circ \varphi^{-1} \colon \varphi(U \cap A) \longrightarrow \mathbb{R}$ differenziabile. Per verificare che $\frac{\partial f}{\partial x^i}$ sia differenziabile devo verificare la differenziabilità di $\frac{\partial f}{\partial x^i} \circ \varphi^{-1}$.
-        \end{richiamo}
+        Considerata la carta locale $(U, \varphi)$ è sufficiente provare che la funzione
+        \[
+        \frac{\partial f}{\partial x^i} \circ \varphi^{-1} \colon \varphi(U \cap A) \subset \mathbb{R}^n \to \mathbb{R} \text{ è differenziabile}
+        \]
+        Sia $x = \varphi(q) \in \varphi(U \cap A)$ con $q \in U \cap A$:
+        \[ 
+        \left(\frac{\partial f}{\partial x^i} \circ \varphi^{-1}\right)(x) \textcolor{violet}{= \left( \frac{\partial f}{\partial x^i} \right)(q) } = \left(\frac{\partial f}{\partial x^i}\right)_q 
+        = \frac{\partial (f \circ \varphi^{-1})}{\partial u^i}\bigl(\varphi(q)\bigr) 
+        = \frac{\partial (f \circ \varphi^{-1})}{\partial u^i}(x)
+        \]
+        Abbiamo ottenuto
+        \begin{equation}
+        \label{eq:prop_differenziabilita_derivata_parziale_locale_dim_1}
+        \frac{\partial f}{\partial x^i} \circ \varphi^{-1} = \frac{\partial (f \circ \varphi^{-1})}{\partial u^i}
+        \end{equation}
+        che è differenziabile poiché
+        $f \circ \varphi^{-1} \colon \textcolor{blu}{\underbrace{\textcolor{verde}{\varphi(U \cap A)}}_{\subset \mathbb{R}^n}} \longrightarrow \mathbb{R}$
+        è differenziabile \textcolor{violet}{(perché $f$ è differenziabile, quindi tutte 
+        le derivate parziali di $f \circ \varphi^{-1}$ sono differenziabili)}
+        \end{proof}
+        \begin{center}
+        \setlength{\fboxsep}{8pt}%
+        \fcolorbox{violet}{violet!5}{%
+        \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+        \color{violet}
+        \textbf{Domanda di uno studente:} a fine dimostrazione perché per provare che
+        $\frac{\partial f}{\partial x^i}$ è differenziabile basta verificare che
+        $\frac{\partial f}{\partial x^i} \circ \varphi^{-1}$ è differenziabile?
+
+        \medskip
+        \hrule
+        \medskip
+
+        \textbf{Risposta della Prof:} una funzione $g \colon M \longrightarrow \mathbb{R}$
+        è differenziabile su $M$ se e solo se per ogni carta $(V, \psi)$ di un atlante
+        di $M$ la funzione $g \circ \psi^{-1} \colon \psi(V) \longrightarrow \mathbb{R}$
+        è differenziabile.
+
+        Nel nostro caso una funzione $g \colon U \cap A \longrightarrow \mathbb{R}$ ha
+        dominio contenuto interamente in $U$: quindi la singola carta ristretta
+        $\bigl(U \cap A, \varphi|_{U \cap A}\bigr)$ forma da sola un atlante per
+        l'aperto $U \cap A$ e $g$ è differenziabile se e solo se
+        $g \circ \varphi^{-1} \colon \varphi(U \cap A) \longrightarrow \mathbb{R}$ è
+        differenziabile. Applicando ciò a $g = \frac{\partial f}{\partial x^i}$, per
+        verificare che $\frac{\partial f}{\partial x^i}$ sia differenziabile è sufficiente
+        verificare la differenziabilità di $\frac{\partial f}{\partial x^i} \circ \varphi^{-1}$.
+        \end{minipage}%
+        }
+        \end{center}
+        
+
+        \textcolor{violet}{Quindi queste derivate parziali di funzioni su varietà ereditano un pò delle
+        proprietà delle derivate parziali delle funzioni su $\mathbb{R}^n$ e quindi si possono 
+        introdurre anche le derivate seconde e si può verificare che le derivate seconde miste sono uguali}
+        
+
 
         \begin{osservazione}
         \label{oss:derivate_parziali_seconde_schwarz}
@@ -674,18 +733,26 @@
 
         $\forall i, j = 1, \dots, n$ poniamo
         \[
-        \frac{\partial^2 f}{\partial x^j \partial x^i} = \frac{\partial}{\partial x^j}\left(\frac{\partial f}{\partial x^i}\right) \colon U \cap A \longrightarrow \mathbb{R}
+        \frac{\partial^2 f}{\partial x^j \partial x^i} := \frac{\partial}{\partial x^j}\left(\frac{\partial f}{\partial x^i}\right) \colon U \cap A \longrightarrow \mathbb{R}
         \]
+        \textcolor{violet}{Vogliamo far vedere che le derivate seconde miste di funzioni su varietà sono uguali}
+
         Allora
         \begin{align*}
-        \frac{\partial^2 f}{\partial x^j \partial x^i} \circ \varphi^{-1} &= \frac{\partial}{\partial x^j}\left(\frac{\partial f}{\partial x^i}\right) \circ \varphi^{-1} \\
-        &= \frac{\partial}{\partial u^j}\left(\frac{\partial f}{\partial x^i} \circ \varphi^{-1}\right) \\
-        &= \frac{\partial}{\partial u^j}\left(\frac{\partial (f \circ \varphi^{-1})}{\partial u^i}\right) \\
+        \frac{\partial^2 f}{\partial x^j \partial x^i} \circ \varphi^{-1}
+        &= \frac{\partial}{\partial x^j}\left(\frac{\partial f}{\partial x^i}\right) \circ \varphi^{-1} \\
+        &= \frac{\partial}{\partial u^j}\left(\frac{\partial f}{\partial x^i} \circ \varphi^{-1}\right) 
+        \overset{\textcolor{violet}{\eqref{eq:prop_differenziabilita_derivata_parziale_locale_dim_1}}}{=} \frac{\partial}{\partial u^j}\left(\frac{\partial (f \circ \varphi^{-1})}{\partial u^i}\right) \\
         &= \frac{\partial^2 (f \circ \varphi^{-1})}{\partial u^j \partial u^i}
         \end{align*}
         \textcolor{violet}{Per il teorema di Schwarz:}
         \[
-        \frac{\partial^2 f}{\partial x^j \partial x^i} \circ \varphi^{-1} = \frac{\partial^2 f}{\partial x^i \partial x^j} \circ \varphi^{-1}
+        \frac{\partial^2 f}{\partial x^j \partial x^i} \circ \varphi^{-1}
+        = \frac{\partial^2 f}{\partial x^i \partial x^j} \circ \varphi^{-1}
+        \]
+        Pertanto
+        \[
+        \frac{\partial^2 f}{\partial x^j \partial x^i} = \frac{\partial^2 f}{\partial x^i \partial x^j}
         \]
         \end{osservazione}
 
