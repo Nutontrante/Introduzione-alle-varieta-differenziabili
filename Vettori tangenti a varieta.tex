@@ -820,24 +820,51 @@
     
         \textcolor{violet}{Abbiamo ottenuto quindi una famiglia di $n$ 1-forme e dimostriamo che forma una base di $T_p^* M$}
         \newpage
+        \begin{richiamo}[Base duale di uno spazio vettoriale]
+        \label{ric:base_duale_spazio_vettoriale}
+        \mbox{}
+
+        Sia $V$ uno spazio vettoriale reale di dimensione finita $n$ e sia
+        $\mathcal{B} = \{e_1, \dots, e_n\}$ una sua base. Poiché un'applicazione
+        lineare è univocamente determinata dai valori assunti su una base, per
+        ogni $i = 1, \dots, n$ esiste un unico funzionale lineare $e^i \in V^*$
+        tale che
+        \[
+        e^i(e_j) = \delta_{ij} \qquad \forall j = 1, \dots, n
+        \]
+        La famiglia $\mathcal{B}^* = \{e^1, \dots, e^n\}$ è automaticamente una
+        base di $V^*$ detta base duale di $\mathcal{B}$.
+
+        Di conseguenza data una famiglia di $n$ funzionali
+        $\{\omega^1, \dots, \omega^n\} \subset V^*$, verificare che
+        $\omega^i(e_j) = \delta_{ij}$ per ogni $i, j = 1, \dots, n$ garantisce per
+        unicità che $\omega^i = e^i$ e prova simultaneamente che
+        $\{\omega^1, \dots, \omega^n\}$ coincide con $\mathcal{B}^*$ ed è quindi
+        una base di $V^*$.
+        \end{richiamo}
         \begin{proposizione}
         \label{prop:base_duale_spazio_cotangente}
         \mbox{}
 
-        $\displaystyle \{(dx^i)_p\}_{i=1, \dots, n}$ è base di $T_p^* M$ e coincide con la base duale di 
-        $\displaystyle \left\{\left(\frac{\partial}{\partial x^i}\right)_p\right\}_{i=1, \dots, n}$.
+        \textcolor{red}{$\displaystyle \{(dx^i)_p\}_{i=1, \dots, n}$ è base di $T_p^* M$} e coincide con la
+        \textcolor{red}{base duale} della base coordinata
+        $\displaystyle \left\{\left(\frac{\partial}{\partial x^i}\right)_p\right\}_{i=1, \dots, n}$
+        di $T_p M$.
         \end{proposizione}
-
+        
         \begin{proof}
         \mbox{}
 
-        È sufficiente provare che $\forall i, j = 1, \dots, n$
+        È sufficiente provare che $\forall i, j = 1, \dots, n$ \textcolor{violet}{(per il richiamo \ref{ric:base_duale_spazio_vettoriale})}
         \[
         (dx^i)_p\left(\left(\frac{\partial}{\partial x^j}\right)_p\right) = \delta_{ij}
         \]
         Infatti
         \[
-        (dx^i)_p\left(\left(\frac{\partial}{\partial x^j}\right)_p\right) = \left(\frac{\partial}{\partial x^j}\right)_p (x^i) = \left(\frac{\partial x^i}{\partial x^j}\right)_p = \delta_{ij}
+        (dx^i)_p\left(\left(\frac{\partial}{\partial x^j}\right)_p\right)
+        \overset{\textcolor{violet}{(df)_p(v) = v(f)}}{=} \left(\frac{\partial}{\partial x^j}\right)_p (x^i)
+        = \left(\frac{\partial x^i}{\partial x^j}\right)_p
+        \overset{\textcolor{violet}{\eqref{eq:derivata_coordinate_locali_delta_kronecker}}}{=} \delta_{ij}
         \]
         \end{proof}
 
@@ -845,40 +872,80 @@
         \label{oss:espressione_locale_differenziale}
         \mbox{}
 
-        Sia $f \in \mathcal{F}(p)$ e sia $(U, \varphi)$ una carta locale in $p$. Poiché $(df)_p \in T_p^* M$ esiste unica $(a_1, \dots, a_n) \in \mathbb{R}^n$ tale che
+        Sia $f \in \mathcal{F}(p)$ e sia $(U, \varphi)$ una carta locale in $p$. 
+        
+        Poiché $(df)_p \in T_p^* M$ \textcolor{violet}{per la proposizione \ref{prop:base_duale_spazio_cotangente}} $\exists !(a_1, \dots, a_n) \in \mathbb{R}^n$ tale che
         \[
         (df)_p = \sum_{i=1}^n a_i (dx^i)_p
         \]
-        $\forall i = 1, \dots, n$ si ha
+        $\forall j = 1, \dots, n$ si ha
         \[
-        a_i = (df)_p\left(\left(\frac{\partial}{\partial x^i}\right)_p\right) = \left(\frac{\partial}{\partial x^i}\right)_p(f) = \left(\frac{\partial f}{\partial x^i}\right)_p
+        (df)_p\left(\left(\frac{\partial}{\partial x^j}\right)_p\right)
+        = \sum_{i=1}^n a_i (dx^i)_p\left(\left(\frac{\partial}{\partial x^j}\right)_p\right)
+        = \sum_{i=1}^n a_i \delta_{ij} = a_j
         \]
-        Quindi $\forall f \in \mathcal{F}(p)$
+        da cui
         \[
-        (df)_p = \sum_{i=1}^n \left(\frac{\partial f}{\partial x^i}\right)_p (dx^i)_p
+        a_j = (df)_p\left(\left(\frac{\partial}{\partial x^j}\right)_p\right)
+        = \left(\frac{\partial}{\partial x^j}\right)_p(f)
+        = \left(\frac{\partial f}{\partial x^j}\right)_p
         \]
+        Pertanto $\forall f \in \mathcal{F}(p)$
+        \begin{equation}
+        \label{eq:espressione_locale_differenziale}
+        \color{red} (df)_p = \sum_{i=1}^n \left(\frac{\partial f}{\partial x^i}\right)_p (dx^i)_p
+        \end{equation}
         In particolare
         \[
-        (df)_p = 0 \iff \forall i = 1, \dots, n \quad \left(\frac{\partial f}{\partial x^i}\right)_p = 0
+        (df)_p = 0
+        \iff \bigl(\forall v \in T_p M \quad (df)_p(v) = v(f) = 0\bigr)
+        \iff \forall i = 1, \dots, n \quad \left(\frac{\partial f}{\partial x^i}\right)_p = 0
         \]
         \end{osservazione}
+
+        \begin{osservazione}
+        \label{oss:cambio_coordinate_base_duale}
+        \mbox{}
 
         Siano $(U, \varphi)$ e $(U', \varphi')$ carte locali t.c. $U \cap U' \neq \emptyset$ con
         \begin{align*}
         x^1, \dots, x^n \colon U \longrightarrow \mathbb{R} &\qquad \text{coordinate locali di } (U, \varphi) \\
         x'^1, \dots, x'^n \colon U' \longrightarrow \mathbb{R} &\qquad \text{coordinate locali di } (U', \varphi')
         \end{align*}
-        Sia $p \in U \cap U'$. Consideriamo le basi di $T_p^* M$ date da $\{(dx^i)_p\}_{i=1, \dots, n}$ e $\{(dx'^i)_p\}_{i=1, \dots, n}$ \textcolor{blu}{duali rispettivamente di $\left\{\left(\frac{\partial}{\partial x^i}\right)_p\right\}_{i=1, \dots, n}$ e $\left\{\left(\frac{\partial}{\partial x'^i}\right)_p\right\}_{i=1, \dots, n}$}.
-
-        $\forall j = 1, \dots, n$ si ha
+        Sia $p \in U \cap U'$ si possono considerare le basi di $T_p^* M$ date da
+        $\mathcal{B}^* = \{(dx^i)_p\}_{i=1, \dots, n}$ e
+        
+        $(\mathcal{B}')^* = \{(dx'^i)_p\}_{i=1, \dots, n}$ duali rispettivamente
+        delle basi coordinate
         \[
-        (dx'^j)_p = \sum_{i=1}^n \underbrace{\left(\frac{\partial x'^j}{\partial x^i}\right)_p}_{\textcolor{blu}{\text{matrice Jacobiana di } \varphi' \circ \varphi^{-1} \text{ in } \varphi(p)}} (dx^i)_p
+        \mathcal{B} = \left\{\left(\frac{\partial}{\partial x^i}\right)_p\right\}_{i=1, \dots, n}
+        \qquad
+        \mathcal{B}' = \left\{\left(\frac{\partial}{\partial x'^i}\right)_p\right\}_{i=1, \dots, n}
         \]
-        \textcolor{blu}{mentre per i vettori tangenti vale
-        \[
-        \left(\frac{\partial}{\partial x^j}\right)_p = \sum_{i=1}^n \left(\frac{\partial x'^i}{\partial x^j}\right)_p \left(\frac{\partial}{\partial x'^i}\right)_p
-        \]}
+        di $T_p M$. \textcolor{violet}{(Chi è la matrice di passaggio tra le basi duali
+        $\mathcal{B}^*$ e $(\mathcal{B}')^*$ di $T_p^* M$?)}
 
+        Dalla \eqref{eq:espressione_locale_differenziale}
+        \textcolor{violet}{(applicata a $f = x'^j \in \mathcal{F}(p)$)} si ha che
+        $\forall j = 1, \dots, n$
+        \[
+        (dx'^j)_p = \sum_{i=1}^n
+        \underbrace{\left(\frac{\partial x'^j}{\partial x^i}\right)_p}_{\substack{\text{coefficiente di posto } (j,i) \\ \text{di } J(\varphi' \circ \varphi^{-1})_{\varphi(p)}}}
+        (dx^i)_p
+        \]
+        \textcolor{violet}{Quindi la matrice di passaggio da $(\mathcal{B}')^*$ a $\mathcal{B}^*$ è
+        $M_{\mathcal{B}^*(\mathcal{B}')^*} = J(\varphi' \circ \varphi^{-1})_{\varphi(p)}^T = (M_{\mathcal{B}'\mathcal{B}})^T$.}
+
+        {\color{celeste} Si ricordi che per i vettori tangenti vale invece \eqref{eq:cambio_di_base_tra_basi_coordinate}
+        \[
+        \left(\frac{\partial}{\partial x^j}\right)_p
+        = \sum_{i=1}^n \left(\frac{\partial x'^i}{\partial x^j}\right)_p
+        \left(\frac{\partial}{\partial x'^i}\right)_p
+        \qquad
+        M_{\mathcal{B}'\mathcal{B}} = J(\varphi' \circ \varphi^{-1})_{\varphi(p)}
+        \]}
+        \end{osservazione}
+        \newpage
         \begin{proposizione}[Proprietà del differenziale]
         \label{prop:proprieta_differenziale}
         \mbox{}
@@ -898,6 +965,8 @@
         \end{proposizione}
 
         \begin{proof}
+        \mbox{}
+
         \begin{enumerate}
             \item $\forall v \in T_p M$
             \begin{align*}
