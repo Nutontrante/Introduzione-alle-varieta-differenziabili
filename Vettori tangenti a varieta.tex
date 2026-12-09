@@ -574,50 +574,56 @@
         ci permette di fare un'osservazione significativa sul ruolo dei vettori tangenti in un punto a $\mathbb{R}^n$)}
 
         \textcolor{violet}{Abbiamo già osservato che la struttura differenziabile definita su $\mathbb{R}^n$ in quanto spazio vettoriale reale coincide con 
-        la struttura di varietà differenziabile standard definita dall'atlante $\mathcal{A}=(\mathbb{R}^n, id_{\mathbb{R}^n})$}
+        la struttura di varietà differenziabile standard definita dall'atlante $\mathcal{A}=\{(\mathbb{R}^n, id_{\mathbb{R}^n})\}$}
         \[
         \phi \colon T_b\mathbb{R}^n \longrightarrow \mathbb{R}^n \qquad \textcolor{blu}{(\mathbb{R}^n \text{ inteso come spazio vettoriale } V)}
         \]
         Sia $\mathcal{B} = \{e_1, \dots, e_n\}$ la base canonica di $\mathbb{R}^n$ e consideriamo l'applicazione identità
         \[
-        id_{\mathbb{R}^n} \colon \mathbb{R}^n \longrightarrow \mathbb{R}^n \qquad v = x^i e_i \longmapsto (x^1, \dots, x^n) \textcolor{violet}{\text{ sottointesa } \sum_i x^i e_i }
+        id_{\mathbb{R}^n} \colon \mathbb{R}^n \longrightarrow \mathbb{R}^n \qquad v = x^i e_i \longmapsto (x^1, \dots, x^n) \quad \textcolor{violet}{\left( \text{sottintesa } \sum_i x^i e_i \right)}
         \]
-        e la carta globale $(\mathbb{R}^n, \mathrm{id}_{\mathbb{R}^n})$ \textcolor{violet}{($\leftarrow$ consideriamo)}.
+        \textcolor{violet}{(quindi sto considerando)} e la carta globale $(\mathbb{R}^n, id_{\mathbb{R}^n})$.
 
-        Sia $\left\{\left(\frac{\partial}{\partial x^i}\right)_b\right\}_{1 \leq i \leq n}$ la base coordinata di $T_b\mathbb{R}^n$ relativa alla carta $(\mathbb{R}^n, \mathrm{id}_{\mathbb{R}^n})$. Allora $\phi$ è l'isomorfismo canonico
+        Consideriamo la base coordinata $\left\{\left(\frac{\partial}{\partial x^i}\right)_b\right\}_{1 \leq i \leq n}$ di $T_b\mathbb{R}^n$ relativa
+        alla carta $(\mathbb{R}^n, id_{\mathbb{R}^n})$. \textcolor{violet}{(Ricordandoci come abbiamo definito $\phi$)} $\phi$ è l'isomorfismo canonico
         \[
         \phi \colon T_b\mathbb{R}^n \longrightarrow \mathbb{R}^n \qquad \left(\frac{\partial}{\partial x^i}\right)_b \longmapsto e_i
         \]
-        Identificando mediante l'isomorfismo canonico $\left(\frac{\partial}{\partial x^i}\right)_b \equiv e_i$ risulta che 
+        Identificando mediante l'isomorfismo canonico $\textcolor{red}{\displaystyle \left(\frac{\partial}{\partial x^i}\right)_b \equiv e_i}$ risulta che 
         \begin{equation}
-        \label{eq:derivata_dirizionale_in_b_lungo_la_direzione_v}
+        \label{eq:derivata_direzionale_in_b_lungo_la_direzione_v}
         \forall v \in T_b\mathbb{R}^n \quad \forall f \in \mathcal{F}(b) \quad v(f) = \left.\frac{d}{dt}\bigl(f(b + tv)\bigr)\right|_{t=0}
         \end{equation}
-        \textcolor{blu}{(derivata direzionale in $b$ di $f$ lungo la direzione $v$)}
-        \[
-        \mathbb{R} \longrightarrow \mathbb{R}^n \longrightarrow \mathbb{R} \qquad t \longmapsto b + tv \stackrel{f}{\longmapsto} f(b + tv)
-        \]
-        Infatti
-        \[
-        \left.\frac{d}{dt} f(b + tv)\right|_{t=0} = \sum_{i=1}^n \frac{\partial f}{\partial u^i}(b) v^i
-        \]
-        dove
-        \[
-        v = \sum_{i=1}^n v^i e_i = \sum_{i=1}^n v^i \left(\frac{\partial}{\partial x^i}\right)_b \qquad v^i = v(x^i)
-        \]
-        Poiché
-        \[
-        \frac{\partial f}{\partial u^i}(b) = \left(\frac{\partial}{\partial x^i}\right)_b f
-        \]
-        \textcolor{blu}{in quanto
-        \[
-        \left(\frac{\partial}{\partial x^i}\right)_b (f) = \frac{\partial}{\partial u^i}\bigl(f \circ \mathrm{id}_{\mathbb{R}^n}^{-1}\bigr)\bigl(\mathrm{id}_{\mathbb{R}^n}(b)\bigr) = \frac{\partial f}{\partial u^i}(b)
-        \]}
-        si ottiene
-        \[
-        \left.\frac{d}{dt} f(b + tv)\right|_{t=0} = \sum_{i=1}^n \frac{\partial f}{\partial u^i}(b) v^i = \sum_{i=1}^n v^i \underbrace{\left(\frac{\partial}{\partial x^i}\right)_b}_{\textcolor{blu}{= e_i}}(f) = v(f)
-        \]
+        \textcolor{blu}{(derivata direzionale in $b$ di $f$ lungo la direzione $v$)} \textcolor{violet}{(questi vettori tangenti coincidono con le derivate direzionali)}
 
+        \begin{proof}
+        \mbox{}
+
+        Osserviamo innanzitutto che
+        \[
+        \left(\frac{\partial}{\partial x^i}\right)_b (f)
+        = \frac{\partial \bigl(f \circ id_{\mathbb{R}^n}^{-1}\bigr)}{\partial u^i}\bigl(id_{\mathbb{R}^n}(b)\bigr)
+        = \frac{\partial f}{\partial u^i}(b)
+        \]
+        Sia $\displaystyle v = \sum_{i=1}^n v^i \left(\frac{\partial}{\partial x^i}\right)_b = \sum_{i=1}^n v^i e_i \in T_b\mathbb{R}^n \equiv \mathbb{R}^n$. Consideriamo la funzione composta
+        \[
+        \begin{array}{ccccc}
+        t & \longmapsto & b + tv & \xmapsto{f} & f(b + tv) \\[6pt]
+        \mathbb{R} & \longrightarrow & \mathbb{R}^n & \longrightarrow & \mathbb{R}
+        \end{array}
+        \]
+        \textcolor{violet}{è una funzione composta utile per derivare, $f$ è una funzione da un aperto di $\mathbb{R}^n$ a $\mathbb{R}$ quindi si prende
+        la somma delle derivate parziali di $f$ rispetto alle coordinate $u^i$ calcolate in $b+tv$ con $t=0$ quindi calcolata in $b$}
+        \begin{align*}
+        \left.\frac{d}{dt}\bigl(f(b + tv)\bigr)\right|_{t=0}
+        &\overset{\textcolor{violet}{\text{chain rule}}}{=} \sum_{i=1}^n \frac{\partial f}{\partial u^i}(b) \,
+        \left.\underbrace{\frac{d}{dt}(b^i + tv^i)}_{\textcolor{blu}{\substack{\text{$i$-esima} \\ \text{componente} \\ \text{di } v \text{ nella} \\ \text{base canonica}}}}\right|_{t=0} \\
+        &= \sum_{i=1}^n \frac{\partial f}{\partial u^i}(b) v^i
+        = \sum_{i=1}^n v^i \textcolor{red}{\underbrace{\left(\frac{\partial}{\partial x^i}\right)_b}_{=e_i}} (f) 
+        = v(f)
+        \end{align*}
+        \end{proof}
+        \newpage
         Sia $M$ una varietà differenziabile $\dim M = n$ e sia $(U, \varphi)$ una carta locale con $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ funzioni coordinate locali. Per $p \in U$ consideriamo
         \[
         \left(\frac{\partial}{\partial x^i}\right)_p \colon \mathcal{F}(p) \longrightarrow \mathbb{R}
