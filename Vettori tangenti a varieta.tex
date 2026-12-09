@@ -569,3 +569,269 @@
         \textcolor{violet}{(In altre parole, lo spazio tangente in un punto di uno spazio vettoriale coincide con lo spazio stesso in quel punto 
         è coerente anche con quanto visto all'inizio del corso \eqref{eq:definizione_spazio_tangente_in_un_punto_a_Rn} 
         infatti $\left\{p\right\} \times \mathbb{R}^n \cong \mathbb{R}^n$)}
+    \section{Vettori tangenti}
+        Siano $\mathbb{R}^n$ e $b \in \mathbb{R}^n$ \textcolor{violet}{(l'isomorfismo canonico della proposizione \ref{prop:spazio_tangente_spazio_vettoriale_canonico}
+        ci permette di fare un'osservazione significativa sul ruolo dei vettori tangenti in un punto a $\mathbb{R}^n$)}
+
+        \textcolor{violet}{Abbiamo già osservato che la struttura differenziabile definita su $\mathbb{R}^n$ in quanto spazio vettoriale reale coincide con 
+        la struttura di varietà differenziabile standard definita dall'atlante $\mathcal{A}=(\mathbb{R}^n, id_{\mathbb{R}^n})$}
+        \[
+        \phi \colon T_b\mathbb{R}^n \longrightarrow \mathbb{R}^n \qquad \textcolor{blu}{(\mathbb{R}^n \text{ inteso come spazio vettoriale } V)}
+        \]
+        Sia $\mathcal{B} = \{e_1, \dots, e_n\}$ la base canonica di $\mathbb{R}^n$ e consideriamo l'applicazione identità
+        \[
+        id_{\mathbb{R}^n} \colon \mathbb{R}^n \longrightarrow \mathbb{R}^n \qquad v = x^i e_i \longmapsto (x^1, \dots, x^n) \textcolor{violet}{\text{ sottointesa } \sum_i x^i e_i }
+        \]
+        e la carta globale $(\mathbb{R}^n, \mathrm{id}_{\mathbb{R}^n})$ \textcolor{violet}{($\leftarrow$ consideriamo)}.
+
+        Sia $\left\{\left(\frac{\partial}{\partial x^i}\right)_b\right\}_{1 \leq i \leq n}$ la base coordinata di $T_b\mathbb{R}^n$ relativa alla carta $(\mathbb{R}^n, \mathrm{id}_{\mathbb{R}^n})$. Allora $\phi$ è l'isomorfismo canonico
+        \[
+        \phi \colon T_b\mathbb{R}^n \longrightarrow \mathbb{R}^n \qquad \left(\frac{\partial}{\partial x^i}\right)_b \longmapsto e_i
+        \]
+        Identificando mediante l'isomorfismo canonico $\left(\frac{\partial}{\partial x^i}\right)_b \equiv e_i$ risulta che 
+        \begin{equation}
+        \label{eq:derivata_dirizionale_in_b_lungo_la_direzione_v}
+        \forall v \in T_b\mathbb{R}^n \quad \forall f \in \mathcal{F}(b) \quad v(f) = \left.\frac{d}{dt}\bigl(f(b + tv)\bigr)\right|_{t=0}
+        \end{equation}
+        \textcolor{blu}{(derivata direzionale in $b$ di $f$ lungo la direzione $v$)}
+        \[
+        \mathbb{R} \longrightarrow \mathbb{R}^n \longrightarrow \mathbb{R} \qquad t \longmapsto b + tv \stackrel{f}{\longmapsto} f(b + tv)
+        \]
+        Infatti
+        \[
+        \left.\frac{d}{dt} f(b + tv)\right|_{t=0} = \sum_{i=1}^n \frac{\partial f}{\partial u^i}(b) v^i
+        \]
+        dove
+        \[
+        v = \sum_{i=1}^n v^i e_i = \sum_{i=1}^n v^i \left(\frac{\partial}{\partial x^i}\right)_b \qquad v^i = v(x^i)
+        \]
+        Poiché
+        \[
+        \frac{\partial f}{\partial u^i}(b) = \left(\frac{\partial}{\partial x^i}\right)_b f
+        \]
+        \textcolor{blu}{in quanto
+        \[
+        \left(\frac{\partial}{\partial x^i}\right)_b (f) = \frac{\partial}{\partial u^i}\bigl(f \circ \mathrm{id}_{\mathbb{R}^n}^{-1}\bigr)\bigl(\mathrm{id}_{\mathbb{R}^n}(b)\bigr) = \frac{\partial f}{\partial u^i}(b)
+        \]}
+        si ottiene
+        \[
+        \left.\frac{d}{dt} f(b + tv)\right|_{t=0} = \sum_{i=1}^n \frac{\partial f}{\partial u^i}(b) v^i = \sum_{i=1}^n v^i \underbrace{\left(\frac{\partial}{\partial x^i}\right)_b}_{\textcolor{blu}{= e_i}}(f) = v(f)
+        \]
+
+        Sia $M$ una varietà differenziabile $\dim M = n$ e sia $(U, \varphi)$ una carta locale con $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ funzioni coordinate locali. Per $p \in U$ consideriamo
+        \[
+        \left(\frac{\partial}{\partial x^i}\right)_p \colon \mathcal{F}(p) \longrightarrow \mathbb{R}
+        \]
+        \[
+        \left(\frac{\partial f}{\partial x^i}\right)_p = \left(\frac{\partial}{\partial x^i}\right)_p (f) = \frac{\partial (f \circ \varphi^{-1})}{\partial u^i}\bigl(\varphi(p)\bigr)
+        \]
+        Sia $f \colon A \longrightarrow \mathbb{R}$ con $A$ aperto t.c. $U \cap A \neq \emptyset$. Definiamo la funzione
+        \[
+        \frac{\partial f}{\partial x^i} \colon U \cap A \longrightarrow \mathbb{R} \qquad p \longmapsto \left(\frac{\partial}{\partial x^i} f\right)_p
+        \]
+
+        \begin{proposizione}
+        \label{prop:differenziabilita_derivata_parziale_locale}
+        \mbox{}
+
+        La funzione $\frac{\partial f}{\partial x^i}$ è differenziabile.
+        \end{proposizione}
+
+        \begin{proof}
+        È sufficiente provare che
+        \[
+        \frac{\partial f}{\partial x^i} \circ \varphi^{-1} \colon \varphi(U \cap A) \subset \mathbb{R}^n \longrightarrow \mathbb{R}
+        \]
+        è differenziabile. Sia $x = \varphi(q)$ con $q \in U \cap A$ e $x \in \varphi(U \cap A)$:
+        \begin{align*}
+        \left(\frac{\partial f}{\partial x^i} \circ \varphi^{-1}\right)(x) &= \frac{\partial f}{\partial x^i}(q) \\
+        &= \frac{\partial (f \circ \varphi^{-1})}{\partial u^i}\bigl(\varphi(q)\bigr) \\
+        &= \frac{\partial (f \circ \varphi^{-1})}{\partial u^i}(x)
+        \end{align*}
+        Abbiamo ottenuto
+        \[
+        \frac{\partial f}{\partial x^i} \circ \varphi^{-1} = \frac{\partial (f \circ \varphi^{-1})}{\partial u^i}
+        \]
+        Poiché $f \circ \varphi^{-1} \colon \underbrace{\varphi(U \cap A)}_{\subset \mathbb{R}^n} \longrightarrow \mathbb{R}$ è differenziabile \textcolor{violet}{(perché $f$ è differenziabile)} lo è anche la sua derivata parziale.
+        \end{proof}
+
+        \begin{richiamo}[Domanda]
+        \label{ric:verifica_differenziabilita_su_aperto}
+        \mbox{}
+
+        Se $f \colon M \longrightarrow \mathbb{R}$ è differenziabile allora $f \circ \varphi^{-1} \colon \varphi(U) \longrightarrow \mathbb{R}$ è differenziabile. Nel nostro caso $f \colon U \cap A \longrightarrow \mathbb{R}$ implica $f \circ \varphi^{-1} \colon \varphi(U \cap A) \longrightarrow \mathbb{R}$ differenziabile. Per verificare che $\frac{\partial f}{\partial x^i}$ sia differenziabile devo verificare la differenziabilità di $\frac{\partial f}{\partial x^i} \circ \varphi^{-1}$.
+        \end{richiamo}
+
+        \begin{osservazione}
+        \label{oss:derivate_parziali_seconde_schwarz}
+        \mbox{}
+
+        $\forall i, j = 1, \dots, n$ poniamo
+        \[
+        \frac{\partial^2 f}{\partial x^j \partial x^i} = \frac{\partial}{\partial x^j}\left(\frac{\partial f}{\partial x^i}\right) \colon U \cap A \longrightarrow \mathbb{R}
+        \]
+        Allora
+        \begin{align*}
+        \frac{\partial^2 f}{\partial x^j \partial x^i} \circ \varphi^{-1} &= \frac{\partial}{\partial x^j}\left(\frac{\partial f}{\partial x^i}\right) \circ \varphi^{-1} \\
+        &= \frac{\partial}{\partial u^j}\left(\frac{\partial f}{\partial x^i} \circ \varphi^{-1}\right) \\
+        &= \frac{\partial}{\partial u^j}\left(\frac{\partial (f \circ \varphi^{-1})}{\partial u^i}\right) \\
+        &= \frac{\partial^2 (f \circ \varphi^{-1})}{\partial u^j \partial u^i}
+        \end{align*}
+        \textcolor{violet}{Per il teorema di Schwarz:}
+        \[
+        \frac{\partial^2 f}{\partial x^j \partial x^i} \circ \varphi^{-1} = \frac{\partial^2 f}{\partial x^i \partial x^j} \circ \varphi^{-1}
+        \]
+        \end{osservazione}
+
+    \section{Spazio cotangente}
+
+        \begin{definizione}[Spazio cotangente]
+        \label{def:spazio_cotangente}
+        \mbox{}
+
+        Sia $M$ una varietà differenziabile $\dim M = n \geq 1$ e sia $p \in M$. Si definisce \textcolor{red}{spazio cotangente} in $p$ a $M$ lo spazio vettoriale duale di $T_p M$:
+        \[
+        \textcolor{red}{T_p^* M = \{ \omega \colon T_p M \longrightarrow \mathbb{R} \mid \omega \text{ è } \mathbb{R}\text{-lineare} \}}
+        \]
+        $T_p^* M$ è uno spazio vettoriale reale con $\dim T_p^* M = n$.
+
+        Gli elementi di $T_p^* M$ sono detti \textcolor{red}{1-forme} o \textcolor{red}{covettori} o \textcolor{red}{vettori covarianti}.
+        \end{definizione}
+
+        \begin{esempio}
+        \label{es:differenziale_funzione_in_p}
+        \mbox{}
+
+        Sia $f \in \mathcal{F}(p)$. Definiamo
+        \[
+        (df)_p \colon T_p M \longrightarrow \mathbb{R}
+        \]
+        tale che $\forall v \in T_p M$
+        \[
+        (df)_p(v) = v(f)
+        \]
+        \end{esempio}
+
+        \begin{proposizione}
+        \label{prop:differenziale_e_covettore}
+        \mbox{}
+
+        $(df)_p \in T_p^* M$.
+        \end{proposizione}
+
+        \begin{proof}
+        Mostriamo che $(df)_p$ è $\mathbb{R}$-lineare. $\forall \lambda, \mu \in \mathbb{R}$ $\forall u, v \in T_p M$
+        \begin{align*}
+        (df)_p(\lambda u + \mu v) &= (\lambda u + \mu v)(f) \\
+        &= \lambda u(f) + \mu v(f) \\
+        &= \lambda (df)_p(u) + \mu (df)_p(v)
+        \end{align*}
+        \end{proof}
+
+        \begin{definizione}[Differenziale di $f$ in $p$]
+        \label{def:differenziale_di_f_in_p}
+        \mbox{}
+
+        La 1-forma $\textcolor{red}{(df)_p}$ è detta \textcolor{red}{differenziale di $f$ in $p$}.
+        \end{definizione}
+
+        Sia $(U, \varphi)$ una carta locale di $M$ con $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ funzioni coordinate locali e sia $p \in U$. Allora
+        \[
+        \forall i = 1, \dots, n \qquad x^i \in \mathcal{F}(p) \qquad (dx^i)_p \in T_p^* M
+        \]
+
+        \begin{proposizione}
+        \label{prop:base_duale_spazio_cotangente}
+        \mbox{}
+
+        $\{(dx^i)_p\}_{i=1, \dots, n}$ è base di $T_p^* M$ e coincide con la base duale di $\left\{\left(\frac{\partial}{\partial x^i}\right)_p\right\}_{i=1, \dots, n}$.
+        \end{proposizione}
+
+        \begin{proof}
+        È sufficiente provare che $\forall i, j = 1, \dots, n$
+        \[
+        (dx^i)_p\left(\left(\frac{\partial}{\partial x^j}\right)_p\right) = \delta_{ij}
+        \]
+        Infatti
+        \[
+        (dx^i)_p\left(\left(\frac{\partial}{\partial x^j}\right)_p\right) = \left(\frac{\partial}{\partial x^j}\right)_p (x^i) = \left(\frac{\partial x^i}{\partial x^j}\right)_p = \delta_{ij}
+        \]
+        \end{proof}
+
+        \begin{osservazione}
+        \label{oss:espressione_locale_differenziale}
+        \mbox{}
+
+        Sia $f \in \mathcal{F}(p)$ e sia $(U, \varphi)$ una carta locale in $p$. Poiché $(df)_p \in T_p^* M$ esiste unica $(a_1, \dots, a_n) \in \mathbb{R}^n$ tale che
+        \[
+        (df)_p = \sum_{i=1}^n a_i (dx^i)_p
+        \]
+        $\forall i = 1, \dots, n$ si ha
+        \[
+        a_i = (df)_p\left(\left(\frac{\partial}{\partial x^i}\right)_p\right) = \left(\frac{\partial}{\partial x^i}\right)_p(f) = \left(\frac{\partial f}{\partial x^i}\right)_p
+        \]
+        Quindi $\forall f \in \mathcal{F}(p)$
+        \[
+        (df)_p = \sum_{i=1}^n \left(\frac{\partial f}{\partial x^i}\right)_p (dx^i)_p
+        \]
+        In particolare
+        \[
+        (df)_p = 0 \iff \forall i = 1, \dots, n \quad \left(\frac{\partial f}{\partial x^i}\right)_p = 0
+        \]
+        \end{osservazione}
+
+        Siano $(U, \varphi)$ e $(U', \varphi')$ carte locali t.c. $U \cap U' \neq \emptyset$ con
+        \begin{align*}
+        x^1, \dots, x^n \colon U \longrightarrow \mathbb{R} &\qquad \text{coordinate locali di } (U, \varphi) \\
+        x'^1, \dots, x'^n \colon U' \longrightarrow \mathbb{R} &\qquad \text{coordinate locali di } (U', \varphi')
+        \end{align*}
+        Sia $p \in U \cap U'$. Consideriamo le basi di $T_p^* M$ date da $\{(dx^i)_p\}_{i=1, \dots, n}$ e $\{(dx'^i)_p\}_{i=1, \dots, n}$ \textcolor{blu}{duali rispettivamente di $\left\{\left(\frac{\partial}{\partial x^i}\right)_p\right\}_{i=1, \dots, n}$ e $\left\{\left(\frac{\partial}{\partial x'^i}\right)_p\right\}_{i=1, \dots, n}$}.
+
+        $\forall j = 1, \dots, n$ si ha
+        \[
+        (dx'^j)_p = \sum_{i=1}^n \underbrace{\left(\frac{\partial x'^j}{\partial x^i}\right)_p}_{\textcolor{blu}{\text{matrice Jacobiana di } \varphi' \circ \varphi^{-1} \text{ in } \varphi(p)}} (dx^i)_p
+        \]
+        \textcolor{blu}{mentre per i vettori tangenti vale
+        \[
+        \left(\frac{\partial}{\partial x^j}\right)_p = \sum_{i=1}^n \left(\frac{\partial x'^i}{\partial x^j}\right)_p \left(\frac{\partial}{\partial x'^i}\right)_p
+        \]}
+
+        \begin{proposizione}[Proprietà del differenziale]
+        \label{prop:proprieta_differenziale}
+        \mbox{}
+
+        \begin{enumerate}
+            \item $\forall \lambda, \mu \in \mathbb{R}$ $\forall f, g \in \mathcal{F}(p)$
+            \[
+            d(\lambda f + \mu g)_p = \lambda (df)_p + \mu (dg)_p
+            \]
+            \item $\forall f, g \in \mathcal{F}(p)$
+            \[
+            d(f \cdot g)_p = f(p)(dg)_p + g(p)(df)_p
+            \]
+            \item Siano $f, g \in \mathcal{F}(p)$ con $f \colon A \longrightarrow \mathbb{R}$ e $g \colon B \longrightarrow \mathbb{R}$ dove $A$ e $B$ sono intorni aperti di $p$. Supponiamo che $\exists W$ intorno aperto di $p$ con $W \subset A \cap B$ t.c. $f|_W = g|_W$. Allora $(df)_p = (dg)_p$
+            \item $\forall \omega \in T_p^* M$ $\exists f \in \mathcal{F}(p)$ t.c. $\omega = (df)_p$
+        \end{enumerate}
+        \end{proposizione}
+
+        \begin{proof}
+        \begin{enumerate}
+            \item $\forall v \in T_p M$
+            \begin{align*}
+            d(\lambda f + \mu g)_p(v) &= v(\lambda f + \mu g) \\
+            &= \lambda v(f) + \mu v(g) \\
+            &= \lambda (df)_p(v) + \mu (dg)_p(v) \\
+            &= \bigl(\lambda (df)_p + \mu (dg)_p\bigr)(v)
+            \end{align*}
+            \item $\forall v \in T_p M$
+            \begin{align*}
+            d(f \cdot g)_p(v) &= v(f \cdot g) = f(p)v(g) + g(p)v(f) \\
+            &= f(p)(dg)_p(v) + g(p)(df)_p(v)
+            \end{align*}
+            \item $\forall v \in T_p M$
+            \[
+            (df)_p(v) = v(f) = v(g) = (dg)_p(v)
+            \]
+            \item Sia $\omega \in T_p^* M$ e sia $(U, \varphi)$ una carta locale in $p$ di coordinate locali % dimostrazione interrotta a fine pagina
+        \end{enumerate}
+        \end{proof}
