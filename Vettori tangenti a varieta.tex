@@ -992,8 +992,8 @@
             \end{align*}
             \item $\forall v \in T_p M$
             \begin{align*}
-            d(f \cdot g)_p(v) &= v(f \cdot g) = f(p)v(g) + g(p)v(f) \\
-            &= f(p)(dg)_p(v) + g(p)(df)_p(v) \\
+            d(f \cdot g)_p(v) &= v(f \cdot g) = f(p)v(g) + g(p)v(f) 
+            = f(p)(dg)_p(v) + g(p)(df)_p(v) \\
             &= \bigl(f(p)(dg)_p + g(p)(df)_p\bigr)(v)
             \end{align*}
             \item $\forall v \in T_p M$
@@ -1019,3 +1019,124 @@
         \end{enumerate}
         \end{proof}
     \section{Differenziale di una funzione tra varietà differenziabili}
+        \begin{definizione}[Differenziale di un'applicazione differenziabile in un punto]
+        \label{def:differenziale_applicazione_differenziabile}
+        \mbox{}
+
+        Siano $M$ e $N$ varietà differenziabili $\dim M = m$ e $\dim N = n$.
+
+        Sia $\mu \colon M \to N$ applicazione differenziabile 
+        \[ {\color{blu}
+        \begin{aligned}
+         \forall p \in M \quad & \exists (U, \varphi) \text{ carta locale di } M \text{ tale che } p \in U \\
+        \text{ e } & \exists (V, \psi) \text{ carta locale di } N \text{ t.c. } \mu(U) \subset V \textcolor{violet}{(\text{manda l'aperto } U \text{ nell'aperto } V)} \\
+        \text{tali che } & \text{l'applicazione }  \psi \circ \mu \circ \varphi^{-1} \colon \varphi(U) \subset \mathbb{R}^m \to \psi(V) \subset \mathbb{R}^n \text{ è differenziabile}
+        \end{aligned}}
+        \]  e sia $p \in M$.
+
+        Si definisce \textcolor{red}{differenziale di $\mu$ in $p$} l'applicazione
+        \[
+        \textcolor{red}{(d\mu)_p \colon T_p M \to T_{\mu(p)} N}
+        \]
+        che si definisce come segue: se $v \in T_p M$ si definisce
+        \[
+        \textcolor{red}{(d\mu)_p(v) \colon \mathcal{F}(\mu(p)) \to \mathbb{R}}
+        \quad \text{tale che} \quad
+        \textcolor{red}{\forall f \in \mathcal{F}(\mu(p)) \quad (d\mu)_p(v)(f) = v(f \circ \mu)}
+        \]
+        \end{definizione}
+        {\color{violet}
+        Poiché un vettore tangente in $T_{\mu(p)} N$ è una derivazione su
+        $\mathcal{F}(\mu(p))$ (in particolare un'applicazione $\mathcal{F}(\mu(p)) \to \mathbb{R}$)
+        per definire $(d\mu)_p(v)$ dobbiamo dire come agisce su
+        una generica $f \in \mathcal{F}(\mu(p))$.
+        
+        Non potendo applicare direttamente
+        $v \in T_p M$ a $f$ (definita su un aperto di $N$) riportiamo $f$ su $M$ tramite la
+        composizione $f \circ \mu$ e poniamo $(d\mu)_p(v)(f) := v(f \circ \mu)$.
+
+        Nell'osservazione seguente verifichiamo la buona definizione di $(d\mu)_p$
+        in due passi:
+        \begin{enumerate}
+            \item \textbf{Dominio di $v$:} proviamo che $f \circ \mu \in \mathcal{F}(p)$
+            così che $v(f \circ \mu) \in \mathbb{R}$ abbia senso;
+            \item \textbf{Codominio di $(d\mu)_p$:} proviamo che $(d\mu)_p(v)$ è una
+            derivazione in $\mu(p)$ ovvero che
+            
+            $(d\mu)_p(v) \in T_{\mu(p)} N$.
+        \end{enumerate}}
+        \begin{osservazione}[Buona definizione di $(d\mu)_p$]
+        \label{oss:buona_definizione_differenziale_applicazione}
+        \mbox{}
+
+        Si osservi che se $f \in \mathcal{F}(\mu(p))$ allora $f \colon B \to \mathbb{R}$
+        è funzione differenziabile su $B$ intorno aperto di $\mu(p)$ in $N$.
+
+        Poiché $\mu \colon M \to N $ è continua $\Rightarrow A= \mu^{-1}(B)$ è intorno aperto di $p$ in $M$ e
+        $\mu(A) = \mu(\mu^{-1}(B)) \subset B$:
+        \[
+        A \xrightarrow{\;\mu\;} B \xrightarrow{\;f\;} \mathbb{R}
+        \]
+        Quindi $f \circ \mu \colon A \to \mathbb{R}$ è differenziabile 
+        \textcolor{violet}{(composta di applicazioni diff.)}
+        $\Rightarrow f \circ \mu \in \mathcal{F}(p)$, e poiché $v \in T_p M$ si può considerare
+        $v(f \circ \mu) \in \mathbb{R}$.
+
+        Verifichiamo inoltre che $(d\mu)_p(v) \in T_{\mu(p)} N$ ovvero
+        $\forall f, g \in \mathcal{F}(\mu(p))$ $\forall \lambda \in \mathbb{R}$:
+        \begin{enumerate}
+            \item $(d\mu)_p(v)(f + g) = (d\mu)_p(v)(f) + (d\mu)_p(v)(g)$
+            \item $(d\mu)_p(v)(\lambda \cdot f) = \lambda \cdot (d\mu)_p(v)(f)$
+            \item $(d\mu)_p(v)(f \cdot g) = f(\mu(p)) \cdot (d\mu)_p(v)(g) + (d\mu)_p(v)(f) \cdot g(\mu(p))$
+        \end{enumerate}
+        \end{osservazione}
+
+        \begin{proof}
+        \mbox{}
+
+        \begin{enumerate}
+            {\color{violet}
+            \item \begin{align*}
+            (d\mu)_p(v)(f + g) &= v\bigl((f + g) \circ \mu\bigr) = v\bigl((f \circ \mu) + (g \circ \mu)\bigr) \\
+            &= v(f \circ \mu) + v(g \circ \mu) = (d\mu)_p(v)(f) + (d\mu)_p(v)(g)
+            \end{align*}
+            \item \begin{align*}
+            (d\mu)_p(v)(\lambda \cdot f) &= v\bigl((\lambda \cdot f) \circ \mu\bigr) 
+            = v\bigl(\lambda \cdot (f \circ \mu)\bigr) 
+            = \lambda \cdot v(f \circ \mu) \\
+            &= \lambda \cdot (d\mu)_p(v)(f)
+            \end{align*}}
+            \item \begin{align*}
+            (d\mu)_p(v)(f \cdot g) &= v\bigl((f \cdot g) \circ \mu\bigr) 
+            = v\bigl((f \circ \mu) \cdot (g \circ \mu)\bigr) \\
+            &= (f \circ \mu)(p) \cdot v(g \circ \mu) + v(f \circ \mu) \cdot (g \circ \mu)(p) \\
+            &= f(\mu(p)) \cdot (d\mu)_p(v)(g) + (d\mu)_p(v)(f) \cdot g(\mu(p))
+            \end{align*}
+        \end{enumerate}
+        \end{proof}
+
+        \begin{proposizione}[Linearità del differenziale di un'applicazione]
+        \label{prop:linearita_differenziale_applicazione}
+        \mbox{}
+
+        $(d\mu)_p \colon T_p M \longrightarrow T_{\mu(p)} N$ è lineare.
+        \end{proposizione}
+
+        \begin{proof}
+        \mbox{}
+
+        Proviamo che $\forall \alpha, \beta \in \mathbb{R}$ $\forall u, v \in T_p M$
+        \begin{equation}
+        \label{eq:linearita_differenziale_applicazione}
+        \textcolor{celeste}{\underbrace{ \textcolor{verde}{(d\mu)_p(\alpha u + \beta v)}}_{\in T_{\mu(p)} N}} =
+        \textcolor{celeste}{\underbrace{ \textcolor{verde}{\alpha (d\mu)_p(u) + \beta (d\mu)_p(v)}}_{\in T_{\mu(p)} N}}
+        \end{equation}
+        Sia $f \in \mathcal{F}(\mu(p))$:
+        \begin{align*}
+        (d\mu)_p(\alpha u + \beta v)(f) &= (\alpha u + \beta v)(f \circ \mu) \\
+        &= \alpha \cdot u(f \circ \mu) + \beta \cdot v(f \circ \mu) \\
+        &= \alpha \cdot (d\mu)_p(u)(f) + \beta \cdot (d\mu)_p(v)(f) \\
+        &= \bigl(\alpha \cdot (d\mu)_p(u) + \beta \cdot (d\mu)_p(v)\bigr)(f)
+        \end{align*}
+        da cui segue \eqref{eq:linearita_differenziale_applicazione}.
+        \end{proof}
