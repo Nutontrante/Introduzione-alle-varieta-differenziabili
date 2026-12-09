@@ -951,7 +951,7 @@
         \mbox{}
 
         \begin{enumerate}
-            \item $\forall \lambda, \mu \in \mathbb{R}$ $\forall f, g \in \mathcal{F}(p)$
+            \item $\forall \lambda, \mu \in \mathbb{R} \quad \forall f, g \in \mathcal{F}(p)$
             \textcolor{violet}{(linearità)}
             \begin{equation}
             \label{eq:differenziale_linearita}
@@ -965,15 +965,15 @@
             \end{equation}
             \item Siano $f, g \in \mathcal{F}(p)$ con $f \colon A \to \mathbb{R}$
             e $g \colon B \to \mathbb{R}$ dove $A$ e $B$ sono intorni aperti
-            di $p$. 
-            
-            Se $\exists W$ intorno aperto di $p$ con $W \subset A \cap B$ allora
+            di $p$. Supponiamo che $\exists W$ intorno aperto di $p$ con
+            $W \subset A \cap B$ t.c. $f|_W = g|_W$; allora
             \textcolor{violet}{(località del differenziale in $p$)}
             \begin{equation}
             \label{eq:differenziale_localita}
-            f|_W = g|_W \Rightarrow (df)_p = (dg)_p
+            (df)_p = (dg)_p
             \end{equation}
-            \item \textcolor{violet}{(suriettività puntuale di $f \mapsto (df)_p$)}
+            \item \textcolor{violet}{(ogni $1$-forma in $p$ ammette almeno una ``primitiva'' puntuale
+            $f \in \mathcal{F}(p)$, non unica)}
             \begin{equation}
             \label{eq:differenziale_suriettivita}
             \forall \omega \in T_p^* M \quad \exists f \in \mathcal{F}(p) \text{ t.c. } \omega = (df)_p
@@ -999,7 +999,7 @@
             \item $\forall v \in T_p M$
             \[
             (df)_p(v) = v(f)
-            \overset{\textcolor{violet}{\substack{f|_W = g|_W \\ \text{(località di } v\text{)}}}}{=}
+            \overset{\textcolor{violet}{\substack{f|_W = g|_W \\ \text{(località di } v \text{)} \\  \text{prop.} \ref{prop:proprieta_vettori_tangenti} }}}{=}
             v(g) = (dg)_p(v)
             \]
             \item Sia $\omega \in T_p^* M$ e sia $(U, \varphi)$ una carta locale di $M$
@@ -1008,11 +1008,9 @@
             Poiché $\{(dx^i)_p\}_{i=1, \dots, n}$ è base di $T_p^* M$
             \textcolor{violet}{(base duale della base coordinata di $T_p M$)} 
 
-            $\exists ! (a_1, \dots, a_n) \in \mathbb{R}^n$ t.c.
-            \[
-            \omega = \sum_{i=1}^n a_i (dx^i)_p
-            \]
-            Consideriamo la funzione $f = \sum_{i=1}^n a_i x^i \colon U \longrightarrow \mathbb{R}$;
+            $\exists ! (a_1, \dots, a_n) \in \mathbb{R}^n$ t.c. $\displaystyle \omega = \sum_{i=1}^n a_i (dx^i)_p$
+
+            Consideriamo la funzione $\displaystyle \textcolor{red}{f = \sum_{i=1}^n a_i x^i \colon U \to \mathbb{R}}$
             poiché $x^i \in \mathcal{F}(p)$ si ha $f \in \mathcal{F}(p)$ e
             \[
             (df)_p \overset{\textcolor{violet}{\eqref{eq:differenziale_linearita}}}{=}
