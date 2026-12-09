@@ -1140,3 +1140,101 @@
         \end{align*}
         da cui segue \eqref{eq:linearita_differenziale_applicazione}.
         \end{proof}
+        \newpage
+        \begin{proposizione}[Proprietà del differenziale di applicazioni differenziabili]
+        \label{prop:proprieta_differenziale_applicazione}
+        \mbox{}
+
+        Siano $M$, $N$ e $Q$ varietà differenziabili. Valgono le seguenti proprietà:
+        \begin{enumerate}
+            \item Considerata l'applicazione identità $i_M \colon M \to M$ si ha
+            $\forall p \in M$
+            \begin{equation}
+            \label{eq:differenziale_identita}
+            (di_M)_p = i_{T_p M}
+            \end{equation}
+            \item Siano $\mu_1 \colon M \to N$ e $\mu_2 \colon N \to Q$ applicazioni
+            differenziabili. Considerata l'applicazione $\mu_2 \circ \mu_1 \colon M \to Q$
+            si ha $\forall p \in M$
+            \begin{equation}
+            \label{eq:differenziale_composizione}
+            d(\mu_2 \circ \mu_1)_p = (d\mu_2)_{\mu_1(p)} \circ (d\mu_1)_p
+            \end{equation}
+            \item Se $\mu \colon M \to N$ è un diffeomorfismo allora considerato il
+            diffeomorfismo $\mu^{-1} \colon N \to M$ si ha $\forall p \in M$ che
+            $(d\mu)_p \colon T_p M \to T_{\mu(p)} N$ è un isomorfismo e
+            \begin{equation}
+            \label{eq:differenziale_diffeomorfismo}
+            (d\mu)_p^{-1} = (d\mu^{-1})_{\mu(p)}
+            \end{equation}
+        \end{enumerate}
+        \end{proposizione}
+
+        \begin{proof}
+        \mbox{}
+
+        \begin{enumerate}
+            \item Si ha $(di_M)_p \colon T_p M \to T_p M$. Siano $v \in T_p M$ e
+            $f \in \mathcal{F}(p)$:
+            \[
+            (di_M)_p(v)(f) = v(f \circ i_M) = v(f)
+            \]
+            $\Rightarrow (di_M)_p(v) = v \Rightarrow (di_M)_p = i_{T_p M}$.
+
+            \item Consideriamo le applicazioni
+            \[
+            \begin{tikzcd}[column sep=large]
+            T_p M
+            \arrow[r, "(d\mu_1)_p"]
+            \arrow[rr, bend right=28, "d(\mu_2 \circ \mu_1)_p"']
+            & T_{\mu_1(p)} N
+            \arrow[r, "(d\mu_2)_{\mu_1(p)}"]
+            & T_{\mu_2(\mu_1(p))} Q
+            \end{tikzcd}
+            \]
+            Sia $v \in T_p M$ e sia $f \in \mathcal{F}(\mu_2(\mu_1(p)))$:
+            \[
+            d(\mu_2 \circ \mu_1)_p(v)(f) = v\bigl(f \circ (\mu_2 \circ \mu_1)\bigr)
+            \]
+            \begin{align*}
+            \bigl((d\mu_2)_{\mu_1(p)} \circ (d\mu_1)_p\bigr)(v)(f)
+            &= (d\mu_2)_{\mu_1(p)}\bigl((d\mu_1)_p(v)\bigr)(f) \\
+            &= (d\mu_1)_p(v)(f \circ \mu_2)
+            = v\bigl((f \circ \mu_2) \circ \mu_1\bigr)
+            \end{align*}
+            Pertanto $\forall v \in T_p M$
+            \[
+            d(\mu_2 \circ \mu_1)_p(v)
+            = \bigl((d\mu_2)_{\mu_1(p)} \circ (d\mu_1)_p\bigr)(v)
+            \]
+            da cui segue \eqref{eq:differenziale_composizione}.
+
+            \item Poiché $\mu \colon M \to N$ è differenziabile si ha
+            $(d\mu)_p \colon T_p M \to T_{\mu(p)} N$ e poiché $\mu^{-1} \colon N \to M$
+            è differenziabile si ha $(d\mu^{-1})_{\mu(p)} \colon T_{\mu(p)} N \to T_p M$.
+            \begin{itemize}
+                \item Da $\mu^{-1} \circ \mu = i_M$ segue
+                \[
+                d(\mu^{-1} \circ \mu)_p = (di_M)_p
+                \overset{\textcolor{violet}{\eqref{eq:differenziale_identita}}}{=} i_{T_p M}
+                \;\overset{\textcolor{violet}{\eqref{eq:differenziale_composizione}}}{\Rightarrow}\;
+                (d\mu^{-1})_{\mu(p)} \circ (d\mu)_p = i_{T_p M}
+                \]
+                \item Analogamente da $\mu \circ \mu^{-1} = i_N$ per $\mu(p) \in N$ segue
+                \[
+                d(\mu \circ \mu^{-1})_{\mu(p)} = (di_N)_{\mu(p)}
+                \overset{\textcolor{violet}{\eqref{eq:differenziale_identita}}}{=}
+                i_{T_{\mu(p)} N}
+                \;\overset{\textcolor{violet}{\eqref{eq:differenziale_composizione}}}{\Rightarrow}\;
+                (d\mu)_p \circ (d\mu^{-1})_{\mu(p)} = i_{T_{\mu(p)} N}
+                \]
+            \end{itemize}
+            Segue che $(d\mu)_p$ è invertibile
+            \textcolor{violet}{(e lineare per la
+            Prop.~\ref{prop:linearita_differenziale_applicazione} quindi è un isomorfismo)}
+            e
+            \[
+            (d\mu)_p^{-1} = (d\mu^{-1})_{\mu(p)}
+            \]
+        \end{enumerate}
+        \end{proof}
