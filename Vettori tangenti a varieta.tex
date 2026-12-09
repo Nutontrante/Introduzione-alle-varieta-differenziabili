@@ -914,7 +914,7 @@
         \end{align*}
         Sia $p \in U \cap U'$ si possono considerare le basi di $T_p^* M$ date da
         $\mathcal{B}^* = \{(dx^i)_p\}_{i=1, \dots, n}$ e
-        
+
         $(\mathcal{B}')^* = \{(dx'^i)_p\}_{i=1, \dots, n}$ duali rispettivamente
         delle basi coordinate
         \[
@@ -952,15 +952,32 @@
 
         \begin{enumerate}
             \item $\forall \lambda, \mu \in \mathbb{R}$ $\forall f, g \in \mathcal{F}(p)$
-            \[
+            \textcolor{violet}{(linearità)}
+            \begin{equation}
+            \label{eq:differenziale_linearita}
             d(\lambda f + \mu g)_p = \lambda (df)_p + \mu (dg)_p
-            \]
+            \end{equation}
             \item $\forall f, g \in \mathcal{F}(p)$
-            \[
+            \textcolor{violet}{(regola di Leibniz)}
+            \begin{equation}
+            \label{eq:differenziale_leibniz}
             d(f \cdot g)_p = f(p)(dg)_p + g(p)(df)_p
-            \]
-            \item Siano $f, g \in \mathcal{F}(p)$ con $f \colon A \longrightarrow \mathbb{R}$ e $g \colon B \longrightarrow \mathbb{R}$ dove $A$ e $B$ sono intorni aperti di $p$. Supponiamo che $\exists W$ intorno aperto di $p$ con $W \subset A \cap B$ t.c. $f|_W = g|_W$. Allora $(df)_p = (dg)_p$
-            \item $\forall \omega \in T_p^* M$ $\exists f \in \mathcal{F}(p)$ t.c. $\omega = (df)_p$
+            \end{equation}
+            \item Siano $f, g \in \mathcal{F}(p)$ con $f \colon A \to \mathbb{R}$
+            e $g \colon B \to \mathbb{R}$ dove $A$ e $B$ sono intorni aperti
+            di $p$. 
+            
+            Se $\exists W$ intorno aperto di $p$ con $W \subset A \cap B$ allora
+            \textcolor{violet}{(località del differenziale in $p$)}
+            \begin{equation}
+            \label{eq:differenziale_localita}
+            f|_W = g|_W \Rightarrow (df)_p = (dg)_p
+            \end{equation}
+            \item \textcolor{violet}{(suriettività puntuale di $f \mapsto (df)_p$)}
+            \begin{equation}
+            \label{eq:differenziale_suriettivita}
+            \forall \omega \in T_p^* M \quad \exists f \in \mathcal{F}(p) \text{ t.c. } \omega = (df)_p
+            \end{equation}
         \end{enumerate}
         \end{proposizione}
 
@@ -970,20 +987,37 @@
         \begin{enumerate}
             \item $\forall v \in T_p M$
             \begin{align*}
-            d(\lambda f + \mu g)_p(v) &= v(\lambda f + \mu g) \\
-            &= \lambda v(f) + \mu v(g) \\
-            &= \lambda (df)_p(v) + \mu (dg)_p(v) \\
-            &= \bigl(\lambda (df)_p + \mu (dg)_p\bigr)(v)
+            d(\lambda f + \mu g)_p(v) &= v(\lambda f + \mu g) = \lambda v(f) + \mu v(g) \\
+            &= \lambda (df)_p(v) + \mu (dg)_p(v) = \bigl(\lambda (df)_p + \mu (dg)_p\bigr)(v)
             \end{align*}
             \item $\forall v \in T_p M$
             \begin{align*}
             d(f \cdot g)_p(v) &= v(f \cdot g) = f(p)v(g) + g(p)v(f) \\
-            &= f(p)(dg)_p(v) + g(p)(df)_p(v)
+            &= f(p)(dg)_p(v) + g(p)(df)_p(v) \\
+            &= \bigl(f(p)(dg)_p + g(p)(df)_p\bigr)(v)
             \end{align*}
             \item $\forall v \in T_p M$
             \[
-            (df)_p(v) = v(f) = v(g) = (dg)_p(v)
+            (df)_p(v) = v(f)
+            \overset{\textcolor{violet}{\substack{f|_W = g|_W \\ \text{(località di } v\text{)}}}}{=}
+            v(g) = (dg)_p(v)
             \]
-            \item Sia $\omega \in T_p^* M$ e sia $(U, \varphi)$ una carta locale in $p$ di coordinate locali % dimostrazione interrotta a fine pagina
+            \item Sia $\omega \in T_p^* M$ e sia $(U, \varphi)$ una carta locale di $M$
+            in $p$ di coordinate locali $x^1, \dots, x^n \colon U \to \mathbb{R}$
+
+            Poiché $\{(dx^i)_p\}_{i=1, \dots, n}$ è base di $T_p^* M$
+            \textcolor{violet}{(base duale della base coordinata di $T_p M$)} 
+
+            $\exists ! (a_1, \dots, a_n) \in \mathbb{R}^n$ t.c.
+            \[
+            \omega = \sum_{i=1}^n a_i (dx^i)_p
+            \]
+            Consideriamo la funzione $f = \sum_{i=1}^n a_i x^i \colon U \longrightarrow \mathbb{R}$;
+            poiché $x^i \in \mathcal{F}(p)$ si ha $f \in \mathcal{F}(p)$ e
+            \[
+            (df)_p \overset{\textcolor{violet}{\eqref{eq:differenziale_linearita}}}{=}
+            \sum_{i=1}^n a_i (dx^i)_p = \omega
+            \]
         \end{enumerate}
         \end{proof}
+    \section{Differenziale di una funzione tra varietà differenziabili}
