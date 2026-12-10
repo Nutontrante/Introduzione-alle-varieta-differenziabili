@@ -171,8 +171,6 @@
         \]
         \end{enumerate}
         \end{proof}
-
-
     \section{Vettori tangenti coordinati}
         \textcolor{violet}{Qua inizia la lezione 16 della Dileo parte $2$}
         \begin{definizione}
@@ -388,9 +386,7 @@
         v = 0 \iff \forall i = 1, \dots, n \quad v(x^i) = 0.
         \]
         \end{osservazione}
-
     \section{Matrici di passaggio tra basi coordinate}
-
         Sia $M$ varietà differenziabile di dimensione $n \geq 1 \quad p \in M$ e
         siano $(U, \varphi)$, $(U', \varphi')$ carte locali di $M$ tali che $p \in U \cap U' \quad x^1, \dots, x^n : U \to \mathbb{R}$ coordinate locali
         di $(U, \varphi)$ e $x'^{\, 1}, \dots, x'^{\, n} : U' \to \mathbb{R}$ coordinate locali di $(U', \varphi')$ con
@@ -451,7 +447,6 @@
         \end{equation}
         \textcolor{violet}{La matrice di passaggio $M_{\mathcal{B}' \mathcal{B}}$ è la matrice Jacobiana della funzione di transizione 
         $\varphi' \circ \varphi^{-1}$ nel punto $\varphi(p)$}
-
     \section{Spazio tangente di uno spazio vettoriale reale}
         \textcolor{violet}{Cerchiamo di capire tra gli esempi di varietà differenziabile che conosciamo quale sia lo spazio tangente in un punto.}
         \begin{proposizione}
@@ -755,7 +750,6 @@
         \frac{\partial^2 f}{\partial x^j \partial x^i} = \frac{\partial^2 f}{\partial x^i \partial x^j}
         \]
         \end{osservazione}
-
     \section{Spazio cotangente}
         \begin{definizione}[Spazio cotangente]
         \label{def:spazio_cotangente}
@@ -1560,7 +1554,7 @@
         \label{prop:esistenza_curva_vettore_tangente}
         \mbox{}
 
-        Sia $M$ varietà differenziabile $\dim M = n$. Sia $p \in M$. Allora
+        Sia $M$ varietà differenziabile $\dim M = n$ sia $p \in M$ allora:
         \begin{equation}
         \label{eq:esistenza_curva_vettore_tangente}
         \color{red} \forall v \in T_p M \quad
@@ -1569,43 +1563,122 @@
         0 \in I \quad p = \gamma(0) \text{ e } v = \dot{\gamma}(0)
         \end{equation}
         \textcolor{blu}{(Ogni vettore di $T_p M$ è il vettore tangente in $p$
-        a una curva passante per $p$.)}
+        a una curva passante per $p$ \textcolor{violet}{attenzione la curva non è unica})}
         \end{proposizione}
+        \begin{center}
+        \begin{tikzpicture}[>=Stealth, thick, scale=0.8]
 
+        % ---------- Intervallo I in R (sinistra) ----------
+        \draw[->, gray!80!black] (-4.6, -2.2) -- (-0.8, -2.2)
+            node[below, font=\small] {$\mathbb{R}$};
+        \draw[amber!90!black, line width=2.4pt] (-3.6, -2.2) -- (-1.8, -2.2);
+        \draw[amber!90!black, thick, fill=white] (-3.6, -2.2) circle (2pt)
+            (-1.8, -2.2) circle (2pt);
+        \node[amber!90!black, below] at (-3.2, -2.35) {$I$};
+        \fill[red] (-2.7, -2.2) circle (2pt);
+        \node[red, above, font=\small] at (-2.7, -2.1) {$0$};
+
+        % ---------- Varietà M e aperto U (in alto a destra) ----------
+        \filldraw[draw=blue, fill=blue, fill opacity=0.05]
+            plot[smooth cycle] coordinates
+            {(1.3, 3.3) (2.1, 4.9) (4.4, 5.2) (6.9, 4.5)
+            (7.4, 2.8) (5.8, 1.5) (3.1, 1.6)};
+        \node[blue] at (1.5, 4.9) {$M$};
+
+        \filldraw[draw=violet, fill=violet, fill opacity=0.12, thin]
+            (4.3, 3.3) ellipse (1.9cm and 1.15cm);
+        \node[violet!80!black] at (2.7, 4.15) {$U$};
+
+        % Curva gamma(I) su M (hotpink)
+        \draw[hotpink, very thick]
+            (2.95, 2.7) .. controls (3.4, 3.1) and (3.9, 3.21) .. (4.3, 3.35)
+            .. controls (4.7, 3.49) and (5.2, 3.45) .. (5.65, 3.05);
+        \draw[hotpink, thick, fill=white] (2.95, 2.7) circle (2pt)
+            (5.65, 3.05) circle (2pt);
+        \node[hotpink, font=\small] at (5.45, 2.72) {$\gamma(I)$};
+
+        % Punto p e vettore tangente v = \dot{\gamma}(0) (red)
+        \draw[->, red, very thick] (4.3, 3.35) -- (5.5, 3.77);
+        \node[red, above, font=\small] at (4.7, 3.72) {$v = \dot{\gamma}(0)$};
+        \fill[red] (4.3, 3.35) circle (2pt);
+        \node[red, below, font=\small] at (4.3, 3.22) {$p = \gamma(0)$};
+
+        % ---------- Spazio euclideo R^n e carta \varphi(U) (in basso a destra) ----------
+        \filldraw[draw=violet, fill=violet, fill opacity=0.04]
+            (1.0, -4.2) rectangle (7.6, -0.4);
+        \node[violet, anchor=north east] at (7.45, -0.5) {$\mathbb{R}^n$};
+
+        \filldraw[draw=violet, fill=violet, fill opacity=0.12, thin]
+            (4.2, -2.3) ellipse (2.0cm and 1.2cm);
+        \node[violet!80!black] at (2.5, -1.25) {$\varphi(U)$};
+
+        % Retta completa c(t) = x_0 + ty (tratteggiata fuori da c(I))
+        \draw[dashed, gray!80!black] (1.6, -3.21) -- (6.8, -1.39);
+        \node[gray!80!black, font=\small] at (2.55, -3.75) {$c(t) = x_0 + ty$};
+
+        % Segmento c(I) contenuto in \varphi(U) (celeste)
+        \draw[celeste, very thick] (2.95, -2.74) -- (5.45, -1.86);
+        \draw[celeste, thick, fill=white] (2.95, -2.74) circle (2pt)
+            (5.45, -1.86) circle (2pt);
+        \node[celeste, font=\small] at (3.45, -2.25) {$c(I)$};
+
+        % Punto x_0 = \varphi(p) e vettore direttore y (red)
+        \draw[->, red, very thick] (4.2, -2.3) -- (5.2, -1.95);
+        \node[red, above, font=\small] at (4.75, -2.02) {$y$};
+        \fill[red] (4.2, -2.3) circle (2pt);
+        \node[red, below right, font=\small] at (4.2, -2.38) {$x_0 = \varphi(p)$};
+
+        % ---------- Frecce delle applicazioni ----------
+        \draw[->, celeste, thick] (-2.1, -2.42) to[bend right=15]
+            node[midway, below] {$c$} (2.25, -2.75);
+
+        \draw[->, hotpink, thick] (-2.7, -1.72) to[bend left=22]
+            node[midway, above left] {$\gamma = \varphi^{-1} \circ c$} (2.55, 2.95);
+
+        \draw[->, violet!80!black, dashed] (3.5, 2.18) to[bend right=12]
+            node[midway, left] {$\varphi$} (3.5, -1.16);
+
+        \draw[->, violet!80!black, thick] (4.9, -1.16) to[bend right=12]
+            node[midway, right] {$\varphi^{-1}$} (4.9, 2.18);
+
+        \end{tikzpicture}
+        \end{center}
         \begin{proof}
         \mbox{}
 
-        Sia $v \in T_p M$.
-
-        Sia $(U, \varphi)$ carta locale in $p$ e siano
-        $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ coordinate locali:
+        Sia $v \in T_p M$ e sia $(U, \varphi)$ carta locale in $p$ e siano
+        $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ coordinate locali
+        \textcolor{violet}{per \eqref{eq:sviluppo_vettore_base_coordinata}}
+        $\exists ! (v^1, \dots, v^n) \in \mathbb{R}^n$ tale che
         \[
         v = \sum_{i=1}^n v^i \left(\frac{\partial}{\partial x^i}\right)_p
-        \qquad \text{dove } v^i = v(x^i)
+        \qquad \textcolor{blu}{\text{dove } v^i = v(x^i)}
         \]
         Poniamo
         \[
-        y = (v^1, \dots, v^n) \in \mathbb{R}^n
+        \textcolor{red}{y} = (v^1, \dots, v^n) \in \mathbb{R}^n
         \qquad
-        \varphi(p) = x_0 \in \varphi(U) \subset \mathbb{R}^n
+        \varphi(p) = \textcolor{red}{x_0} \in \varphi(U) \subset \mathbb{R}^n
         \]
-        Sia $c \colon \mathbb{R} \longrightarrow \mathbb{R}^n$ t.c.
+        Sia \textcolor{celeste}{$c \colon \mathbb{R} \longrightarrow \mathbb{R}^n$} t.c.
         \[
-        c(t) = x_0 + t y
+        \color{celeste} c(t) = x_0 + t y
         \]
         $c$ parametrizza la retta per $x_0$ di parametri direttori
         $v^1, \dots, v^n$
-        \textcolor{violet}{(Esempio~\ref{es:parametrizzazione_retta_Rn};
-        se $v = 0$ si ha $y = 0$ e $c$ è la curva costante $x_0$)}.
+        \textcolor{violet}{(cioè di direzione $y$ Esempio~\ref{es:parametrizzazione_retta_Rn})}
 
         $\varphi(U)$ è intorno aperto di $x_0 = \varphi(p) = c(0)$
         $\overset{\textcolor{violet}{c \text{ continua}}}{\Rightarrow}$
-        $\exists I$ intervallo aperto tale che $0 \in I$ e $c(I) \subset \varphi(U)$:
+        \textcolor{amber!90!black}{$\exists I$ intervallo aperto} tale che
+        \textcolor{amber!90!black}{$0 \in I$ e $c(I) \subset \varphi(U)$}:
         \[
-        I \xrightarrow{\; c \;} \varphi(U)
+        \textcolor{amber!90!black}{I} \xrightarrow{\;\textcolor{celeste}{c}\;} \varphi(U)
         \xrightarrow{\; \varphi^{-1} \;} U \subset M
         \]
-        Consideriamo $\gamma \colon I \longrightarrow M \qquad \gamma(t) = \varphi^{-1}(c(t))$.
+        Consideriamo
+        \textcolor{hotpink}{$\gamma \colon I \longrightarrow M \qquad
+        \gamma(t) = \varphi^{-1}(c(t))$}
 
         $\gamma$ è differenziabile
         \textcolor{violet}{(composta di $c|_I$, del diffeomorfismo $\varphi^{-1}$
@@ -1619,7 +1692,7 @@
         Per \eqref{eq:espressione_locale_vettore_tangente_curva}
         \[
         \dot{\gamma}(0) = \sum_{i=1}^n \dot{\gamma}^i(0)
-        \left(\frac{\partial}{\partial x^i}\right)_{\gamma(0)}
+        \left(\frac{\partial}{\partial x^i}\right)_{\gamma(0)=p}
         \qquad
         \dot{\gamma}^i(0) = \left.\frac{d(x^i \circ \gamma)}{dt}\right|_{t=0}
         \]
@@ -1636,7 +1709,7 @@
         \left(\frac{\partial}{\partial x^i}\right)_p = v
         \]
         \end{proof}
-
+        \newpage
         \begin{proposizione}[Differenziale e curve differenziabili]
         \label{prop:differenziale_e_curve_differenziabili}
         \mbox{}
