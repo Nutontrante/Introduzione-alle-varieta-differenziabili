@@ -1735,7 +1735,7 @@
         \mbox{}
 
         \textcolor{violet}{($\widetilde{\gamma} = \mu \circ \gamma$ è differenziabile
-        per la Prop.~\ref{prop:composizione_di_app_diff_tra_varietà_diff}}
+        per la Prop.~\ref{prop:composizione_di_app_diff_tra_varietà_diff})}
         
         $\widetilde{\gamma}(0) = \mu(\gamma(0)) = \mu(p)$
         \begin{align*}
@@ -1753,3 +1753,107 @@
         con $\dot{\gamma}(0) = v$: il vettore tangente in $0$ di
         $\mu \circ \gamma$ non dipende dalla curva scelta.)}
         \end{proof}
+    \section{Immersioni e sommersioni}
+        \textcolor{violet}{È bene conoscere le prossime definizioni ma non ci lavoreremo direttamente sia per il concetto
+        di sommersione che per quello di immersione ci sono delle teorie che si possono sviluppare in maniera 
+        molto approfondita ma noi non approfondiremo questi concetti.}
+        \begin{definizione}[Immersione tra varietà differenziabili]
+        \label{def:immersione_tra_varieta_differenziabili}
+        \mbox{}
+
+        Siano $M$ e $N$ varietà differenziabili e sia
+        $\textcolor{red}{\mu \colon M \longrightarrow N}$ applicazione differenziabile.
+
+        Si dice che $\mu$ è una \textcolor{red}{immersione} se
+        \begin{equation}
+        \label{eq:definizione_immersione_tra_varieta}
+        \color{red} \forall p \in M \quad
+        (d\mu)_p \colon T_p M \longrightarrow T_{\mu(p)} N \text{ è ingettivo}
+        \end{equation}
+        \textcolor{blu}{(e quindi necessariamente $\dim M \leq \dim N$
+        \textcolor{violet}{per il Teorema~\ref{th:dimensione_spazio_tangente}}).}
+        \end{definizione}
+
+        \begin{esempio}[Curve e superfici parametrizzate regolari sono immersioni]
+        \label{es:curve_e_superfici_regolari_sono_immersioni}
+        \mbox{}
+
+        \begin{itemize}
+            \item $c \colon I \longrightarrow \mathbb{R}^n$ curva parametrizzata
+            regolare \textcolor{violet}{(Cap.~1 Def.~\ref{def:curva_parametrizzata_Rn})}
+            è immersione
+            \textcolor{violet}{(poiché $\dim T_t I = 1$ e
+            $(dc)_t\bigl((d/dt)_t\bigr) = \dot{c}(t) \neq 0$, quindi
+            $\ker (dc)_t = \{0\}$)}.
+            \item $f \colon A \longrightarrow \mathbb{R}^3$ superficie parametrizzata
+            regolare con $A \subset \mathbb{R}^2$ aperto connesso è immersione.
+        \end{itemize}
+        \end{esempio}
+
+        \begin{definizione}[Sottovarietà immersa e sottovarietà embedded]
+        \label{def:sottovarieta_immersa_e_sottovarieta_embedded}
+        \mbox{}
+
+        Se $\textcolor{red}{\mu \colon M \longrightarrow N}$ è una
+        \textcolor{red}{immersione iniettiva} si dice che $\textcolor{red}{M}$
+        è una \textcolor{red}{sottovarietà immersa} in $N$.
+
+        Si dice che $\textcolor{red}{M}$ è una \textcolor{red}{sottovarietà embedded}
+        in $N$ se $\textcolor{red}{\mu \colon M \longrightarrow N}$ è una
+        \textcolor{red}{immersione iniettiva} e
+        $\textcolor{red}{\mu \colon M \longrightarrow \mu(M)}$ è un
+        \textcolor{red}{omeomorfismo} dove su $\mu(M)$ si considera la topologia
+        indotta da $N$.
+        \end{definizione}
+
+        \begin{definizione}[Sommersione tra varietà differenziabili]
+        \label{def:sommersione_tra_varieta_differenziabili}
+        \mbox{}
+
+        Siano $M$ e $N$ varietà differenziabili e sia
+        $\textcolor{red}{\mu \colon M \longrightarrow N}$ applicazione differenziabile.
+
+        Si dice che $\mu$ è una \textcolor{red}{sommersione} se
+        \begin{equation}
+        \label{eq:definizione_sommersione_tra_varieta}
+        \color{red} \forall p \in M \quad
+        (d\mu)_p \colon T_p M \longrightarrow T_{\mu(p)} N \text{ è surgettivo}
+        \end{equation}
+        \textcolor{blu}{(e quindi necessariamente $\dim M \geq \dim N$
+        \textcolor{violet}{per il Teorema~\ref{th:dimensione_spazio_tangente}}).}
+
+        Solitamente si assume anche $\mu \colon M \longrightarrow N$ surgettiva.
+        \end{definizione}
+        \textcolor{violet}{Vedremo un esempio di sommersione significativa avanti nel corso.}
+        \begin{proposizione}[Controimmagine di punti tramite una sommersione]
+        \label{prop:controimmagine_punti_sommersione_sottovarieta_chiusa}
+        \mbox{}
+
+        Se $\textcolor{red}{\mu \colon M \longrightarrow N}$ è una
+        \textcolor{red}{sommersione} allora
+        \begin{equation}
+        \label{eq:controimmagine_sommersione_sottovarieta_chiusa}
+        \color{red} \forall q \in N \quad
+        \mu^{-1}(q) \text{ è una sottovarietà chiusa di } M
+        \end{equation}
+        \end{proposizione}
+
+        \begin{esempio}[Sommersione a valori reali e superfici di livello]
+        \label{es:sommersione_a_valori_reali_e_superfici_di_livello}
+        \mbox{}
+
+        Se $\mu \colon M \longrightarrow \mathbb{R}$ è applicazione differenziabile
+        tale che $\forall p \in M \quad (d\mu)_p \neq 0$ allora $\mu$ è una
+        sommersione
+        \textcolor{violet}{(poiché $(d\mu)_p \colon T_p M \to T_{\mu(p)}\mathbb{R} \equiv \mathbb{R}$
+        è un funzionale lineare non nullo a valori in uno spazio di dimensione $1$,
+        quindi è surgettivo)}
+        e
+        \[
+        \forall a \in \mathbb{R} \quad
+        \mu^{-1}(a) \text{ è sottovarietà chiusa di } M
+        \]
+        Se $M=V \subset \mathbb{R}^3$ aperto e $a \in \mu(V)$ tale che 
+        $\forall p \in \mu^{-1}(a) \quad (d\mu)_p \neq 0$ allora $a$ è valore regolare per $\mu$
+        e quindi $\mu^{-1}(a)$ è superficie differenziabile detta superficie di livello.
+        \end{esempio}
