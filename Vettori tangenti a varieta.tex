@@ -1141,8 +1141,8 @@
         da cui segue \eqref{eq:linearita_differenziale_applicazione}.
         \end{proof}
         \newpage
-        \begin{proposizione}[Proprietà del differenziale di applicazioni differenziabili]
-        \label{prop:proprieta_differenziale_applicazione}
+        \begin{proposizione}[Proprietà del differenziale di applicazioni differenziabili tra varietà]
+        \label{prop:proprieta_differenziale_applicazione_tra_varieta}
         \mbox{}
 
         Siano $M$, $N$ e $Q$ varietà differenziabili. Valgono le seguenti proprietà:
@@ -1150,21 +1150,24 @@
             \item Considerata l'applicazione identità $i_M \colon M \to M$ si ha
             $\forall p \in M$
             \begin{equation}
-            \label{eq:differenziale_identita}
-            (di_M)_p = i_{T_p M}
+            \label{eq:differenziale_tra_varieta_identita}
+            (d \,i_M)_p = i_{T_p M}
             \end{equation}
             \item Siano $\mu_1 \colon M \to N$ e $\mu_2 \colon N \to Q$ applicazioni
-            differenziabili. Considerata l'applicazione $\mu_2 \circ \mu_1 \colon M \to Q$
+            differenziabili. 
+            
+            Considerata l'applicazione $\mu_2 \circ \mu_1 \colon M \to Q$
+            \textcolor{violet}{(che è differenziabile per la prop \ref{prop:composizione_di_app_diff_tra_varietà_diff})}
             si ha $\forall p \in M$
             \begin{equation}
-            \label{eq:differenziale_composizione}
+            \label{eq:differenziale_tra_varieta_composizione}
             d(\mu_2 \circ \mu_1)_p = (d\mu_2)_{\mu_1(p)} \circ (d\mu_1)_p
             \end{equation}
-            \item Se $\mu \colon M \to N$ è un diffeomorfismo allora considerato il
+            \item Se $\mu \colon M \to N$ è un diffeomorfismo \textcolor{blu}{$(\dim M = \dim N)$} allora considerato il
             diffeomorfismo $\mu^{-1} \colon N \to M$ si ha $\forall p \in M$ che
             $(d\mu)_p \colon T_p M \to T_{\mu(p)} N$ è un isomorfismo e
             \begin{equation}
-            \label{eq:differenziale_diffeomorfismo}
+            \label{eq:differenziale_tra_varieta_diffeomorfismo}
             (d\mu)_p^{-1} = (d\mu^{-1})_{\mu(p)}
             \end{equation}
         \end{enumerate}
@@ -1174,12 +1177,12 @@
         \mbox{}
 
         \begin{enumerate}
-            \item Si ha $(di_M)_p \colon T_p M \to T_p M$. Siano $v \in T_p M$ e
+            \item Si ha $(d \, i_M)_p \colon T_p M \to T_p M$ e siano $v \in T_p M$ e
             $f \in \mathcal{F}(p)$:
             \[
-            (di_M)_p(v)(f) = v(f \circ i_M) = v(f)
+            (d \, i_M)_p(v)(f) = v(f \circ i_M) = v(f)
             \]
-            $\Rightarrow (di_M)_p(v) = v \Rightarrow (di_M)_p = i_{T_p M}$.
+            $\Rightarrow (d \, i_M)_p(v) = v \Rightarrow (d \, i_M)_p = i_{T_p M}$
 
             \item Consideriamo le applicazioni
             \[
@@ -1192,13 +1195,17 @@
             & T_{\mu_2(\mu_1(p))} Q
             \end{tikzcd}
             \]
+            \textcolor{violet}{Dobbiamo dimostrare che queste $2$ applicazioni coincidono per ogni $v \in T_p M$}
+    
             Sia $v \in T_p M$ e sia $f \in \mathcal{F}(\mu_2(\mu_1(p)))$:
             \[
             d(\mu_2 \circ \mu_1)_p(v)(f) = v\bigl(f \circ (\mu_2 \circ \mu_1)\bigr)
             \]
             \begin{align*}
             \bigl((d\mu_2)_{\mu_1(p)} \circ (d\mu_1)_p\bigr)(v)(f)
-            &= (d\mu_2)_{\mu_1(p)}\bigl((d\mu_1)_p(v)\bigr)(f) \\
+            &= {\color{violet} \underbrace{\textcolor{verde}{\left[ (d\mu_2)_{\mu_1(p)}\bigl((d\mu_1)_p(v)\bigr)\right](f)}}_{\substack{\text{Ho un differenziale che} \\
+            \text{ si applica ad 
+            un vettore tangente} \\ \text{cioè } (d\mu_1)_p(v) \\ \text{su una funzione } f }}} \\
             &= (d\mu_1)_p(v)(f \circ \mu_2)
             = v\bigl((f \circ \mu_2) \circ \mu_1\bigr)
             \end{align*}
@@ -1207,7 +1214,7 @@
             d(\mu_2 \circ \mu_1)_p(v)
             = \bigl((d\mu_2)_{\mu_1(p)} \circ (d\mu_1)_p\bigr)(v)
             \]
-            da cui segue \eqref{eq:differenziale_composizione}.
+            da cui segue \eqref{eq:differenziale_tra_varieta_composizione}.
 
             \item Poiché $\mu \colon M \to N$ è differenziabile si ha
             $(d\mu)_p \colon T_p M \to T_{\mu(p)} N$ e poiché $\mu^{-1} \colon N \to M$
@@ -1216,16 +1223,16 @@
                 \item Da $\mu^{-1} \circ \mu = i_M$ segue
                 \[
                 d(\mu^{-1} \circ \mu)_p = (di_M)_p
-                \overset{\textcolor{violet}{\eqref{eq:differenziale_identita}}}{=} i_{T_p M}
-                \;\overset{\textcolor{violet}{\eqref{eq:differenziale_composizione}}}{\Rightarrow}\;
+                \overset{\textcolor{violet}{\eqref{eq:differenziale_tra_varieta_identita}}}{=} i_{T_p M}
+                \;\overset{\textcolor{violet}{\eqref{eq:differenziale_tra_varieta_composizione}}}{\Rightarrow}\;
                 (d\mu^{-1})_{\mu(p)} \circ (d\mu)_p = i_{T_p M}
                 \]
                 \item Analogamente da $\mu \circ \mu^{-1} = i_N$ per $\mu(p) \in N$ segue
                 \[
                 d(\mu \circ \mu^{-1})_{\mu(p)} = (di_N)_{\mu(p)}
-                \overset{\textcolor{violet}{\eqref{eq:differenziale_identita}}}{=}
+                \overset{\textcolor{violet}{\eqref{eq:differenziale_tra_varieta_identita}}}{=}
                 i_{T_{\mu(p)} N}
-                \;\overset{\textcolor{violet}{\eqref{eq:differenziale_composizione}}}{\Rightarrow}\;
+                \;\overset{\textcolor{violet}{\eqref{eq:differenziale_tra_varieta_composizione}}}{\Rightarrow}\;
                 (d\mu)_p \circ (d\mu^{-1})_{\mu(p)} = i_{T_{\mu(p)} N}
                 \]
             \end{itemize}
