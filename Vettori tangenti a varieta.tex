@@ -1710,43 +1710,46 @@
         \]
         \end{proof}
         \newpage
-        \begin{proposizione}[Differenziale e curve differenziabili]
-        \label{prop:differenziale_e_curve_differenziabili}
+        \begin{proposizione}[Calcolo del differenziale tramite curve]
+        \label{prop:calcolo_differenziale_tramite_curve}
         \mbox{}
 
-        Siano $M$ e $N$ varietà differenziabili. Sia
-        $\textcolor{red}{\mu \colon M \longrightarrow N}$ applicazione
-        differenziabile.
+        Siano $M$ e $N$ varietà differenziabili e sia
+        $\mu \colon M \longrightarrow N$ applicazione differenziabile.
 
-        Siano $\textcolor{red}{p \in M}$ e $\textcolor{red}{v \in T_p M}$.
+        Siano $p \in M$ e $v \in T_p M$ e $\gamma \colon I \longrightarrow M$
+        curva differenziabile t.c. $0 \in I$ $\gamma(0) = p$ e
+        $\dot{\gamma}(0) = v$.
 
-        Sia $\textcolor{red}{\gamma \colon I \longrightarrow M}$ curva
-        differenziabile t.c. $\textcolor{red}{0 \in I}$
-        $\textcolor{red}{\gamma(0) = p}$ e $\textcolor{red}{\dot{\gamma}(0) = v}$.
-
-        Sia $\textcolor{red}{\tilde{\gamma} = \mu \circ \gamma} \colon I \longrightarrow N$.
-
-        Allora $\tilde{\gamma}$ è curva differenziabile
-        $\textcolor{red}{\tilde{\gamma}(0) = \mu(p)}$ e
+        Sia \textcolor{red}{$\widetilde{\gamma} = \mu \circ \gamma \colon I \to N$}
+        allora $\widetilde{\gamma}$ è curva differenziabile in $N$
         \begin{equation}
-        \label{eq:differenziale_su_vettore_tangente_curva}
-        \color{red} \dot{\tilde{\gamma}}(0) = (d\mu)_p(v)
+        \label{eq:vettore_tangente_curva_composta}
+        \color{red} \widetilde{\gamma}(0) = \mu(p)
+        \quad \textcolor{black}{\text{e}} \quad
+        \dot{\widetilde{\gamma}}(0) = (d\mu)_p(v)
         \end{equation}
         \end{proposizione}
 
         \begin{proof}
         \mbox{}
 
-        \textcolor{violet}{($\tilde{\gamma} = \mu \circ \gamma$ è differenziabile
-        per la Prop.~\ref{prop:composizione_di_app_diff_tra_varietà_diff} e
-        $\tilde{\gamma}(0) = \mu(\gamma(0)) = \mu(p)$.)}
+        \textcolor{violet}{($\widetilde{\gamma} = \mu \circ \gamma$ è differenziabile
+        per la Prop.~\ref{prop:composizione_di_app_diff_tra_varietà_diff}}
+        
+        $\widetilde{\gamma}(0) = \mu(\gamma(0)) = \mu(p)$
         \begin{align*}
-        \dot{\tilde{\gamma}}(0)
+        \dot{\widetilde{\gamma}}(0)
         &= d(\mu \circ \gamma)_{t=0}
-        \left(\left(\frac{d}{dt}\right)_{t=0}\right) \\
-        &\overset{\textcolor{violet}{\eqref{eq:differenziale_tra_varieta_composizione}}}{=}
+        \left(\left(\frac{d}{dt}\right)_{t=0}\right) 
+        \overset{\textcolor{violet}{\eqref{eq:differenziale_tra_varieta_composizione}}}{=}
         \bigl((d\mu)_{\gamma(0)} \circ (d\gamma)_{t=0}\bigr)
         \left(\left(\frac{d}{dt}\right)_{t=0}\right) \\
         &= (d\mu)_p\bigl(\dot{\gamma}(0)\bigr) = (d\mu)_p(v)
         \end{align*}
+        \textcolor{violet}{(Insieme alla
+        Prop.~\ref{prop:esistenza_curva_vettore_tangente} questa formula permette
+        di calcolare $(d\mu)_p(v)$ scegliendo una qualsiasi curva $\gamma$ per $p$
+        con $\dot{\gamma}(0) = v$: il vettore tangente in $0$ di
+        $\mu \circ \gamma$ non dipende dalla curva scelta.)}
         \end{proof}
