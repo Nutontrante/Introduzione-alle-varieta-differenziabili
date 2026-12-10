@@ -1442,3 +1442,212 @@
         \textcolor{violet}{(che è il coefficiente di posto $(i, j)$ della matrice Jacobiana
         $J(\psi \circ \mu \circ \varphi^{-1})_{\varphi(p)}$).}
         \end{proof}
+    \section{Vettori tangenti a curve}
+        \begin{definizione}[Curva differenziabile su una varietà]
+        \label{def:curva_differenziabile_su_varieta}
+        \mbox{}
+
+        Sia $M$ varietà differenziabile $\dim M = n \geq 1$.
+
+        Una \textcolor{red}{curva differenziabile} su $M$ è un'applicazione
+        differenziabile $\textcolor{red}{\gamma \colon I \longrightarrow M}$
+        dove $I$ è intervallo aperto di $\mathbb{R}$.
+
+        \textcolor{violet}{(Attenzione terminologica: qui si chiama curva
+        differenziabile l'applicazione $\gamma \colon I \to M$ analoga alla
+        curva parametrizzata del Cap.~1 Def.~\ref{def:curva_parametrizzata_Rn}
+        e non il sottoinsieme $\mathcal{C} \subset \mathbb{R}^n$ della
+        Def.~\ref{def:curva_differenziabile}; inoltre non si richiede la
+        regolarità $\dot{\gamma}(t) \neq 0$.)}
+        \end{definizione}
+
+        \begin{definizione}[Vettore tangente a una curva]
+        \label{def:vettore_tangente_curva}
+        \mbox{}
+
+        Sia $\textcolor{red}{t_0 \in I}$. Si consideri il differenziale
+        \[
+        \color{red} (d\gamma)_{t_0} \colon T_{t_0} I \longrightarrow T_{\gamma(t_0)} M
+        \]
+        \textcolor{blu}{($T_{t_0} I \equiv T_{t_0} \mathbb{R} \equiv \mathbb{R}$
+        \textcolor{violet}{per le Prop.~\ref{prop:spazio_tangente_aperto} e
+        \ref{prop:spazio_tangente_spazio_vettoriale_canonico}}).}
+
+        Considerata la base coordinata $\left\{\left(\frac{d}{dt}\right)_{t_0}\right\}$
+        di $T_{t_0} I$ relativa alla carta $(I, i_I)$
+        \textcolor{blu}{(nell'isomorfismo canonico $T_{t_0}\mathbb{R} \to \mathbb{R}$
+        si ha $\left(\frac{d}{dt}\right)_{t_0} \mapsto 1$
+        \textcolor{violet}{in coerenza con la Def.~\ref{def:curva_parametrizzata_Rn}})}
+        
+        si definisce \textcolor{red}{vettore tangente a $\gamma$ in $t_0$} e si denota
+        con $\textcolor{red}{\dot{\gamma}(t_0)}$ il vettore
+        \begin{equation}
+        \label{eq:definizione_vettore_tangente_curva}
+        \color{red} \dot{\gamma}(t_0)
+        = (d\gamma)_{t_0}\left(\left(\frac{d}{dt}\right)_{t_0}\right)
+        \in T_{\gamma(t_0)} M
+        \end{equation}
+        \end{definizione}
+
+        Posto $p = \gamma(t_0)$ se $f \in \mathcal{F}(p)$
+        \begin{align*}
+        \dot{\gamma}(t_0)(f)
+        &= (d\gamma)_{t_0}\left(\left(\frac{d}{dt}\right)_{t_0}\right)(f) \\
+        &= \left(\frac{d}{dt}\right)_{t_0}(f \circ \gamma)
+        = \left.\frac{d(f \circ \gamma)}{dt}\right|_{t=t_0}
+        \end{align*}
+        Pertanto
+        \begin{equation}
+        \label{eq:azione_vettore_tangente_curva_su_funzione}
+        \color{red} \dot{\gamma}(t_0)(f)
+        = \left.\frac{d(f \circ \gamma)}{dt}\right|_{t=t_0}
+        \end{equation}
+
+        Sia $(U, \varphi)$ una carta locale t.c. $\gamma(t_0) \in U$.
+
+        Siano $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ le coordinate
+        locali \textcolor{violet}{(per \eqref{eq:sviluppo_vettore_base_coordinata}
+        e Oss.~\ref{oss:componenti_vettore_base_coordinata})}
+        \[
+        \dot{\gamma}(t_0) = \sum_{i=1}^n \dot{\gamma}(t_0)(x^i)
+        \left(\frac{\partial}{\partial x^i}\right)_{\gamma(t_0)}
+        \]
+        dove
+        \[
+        \dot{\gamma}(t_0)(x^i)
+        \overset{\textcolor{violet}{\eqref{eq:azione_vettore_tangente_curva_su_funzione}}}{=}
+        \left.\frac{d(x^i \circ \gamma)}{dt}\right|_{t=t_0}
+        \]
+        \textcolor{violet}{(la composizione $x^i \circ \gamma$ è definita
+        sull'intorno aperto $\gamma^{-1}(U) \subset I$ di $t_0$ poiché $\gamma$
+        è continua per la
+        Prop.~\ref{prop:applicazione_differenziabile_tra_varieta_continua}).}
+
+        Ponendo $\gamma^i(t) = x^i(\gamma(t))$
+        \begin{equation}
+        \label{eq:espressione_locale_vettore_tangente_curva}
+        \color{red} \dot{\gamma}(t_0) = \sum_{i=1}^n \dot{\gamma}^i(t_0)
+        \left(\frac{\partial}{\partial x^i}\right)_{\gamma(t_0)}
+        \end{equation}
+
+        \begin{proposizione}[Esistenza di una curva con dato vettore tangente]
+        \label{prop:esistenza_curva_vettore_tangente}
+        \mbox{}
+
+        Sia $M$ varietà differenziabile $\dim M = n$. Sia $p \in M$. Allora
+        \begin{equation}
+        \label{eq:esistenza_curva_vettore_tangente}
+        \color{red} \forall v \in T_p M \quad
+        \exists \gamma \colon I \longrightarrow M
+        \text{ curva differenziabile tale che }
+        0 \in I \quad p = \gamma(0) \text{ e } v = \dot{\gamma}(0)
+        \end{equation}
+        \textcolor{blu}{(Ogni vettore di $T_p M$ è il vettore tangente in $p$
+        a una curva passante per $p$.)}
+        \end{proposizione}
+
+        \begin{proof}
+        \mbox{}
+
+        Sia $v \in T_p M$.
+
+        Sia $(U, \varphi)$ carta locale in $p$ e siano
+        $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ coordinate locali:
+        \[
+        v = \sum_{i=1}^n v^i \left(\frac{\partial}{\partial x^i}\right)_p
+        \qquad \text{dove } v^i = v(x^i)
+        \]
+        Poniamo
+        \[
+        y = (v^1, \dots, v^n) \in \mathbb{R}^n
+        \qquad
+        \varphi(p) = x_0 \in \varphi(U) \subset \mathbb{R}^n
+        \]
+        Sia $c \colon \mathbb{R} \longrightarrow \mathbb{R}^n$ t.c.
+        \[
+        c(t) = x_0 + t y
+        \]
+        $c$ parametrizza la retta per $x_0$ di parametri direttori
+        $v^1, \dots, v^n$
+        \textcolor{violet}{(Esempio~\ref{es:parametrizzazione_retta_Rn};
+        se $v = 0$ si ha $y = 0$ e $c$ è la curva costante $x_0$)}.
+
+        $\varphi(U)$ è intorno aperto di $x_0 = \varphi(p) = c(0)$
+        $\overset{\textcolor{violet}{c \text{ continua}}}{\Rightarrow}$
+        $\exists I$ intervallo aperto tale che $0 \in I$ e $c(I) \subset \varphi(U)$:
+        \[
+        I \xrightarrow{\; c \;} \varphi(U)
+        \xrightarrow{\; \varphi^{-1} \;} U \subset M
+        \]
+        Consideriamo $\gamma \colon I \longrightarrow M \qquad \gamma(t) = \varphi^{-1}(c(t))$.
+
+        $\gamma$ è differenziabile
+        \textcolor{violet}{(composta di $c|_I$, del diffeomorfismo $\varphi^{-1}$
+        e dell'iniezione canonica $U \hookrightarrow M$ per le
+        Prop.~\ref{prop:ingezione_canonica_tra_aperto_e_varieta_differenziabile}
+        e \ref{prop:composizione_di_app_diff_tra_varietà_diff})}
+        e
+        \[
+        \gamma(0) = \varphi^{-1}(c(0)) = \varphi^{-1}(x_0) = p
+        \]
+        Per \eqref{eq:espressione_locale_vettore_tangente_curva}
+        \[
+        \dot{\gamma}(0) = \sum_{i=1}^n \dot{\gamma}^i(0)
+        \left(\frac{\partial}{\partial x^i}\right)_{\gamma(0)}
+        \qquad
+        \dot{\gamma}^i(0) = \left.\frac{d(x^i \circ \gamma)}{dt}\right|_{t=0}
+        \]
+        Poiché
+        \[
+        x^i(\gamma(t))
+        = p_i\bigl(\varphi(\varphi^{-1}(c(t)))\bigr)
+        = p_i(c(t))
+        = x_0^i + t v^i
+        \]
+        segue $\dot{\gamma}^i(0) = v^i$ e pertanto
+        \[
+        \dot{\gamma}(0) = \sum_{i=1}^n v^i
+        \left(\frac{\partial}{\partial x^i}\right)_p = v
+        \]
+        \end{proof}
+
+        \begin{proposizione}[Differenziale e curve differenziabili]
+        \label{prop:differenziale_e_curve_differenziabili}
+        \mbox{}
+
+        Siano $M$ e $N$ varietà differenziabili. Sia
+        $\textcolor{red}{\mu \colon M \longrightarrow N}$ applicazione
+        differenziabile.
+
+        Siano $\textcolor{red}{p \in M}$ e $\textcolor{red}{v \in T_p M}$.
+
+        Sia $\textcolor{red}{\gamma \colon I \longrightarrow M}$ curva
+        differenziabile t.c. $\textcolor{red}{0 \in I}$
+        $\textcolor{red}{\gamma(0) = p}$ e $\textcolor{red}{\dot{\gamma}(0) = v}$.
+
+        Sia $\textcolor{red}{\tilde{\gamma} = \mu \circ \gamma} \colon I \longrightarrow N$.
+
+        Allora $\tilde{\gamma}$ è curva differenziabile
+        $\textcolor{red}{\tilde{\gamma}(0) = \mu(p)}$ e
+        \begin{equation}
+        \label{eq:differenziale_su_vettore_tangente_curva}
+        \color{red} \dot{\tilde{\gamma}}(0) = (d\mu)_p(v)
+        \end{equation}
+        \end{proposizione}
+
+        \begin{proof}
+        \mbox{}
+
+        \textcolor{violet}{($\tilde{\gamma} = \mu \circ \gamma$ è differenziabile
+        per la Prop.~\ref{prop:composizione_di_app_diff_tra_varietà_diff} e
+        $\tilde{\gamma}(0) = \mu(\gamma(0)) = \mu(p)$.)}
+        \begin{align*}
+        \dot{\tilde{\gamma}}(0)
+        &= d(\mu \circ \gamma)_{t=0}
+        \left(\left(\frac{d}{dt}\right)_{t=0}\right) \\
+        &\overset{\textcolor{violet}{\eqref{eq:differenziale_tra_varieta_composizione}}}{=}
+        \bigl((d\mu)_{\gamma(0)} \circ (d\gamma)_{t=0}\bigr)
+        \left(\left(\frac{d}{dt}\right)_{t=0}\right) \\
+        &= (d\mu)_p\bigl(\dot{\gamma}(0)\bigr) = (d\mu)_p(v)
+        \end{align*}
+        \end{proof}
