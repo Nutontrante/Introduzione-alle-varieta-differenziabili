@@ -1332,7 +1332,7 @@
         (d\pi_1)_{(p,q)} &\colon T_{(p,q)}(M_1 \times M_2) \longrightarrow T_p M_1 \\
         (d\pi_2)_{(p,q)} &\colon T_{(p,q)}(M_1 \times M_2) \longrightarrow T_q M_2
         \end{align*}
-        Si definisce
+        Si definisce l'applicazione lineare
         \[
         \color{red}
         \begin{aligned}
@@ -1352,7 +1352,7 @@
         e $\alpha$ è lineare per la Prop.~\ref{prop:linearita_differenziale_applicazione})}
         è sufficiente provare che $\alpha$ è iniettivo.
 
-        Sia $v \in T_{(p,q)}(M_1 \times M_2)$ t.c. $\alpha(v) = 0$:
+        Sia $v \in T_{(p,q)}(M_1 \times M_2)$ t.c. $\alpha(v) = 0$ \textcolor{violet}{(proviamo $v=0$3)}:
         \[
         \Rightarrow (d\pi_1)_{(p,q)}(v) = 0 \qquad (d\pi_2)_{(p,q)}(v) = 0
         \]
@@ -1367,11 +1367,12 @@
         U \times V &\xrightarrow{\;\pi_1\;} U \xrightarrow{\;x^i\;} \mathbb{R} \\
         U \times V &\xrightarrow{\;\pi_2\;} V \xrightarrow{\;y^j\;} \mathbb{R}
         \end{align*}
-        Le funzioni $x'^i = x^i \circ \pi_1$ e $y'^j = y^j \circ \pi_2$ sono le coordinate
+        Le funzioni \textcolor{amber}{$x'^i = x^i \circ \pi_1$} e 
+        \textcolor{celeste}{$y'^j = y^j \circ \pi_2$} sono le coordinate
         locali della carta $(U \times V, \varphi \times \psi)$.
 
         Per provare che $v = 0$ è sufficiente provare
-        \textcolor{violet}{(Oss.~\ref{oss:componenti_vettore_base_coordinata})} che
+        \textcolor{violet}{(Oss.~\ref{oss:componenti_vettore_base_coordinata} $\displaystyle v= \sum_{i=1}^m v(x^i) \left(\frac{\partial}{\partial x^i}\right)_p  )$} che
         $v(x'^i) = 0$ e $v(y'^j) = 0$ \textcolor{violet}{($\forall i = 1, \dots, m$,
         $\forall j = 1, \dots, n$)}:
         \begin{align*}
@@ -1389,7 +1390,9 @@
 
         Sia $p \in M$ e siano \textcolor{red}{$(U, \varphi)$} carta locale di $M$ in $p$ e
         \textcolor{red}{$(V, \psi)$} carta locale di $N$ tale che
-        \textcolor{red}{$\mu(U) \subset V$}. Si consideri l'applicazione differenziabile
+        \textcolor{red}{$\mu(U) \subset V$}.
+        
+        Si consideri l'applicazione differenziabile
         \[
         \textcolor{red}{\psi \circ \mu \circ \varphi^{-1} \colon \varphi(U) \subset \mathbb{R}^m
         \longrightarrow \psi(V) \subset \mathbb{R}^n}
