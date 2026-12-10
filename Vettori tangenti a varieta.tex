@@ -1216,20 +1216,26 @@
             \]
             da cui segue \eqref{eq:differenziale_tra_varieta_composizione}.
 
-            \item Poiché $\mu \colon M \to N$ è differenziabile si ha
-            $(d\mu)_p \colon T_p M \to T_{\mu(p)} N$ e poiché $\mu^{-1} \colon N \to M$
+            \item $p \in M$ e $\mu(p) \in N$
+            
+            Poiché $\mu \colon M \to N$ è differenziabile si ha
+            $(d\mu)_p \colon T_p M \to T_{\mu(p)} N$ e 
+            
+            poiché $\mu^{-1} \colon N \to M$
             è differenziabile si ha $(d\mu^{-1})_{\mu(p)} \colon T_{\mu(p)} N \to T_p M$.
+
+            \textcolor{violet}{Dobbiamo verificare che $(d \mu)_p \circ (d \mu^{-1})_{\mu(p)} = i_{T_{\mu(p)} N}$ e $(d \mu^{-1})_{\mu(p)} \circ (d \mu)_p = i_{T_p M}$}
             \begin{itemize}
                 \item Da $\mu^{-1} \circ \mu = i_M$ segue
                 \[
-                d(\mu^{-1} \circ \mu)_p = (di_M)_p
+                d(\mu^{-1} \circ \mu)_p = (d \, i_M)_p
                 \overset{\textcolor{violet}{\eqref{eq:differenziale_tra_varieta_identita}}}{=} i_{T_p M}
                 \;\overset{\textcolor{violet}{\eqref{eq:differenziale_tra_varieta_composizione}}}{\Rightarrow}\;
                 (d\mu^{-1})_{\mu(p)} \circ (d\mu)_p = i_{T_p M}
                 \]
                 \item Analogamente da $\mu \circ \mu^{-1} = i_N$ per $\mu(p) \in N$ segue
                 \[
-                d(\mu \circ \mu^{-1})_{\mu(p)} = (di_N)_{\mu(p)}
+                d(\mu \circ \mu^{-1})_{\mu(p)} = (d \, i_N)_{\mu(p)}
                 \overset{\textcolor{violet}{\eqref{eq:differenziale_tra_varieta_identita}}}{=}
                 i_{T_{\mu(p)} N}
                 \;\overset{\textcolor{violet}{\eqref{eq:differenziale_tra_varieta_composizione}}}{\Rightarrow}\;
@@ -1246,6 +1252,8 @@
         \end{enumerate}
         \end{proof}
     \section{Spazio tangente di un aperto}
+        \textcolor{violet}{Utilizzando il differenziale riusciamo ad avere anche 
+        informazioni su spazi tangenti di alcune varietà particolari}
         \begin{proposizione}[Spazio tangente di un aperto]
         \label{prop:spazio_tangente_aperto}
         \mbox{}
