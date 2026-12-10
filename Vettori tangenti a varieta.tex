@@ -1293,11 +1293,33 @@
         \]
         \end{proof}
     \section{Spazio tangente di una varietà prodotto}
+        \textcolor{violet}{Ci occuperemo dello spazio tangente di una varietà prodotto}
+        \begin{richiamo}[Algebra lineare prodotto diretto]
+        \mbox{}
+
+        Siano $(U, \mathbb{K})$ e $(V, \mathbb{K})$ spazi vettoriali sul campo $\mathbb{K}$.
+        \[ U \times V = \{(u,v) \mid u \in U, v \in V\} \]
+        con le operazioni definite componente per componente:
+
+        $+ \colon (u,v) + (u',v') = (u+u', v+v')$
+
+        $\bullet \colon \alpha (u,v) = (\alpha u, \alpha v)$
+
+        $(U \times V, +, \bullet)$ è uno spazio vettoriale sul campo $\mathbb{K}$ detto
+        \textcolor{red}{prodotto diretto di $U$ e $V$}
+
+        Se $U$ e $V$ sono finitamente generati 
+        \[ \dim(U \times V) = \dim(U) + \dim(V) \]
+        Se $\mathcal{B}=\{u_i\}$ è base di $U$ e $\mathcal{B}' = \{v_j\}$ è base di $V$, allora
+        \[ \mathcal{B} \times \mathcal{B}' = \{(u_i, 0), (0, v_j)\} \text{ è base di } U \times V \]
+        \end{richiamo}
         \begin{proposizione}[Spazio tangente di una varietà prodotto]
         \label{prop:spazio_tangente_varieta_prodotto}
         \mbox{}
 
-        Siano $M_1$ e $M_2$ varietà differenziabili. Si considerino la varietà prodotto
+        Siano $M_1$ e $M_2$ varietà differenziabili $\dim M_1 = m \quad \dim M_2 = n \quad \dim(M_1 \times M_2)=m+n$ 
+        
+        Si considerino la varietà prodotto
         \textcolor{red}{$M_1 \times M_2$} \textcolor{violet}{(Prop.~\ref{prop:Varieta_prodotto})}
         e le applicazioni differenziabili
         \textcolor{violet}{(Prop.~\ref{prop:proiezioni-prodotto-differenziabili})}
@@ -1318,7 +1340,8 @@
         v &\longmapsto \bigl((d\pi_1)_{(p,q)}(v), (d\pi_2)_{(p,q)}(v)\bigr)
         \end{aligned}
         \]
-        Allora $\alpha$ è un isomorfismo di spazi vettoriali.
+        Allora $\alpha$ è un isomorfismo di spazi vettoriali 
+        \textcolor{blu}{$ \Rightarrow T_{(p,q)}(M_1 \times M_2) \equiv T_p M_1 \times T_q M_2$}
         \end{proposizione}
 
         \begin{proof}
