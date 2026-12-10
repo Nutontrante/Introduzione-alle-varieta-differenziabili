@@ -1258,12 +1258,12 @@
         \label{prop:spazio_tangente_aperto}
         \mbox{}
 
-        Sia $M$ varietà differenziabile $\dim M = n \geq 1$. Sia \textcolor{red}{$A \subset M$}
-        aperto e sia \textcolor{red}{$j \colon A \to M$} l'iniezione canonica
+        Sia $M$ varietà differenziabile $\dim M = n \geq 1$. Sia $A \subset M$
+        aperto e sia $j \colon A \to M$ l'ingezione canonica
         \textcolor{violet}{(differenziabile per la
         Prop.~\ref{prop:ingezione_canonica_tra_aperto_e_varieta_differenziabile})}.
 
-        Allora $\forall p \in A$ \textcolor{red}{$(dj)_p \colon T_p A \longrightarrow T_p M$}
+        Allora \textcolor{red}{$\forall p \in A \quad (dj)_p \colon T_p A \longrightarrow T_p M$}
         è un isomorfismo.
 
         \textcolor{blu}{(Si potranno quindi identificare \textcolor{red}{$T_p A \equiv T_p M$})}
@@ -1276,13 +1276,15 @@
         \[
         \dim(T_p A) = \dim(T_p M) = n
         \]
-        Pertanto è sufficiente dimostrare che $(dj)_p \colon T_p A \to T_p M$ è iniettivo.
+        Pertanto è sufficiente dimostrare che $(dj)_p \colon T_p A \to T_p M$ è iniettivo 
+        \textcolor{blu}{ovvero  $\ker((dj)_p) = \{0\}$}.
 
-        Sia $v \in T_p A$ t.c. $(dj)_p(v) = 0$. Dobbiamo verificare che $v = 0$.
-        È sufficiente provare che $v(f) = 0$ per ogni funzione differenziabile
-        $f \colon A \to \mathbb{R}$ \textcolor{blu}{(si ricordi che due vettori tangenti a
-        una varietà, in questo caso $A$, coincidono se coincidono sulle funzioni differenziabili
-        sull'intera varietà \textcolor{violet}{Prop.~\ref{prop:proprieta_vettori_tangenti}})}.
+        Sia $v \in T_p A$ t.c. $(dj)_p(v) = 0$ dobbiamo verificare che $v = 0$.
+
+        È sufficiente provare che $v(f) = 0 \quad \forall f \in \mathcal{F}(A)$ 
+        \textcolor{blu}{(si ricordi che due vettori tangenti a
+        una varietà, in questo caso $A$, coincidono se coincidono su funzioni differenziabili
+        sull'intera varietà \textcolor{violet}{Prop.~\ref{prop:proprieta_vettori_tangenti} proprietà 4})}.
 
         Sia dunque $f \colon A \to \mathbb{R}$ differenziabile
         \textcolor{violet}{(poiché $A$ è intorno aperto di $p$ in $M$ si ha $f \in \mathcal{F}(p)$)}:
