@@ -1450,7 +1450,7 @@
         Sia $M$ varietà differenziabile $\dim M = n \geq 1$.
 
         Una \textcolor{red}{curva differenziabile} su $M$ è un'applicazione
-        differenziabile $\textcolor{red}{\gamma \colon I \longrightarrow M}$
+        differenziabile $\textcolor{red}{\gamma \colon I \to M}$
         dove $I$ è intervallo aperto di $\mathbb{R}$.
 
         \textcolor{violet}{(Attenzione terminologica: qui si chiama curva
@@ -1465,9 +1465,9 @@
         \label{def:vettore_tangente_curva}
         \mbox{}
 
-        Sia $\textcolor{red}{t_0 \in I}$. Si consideri il differenziale
+        Sia $\textcolor{red}{t_0 \in I}$ si consideri il differenziale
         \[
-        \color{red} (d\gamma)_{t_0} \colon T_{t_0} I \longrightarrow T_{\gamma(t_0)} M
+        \color{red} (d\gamma)_{t_0} \colon T_{t_0} I \to T_{\gamma(t_0)} M
         \]
         \textcolor{blu}{($T_{t_0} I \equiv T_{t_0} \mathbb{R} \equiv \mathbb{R}$
         \textcolor{violet}{per le Prop.~\ref{prop:spazio_tangente_aperto} e
@@ -1478,7 +1478,7 @@
         \textcolor{blu}{(nell'isomorfismo canonico $T_{t_0}\mathbb{R} \to \mathbb{R}$
         si ha $\left(\frac{d}{dt}\right)_{t_0} \mapsto 1$
         \textcolor{violet}{in coerenza con la Def.~\ref{def:curva_parametrizzata_Rn}})}
-        
+
         si definisce \textcolor{red}{vettore tangente a $\gamma$ in $t_0$} e si denota
         con $\textcolor{red}{\dot{\gamma}(t_0)}$ il vettore
         \begin{equation}
@@ -1487,13 +1487,38 @@
         = (d\gamma)_{t_0}\left(\left(\frac{d}{dt}\right)_{t_0}\right)
         \in T_{\gamma(t_0)} M
         \end{equation}
-        \end{definizione}
+        
+        {\color{violet}
+        Due osservazioni per leggere bene la \eqref{eq:definizione_vettore_tangente_curva}:
+        \begin{enumerate}
+            \item \textbf{Perché $\dot{\gamma}(t_0)$ è automaticamente un vettore tangente:}
+            Perché $\dot{\gamma}(t_0) \in T_{\gamma(t_0)} M$?
+            essendo $(d\gamma)_{t_0}$ il differenziale dell'applicazione
+            differenziabile $\gamma \colon I \to M$, l'immagine di qualsiasi
+            vettore di $T_{t_0} I$ è automaticamente una derivazione in
+            $\gamma(t_0)$
+            (Oss.~\ref{oss:buona_definizione_differenziale_applicazione}).
+            \item \textbf{Scelta di $\left(\frac{d}{dt}\right)_{t_0}$ e
+            parallelismo con il Cap.~1:} su $M$ non c'è una struttura vettoriale
+            per scrivere un rapporto incrementale, ma già nel Cap.~1
+            (Def.~\ref{def:curva_parametrizzata_Rn}) il vettore tangente a
+            $c \colon I \to \mathbb{R}^n$ era dato da
+            $(dc)_{t_0}(t_0, 1) \equiv (dc)_{t_0}(1)$.
+            Qui $I \subset \mathbb{R}$ ha dimensione $1$ e nella carta globale
+            $(I, i_I)$ la base coordinata è il solo vettore
+            $\left(\frac{d}{dt}\right)_{t_0}$ che corrisponde a $1 \in \mathbb{R}$
+            tramite $T_{t_0} I \equiv T_{t_0}\mathbb{R} \equiv \mathbb{R}$:
+            valutare $(d\gamma)_{t_0}$ su di esso generalizza quindi la
+            costruzione euclidea in forma intrinseca.
+        \end{enumerate}}
 
         Posto $p = \gamma(t_0)$ se $f \in \mathcal{F}(p)$
         \begin{align*}
         \dot{\gamma}(t_0)(f)
         &= (d\gamma)_{t_0}\left(\left(\frac{d}{dt}\right)_{t_0}\right)(f) \\
-        &= \left(\frac{d}{dt}\right)_{t_0}(f \circ \gamma)
+        &\overset{\textcolor{violet}{\text{Def.~\ref{def:differenziale_applicazione_differenziabile}}}}{=}
+        \left(\frac{d}{dt}\right)_{t_0}(f \circ \gamma)
+        \textcolor{violet}{\overset{\substack{\text{def. di} \\ \text{vettore} \\ \text{coordinato} }}{=} \left.\frac{d\bigl((f \circ \gamma) \circ i_I^{-1}\bigr)}{dt}\right|_{t=i_I(t_0)}}
         = \left.\frac{d(f \circ \gamma)}{dt}\right|_{t=t_0}
         \end{align*}
         Pertanto
@@ -1523,13 +1548,14 @@
         è continua per la
         Prop.~\ref{prop:applicazione_differenziabile_tra_varieta_continua}).}
 
-        Ponendo $\gamma^i(t) = x^i(\gamma(t))$
+        Ponendo $\forall i = 1, \dots, n \quad \gamma^i(t) = x^i(\gamma(t))$
         \begin{equation}
         \label{eq:espressione_locale_vettore_tangente_curva}
         \color{red} \dot{\gamma}(t_0) = \sum_{i=1}^n \dot{\gamma}^i(t_0)
         \left(\frac{\partial}{\partial x^i}\right)_{\gamma(t_0)}
         \end{equation}
-
+        \end{definizione}
+        \newpage
         \begin{proposizione}[Esistenza di una curva con dato vettore tangente]
         \label{prop:esistenza_curva_vettore_tangente}
         \mbox{}
