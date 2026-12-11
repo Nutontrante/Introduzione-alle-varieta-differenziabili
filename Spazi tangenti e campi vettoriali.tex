@@ -2059,68 +2059,147 @@
         ma questo non vuol dire $f \equiv 0$.
         \end{osservazione}
     \section{Campi vettoriali coordinati}
-    \label{sec:campi_vettoriali_coordinati}
+        \label{sec:campi_vettoriali_coordinati}
+
+        \textcolor{violet}{Obiettivo della sezione: costruire dei campi vettoriali
+        ``canonici'' su una carta $(U, \varphi)$ a partire dai vettori coordinati
+        $\left(\frac{\partial}{\partial x^i}\right)_p$. Poiché questi esistono solo
+        sull'aperto $U$ e non su tutta $M$, estendiamo prima la nozione di campo
+        differenziabile a un aperto $A \subset M$.}
+
         \begin{osservazione}
         \label{oss:campo_vettoriale_differenziabile_su_aperto_di_varieta}
         \mbox{}
 
-        Sia $M$ varietà differenziabile $\dim M = n \geq 1$. Sia $A \subset M$ aperto e sia $X = (X_p)_{p \in A}$ campo vettoriale su $A$
+        Sia $M$ varietà differenziabile $\dim M = n \geq 1$. 
+        
+        Sia $A \subset M$ aperto e sia $X = (X_p)_{p \in A}$ campo vettoriale su $A$
         \[
-            \forall p \in A \qquad X_p \in T_p A \equiv T_p M
+            \forall p \in A \qquad
+            X_p \in T_p A
+            \overset{\textcolor{violet}{\text{Prop.~\ref{prop:spazio_tangente_aperto}}}}{\equiv}
+            T_p M
         \]
-        $X$ è campo vettoriale differenziabile (ovvero $X \in \mathcal{X}(A)$) se per ogni $(U, \varphi)$ carta locale di $M$ tale che $U \cap A \neq \emptyset$ le funzioni componenti di $X$ in $U \cap A$ sono differenziabili.
+        $X$ è campo vettoriale differenziabile (ovvero $X \in \mathcal{X}(A)$) se per
+        ogni $(U, \varphi)$ carta locale di $M$ tale che $U \cap A \neq \emptyset$
+        \textcolor{violet}{(le cui restrizioni $(U \cap A, \varphi|_{U \cap A})$ sono
+        le carte di $A$)} le funzioni componenti di $X$ in $U \cap A$ sono
+        differenziabili.
         \end{osservazione}
 
         \begin{definizione}[Campi coordinati]
         \label{def:campi_vettoriali_coordinati_relativi_a_carta_locale}
         \mbox{}
 
-        Sia $(U, \varphi)$ carta locale di $M$ e siano $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ le funzioni coordinate locali. Definiamo i campi vettoriali su $U$
+        Sia $(U, \varphi)$ carta locale di $M$ e siano
+        $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ le funzioni coordinate
+        locali.
+        
+        Definiamo i campi vettoriali su $U$
         \[
-            \textcolor{red}{\frac{\partial}{\partial x^i} = \left(\left(\frac{\partial}{\partial x^i}\right)_p\right)_{p \in U}} \qquad i = 1, \dots, n
+            \color{red} \frac{\partial}{\partial x^i}
+            = \left(\left(\frac{\partial}{\partial x^i}\right)_p\right)_{p \in U}
+            \qquad i = 1, \dots, n
         \]
         detti \textcolor{red}{campi coordinati} relativi alla carta $(U, \varphi)$.
+
+        \textcolor{violet}{(Finora $\left(\frac{\partial}{\partial x^i}\right)_p$ era
+        un singolo vettore in $T_p M$ per $p$ fissato; lasciando variare $p \in U$
+        otteniamo $n$ campi vettoriali definiti sull'aperto $U$.)}
         \end{definizione}
 
         \begin{proposizione}
         \label{prop:differenziabilita_campi_vettoriali_coordinati}
         \mbox{}
 
-        $\forall i = 1, \dots, n$ il campo vettoriale $\textcolor{red}{\frac{\partial}{\partial x^i}}$ è \textcolor{red}{differenziabile} (ovvero $\textcolor{red}{\frac{\partial}{\partial x^i} \in \mathcal{X}(U)}$).
+        $\forall i = 1, \dots, n$ il campo vettoriale
+        $\displaystyle \textcolor{red}{\frac{\partial}{\partial x^i}}$ è
+        \textcolor{red}{differenziabile} \textcolor{blu}{(ovvero
+        $\displaystyle \frac{\partial}{\partial x^i} \in \mathcal{X}(U)$)}
         \end{proposizione}
 
         \begin{proof}
-        Sia $(U', \varphi')$ carta locale di $M$ tale che $U' \cap U \neq \emptyset$. Siano $x'^1, \dots, x'^n \colon U' \longrightarrow \mathbb{R}$ le coordinate locali relative alla carta $(U', \varphi')$.
+        \mbox{}
+        
+        {\color{violet} Per dimostrare che il campo vettoriale
+         $\displaystyle \frac{\partial}{\partial x^i}$ è differenziabile
+         dobbiamo verificare che le funzioni componenti
+          di quel campo in una qualunque carta che interseca l'aperto $U$ sono differenziabili.}
 
-        Determiniamo le funzioni componenti del campo vettoriale $\frac{\partial}{\partial x^j}$ nella carta $(U', \varphi')$. Per ogni $p \in U \cap U'$
+        Sia $(U', \varphi')$ carta locale di $M$ tale che $U' \cap U \neq \emptyset$ e siano
+        $x'^1, \dots, x'^n \colon U' \longrightarrow \mathbb{R}$ le coordinate
+        locali relative alla carta $(U', \varphi')$.
+
+        Determiniamo le funzioni componenti del campo vettoriale
+        $\displaystyle \frac{\partial}{\partial x^j}$ nella carta $(U', \varphi')$. 
+        
+        Per ogni
+        $p \in U \cap U'$
         \[
-            \left(\frac{\partial}{\partial x^j}\right)_p = \sum_{i=1}^n \left(\frac{\partial x'^i}{\partial x^j}\right)_p \left(\frac{\partial}{\partial x'^i}\right)_p
+            \left(\frac{\partial}{\partial x^j}\right)_p
+            \overset{\textcolor{violet}{\eqref{eq:cambio_di_base_tra_basi_coordinate}}}{=}
+            \sum_{i=1}^n \left(\frac{\partial x'^i}{\partial x^j}\right)_p
+            \left(\frac{\partial}{\partial x'^i}\right)_p
         \]
         Le funzioni componenti sono date da
         \[
             \frac{\partial x'^i}{\partial x^j} \colon U \cap U' \longrightarrow \mathbb{R}
         \]
-        che sono differenziabili.
+        che sono differenziabili
+        \textcolor{violet}{(per la Prop.~\ref{prop:differenziabilita_derivata_parziale_locale}
+        applicata alle coordinate locali $x'^i \in \mathcal{F}(U')$, differenziabili per
+        l'Esempio~\ref{es:funzioni_coordinate_locali_differenziabili})}.
         \end{proof}
 
         \begin{definizione}[Restrizione di un campo vettoriale a un aperto]
         \label{def:restrizione_campo_vettoriale_su_aperto}
         \mbox{}
 
-        Sia $X = (X_p)_{p \in M}$ campo vettoriale su $M$ e sia $A \subset M$ aperto. Poniamo
+        Sia $X = (X_p)_{p \in M}$ campo vettoriale su $M$ e sia $A \subset M$ aperto.
+        
+        Poniamo
         \[
             \textcolor{red}{X|_A = (X_p)_{p \in A}}
         \]
         \end{definizione}
 
-        Supponiamo $X \in \mathcal{X}(M)$. Sia $(U, \varphi)$ carta locale di $M$ di coordinate locali $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ e siano $X^1, \dots, X^n \colon U \longrightarrow \mathbb{R}$ le funzioni componenti di $X$ nella carta $(U, \varphi)$. Per ogni $p \in U$
+        Supponiamo $X \in \mathcal{X}(M)$ e sia $(U, \varphi)$ carta locale di $M$ di
+        coordinate locali $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ e siano
+        $X^1, \dots, X^n \colon U \longrightarrow \mathbb{R}$ le funzioni componenti di
+        $X$ nella carta $(U, \varphi)$. 
+        
+        Per ogni $p \in U$
         \[
             X_p = \sum_{i=1}^n X^i(p) \left(\frac{\partial}{\partial x^i}\right)_p
         \]
-        Pertanto
+        Pertanto se consideriamo la struttura di $\mathcal{F}(U)$-modulo su
+        $\mathcal{X}(U)$ possiamo scrivere:
+        \begin{equation}
+        \label{eq:Restrizione_di_un_campo_vettoriale_differenziabile_su_una_carta}
+            \textcolor{red}{\boxed{\textcolor{black}{X|_U = \sum_{i=1}^n X^i
+            \frac{\partial}{\partial x^i} \in \mathcal{X}(U)}}}
+        \end{equation}
+        {\color{blu} E' comune scrivere anche $\displaystyle X|_U = X^i \frac{\partial}{\partial x^i}$ omettendo la sommatoria.}
+
+        {\color{violet}
+        (Perché serve il modulo e non basta lo spazio vettoriale reale
+        \textemdash{}
+        Sez.~\ref{sec:strutture_algebriche_insieme_campi_vettoriali_differenziabili}
+        e Richiamo~\ref{ric:modulo_su_anello_e_differenza_con_spazio_vettoriale}:
+        nella formula puntuale $X^i(p) \in \mathbb{R}$ è uno scalare, ma
+        passando ai campi su $U$ i coefficienti $X^i \in \mathcal{F}(U)$ sono
+        \textbf{funzioni}. Il prodotto esterno del modulo dà quindi senso a
+        ciascun $X^i \cdot \frac{\partial}{\partial x^i} \in \mathcal{X}(U)$
+        (con $\frac{\partial}{\partial x^i} \in \mathcal{X}(U)$ per la
+        Prop.~\ref{prop:differenziabilita_campi_vettoriali_coordinati}) e
+        garantisce l'uguaglianza tra campi:
         \[
-            \textcolor{red}{\boxed{\textcolor{black}{X|_U = \sum_{i=1}^n X^i \frac{\partial}{\partial x^i} \in \mathcal{X}(U)}}}
+            \left(\sum_{i=1}^n X^i \frac{\partial}{\partial x^i}\right)_p
+            = \sum_{i=1}^n X^i(p)\left(\frac{\partial}{\partial x^i}\right)_p
+            = X_p = (X|_U)_p \qquad \forall p \in U.
         \]
+        Di conseguenza, su $U$, i campi coordinati generano il modulo
+        $\mathcal{X}(U)$ e ne formano una base locale.)}
 
         \begin{proposizione}[Caratterizzazione locale della differenziabilità di un campo vettoriale]
         \label{prop:caratterizzazione_locale_differenziabilita_campo_vettoriale}
@@ -2128,12 +2207,17 @@
 
         Sia $X = (X_p)_{p \in M}$ campo vettoriale su $M$.
         \[
-            X \in \mathcal{X}(M) \iff \forall p \in M \quad \exists A \text{ intorno aperto di } p \text{ tale che } X|_A \in \mathcal{X}(A)
+            X \in \mathcal{X}(M) \iff \forall p \in M \quad \exists A \text{ intorno
+            aperto di } p \text{ tale che } X|_A \in \mathcal{X}(A)
         \]
-        (dimostrazione per esercizio)
+        \begin{proof}[Dimostrazione lasciata per esercizio]
+        \end{proof}
+
+        \textcolor{violet}{(La differenziabilità di un campo è una proprietà locale:
+        basta controllarla su un intorno aperto attorno a ciascun punto $p \in M$.)}
         \end{proposizione}
 
-        \section{Derivazioni dell'algebra delle funzioni differenziabili}
+    \section{Derivazioni dell'algebra delle funzioni differenziabili}
         \label{sec:derivazioni_algebra_funzioni_differenziabili}
 
         Si ricordi che $\mathcal{F}(M) = \{ f \colon M \longrightarrow \mathbb{R} \mid f \text{ è differenziabile} \}$ ha una struttura di algebra reale mediante
