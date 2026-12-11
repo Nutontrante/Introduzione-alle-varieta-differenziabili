@@ -2540,8 +2540,8 @@
 
         $\forall f \in \mathcal{F}(M) \quad \forall p \in M$
         \[
-            D'(f)(p) = X_p(f)
-            \overset{\textcolor{violet}{\widetilde{f} = f}}{=}
+            D'(f)(p) \overset{\text{def di } \Phi}{=} X_p(f)
+            \overset{\substack{\textcolor{violet}{\widetilde{f} = f} \\ \text{def di } \psi}}{=}
             D(f)(p) \Rightarrow D = D'
         \]
 
@@ -2552,20 +2552,17 @@
 
         \textbf{\textcolor{blu}{\underline{Verifichiamo che $\Phi$ è $\mathcal{F}(M)$-lineare}}}
 
-        Siano $f, g \in \mathcal{F}(M)$ e $X, Y \in \mathcal{X}(M)$. Poniamo
+        Siano $f, g \in \mathcal{F}(M)$ e $X, Y \in \mathcal{X}(M)$ e poniamo
         $\Phi(X) = D$, $\Phi(Y) = D'$ e $\Phi(f X + g Y) = D''$.
 
         Siano $h \in \mathcal{F}(M)$ e $p \in M$
         \begin{align*}
-            \Phi(f X + g Y)(h)(p) &= D''(h)(p) \\
-            &= (f X + g Y)_p(h)
+            \Phi(f X + g Y)(h)(p) &= D''(h)(p) \overset{\text{def di } \Phi}{=} (f X + g Y)_p(h) 
             \overset{\textcolor{violet}{\substack{\text{operazioni del} \\ \text{modulo } \mathcal{X}(M)}}}{=}
             \bigl(f(p) X_p + g(p) Y_p\bigr)(h) \\
-            &= f(p) \cdot X_p(h) + g(p) Y_p(h) \\
-            &= f(p) \cdot D(h)(p) + g(p) \cdot D'(h)(p) \\
-            &= \bigl(f \cdot D(h) + g \cdot D'(h)\bigr)(p) \\
-            &= \bigl(f \cdot \Phi(X) + g \Phi(Y)\bigr)(h)(p)
-            \qquad \textcolor{violet}{(\text{operazioni del modulo } \overline{\mathcal{X}(M)})}
+            &= f(p) \cdot X_p(h) + g(p) Y_p(h) = f(p) \cdot D(h)(p) + g(p) \cdot D'(h)(p) \\
+            &= \bigl(f \cdot D(h) + g \cdot D'(h)\bigr)(p) = \bigl(f \cdot \Phi(X) + g \Phi(Y)\bigr)(h)(p)\\
+            & \textcolor{violet}{(\text{operazioni del modulo } \overline{\mathcal{X}(M)})}
         \end{align*}
         \end{proof}
 
