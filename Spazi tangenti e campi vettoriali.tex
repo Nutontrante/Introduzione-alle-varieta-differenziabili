@@ -2405,7 +2405,7 @@
         \textbf{\textcolor{celeste}{$\bullet$ $\mathbb{R}$-linearità}}
         $\forall \lambda, \mu \in \mathbb{R} \quad \forall f, g \in \mathcal{F}(M) \quad \forall p \in M$
         \begin{align*}
-            D(\lambda f + \mu g)(p) &= X_p(\lambda f + \mu g) \overset{\textcolor{violet}{\text{prop. vettori tangenti}}}{=} \lambda X_p(f) + \mu X_p(g) \\
+            D(\lambda f + \mu g)(p) &= X_p(\lambda f + \mu g) \overset{\textcolor{violet}{\text{def. di } X_p \in T_p M}}{=} \lambda X_p(f) + \mu X_p(g) \\
             &= \lambda \cdot D(f)(p) + \mu D(g)(p) = \bigl(\lambda \cdot D(f) + \mu \cdot D(g)\bigr)(p)
         \end{align*}
         \textbf{\textcolor{celeste}{$\bullet$ Regola di Leibniz}}
@@ -2417,39 +2417,36 @@
             &= \bigl(f \cdot D(g) + D(f) \cdot g\bigr)(p)
         \end{align*}
 
-        Poniamo quindi $\textcolor{red}{\Phi(X) = D}$ \textcolor{violet}{(abbiamo definito un'applicazione che ad un campo vettoriale associa una derivazione)}
+        Poniamo quindi $\textcolor{red}{\Phi(X) = D}$ \textcolor{violet}{(abbiamo definito un'applicazione che ad un campo vettoriale
+        differenziabile associa una derivazione)}
 
-        \textbf{\textcolor{red}{II. Costruzione dell'inversa $\psi \colon \overline{\mathcal{X}(M)} \longrightarrow \mathcal{X}(M)$}}
+        \textbf{\textcolor{red}{II. Costruzione dell'inversa $\psi \colon \overline{\mathcal{X}(M)} \to \mathcal{X}(M)$}}
 
         Per verificare che $\Phi$ è bigettiva definiamo un'applicazione
-        $\textcolor{red}{\psi \colon \overline{\mathcal{X}(M)} \longrightarrow \mathcal{X}(M)}$ tale che
+        $\textcolor{red}{\psi \colon \overline{\mathcal{X}(M)} \to \mathcal{X}(M)}$ tale che
         \[
             \psi \circ \Phi = i_{\mathcal{X}(M)} \qquad \text{e} \qquad \Phi \circ \psi = i_{\overline{\mathcal{X}(M)}}
         \]
 
-        \begin{center}
-        \setlength{\fboxsep}{8pt}%
-        \fcolorbox{red}{red!3}{%
-        \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-        Sia $D \in \overline{\mathcal{X}(M)}$. Definiamo un campo vettoriale $X = (X_p)_{p \in M}$.
 
-        Sia $p \in M$. Definiamo $X_p \colon \mathcal{F}(p) \longrightarrow \mathbb{R}$.
+        Sia $D \in \overline{\mathcal{X}(M)}$ e dobbiamo definire un campo vettoriale $X = (X_p)_{p \in M}$.
 
-        Sia $f \in \mathcal{F}(p) \Rightarrow f \colon A \longrightarrow \mathbb{R}$ differenziabile
+        Sia $p \in M$ definiamo $X_p \colon \mathcal{F}(p) \to \mathbb{R}$.
+
+        Sia $f \in \mathcal{F}(p) \Rightarrow f \colon A \to \mathbb{R}$ differenziabile
         con $A$ intorno aperto di $p$ in $M$.
 
-        $\exists W$ intorno aperto di $p$ con $W \subset A$ ed $\exists \widetilde{f} \in \mathcal{F}(M)$
+        \textcolor{violet}{(Ho un problema le derivazioni agiscono su $\mathcal{F}(M)$ e non su $\mathcal{F}(p)$ ma io
+        voglio utilizzare l'applicazione differenziabile appena definita quindi la estendo localmente a una funzione su $M$)}
+
+        $\overset{\textcolor{hotpink}{\text{Corollario} ~\ref{cor:estensione_locale_funzione_aperto}}}{\Rightarrow} \exists W$ intorno aperto 
+        di $p$ con $W \subset A$ ed $\exists \widetilde{f} \in \mathcal{F}(M)$
         tale che $\widetilde{f}|_W = f|_W$
-        \textcolor{violet}{(\textcolor{hotpink}{Cor.~\ref{cor:estensione_locale_funzione_aperto}})}.
 
         Poniamo
         \[
             \textcolor{red}{X_p(f) = D(\widetilde{f})(p)}
         \]
-        \end{minipage}%
-        }
-        \end{center}
-
         Verifichiamo le proprietà di $X_p$ e $X$:
 
         \textbf{\textcolor{blu}{\underline{La definizione di $X_p$ non dipende dall'estensione $\widetilde{f}$}}}
@@ -2462,32 +2459,33 @@
             D(\widetilde{f})|_W = D(\widetilde{f}')|_W
             \Rightarrow D(\widetilde{f})(p) = D(\widetilde{f}')(p)
         \]
+        \textcolor{violet}{Per il momento $X_p$ è solo un'applicazione}
 
         \textbf{\textcolor{blu}{\underline{$X_p \in T_p M$}}}
 
         \textbf{\textcolor{celeste}{$\bullet$ $\mathbb{R}$-linearità}}
 
-        $\forall \lambda, \mu \in \mathbb{R} \quad \forall f, g \in \mathcal{F}(p)$ siano
+        $\forall \lambda, \mu \in \mathbb{R} \quad \forall f, g \in \mathcal{F}(p)$ \textcolor{violet}{(dobbiamo considerare 
+        le relative estensioni)} siano
         $\widetilde{f}, \widetilde{g} \in \mathcal{F}(M)$ tali che $\widetilde{f}|_W = f|_W$
         e $\widetilde{g}|_W = g|_W$ con $W$ intorno aperto di $p$
         \begin{align*}
-            X_p(\lambda f + \mu g) &= D(\lambda \widetilde{f} + \mu \widetilde{g})(p) \\
-            &= \bigl(\lambda \cdot D(\widetilde{f}) + \mu \cdot D(\widetilde{g})\bigr)(p)
-            \qquad \textcolor{violet}{(\text{Def.~\ref{def:derivazione_algebra_funzioni_differenziabili}})} \\
-            &= \lambda \cdot X_p(f) + \mu X_p(g)
+            X_p(\lambda f + \mu g) &= D(\lambda \widetilde{f} + \mu \widetilde{g})(p) 
+            \overset{\textcolor{violet}{\substack{D \text{ derivazione} \\ \text{quindi } \mathbb{R}\text{-lineare}}}}{=} \bigl(\lambda \cdot D(\widetilde{f}) + \mu \cdot D(\widetilde{g})\bigr)(p) \\
+            &= \lambda  X_p(f) + \mu X_p(g)
         \end{align*}
 
         \textbf{\textcolor{celeste}{$\bullet$ Regola di Leibniz}}
 
         $\forall f, g \in \mathcal{F}(p)$
         \begin{align*}
-            X_p(f \cdot g) &= D(\widetilde{f} \cdot \widetilde{g})(p) \\
-            &= \bigl(\widetilde{f} \cdot D(\widetilde{g}) + D(\widetilde{f}) \cdot \widetilde{g}\bigr)(p)
-            \qquad \textcolor{violet}{(\text{Def.~\ref{def:derivazione_algebra_funzioni_differenziabili}})} \\
+            X_p(f \cdot g) &= D(\widetilde{f} \cdot \widetilde{g})(p) 
+            \overset{\textcolor{violet}{\substack{D \text{ derivazione} \\ \text{quindi Leibniz}}}}{=} \bigl(\widetilde{f} \cdot D(\widetilde{g}) + D(\widetilde{f}) \cdot \widetilde{g}\bigr)(p) \\
             &= f(p) X_p(g) + X_p(f) g(p)
         \end{align*}
 
-        Poniamo $\textcolor{red}{\psi(D) = X = (X_p)_{p \in M}}$
+        \textcolor{violet}{Ora abbiamo definito un vettore tangente in ogni punto e dobbiamo verificare che il relativo campo
+        vettoriale è differenziabile $X \in \overline{\mathcal{X}(M)}$}
 
         \textbf{\textcolor{blu}{\underline{Il campo vettoriale $X$ è differenziabile}}}
 
@@ -2496,14 +2494,13 @@
         \[
             X|_U = X^i \frac{\partial}{\partial x^i}
         \]
-        Bisogna verificare che le funzioni componenti $X^i$ sono differenziabili
-        \textcolor{violet}{(Def.~\ref{def:campo_vettoriale_differenziabile_tramite_funzioni_componenti})}.
+        Bisogna verificare che le funzioni componenti $X^i$ sono differenziabili \textcolor{violet}{($X^i \in \mathcal{F}(U)$)}
 
-        Sia $p \in U$. Considerata la $i$-esima funzione coordinata locale $x^i$
+        Sia $p \in U$ considerata la $i$-esima funzione coordinata locale $x^i$
         \textcolor{violet}{(Esempio~\ref{es:funzioni_coordinate_locali_differenziabili})}
-        $\exists W$ intorno aperto di $p$ con $W \subset U$ ed $\exists \widetilde{x}^i \in \mathcal{F}(M)$
+
+        $\overset{\textcolor{hotpink}{\text{Corollario} ~\ref{cor:estensione_locale_funzione_aperto}}}{\Rightarrow} \exists W$ intorno aperto di $p$ con $W \subset U$ ed $\exists \widetilde{x}^i \in \mathcal{F}(M)$
         tale che $\widetilde{x}^i|_W = x^i|_W$
-        \textcolor{violet}{(\textcolor{hotpink}{Cor.~\ref{cor:estensione_locale_funzione_aperto}})}.
         \[
             \forall q \in W \qquad X^i(q)
             \overset{\textcolor{violet}{\text{Def.~\ref{def:funzioni_componenti_campo_vettoriale_in_carta_locale}}}}{=}
@@ -2515,8 +2512,11 @@
             D(\widetilde{x}^i)|_W \in \mathcal{F}(W)
         \]
         $\forall p \in U \quad \exists W$ intorno aperto di $p$ con $W \subset U$ tale che
-        $X^i|_W$ è differenziabile. Segue che $X^i \in \mathcal{F}(U)$
-        \textcolor{violet}{(Prop.~\ref{prop:funzione_differenziabile_definita_su_una_varieta_a_valori_reali_equivalenza_con_aperti})}.
+        $X^i|_W \in \mathcal{F}(W)$. 
+        
+        Segue che $X^i \in \mathcal{F}(U)$ \textcolor{violet}{(Prop.~\ref{prop:funzione_differenziabile_definita_su_una_varieta_a_valori_reali_equivalenza_con_aperti})}.
+
+        Poniamo quindi $\textcolor{red}{\psi(D) = X = (X_p)_{p \in M}}$
 
         \textbf{\textcolor{red}{III. Bigettività di $\Phi$}}
 
