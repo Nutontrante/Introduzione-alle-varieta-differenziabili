@@ -2347,7 +2347,6 @@
             \color{red} \Phi \colon \mathcal{X}(M) \longrightarrow \overline{\mathcal{X}(M)}
         \]
         \end{teorema}
-
         \begin{proof}
         \mbox{}
 
@@ -2380,22 +2379,32 @@
 
         \textbf{\textcolor{blu}{\underline{$D(f)$ è differenziabile} ($D(f) \in \mathcal{F}(M)$)}}
 
-        Sia $(U, \varphi)$ carta locale di $M$ e siano $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ coordinate locali.
+        Sia $(U, \varphi)$ carta locale di $M$ e siano
+        $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ coordinate locali.
         \[
-            X \in \mathcal{X}(M) \implies X|_U = X^i \frac{\partial}{\partial x^i} \qquad X^i \in \mathcal{F}(U)
+            X \in \mathcal{X}(M)
+            \overset{\textcolor{violet}{\eqref{eq:Restrizione_di_un_campo_vettoriale_differenziabile_su_una_carta}}}{\Rightarrow}
+            X|_U = X^i \frac{\partial}{\partial x^i}
+            \qquad X^i \in \mathcal{F}(U)
+            \quad \textcolor{violet}{(\text{Def.~\ref{def:campo_vettoriale_differenziabile_tramite_funzioni_componenti}})}
         \]
         $\forall p \in U$
         \[
             D(f)(p) = X_p(f) = X^i(p) \left(\frac{\partial}{\partial x^i}\right)_p (f)
-            = X^i(p) \left(\frac{\partial f}{\partial x^i}\right)_p
+            \overset{\textcolor{violet}{\text{Def.~\ref{def:derivata_parziale_coordinata_locale}}}}{=}
+            X^i(p) \left(\frac{\partial f}{\partial x^i}\right)_p
         \]
         Pertanto
         \[
             D(f)|_U = X^i \frac{\partial f}{\partial x^i} \in \mathcal{F}(U)
+            \qquad \textcolor{violet}{(\text{Prop.~\ref{prop:differenziabilita_derivata_parziale_locale}})}
         \]
-        Poiché è differenziabile sugli aperti di un ricoprimento di $M$ segue $D(f) \in \mathcal{F}(M)$.
+        Poiché è differenziabile sugli aperti di un ricoprimento di $M$ segue
+        $D(f) \in \mathcal{F}(M)$
+        \textcolor{violet}{(Prop.~\ref{prop:funzione_differenziabile_definita_su_una_varieta_a_valori_reali_equivalenza_con_aperti})}.
 
         \textbf{\textcolor{blu}{\underline{$D$ è una derivazione}}}
+        \textcolor{violet}{(Def.~\ref{def:derivazione_algebra_funzioni_differenziabili})}
 
         \textbf{\textcolor{celeste}{$\bullet$ $\mathbb{R}$-linearità}}
 
@@ -2433,9 +2442,12 @@
 
         Sia $p \in M$. Definiamo $X_p \colon \mathcal{F}(p) \longrightarrow \mathbb{R}$.
 
-        Sia $f \in \mathcal{F}(p) \implies f \colon A \longrightarrow \mathbb{R}$ differenziabile con $A$ intorno aperto di $p$ in $M$.
+        Sia $f \in \mathcal{F}(p) \Rightarrow f \colon A \longrightarrow \mathbb{R}$ differenziabile
+        con $A$ intorno aperto di $p$ in $M$.
 
-        $\exists W$ intorno aperto di $p$ con $W \subset A$ ed $\exists \widetilde{f} \in \mathcal{F}(M)$ tale che $\widetilde{f}|_W = f|_W$.
+        $\exists W$ intorno aperto di $p$ con $W \subset A$ ed $\exists \widetilde{f} \in \mathcal{F}(M)$
+        tale che $\widetilde{f}|_W = f|_W$
+        \textcolor{violet}{(\textcolor{hotpink}{Cor.~\ref{cor:estensione_locale_funzione_aperto}})}.
 
         Poniamo
         \[
@@ -2449,19 +2461,26 @@
 
         \textbf{\textcolor{blu}{\underline{La definizione di $X_p$ non dipende dall'estensione $\widetilde{f}$}}}
 
-        Siano $\widetilde{f}, \widetilde{f}' \in \mathcal{F}(M)$ tali che $\widetilde{f}|_W = f|_W = \widetilde{f}'|_W$ con $W$ intorno aperto di $p$.
+        Siano $\widetilde{f}, \widetilde{f}' \in \mathcal{F}(M)$ tali che
+        $\widetilde{f}|_W = f|_W = \widetilde{f}'|_W$ con $W$ intorno aperto di $p$.
         \[
-            D \text{ è derivazione} \implies D(\widetilde{f})|_W = D(\widetilde{f}')|_W \implies D(\widetilde{f})(p) = D(\widetilde{f}')(p)
+            D \text{ è derivazione}
+            \overset{\textcolor{violet}{\text{Oss.~\ref{oss:coincidenza_derivazioni_su_aperto_per_funzioni_coincidenti}}}}{\Rightarrow}
+            D(\widetilde{f})|_W = D(\widetilde{f}')|_W
+            \Rightarrow D(\widetilde{f})(p) = D(\widetilde{f}')(p)
         \]
 
         \textbf{\textcolor{blu}{\underline{$X_p \in T_p M$}}}
 
         \textbf{\textcolor{celeste}{$\bullet$ $\mathbb{R}$-linearità}}
 
-        $\forall \lambda, \mu \in \mathbb{R} \quad \forall f, g \in \mathcal{F}(p)$ siano $\widetilde{f}, \widetilde{g} \in \mathcal{F}(M)$ tali che $\widetilde{f}|_W = f|_W$ e $\widetilde{g}|_W = g|_W$ con $W$ intorno aperto di $p$
+        $\forall \lambda, \mu \in \mathbb{R} \quad \forall f, g \in \mathcal{F}(p)$ siano
+        $\widetilde{f}, \widetilde{g} \in \mathcal{F}(M)$ tali che $\widetilde{f}|_W = f|_W$
+        e $\widetilde{g}|_W = g|_W$ con $W$ intorno aperto di $p$
         \begin{align*}
             X_p(\lambda f + \mu g) &= D(\lambda \widetilde{f} + \mu \widetilde{g})(p) \\
-            &= \bigl(\lambda \cdot D(\widetilde{f}) + \mu \cdot D(\widetilde{g})\bigr)(p) \\
+            &= \bigl(\lambda \cdot D(\widetilde{f}) + \mu \cdot D(\widetilde{g})\bigr)(p)
+            \qquad \textcolor{violet}{(\text{Def.~\ref{def:derivazione_algebra_funzioni_differenziabili}})} \\
             &= \lambda \cdot X_p(f) + \mu X_p(g)
         \end{align*}
 
@@ -2470,7 +2489,8 @@
         $\forall f, g \in \mathcal{F}(p)$
         \begin{align*}
             X_p(f \cdot g) &= D(\widetilde{f} \cdot \widetilde{g})(p) \\
-            &= \bigl(\widetilde{f} \cdot D(\widetilde{g}) + D(\widetilde{f}) \cdot \widetilde{g}\bigr)(p) \\
+            &= \bigl(\widetilde{f} \cdot D(\widetilde{g}) + D(\widetilde{f}) \cdot \widetilde{g}\bigr)(p)
+            \qquad \textcolor{violet}{(\text{Def.~\ref{def:derivazione_algebra_funzioni_differenziabili}})} \\
             &= f(p) X_p(g) + X_p(f) g(p)
         \end{align*}
 
@@ -2478,20 +2498,32 @@
 
         \textbf{\textcolor{blu}{\underline{Il campo vettoriale $X$ è differenziabile}}}
 
-        Sia $(U, \varphi)$ carta locale e siano $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ coordinate locali
+        Sia $(U, \varphi)$ carta locale e siano
+        $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ coordinate locali
         \[
             X|_U = X^i \frac{\partial}{\partial x^i}
         \]
-        Bisogna verificare che le funzioni componenti $X^i$ sono differenziabili.
+        Bisogna verificare che le funzioni componenti $X^i$ sono differenziabili
+        \textcolor{violet}{(Def.~\ref{def:campo_vettoriale_differenziabile_tramite_funzioni_componenti})}.
 
-        Sia $p \in U$. Considerata la $i$-esima funzione coordinata locale $x^i$ $\exists W$ intorno aperto di $p$ con $W \subset U$ ed $\exists \widetilde{x}^i \in \mathcal{F}(M)$ tale che $\widetilde{x}^i|_W = x^i|_W$.
+        Sia $p \in U$. Considerata la $i$-esima funzione coordinata locale $x^i$
+        \textcolor{violet}{(Esempio~\ref{es:funzioni_coordinate_locali_differenziabili})}
+        $\exists W$ intorno aperto di $p$ con $W \subset U$ ed $\exists \widetilde{x}^i \in \mathcal{F}(M)$
+        tale che $\widetilde{x}^i|_W = x^i|_W$
+        \textcolor{violet}{(\textcolor{hotpink}{Cor.~\ref{cor:estensione_locale_funzione_aperto}})}.
         \[
-            \forall q \in W \qquad X^i(q) = X_q(x^i) = D(\widetilde{x}^i)(q) \implies X^i|_W = D(\widetilde{x}^i)|_W
+            \forall q \in W \qquad X^i(q)
+            \overset{\textcolor{violet}{\text{Def.~\ref{def:funzioni_componenti_campo_vettoriale_in_carta_locale}}}}{=}
+            X_q(x^i) = D(\widetilde{x}^i)(q) \Rightarrow X^i|_W = D(\widetilde{x}^i)|_W
         \]
         \[
-            \widetilde{x}^i \in \mathcal{F}(M) \implies D(\widetilde{x}^i) \in \mathcal{F}(M) \implies D(\widetilde{x}^i)|_W \in \mathcal{F}(W)
+            \widetilde{x}^i \in \mathcal{F}(M) \Rightarrow D(\widetilde{x}^i) \in \mathcal{F}(M)
+            \overset{\textcolor{violet}{\text{Prop.~\ref{prop:funzione_diff_tra_varieta_ristretta_ad_un_aperto_rimane_diff}}}}{\Rightarrow}
+            D(\widetilde{x}^i)|_W \in \mathcal{F}(W)
         \]
-        $\forall p \in U \quad \exists W$ intorno aperto di $p$ con $W \subset U$ tale che $X^i|_W$ è differenziabile. Segue che $X^i \in \mathcal{F}(U)$.
+        $\forall p \in U \quad \exists W$ intorno aperto di $p$ con $W \subset U$ tale che
+        $X^i|_W$ è differenziabile. Segue che $X^i \in \mathcal{F}(U)$
+        \textcolor{violet}{(Prop.~\ref{prop:funzione_differenziabile_definita_su_una_varieta_a_valori_reali_equivalenza_con_aperti})}.
 
         \textbf{\textcolor{red}{III. Bigettività di $\Phi$}}
 
@@ -2501,7 +2533,9 @@
 
         $\forall p \in M \quad \forall f \in \mathcal{F}(p)$
         \[
-            X'_p(f) = D(\widetilde{f})(p) = X_p(\widetilde{f}) = X_p(f) \implies X = X'
+            X'_p(f) = D(\widetilde{f})(p) = X_p(\widetilde{f})
+            \overset{\textcolor{violet}{\substack{\text{Prop.~\ref{prop:proprieta_vettori_tangenti}} \\ \text{punto 2}}}}{=}
+            X_p(f) \Rightarrow X = X'
         \]
 
         \textbf{\textcolor{blu}{\underline{Verifichiamo che $\Phi \circ \psi = i_{\overline{\mathcal{X}(M)}}$}}}
@@ -2510,25 +2544,32 @@
 
         $\forall f \in \mathcal{F}(M) \quad \forall p \in M$
         \[
-            D'(f)(p) = X_p(f) = D(f)(p) \implies D = D'
+            D'(f)(p) = X_p(f)
+            \overset{\textcolor{violet}{\widetilde{f} = f}}{=}
+            D(f)(p) \Rightarrow D = D'
         \]
 
-        Pertanto $\textcolor{red}{\Phi \colon \mathcal{X}(M) \longrightarrow \overline{\mathcal{X}(M)}}$ è bigettiva e $\Phi^{-1} = \psi$.
+        Pertanto $\textcolor{red}{\Phi \colon \mathcal{X}(M) \longrightarrow \overline{\mathcal{X}(M)}}$
+        è bigettiva e $\Phi^{-1} = \psi$.
 
         \textbf{\textcolor{red}{IV. $\mathcal{F}(M)$-linearità di $\Phi$}}
 
         \textbf{\textcolor{blu}{\underline{Verifichiamo che $\Phi$ è $\mathcal{F}(M)$-lineare}}}
 
-        Siano $f, g \in \mathcal{F}(M)$ e $X, Y \in \mathcal{X}(M)$. Poniamo $\Phi(X) = D$, $\Phi(Y) = D'$ e $\Phi(f X + g Y) = D''$.
+        Siano $f, g \in \mathcal{F}(M)$ e $X, Y \in \mathcal{X}(M)$. Poniamo
+        $\Phi(X) = D$, $\Phi(Y) = D'$ e $\Phi(f X + g Y) = D''$.
 
         Siano $h \in \mathcal{F}(M)$ e $p \in M$
         \begin{align*}
             \Phi(f X + g Y)(h)(p) &= D''(h)(p) \\
-            &= (f X + g Y)_p(h) = \bigl(f(p) X_p + g(p) Y_p\bigr)(h) \\
+            &= (f X + g Y)_p(h)
+            \overset{\textcolor{violet}{\substack{\text{operazioni del} \\ \text{modulo } \mathcal{X}(M)}}}{=}
+            \bigl(f(p) X_p + g(p) Y_p\bigr)(h) \\
             &= f(p) \cdot X_p(h) + g(p) Y_p(h) \\
             &= f(p) \cdot D(h)(p) + g(p) \cdot D'(h)(p) \\
             &= \bigl(f \cdot D(h) + g \cdot D'(h)\bigr)(p) \\
             &= \bigl(f \cdot \Phi(X) + g \Phi(Y)\bigr)(h)(p)
+            \qquad \textcolor{violet}{(\text{operazioni del modulo } \overline{\mathcal{X}(M)})}
         \end{align*}
         \end{proof}
 
