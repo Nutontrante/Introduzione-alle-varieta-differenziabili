@@ -55,6 +55,7 @@
         \textcolor{violet}{$( \mathcal{F}(p), + , \boldsymbol{\cdot} )$ non è uno spazio vettoriale reale al contrario di $\mathcal{F}(M)$}
         \newpage
         \begin{definizione}
+        \label{def:vettore_tangente_ad_una_varieta_in_un_punto}
         \mbox{}
 
         Sia $M$ varietà differenziabile di dimensione $n$ e sia $\textcolor{red}{p \in M}$. 
@@ -2359,28 +2360,20 @@
 
         \textbf{\textcolor{red}{I. Costruzione di $\Phi \colon \mathcal{X}(M) \longrightarrow \overline{\mathcal{X}(M)}$}}
 
-        \begin{center}
-        \setlength{\fboxsep}{8pt}%
-        \fcolorbox{red}{red!3}{%
-        \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
         Sia $X = (X_p)_{p \in M} \in \mathcal{X}(M)$.
 
         Bisogna definire una derivazione $D \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)$.
 
-        Definiamo $\forall f \in \mathcal{F}(M) \quad D(f) \colon M \longrightarrow \mathbb{R}$ tale che
-        \[
-            \forall p \in M \qquad \textcolor{red}{D(f)(p) = X_p(f)}
-        \]
-        \end{minipage}%
-        }
-        \end{center}
+        Definiamo \textcolor{red}{$\forall f \in \mathcal{F}(M) \quad D(f) \colon M \to \mathbb{R}$ tale che
+        $\forall p \in M \quad D(f)(p) = X_p(f)$}
 
         Verifichiamo le proprietà di $D$:
 
         \textbf{\textcolor{blu}{\underline{$D(f)$ è differenziabile} ($D(f) \in \mathcal{F}(M)$)}}
 
         Sia $(U, \varphi)$ carta locale di $M$ e siano
-        $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ coordinate locali.
+        $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ coordinate locali \textcolor{violet}{(in questa dimostrazione ometteremo
+        le sommatorie)}.
         \[
             X \in \mathcal{X}(M)
             \overset{\textcolor{violet}{\eqref{eq:Restrizione_di_un_campo_vettoriale_differenziabile_su_una_carta}}}{\Rightarrow}
@@ -2396,25 +2389,25 @@
         \]
         Pertanto
         \[
-            D(f)|_U = X^i \frac{\partial f}{\partial x^i} \in \mathcal{F}(U)
-            \qquad \textcolor{violet}{(\text{Prop.~\ref{prop:differenziabilita_derivata_parziale_locale}})}
+            D(f)|_U = \textcolor{violet}{\underbrace{\textcolor{verde}{X^i}}_{\in \mathcal{F}(U)}} 
+            \textcolor{violet}{\underbrace{\textcolor{verde}{\frac{\partial f}{\partial x^i}}}_{\substack{\in \mathcal{F}(U) \\ \text{per la} \\ \text{prop. } \ref{prop:differenziabilita_derivata_parziale_locale}}}} 
+             \in \mathcal{F}(U)
         \]
         Poiché è differenziabile sugli aperti di un ricoprimento di $M$ segue
         $D(f) \in \mathcal{F}(M)$
-        \textcolor{violet}{(Prop.~\ref{prop:funzione_differenziabile_definita_su_una_varieta_a_valori_reali_equivalenza_con_aperti})}.
+        \textcolor{violet}{(per la Prop.~\ref{prop:funzione_differenziabile_definita_su_una_varieta_a_valori_reali_equivalenza_con_aperti})} 
+        
+        \textcolor{violet}{Quindi per adesso sappiamo che $D$ manda funzioni differenziabili in funzioni differenziabili}.
 
         \textbf{\textcolor{blu}{\underline{$D$ è una derivazione}}}
         \textcolor{violet}{(Def.~\ref{def:derivazione_algebra_funzioni_differenziabili})}
 
         \textbf{\textcolor{celeste}{$\bullet$ $\mathbb{R}$-linearità}}
-
         $\forall \lambda, \mu \in \mathbb{R} \quad \forall f, g \in \mathcal{F}(M) \quad \forall p \in M$
         \begin{align*}
-            D(\lambda f + \mu g)(p) &= X_p(\lambda f + \mu g) = \lambda X_p(f) + \mu X_p(g) \\
-            &= \lambda \cdot D(f)(p) + \mu D(g)(p) \\
-            &= \bigl(\lambda \cdot D(f) + \mu \cdot D(g)\bigr)(p)
+            D(\lambda f + \mu g)(p) &= X_p(\lambda f + \mu g) \overset{\textcolor{violet}{\text{prop. vettori tangenti}}}{=} \lambda X_p(f) + \mu X_p(g) \\
+            &= \lambda \cdot D(f)(p) + \mu D(g)(p) = \bigl(\lambda \cdot D(f) + \mu \cdot D(g)\bigr)(p)
         \end{align*}
-
         \textbf{\textcolor{celeste}{$\bullet$ Regola di Leibniz}}
 
         $\forall f, g \in \mathcal{F}(M) \quad \forall p \in M$
@@ -2424,7 +2417,7 @@
             &= \bigl(f \cdot D(g) + D(f) \cdot g\bigr)(p)
         \end{align*}
 
-        Poniamo quindi $\textcolor{red}{\boxed{\textcolor{verde}{\Phi(X) = D}}}$.
+        Poniamo quindi $\textcolor{red}{\Phi(X) = D}$ \textcolor{violet}{(abbiamo definito un'applicazione che ad un campo vettoriale associa una derivazione)}
 
         \textbf{\textcolor{red}{II. Costruzione dell'inversa $\psi \colon \overline{\mathcal{X}(M)} \longrightarrow \mathcal{X}(M)$}}
 
