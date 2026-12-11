@@ -1866,9 +1866,10 @@
 
         Sia $M$ varietà differenziabile $\dim M = n \geq 1$.
 
-        Si definisce \textcolor{red}{campo vettoriale su $M$} una famiglia $\textcolor{red}{X = (X_p)_{p \in M}}$ tale che
+        Si definisce \textcolor{red}{campo vettoriale su $M$} una famiglia
+        $\textcolor{red}{X = (X_p)_{p \in M}}$ tale che
         \[
-            \forall p \in M \qquad \textcolor{red}{X_p \in T_p M}
+            \color{red} \forall p \in M \qquad X_p \in T_p M
         \]
         \end{definizione}
 
@@ -1876,34 +1877,54 @@
         \label{def:funzioni_componenti_campo_vettoriale_in_carta_locale}
         \mbox{}
 
-        Sia $X = (X_p)_{p \in M}$ campo vettoriale su $M$. Sia $(U, \varphi)$ carta locale di $M$ e siano $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ le coordinate locali relative alla carta $(U, \varphi)$.
+        Sia $X = (X_p)_{p \in M}$ campo vettoriale su $M$. Sia $(U, \varphi)$ carta
+        locale di $M$ e siano $x^1, \dots, x^n \colon U \to \mathbb{R}$ le coordinate
+        locali relative alla carta $(U, \varphi)$.
 
-        Per ogni $p \in U$ si può considerare la base coordinata $\left\{ \left(\frac{\partial}{\partial x^i}\right)_p \right\}_{1 \leq i \leq n}$ di $T_p M$. Pertanto $\forall p \in U \quad \exists! (X^1(p), \dots, X^n(p)) \in \mathbb{R}^n$ tale che
+        Per ogni $p \in U$ si può considerare la base coordinata
+        $\left\{ \left(\frac{\partial}{\partial x^i}\right)_p \right\}_{1 \leq i \leq n}$
+        di $T_p M$.
+
+        Pertanto
+        \textcolor{violet}{(base di $T_p M$ per il
+        Teorema~\ref{th:dimensione_spazio_tangente} e unicità delle componenti)}
+        
+        $\forall p \in U \quad \exists!
+        (\textcolor{celeste}{X^1(p), \dots, X^n(p)}) \in \mathbb{R}^n$ tale che
         \[
-            \textcolor{red}{X_p = \sum_{i=1}^n X^i(p) \left(\frac{\partial}{\partial x^i}\right)_p} \qquad X^i(p) = X_p(x^i)
+            \color{red} X_p = \sum_{i=1}^n \textcolor{celeste}{X^i(p)}
+            \left(\frac{\partial}{\partial x^i}\right)_p
+            \qquad \textcolor{celeste}{X^i(p) = X_p(x^i)}
         \]
         Restano quindi definite le funzioni
         \[
-            \textcolor{red}{X^i \colon U \longrightarrow \mathbb{R} \qquad p \longmapsto X^i(p) = X_p(x^i)}
+            \color{celeste} X^i \colon U \longrightarrow \mathbb{R}
+            \qquad p \longmapsto X^i(p) = X_p(x^i)
         \]
-        Le funzioni $X^1, \dots, X^n \colon U \longrightarrow \mathbb{R}$ sono dette \textcolor{red}{funzioni componenti del campo vettoriale $X$ nella carta locale $(U, \varphi)$}.
+        Le funzioni \textcolor{celeste}{$X^1, \dots, X^n \colon U \to \mathbb{R}$}
+        sono dette \textcolor{celeste}{funzioni componenti del campo vettoriale $X$
+        nella carta locale $(U, \varphi)$}.
         \end{definizione}
 
         \begin{definizione}[Campo vettoriale differenziabile]
         \label{def:campo_vettoriale_differenziabile_tramite_funzioni_componenti}
         \mbox{}
 
-        Un campo vettoriale $\textcolor{red}{X = (X_p)_{p \in M}}$ si dice \textcolor{red}{differenziabile} se \textcolor{red}{le funzioni componenti di $X$ in una qualunque carta locale $(U, \varphi)$ sono differenziabili}.
-        \end{definizione}
+        Un campo vettoriale $\textcolor{red}{X = (X_p)_{p \in M}}$ si dice
+        \textcolor{red}{differenziabile} se
+        \textcolor{celeste}{le funzioni componenti di $X$}
+        \textcolor{red}{in una qualunque carta locale $(U, \varphi)$ sono
+        differenziabili}.
 
+        \textcolor{violet}{($\forall (U, \varphi)$ carta locale di $M$ \quad
+        $\forall i = 1, \dots, n \quad X^i \in \mathcal{F}(U)$)}
+        \end{definizione}
     \section{Strutture algebriche sull'insieme dei campi vettoriali differenziabili}
     \label{sec:strutture_algebriche_insieme_campi_vettoriali_differenziabili}
-
         Sia $M$ varietà differenziabile $\dim M = n \geq 1$. Poniamo
         \[
-            \textcolor{red}{\boxed{\textcolor{red}{\mathcal{X}(M)} \textcolor{black}{= \{ X = (X_p)_{p \in M} \mid X \text{ è campo vettoriale differenziabile} \}}}}
+            \color{red} \mathcal{X}(M)  = \{ X = (X_p)_{p \in M} \mid X \text{ è campo vettoriale differenziabile} \}
         \]
-
         \begin{enumerate}
             \item $\mathcal{X}(M)$ ha struttura di \textcolor{red}{spazio vettoriale reale}.
 
@@ -1915,6 +1936,8 @@
             Si prova che $X + Y$ e $\alpha X$ sono campi vettoriali differenziabili.
 
             \begin{proof}
+            \mbox{}
+
             Sia $(U, \varphi)$ carta locale di coordinate $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$. Siano $X^i \colon U \longrightarrow \mathbb{R}$ e $Y^i \colon U \longrightarrow \mathbb{R}$ ($i = 1, \dots, n$) le funzioni componenti di $X$ e $Y$ nella carta $(U, \varphi)$ che sono differenziabili.
 
             Per ogni $p \in U$ si ha
@@ -1943,7 +1966,7 @@
             \[
                 \textcolor{red}{f \cdot X = (f(p) \cdot X_p)_{p \in M}}
             \]
-            $f \cdot X$ è campo vettoriale differenziabile. Se $X^1, \dots, X^n \colon U \longrightarrow \mathbb{R}$ sono le funzioni componenti di $X$ nella carta $(U, \varphi)$ per ogni $p \in U$
+            $f \cdot X$ è campo vettoriale differenziabile se $X^1, \dots, X^n \colon U \longrightarrow \mathbb{R}$ sono le funzioni componenti di $X$ nella carta $(U, \varphi)$ per ogni $p \in U$
             \[
                 (f X)_p = f(p) \cdot X_p = \sum_{i=1}^n f(p) X^i(p) \left(\frac{\partial}{\partial x^i}\right)_p
             \]
