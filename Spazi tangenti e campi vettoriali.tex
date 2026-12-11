@@ -2523,18 +2523,20 @@
 
         \textbf{\textcolor{blu}{\underline{Verifichiamo che $\psi \circ \Phi = i_{\mathcal{X}(M)}$}}}
 
-        Sia $X = (X_p)_{p \in M} \in \mathcal{X}(M)$. Poniamo $D = \Phi(X)$ e $X' = \psi(D)$
+        Sia $X = (X_p)_{p \in M} \in \mathcal{X}(M)$ e poniamo $D = \Phi(X) \in \overline{\mathcal{X}(M)}$ e $X' = \psi(D) \in \mathcal{X}(M)$
+
+        \textcolor{violet}{(Se proviamo che $\forall p \in M \quad X_p'=X_p \Rightarrow X=X' \Rightarrow \psi \circ \Phi = i_{\mathcal{X}(M)}$)}
 
         $\forall p \in M \quad \forall f \in \mathcal{F}(p)$
         \[
-            X'_p(f) = D(\widetilde{f})(p) = X_p(\widetilde{f})
-            \overset{\textcolor{violet}{\substack{\text{Prop.~\ref{prop:proprieta_vettori_tangenti}} \\ \text{punto 2}}}}{=}
+            X'_p(f) \overset{\text{def di } \psi}{=} D(\widetilde{f})(p) \overset{\text{def di } \Phi}{=}  X_p(\widetilde{f})
+            \overset{\textcolor{violet}{\substack{\text{Prop.~\ref{prop:proprieta_vettori_tangenti}} \\ \text{punto 2} \\ \tilde{f}|_W =f|_W}}}{=}
             X_p(f) \Rightarrow X = X'
         \]
 
         \textbf{\textcolor{blu}{\underline{Verifichiamo che $\Phi \circ \psi = i_{\overline{\mathcal{X}(M)}}$}}}
 
-        Sia $D \in \overline{\mathcal{X}(M)}$. Poniamo $X = \psi(D)$ e $D' = \Phi(X)$.
+        Sia $D \in \overline{\mathcal{X}(M)}$ e poniamo $X = \psi(D)$ e $D' = \Phi(X)$.
 
         $\forall f \in \mathcal{F}(M) \quad \forall p \in M$
         \[
