@@ -1920,15 +1920,21 @@
         $\forall i = 1, \dots, n \quad X^i \in \mathcal{F}(U)$)}
         \end{definizione}
     \section{Strutture algebriche sull'insieme dei campi vettoriali differenziabili}
-    \label{sec:strutture_algebriche_insieme_campi_vettoriali_differenziabili}
+        \label{sec:strutture_algebriche_insieme_campi_vettoriali_differenziabili}
+
         Sia $M$ varietà differenziabile $\dim M = n \geq 1$. Poniamo
         \[
-            \color{red} \mathcal{X}(M)  = \{ X = (X_p)_{p \in M} \mid X \text{ è campo vettoriale differenziabile} \}
+            \color{red} \mathcal{X}(M) = \{ X = (X_p)_{p \in M} \mid X \text{ è campo
+            vettoriale differenziabile} \}
         \]
-        \begin{enumerate}
-            \item $\mathcal{X}(M)$ ha struttura di \textcolor{red}{spazio vettoriale reale}.
 
-            $\forall X = (X_p)_{p \in M} \quad \forall Y = (Y_p)_{p \in M} \in \mathcal{X}(M) \quad \forall \alpha \in \mathbb{R}$ si pone
+        \begin{enumerate}
+            \item $\mathcal{X}(M)$ ha struttura di
+            \textcolor{red}{spazio vettoriale reale}.
+
+            $\forall X = (X_p)_{p \in M} \in \mathcal{X}(M) \quad
+            \forall Y = (Y_p)_{p \in M} \in \mathcal{X}(M) \quad
+            \forall \alpha \in \mathbb{R}$ si pone
             \begin{align*}
                 \textcolor{red}{X + Y} &= \textcolor{red}{(X_p + Y_p)_{p \in M}} \\
                 \textcolor{red}{\alpha X} &= \textcolor{red}{(\alpha \cdot X_p)_{p \in M}}
@@ -1938,13 +1944,22 @@
             \begin{proof}
             \mbox{}
 
-            Sia $(U, \varphi)$ carta locale di coordinate $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$. Siano $X^i \colon U \longrightarrow \mathbb{R}$ e $Y^i \colon U \longrightarrow \mathbb{R}$ ($i = 1, \dots, n$) le funzioni componenti di $X$ e $Y$ nella carta $(U, \varphi)$ che sono differenziabili.
+            Sia $(U, \varphi)$ carta locale di coordinate
+            $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$. Siano
+            $X^i \colon U \longrightarrow \mathbb{R}$ e
+            $Y^i \colon U \longrightarrow \mathbb{R}$ ($i = 1, \dots, n$) le funzioni
+            componenti di $X$ e $Y$ nella carta $(U, \varphi)$ che sono differenziabili.
 
             Per ogni $p \in U$ si ha
             \begin{align*}
-                (X + Y)_p &= X_p + Y_p = \sum_{i=1}^n \bigl(X^i(p) + Y^i(p)\bigr) \left(\frac{\partial}{\partial x^i}\right)_p \\
-                        &= \sum_{i=1}^n (X^i + Y^i)(p) \left(\frac{\partial}{\partial x^i}\right)_p \\
-                (\alpha X)_p &= \alpha \cdot X_p = \sum_{i=1}^n \alpha X^i(p) \left(\frac{\partial}{\partial x^i}\right)_p
+                (X + Y)_p &= X_p + Y_p
+                    = \sum_{i=1}^n \bigl(X^i(p) + Y^i(p)\bigr)
+                    \left(\frac{\partial}{\partial x^i}\right)_p \\
+                    &= \sum_{i=1}^n (X^i + Y^i)(p)
+                    \left(\frac{\partial}{\partial x^i}\right)_p \\
+                (\alpha X)_p &= \alpha \cdot X_p
+                    = \sum_{i=1}^n \alpha X^i(p)
+                    \left(\frac{\partial}{\partial x^i}\right)_p
             \end{align*}
             Le funzioni componenti di $X + Y$ sono $X^i + Y^i \in \mathcal{F}(U)$.
 
@@ -1953,40 +1968,82 @@
 
             Restano quindi definite le leggi di composizione
             \begin{align*}
-                \textcolor{red}{+} &\colon \textcolor{red}{\mathcal{X}(M) \times \mathcal{X}(M) \longrightarrow \mathcal{X}(M)} \\
-                \textcolor{red}{\cdot} &\colon \textcolor{red}{\mathbb{R} \times \mathcal{X}(M) \longrightarrow \mathcal{X}(M)}
+                \textcolor{red}{+} &\colon
+                    \textcolor{red}{\mathcal{X}(M) \times \mathcal{X}(M)
+                    \longrightarrow \mathcal{X}(M)} \\
+                \textcolor{red}{\cdot} &\colon
+                    \textcolor{red}{\mathbb{R} \times \mathcal{X}(M)
+                    \longrightarrow \mathcal{X}(M)}
             \end{align*}
             $\textcolor{red}{(\mathcal{X}(M), +, \cdot)}$ è spazio vettoriale reale.
+        \end{enumerate}
+        \newpage
+        \begin{richiamo}[Modulo su un anello e differenza con lo spazio vettoriale]
+        \label{ric:modulo_su_anello_e_differenza_con_spazio_vettoriale}
+        \mbox{}
 
-            \item $\mathcal{X}(M)$ ha struttura di \textcolor{red}{modulo su $\mathcal{F}(M)$}.
+        Un \textbf{modulo} su un anello commutativo unitario $(A, +, \cdot)$ è un
+        gruppo abeliano $(E, +)$ dotato di una legge esterna
+        $\cdot \colon A \times E \longrightarrow E$ che soddisfa gli stessi 4 assiomi
+        del prodotto per scalari di uno spazio vettoriale (distributività rispetto
+        alle due somme, associatività e $1_A \cdot x = x$).
 
-            Si ricordi che $\mathcal{F}(M)$ ha struttura di anello commutativo unitario.
+        \textbf{Differenza con lo spazio vettoriale:} al posto di un \textbf{campo} di
+        scalari (es.\ $\mathbb{R}$) si usa un \textbf{anello} (qui $\mathcal{F}(M)$)
+        i cui elementi non nulli non sono in generale invertibili. Di conseguenza un
+        modulo non ammette necessariamente una base (a differenza di ogni spazio
+        vettoriale).
 
-            $\forall f \in \mathcal{F}(M) \quad \forall X = (X_p)_{p \in M} \in \mathcal{X}(M)$ si pone
+        Operativamente qui gli ``scalari'' sono funzioni $f \in \mathcal{F}(M)$: il
+        fattore $f(p)$ che riscala $X_p$ può quindi variare da punto a punto su $M$
+        invece di essere una costante fissa $\alpha \in \mathbb{R}$.
+        \end{richiamo}
+
+        \begin{enumerate}
+            \setcounter{enumi}{1}
+            \item $\mathcal{X}(M)$ ha struttura di
+            \textcolor{red}{modulo su $\mathcal{F}(M)$}.
+
+            Si ricordi che $\mathcal{F}(M)$ ha struttura di anello commutativo
+            unitario \textcolor{violet}{(cioè $2$ funzioni differenziabili si sommano e si moltiplicano e il risultato è ancora differenziabile)}.
+
+            $\forall f \in \mathcal{F}(M) \quad
+            \forall X = (X_p)_{p \in M} \in \mathcal{X}(M)$ si pone
             \[
                 \textcolor{red}{f \cdot X = (f(p) \cdot X_p)_{p \in M}}
             \]
-            $f \cdot X$ è campo vettoriale differenziabile se $X^1, \dots, X^n \colon U \longrightarrow \mathbb{R}$ sono le funzioni componenti di $X$ nella carta $(U, \varphi)$ per ogni $p \in U$
-            \[
-                (f X)_p = f(p) \cdot X_p = \sum_{i=1}^n f(p) X^i(p) \left(\frac{\partial}{\partial x^i}\right)_p
-            \]
-            Pertanto le funzioni componenti di $f X$ nella carta $(U, \varphi)$ sono $f|_U \cdot X^i \in \mathcal{F}(U)$.
+            $f \cdot X$ è campo vettoriale differenziabile \textcolor{violet}{(cioè $f \cdot X \in \mathcal{X}(M)$)}. 
+            \begin{proof}
+            \mbox{}
 
+            Se $X^1, \dots, X^n \colon U \longrightarrow \mathbb{R}$ sono le funzioni
+            componenti di $X$ nella carta $(U, \varphi)$ per ogni $p \in U$
+            \[
+                (f X)_p = f(p) \cdot X_p
+                = \sum_{i=1}^n f(p) X^i(p)
+                \left(\frac{\partial}{\partial x^i}\right)_p
+            \]
+            Pertanto le funzioni componenti di $f X$ nella carta $(U, \varphi)$ sono
+            $f|_U \cdot X^i \in \mathcal{F}(U)$.
+            \end{proof}
             Resta quindi definita una legge di composizione
             \[
-                \textcolor{red}{\cdot \colon \mathcal{F}(M) \times \mathcal{X}(M) \longrightarrow \mathcal{X}(M)}
+                \textcolor{red}{\cdot \colon \mathcal{F}(M) \times \mathcal{X}(M)
+                \longrightarrow \mathcal{X}(M)}
             \]
             che soddisfa:
             \begin{itemize}
                 \item $f \cdot (X + Y) = f X + f Y$
-                \item $(f + g) \cdot X = f \cdot X + g X$
+                \item $(f + g) \cdot X = f \cdot X + g \cdot X$
                 \item $(f \cdot g) X = f(g X)$
-                \item $1 \cdot X = X$ \qquad ($1$ funzione costante di costante valore $1$)
+                \item $1 \cdot X = X$ \qquad \textcolor{blu}{($1$ funzione costante di costante
+                    valore $1$)}
             \end{itemize}
-            Pertanto $\textcolor{red}{(\mathcal{X}(M), +, \cdot)}$ è modulo su $\mathcal{F}(M)$.
+            Pertanto $\textcolor{red}{(\mathcal{X}(M), +, \cdot)}$ è modulo su
+            $\mathcal{F}(M)$.
         \end{enumerate}
 
-        \begin{osservazione}
+        \begin{osservazione}[\textcolor{violet}{Non vale la legge di annullamento per il prodotto $f \cdot X$}]
         \label{oss:prodotto_funzione_campo_vettoriale_nullo_non_implica_fattori_nulli}
         \mbox{}
 
@@ -1994,9 +2051,13 @@
         \[
             f X = 0 \nRightarrow f = 0 \lor X = 0
         \]
-        Infatti assumendo $f \cdot X = 0$ se $X \neq 0$ allora $\exists p \in M$ tale che $X_p \neq 0$. Essendo $f(p) \cdot X_p = (f \cdot X)_p = 0$ si ha $f(p) = 0$ ma questo non vuol dire $f = 0$.
+        Infatti assumendo $f \cdot X = 0$ se $X \neq 0$ allora $\exists p \in M$ tale
+        che $X_p \neq 0$. 
+        
+        Essendo $f(p) \cdot X_p = (f \cdot X)_p = 0 
+        \overset{\textcolor{violet}{\substack{\text{Qui sono in } T_p M \\ \text{spazio vett. reale}}}}{\Rightarrow} f(p) = 0$
+        ma questo non vuol dire $f \equiv 0$.
         \end{osservazione}
-
     \section{Campi vettoriali coordinati}
     \label{sec:campi_vettoriali_coordinati}
         \begin{osservazione}
