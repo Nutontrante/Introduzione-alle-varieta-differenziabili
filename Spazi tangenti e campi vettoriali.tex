@@ -2335,4 +2335,205 @@
         Infatti $f - g \in \mathcal{F}(M)$ e $(f - g)|_A = 0 \Rightarrow$ per il 
         Lemma~\ref{lem:annullamento_derivazione_su_aperto_dove_funzione_e_nulla} $D(f - g)|_A = 0 \Rightarrow D(f)|_A = D(g)|_A$.
         \end{osservazione}
+        \newpage
+        \begin{teorema}[Isomorfismo tra campi vettoriali differenziabili e derivazioni]
+        \label{th:isomorfismo_moduli_campi_vettoriali_differenziabili_e_derivazioni}
+        \mbox{}
+
+        Sia $M$ varietà differenziabile $\dim M = n \geq 1$.
+
+        Esiste un \textcolor{red}{isomorfismo di $\mathcal{F}(M)$-moduli}
+        \[
+            \color{red} \Phi \colon \mathcal{X}(M) \longrightarrow \overline{\mathcal{X}(M)}
+        \]
+        \end{teorema}
+
+        \begin{proof}
+        \mbox{}
+
+        Bisogna definire un'applicazione bigettiva
+        $\Phi \colon \mathcal{X}(M) \longrightarrow \overline{\mathcal{X}(M)}$ tale che
+        \[
+            \forall f, g \in \mathcal{F}(M) \quad \forall X, Y \in \mathcal{X}(M)
+            \qquad \Phi(f X + g Y) = f \cdot \Phi(X) + g \cdot \Phi(Y)
+        \]
+
+        \textbf{\textcolor{red}{I. Costruzione di $\Phi \colon \mathcal{X}(M) \longrightarrow \overline{\mathcal{X}(M)}$}}
+
+        \begin{center}
+        \setlength{\fboxsep}{8pt}%
+        \fcolorbox{red}{red!3}{%
+        \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+        Sia $X = (X_p)_{p \in M} \in \mathcal{X}(M)$.
+
+        Bisogna definire una derivazione $D \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)$.
+
+        Definiamo $\forall f \in \mathcal{F}(M) \quad D(f) \colon M \longrightarrow \mathbb{R}$ tale che
+        \[
+            \forall p \in M \qquad \textcolor{red}{D(f)(p) = X_p(f)}
+        \]
+        \end{minipage}%
+        }
+        \end{center}
+
+        Verifichiamo le proprietà di $D$:
+
+        \textbf{\textcolor{blu}{\underline{$D(f)$ è differenziabile} ($D(f) \in \mathcal{F}(M)$)}}
+
+        Sia $(U, \varphi)$ carta locale di $M$ e siano $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ coordinate locali.
+        \[
+            X \in \mathcal{X}(M) \implies X|_U = X^i \frac{\partial}{\partial x^i} \qquad X^i \in \mathcal{F}(U)
+        \]
+        $\forall p \in U$
+        \[
+            D(f)(p) = X_p(f) = X^i(p) \left(\frac{\partial}{\partial x^i}\right)_p (f)
+            = X^i(p) \left(\frac{\partial f}{\partial x^i}\right)_p
+        \]
+        Pertanto
+        \[
+            D(f)|_U = X^i \frac{\partial f}{\partial x^i} \in \mathcal{F}(U)
+        \]
+        Poiché è differenziabile sugli aperti di un ricoprimento di $M$ segue $D(f) \in \mathcal{F}(M)$.
+
+        \textbf{\textcolor{blu}{\underline{$D$ è una derivazione}}}
+
+        \textbf{\textcolor{celeste}{$\bullet$ $\mathbb{R}$-linearità}}
+
+        $\forall \lambda, \mu \in \mathbb{R} \quad \forall f, g \in \mathcal{F}(M) \quad \forall p \in M$
+        \begin{align*}
+            D(\lambda f + \mu g)(p) &= X_p(\lambda f + \mu g) = \lambda X_p(f) + \mu X_p(g) \\
+            &= \lambda \cdot D(f)(p) + \mu D(g)(p) \\
+            &= \bigl(\lambda \cdot D(f) + \mu \cdot D(g)\bigr)(p)
+        \end{align*}
+
+        \textbf{\textcolor{celeste}{$\bullet$ Regola di Leibniz}}
+
+        $\forall f, g \in \mathcal{F}(M) \quad \forall p \in M$
+        \begin{align*}
+            D(f g)(p) &= X_p(f g) = f(p) X_p(g) + X_p(f) g(p) \\
+            &= f(p) D(g)(p) + D(f)(p) g(p) \\
+            &= \bigl(f \cdot D(g) + D(f) \cdot g\bigr)(p)
+        \end{align*}
+
+        Poniamo quindi $\textcolor{red}{\boxed{\textcolor{verde}{\Phi(X) = D}}}$.
+
+        \textbf{\textcolor{red}{II. Costruzione dell'inversa $\psi \colon \overline{\mathcal{X}(M)} \longrightarrow \mathcal{X}(M)$}}
+
+        Per verificare che $\Phi$ è bigettiva definiamo un'applicazione
+        $\textcolor{red}{\psi \colon \overline{\mathcal{X}(M)} \longrightarrow \mathcal{X}(M)}$ tale che
+        \[
+            \psi \circ \Phi = i_{\mathcal{X}(M)} \qquad \text{e} \qquad \Phi \circ \psi = i_{\overline{\mathcal{X}(M)}}
+        \]
+
+        \begin{center}
+        \setlength{\fboxsep}{8pt}%
+        \fcolorbox{red}{red!3}{%
+        \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+        Sia $D \in \overline{\mathcal{X}(M)}$. Definiamo un campo vettoriale $X = (X_p)_{p \in M}$.
+
+        Sia $p \in M$. Definiamo $X_p \colon \mathcal{F}(p) \longrightarrow \mathbb{R}$.
+
+        Sia $f \in \mathcal{F}(p) \implies f \colon A \longrightarrow \mathbb{R}$ differenziabile con $A$ intorno aperto di $p$ in $M$.
+
+        $\exists W$ intorno aperto di $p$ con $W \subset A$ ed $\exists \widetilde{f} \in \mathcal{F}(M)$ tale che $\widetilde{f}|_W = f|_W$.
+
+        Poniamo
+        \[
+            \textcolor{red}{X_p(f) = D(\widetilde{f})(p)}
+        \]
+        \end{minipage}%
+        }
+        \end{center}
+
+        Verifichiamo le proprietà di $X_p$ e $X$:
+
+        \textbf{\textcolor{blu}{\underline{La definizione di $X_p$ non dipende dall'estensione $\widetilde{f}$}}}
+
+        Siano $\widetilde{f}, \widetilde{f}' \in \mathcal{F}(M)$ tali che $\widetilde{f}|_W = f|_W = \widetilde{f}'|_W$ con $W$ intorno aperto di $p$.
+        \[
+            D \text{ è derivazione} \implies D(\widetilde{f})|_W = D(\widetilde{f}')|_W \implies D(\widetilde{f})(p) = D(\widetilde{f}')(p)
+        \]
+
+        \textbf{\textcolor{blu}{\underline{$X_p \in T_p M$}}}
+
+        \textbf{\textcolor{celeste}{$\bullet$ $\mathbb{R}$-linearità}}
+
+        $\forall \lambda, \mu \in \mathbb{R} \quad \forall f, g \in \mathcal{F}(p)$ siano $\widetilde{f}, \widetilde{g} \in \mathcal{F}(M)$ tali che $\widetilde{f}|_W = f|_W$ e $\widetilde{g}|_W = g|_W$ con $W$ intorno aperto di $p$
+        \begin{align*}
+            X_p(\lambda f + \mu g) &= D(\lambda \widetilde{f} + \mu \widetilde{g})(p) \\
+            &= \bigl(\lambda \cdot D(\widetilde{f}) + \mu \cdot D(\widetilde{g})\bigr)(p) \\
+            &= \lambda \cdot X_p(f) + \mu X_p(g)
+        \end{align*}
+
+        \textbf{\textcolor{celeste}{$\bullet$ Regola di Leibniz}}
+
+        $\forall f, g \in \mathcal{F}(p)$
+        \begin{align*}
+            X_p(f \cdot g) &= D(\widetilde{f} \cdot \widetilde{g})(p) \\
+            &= \bigl(\widetilde{f} \cdot D(\widetilde{g}) + D(\widetilde{f}) \cdot \widetilde{g}\bigr)(p) \\
+            &= f(p) X_p(g) + X_p(f) g(p)
+        \end{align*}
+
+        Poniamo $\textcolor{red}{\boxed{\textcolor{verde}{\psi(D) = X = (X_p)_{p \in M}}}}$.
+
+        \textbf{\textcolor{blu}{\underline{Il campo vettoriale $X$ è differenziabile}}}
+
+        Sia $(U, \varphi)$ carta locale e siano $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ coordinate locali
+        \[
+            X|_U = X^i \frac{\partial}{\partial x^i}
+        \]
+        Bisogna verificare che le funzioni componenti $X^i$ sono differenziabili.
+
+        Sia $p \in U$. Considerata la $i$-esima funzione coordinata locale $x^i$ $\exists W$ intorno aperto di $p$ con $W \subset U$ ed $\exists \widetilde{x}^i \in \mathcal{F}(M)$ tale che $\widetilde{x}^i|_W = x^i|_W$.
+        \[
+            \forall q \in W \qquad X^i(q) = X_q(x^i) = D(\widetilde{x}^i)(q) \implies X^i|_W = D(\widetilde{x}^i)|_W
+        \]
+        \[
+            \widetilde{x}^i \in \mathcal{F}(M) \implies D(\widetilde{x}^i) \in \mathcal{F}(M) \implies D(\widetilde{x}^i)|_W \in \mathcal{F}(W)
+        \]
+        $\forall p \in U \quad \exists W$ intorno aperto di $p$ con $W \subset U$ tale che $X^i|_W$ è differenziabile. Segue che $X^i \in \mathcal{F}(U)$.
+
+        \textbf{\textcolor{red}{III. Bigettività di $\Phi$}}
+
+        \textbf{\textcolor{blu}{\underline{Verifichiamo che $\psi \circ \Phi = i_{\mathcal{X}(M)}$}}}
+
+        Sia $X = (X_p)_{p \in M} \in \mathcal{X}(M)$. Poniamo $D = \Phi(X)$ e $X' = \psi(D)$
+
+        $\forall p \in M \quad \forall f \in \mathcal{F}(p)$
+        \[
+            X'_p(f) = D(\widetilde{f})(p) = X_p(\widetilde{f}) = X_p(f) \implies X = X'
+        \]
+
+        \textbf{\textcolor{blu}{\underline{Verifichiamo che $\Phi \circ \psi = i_{\overline{\mathcal{X}(M)}}$}}}
+
+        Sia $D \in \overline{\mathcal{X}(M)}$. Poniamo $X = \psi(D)$ e $D' = \Phi(X)$.
+
+        $\forall f \in \mathcal{F}(M) \quad \forall p \in M$
+        \[
+            D'(f)(p) = X_p(f) = D(f)(p) \implies D = D'
+        \]
+
+        Pertanto $\textcolor{red}{\Phi \colon \mathcal{X}(M) \longrightarrow \overline{\mathcal{X}(M)}}$ è bigettiva e $\Phi^{-1} = \psi$.
+
+        \textbf{\textcolor{red}{IV. $\mathcal{F}(M)$-linearità di $\Phi$}}
+
+        \textbf{\textcolor{blu}{\underline{Verifichiamo che $\Phi$ è $\mathcal{F}(M)$-lineare}}}
+
+        Siano $f, g \in \mathcal{F}(M)$ e $X, Y \in \mathcal{X}(M)$. Poniamo $\Phi(X) = D$, $\Phi(Y) = D'$ e $\Phi(f X + g Y) = D''$.
+
+        Siano $h \in \mathcal{F}(M)$ e $p \in M$
+        \begin{align*}
+            \Phi(f X + g Y)(h)(p) &= D''(h)(p) \\
+            &= (f X + g Y)_p(h) = \bigl(f(p) X_p + g(p) Y_p\bigr)(h) \\
+            &= f(p) \cdot X_p(h) + g(p) Y_p(h) \\
+            &= f(p) \cdot D(h)(p) + g(p) \cdot D'(h)(p) \\
+            &= \bigl(f \cdot D(h) + g \cdot D'(h)\bigr)(p) \\
+            &= \bigl(f \cdot \Phi(X) + g \Phi(Y)\bigr)(h)(p)
+        \end{align*}
+        \end{proof}
+
+        Pertanto un campo vettoriale differenziabile $X = (X_p)_{p \in M}$ si identifica con
+        una derivazione 
         
+        $X \colon \mathcal{F}(M) \to \mathcal{F}(M)$ tale che
+        $\forall f \in \mathcal{F}(M) \quad \forall p \in M \quad \textcolor{red}{X(f)(p) = X_p(f)}$
