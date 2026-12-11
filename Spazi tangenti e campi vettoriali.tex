@@ -1,4 +1,4 @@
-\chapter{Vettori tangenti a varietà}
+\chapter{Spazi tangenti e campi vettoriali}
     \section{Vettori tangenti a spazio tangente}
         \textcolor{violet}{Qui inizia la lezione 16 Dileo parte 1}
 
@@ -1857,3 +1857,275 @@
         $\forall p \in \mu^{-1}(a) \quad (d\mu)_p \neq 0$ allora $a$ è valore regolare per $\mu$
         e quindi $\mu^{-1}(a)$ è superficie differenziabile detta superficie di livello.
         \end{esempio}
+    \section{Campi vettoriali}
+        \label{sec:campi_vettoriali}
+
+        \begin{definizione}[Campo vettoriale]
+        \label{def:campo_vettoriale_su_varieta_differenziabile}
+        \mbox{}
+
+        Sia $M$ varietà differenziabile $\dim M = n \geq 1$.
+
+        Si definisce \textcolor{red}{campo vettoriale su $M$} una famiglia $\textcolor{red}{X = (X_p)_{p \in M}}$ tale che
+        \[
+            \forall p \in M \qquad \textcolor{red}{X_p \in T_p M}
+        \]
+        \end{definizione}
+
+        \begin{definizione}[Funzioni componenti di un campo vettoriale]
+        \label{def:funzioni_componenti_campo_vettoriale_in_carta_locale}
+        \mbox{}
+
+        Sia $X = (X_p)_{p \in M}$ campo vettoriale su $M$. Sia $(U, \varphi)$ carta locale di $M$ e siano $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ le coordinate locali relative alla carta $(U, \varphi)$.
+
+        Per ogni $p \in U$ si può considerare la base coordinata $\left\{ \left(\frac{\partial}{\partial x^i}\right)_p \right\}_{1 \leq i \leq n}$ di $T_p M$. Pertanto $\forall p \in U \quad \exists! (X^1(p), \dots, X^n(p)) \in \mathbb{R}^n$ tale che
+        \[
+            \textcolor{red}{X_p = \sum_{i=1}^n X^i(p) \left(\frac{\partial}{\partial x^i}\right)_p} \qquad X^i(p) = X_p(x^i)
+        \]
+        Restano quindi definite le funzioni
+        \[
+            \textcolor{red}{X^i \colon U \longrightarrow \mathbb{R} \qquad p \longmapsto X^i(p) = X_p(x^i)}
+        \]
+        Le funzioni $X^1, \dots, X^n \colon U \longrightarrow \mathbb{R}$ sono dette \textcolor{red}{funzioni componenti del campo vettoriale $X$ nella carta locale $(U, \varphi)$}.
+        \end{definizione}
+
+        \begin{definizione}[Campo vettoriale differenziabile]
+        \label{def:campo_vettoriale_differenziabile_tramite_funzioni_componenti}
+        \mbox{}
+
+        Un campo vettoriale $\textcolor{red}{X = (X_p)_{p \in M}}$ si dice \textcolor{red}{differenziabile} se \textcolor{red}{le funzioni componenti di $X$ in una qualunque carta locale $(U, \varphi)$ sono differenziabili}.
+        \end{definizione}
+
+    \section{Strutture algebriche sull'insieme dei campi vettoriali differenziabili}
+    \label{sec:strutture_algebriche_insieme_campi_vettoriali_differenziabili}
+
+        Sia $M$ varietà differenziabile $\dim M = n \geq 1$. Poniamo
+        \[
+            \textcolor{red}{\boxed{\textcolor{red}{\mathcal{X}(M)} \textcolor{black}{= \{ X = (X_p)_{p \in M} \mid X \text{ è campo vettoriale differenziabile} \}}}}
+        \]
+
+        \begin{enumerate}
+            \item $\mathcal{X}(M)$ ha struttura di \textcolor{red}{spazio vettoriale reale}.
+
+            $\forall X = (X_p)_{p \in M} \quad \forall Y = (Y_p)_{p \in M} \in \mathcal{X}(M) \quad \forall \alpha \in \mathbb{R}$ si pone
+            \begin{align*}
+                \textcolor{red}{X + Y} &= \textcolor{red}{(X_p + Y_p)_{p \in M}} \\
+                \textcolor{red}{\alpha X} &= \textcolor{red}{(\alpha \cdot X_p)_{p \in M}}
+            \end{align*}
+            Si prova che $X + Y$ e $\alpha X$ sono campi vettoriali differenziabili.
+
+            \begin{proof}
+            Sia $(U, \varphi)$ carta locale di coordinate $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$. Siano $X^i \colon U \longrightarrow \mathbb{R}$ e $Y^i \colon U \longrightarrow \mathbb{R}$ ($i = 1, \dots, n$) le funzioni componenti di $X$ e $Y$ nella carta $(U, \varphi)$ che sono differenziabili.
+
+            Per ogni $p \in U$ si ha
+            \begin{align*}
+                (X + Y)_p &= X_p + Y_p = \sum_{i=1}^n \bigl(X^i(p) + Y^i(p)\bigr) \left(\frac{\partial}{\partial x^i}\right)_p \\
+                        &= \sum_{i=1}^n (X^i + Y^i)(p) \left(\frac{\partial}{\partial x^i}\right)_p \\
+                (\alpha X)_p &= \alpha \cdot X_p = \sum_{i=1}^n \alpha X^i(p) \left(\frac{\partial}{\partial x^i}\right)_p
+            \end{align*}
+            Le funzioni componenti di $X + Y$ sono $X^i + Y^i \in \mathcal{F}(U)$.
+
+            Le funzioni componenti di $\alpha X$ sono $\alpha X^i \in \mathcal{F}(U)$.
+            \end{proof}
+
+            Restano quindi definite le leggi di composizione
+            \begin{align*}
+                \textcolor{red}{+} &\colon \textcolor{red}{\mathcal{X}(M) \times \mathcal{X}(M) \longrightarrow \mathcal{X}(M)} \\
+                \textcolor{red}{\cdot} &\colon \textcolor{red}{\mathbb{R} \times \mathcal{X}(M) \longrightarrow \mathcal{X}(M)}
+            \end{align*}
+            $\textcolor{red}{(\mathcal{X}(M), +, \cdot)}$ è spazio vettoriale reale.
+
+            \item $\mathcal{X}(M)$ ha struttura di \textcolor{red}{modulo su $\mathcal{F}(M)$}.
+
+            Si ricordi che $\mathcal{F}(M)$ ha struttura di anello commutativo unitario.
+
+            $\forall f \in \mathcal{F}(M) \quad \forall X = (X_p)_{p \in M} \in \mathcal{X}(M)$ si pone
+            \[
+                \textcolor{red}{f \cdot X = (f(p) \cdot X_p)_{p \in M}}
+            \]
+            $f \cdot X$ è campo vettoriale differenziabile. Se $X^1, \dots, X^n \colon U \longrightarrow \mathbb{R}$ sono le funzioni componenti di $X$ nella carta $(U, \varphi)$ per ogni $p \in U$
+            \[
+                (f X)_p = f(p) \cdot X_p = \sum_{i=1}^n f(p) X^i(p) \left(\frac{\partial}{\partial x^i}\right)_p
+            \]
+            Pertanto le funzioni componenti di $f X$ nella carta $(U, \varphi)$ sono $f|_U \cdot X^i \in \mathcal{F}(U)$.
+
+            Resta quindi definita una legge di composizione
+            \[
+                \textcolor{red}{\cdot \colon \mathcal{F}(M) \times \mathcal{X}(M) \longrightarrow \mathcal{X}(M)}
+            \]
+            che soddisfa:
+            \begin{itemize}
+                \item $f \cdot (X + Y) = f X + f Y$
+                \item $(f + g) \cdot X = f \cdot X + g X$
+                \item $(f \cdot g) X = f(g X)$
+                \item $1 \cdot X = X$ \qquad ($1$ funzione costante di costante valore $1$)
+            \end{itemize}
+            Pertanto $\textcolor{red}{(\mathcal{X}(M), +, \cdot)}$ è modulo su $\mathcal{F}(M)$.
+        \end{enumerate}
+
+        \begin{osservazione}
+        \label{oss:prodotto_funzione_campo_vettoriale_nullo_non_implica_fattori_nulli}
+        \mbox{}
+
+        Poiché $\mathcal{F}(M)$ non è un campo
+        \[
+            f X = 0 \nRightarrow f = 0 \lor X = 0
+        \]
+        Infatti assumendo $f \cdot X = 0$ se $X \neq 0$ allora $\exists p \in M$ tale che $X_p \neq 0$. Essendo $f(p) \cdot X_p = (f \cdot X)_p = 0$ si ha $f(p) = 0$ ma questo non vuol dire $f = 0$.
+        \end{osservazione}
+
+    \section{Campi vettoriali coordinati}
+    \label{sec:campi_vettoriali_coordinati}
+        \begin{osservazione}
+        \label{oss:campo_vettoriale_differenziabile_su_aperto_di_varieta}
+        \mbox{}
+
+        Sia $M$ varietà differenziabile $\dim M = n \geq 1$. Sia $A \subset M$ aperto e sia $X = (X_p)_{p \in A}$ campo vettoriale su $A$
+        \[
+            \forall p \in A \qquad X_p \in T_p A \equiv T_p M
+        \]
+        $X$ è campo vettoriale differenziabile (ovvero $X \in \mathcal{X}(A)$) se per ogni $(U, \varphi)$ carta locale di $M$ tale che $U \cap A \neq \emptyset$ le funzioni componenti di $X$ in $U \cap A$ sono differenziabili.
+        \end{osservazione}
+
+        \begin{definizione}[Campi coordinati]
+        \label{def:campi_vettoriali_coordinati_relativi_a_carta_locale}
+        \mbox{}
+
+        Sia $(U, \varphi)$ carta locale di $M$ e siano $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ le funzioni coordinate locali. Definiamo i campi vettoriali su $U$
+        \[
+            \textcolor{red}{\frac{\partial}{\partial x^i} = \left(\left(\frac{\partial}{\partial x^i}\right)_p\right)_{p \in U}} \qquad i = 1, \dots, n
+        \]
+        detti \textcolor{red}{campi coordinati} relativi alla carta $(U, \varphi)$.
+        \end{definizione}
+
+        \begin{proposizione}
+        \label{prop:differenziabilita_campi_vettoriali_coordinati}
+        \mbox{}
+
+        $\forall i = 1, \dots, n$ il campo vettoriale $\textcolor{red}{\frac{\partial}{\partial x^i}}$ è \textcolor{red}{differenziabile} (ovvero $\textcolor{red}{\frac{\partial}{\partial x^i} \in \mathcal{X}(U)}$).
+        \end{proposizione}
+
+        \begin{proof}
+        Sia $(U', \varphi')$ carta locale di $M$ tale che $U' \cap U \neq \emptyset$. Siano $x'^1, \dots, x'^n \colon U' \longrightarrow \mathbb{R}$ le coordinate locali relative alla carta $(U', \varphi')$.
+
+        Determiniamo le funzioni componenti del campo vettoriale $\frac{\partial}{\partial x^j}$ nella carta $(U', \varphi')$. Per ogni $p \in U \cap U'$
+        \[
+            \left(\frac{\partial}{\partial x^j}\right)_p = \sum_{i=1}^n \left(\frac{\partial x'^i}{\partial x^j}\right)_p \left(\frac{\partial}{\partial x'^i}\right)_p
+        \]
+        Le funzioni componenti sono date da
+        \[
+            \frac{\partial x'^i}{\partial x^j} \colon U \cap U' \longrightarrow \mathbb{R}
+        \]
+        che sono differenziabili.
+        \end{proof}
+
+        \begin{definizione}[Restrizione di un campo vettoriale a un aperto]
+        \label{def:restrizione_campo_vettoriale_su_aperto}
+        \mbox{}
+
+        Sia $X = (X_p)_{p \in M}$ campo vettoriale su $M$ e sia $A \subset M$ aperto. Poniamo
+        \[
+            \textcolor{red}{X|_A = (X_p)_{p \in A}}
+        \]
+        \end{definizione}
+
+        Supponiamo $X \in \mathcal{X}(M)$. Sia $(U, \varphi)$ carta locale di $M$ di coordinate locali $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ e siano $X^1, \dots, X^n \colon U \longrightarrow \mathbb{R}$ le funzioni componenti di $X$ nella carta $(U, \varphi)$. Per ogni $p \in U$
+        \[
+            X_p = \sum_{i=1}^n X^i(p) \left(\frac{\partial}{\partial x^i}\right)_p
+        \]
+        Pertanto
+        \[
+            \textcolor{red}{\boxed{\textcolor{black}{X|_U = \sum_{i=1}^n X^i \frac{\partial}{\partial x^i} \in \mathcal{X}(U)}}}
+        \]
+
+        \begin{proposizione}[Caratterizzazione locale della differenziabilità di un campo vettoriale]
+        \label{prop:caratterizzazione_locale_differenziabilita_campo_vettoriale}
+        \mbox{}
+
+        Sia $X = (X_p)_{p \in M}$ campo vettoriale su $M$.
+        \[
+            X \in \mathcal{X}(M) \iff \forall p \in M \quad \exists A \text{ intorno aperto di } p \text{ tale che } X|_A \in \mathcal{X}(A)
+        \]
+        (dimostrazione per esercizio)
+        \end{proposizione}
+
+        \section{Derivazioni dell'algebra delle funzioni differenziabili}
+        \label{sec:derivazioni_algebra_funzioni_differenziabili}
+
+        Si ricordi che $\mathcal{F}(M) = \{ f \colon M \longrightarrow \mathbb{R} \mid f \text{ è differenziabile} \}$ ha una struttura di algebra reale mediante
+        \begin{align*}
+            + &\colon \mathcal{F}(M) \times \mathcal{F}(M) \longrightarrow \mathcal{F}(M) & (f, g) &\longmapsto f + g \\
+            \cdot &\colon \mathbb{R} \times \mathcal{F}(M) \longrightarrow \mathcal{F}(M) & (\lambda, f) &\longmapsto \lambda \cdot f \\
+            \cdot &\colon \mathcal{F}(M) \times \mathcal{F}(M) \longrightarrow \mathcal{F}(M) & (f, g) &\longmapsto f \cdot g
+        \end{align*}
+
+        \begin{definizione}[Derivazione dell'algebra $\mathcal{F}(M)$]
+        \label{def:derivazione_algebra_funzioni_differenziabili}
+        \mbox{}
+
+        Si definisce \textcolor{red}{derivazione} dell'algebra $\mathcal{F}(M)$ ogni applicazione $\textcolor{red}{D \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)}$ tale che
+        \begin{enumerate}
+            \item \textcolor{red}{$D$ è $\mathbb{R}$-lineare}
+            \item $\textcolor{red}{\forall f, g \in \mathcal{F}(M) \qquad D(f \cdot g) = f \cdot D(g) + D(f) \cdot g}$
+        \end{enumerate}
+        La 2) è detta \textcolor{red}{regola di Leibniz}.
+        \end{definizione}
+
+        Denotiamo con $\overline{\mathcal{X}(M)}$ l'insieme delle derivazioni
+        \[
+            \textcolor{red}{\overline{\mathcal{X}(M)} = \{ D \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M) \mid D \text{ è derivazione} \}}
+        \]
+        Su $\overline{\mathcal{X}(M)}$ si possono definire le seguenti leggi:
+        \[
+            \textcolor{red}{+ \colon \overline{\mathcal{X}(M)} \times \overline{\mathcal{X}(M)} \longrightarrow \overline{\mathcal{X}(M)}}
+        \]
+        tale che $\forall D, D' \in \overline{\mathcal{X}(M)}$ l'applicazione $D + D' \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)$ è definita da
+        \[
+            (D + D')(f) = D(f) + D'(f)
+        \]
+        Esercizio: verificare che $D + D'$ è derivazione.
+        \[
+            \textcolor{red}{\cdot \colon \mathcal{F}(M) \times \overline{\mathcal{X}(M)} \longrightarrow \overline{\mathcal{X}(M)}}
+        \]
+        tale che $\forall g \in \mathcal{F}(M) \quad \forall D \in \overline{\mathcal{X}(M)}$ l'applicazione $g \cdot D \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)$ è definita da
+        \[
+            (g \cdot D)(f) = g \cdot D(f)
+        \]
+        Esercizio: verificare che $g \cdot D$ è derivazione.
+
+        Allora $\textcolor{red}{(\overline{\mathcal{X}(M)}, +, \cdot)}$ è un \textcolor{red}{modulo su $\mathcal{F}(M)$}.
+
+        \begin{lemma}
+        \label{lem:annullamento_derivazione_su_aperto_dove_funzione_e_nulla}
+        \mbox{}
+
+        Sia $\textcolor{red}{D \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)}$ derivazione. Sia $\textcolor{red}{f \in \mathcal{F}(M)}$ e sia $A \subset M$ aperto tale che $\textcolor{red}{f|_A = 0}$. Allora $D(f)|_A = 0$.
+        \end{lemma}
+
+        \begin{proof}
+        Sia $p \in A$. Sia $K$ intorno compatto di $p$ tale che $K \subset A$. Sia $h \colon M \longrightarrow [0, 1]$ funzione bump ovvero funzione differenziabile tale che
+        \begin{itemize}
+            \item $\forall q \in K \qquad h(q) = 1$
+            \item $\supp(h) \subset A \qquad (M \setminus A \subset M \setminus \supp(h))$
+        \end{itemize}
+        Verifichiamo che $f = (1 - h) f$. Infatti $f|_A = 0$ e $\forall q \notin A \quad h(q) = 0$.
+
+        Pertanto
+        \begin{align*}
+            D(f) &= D\bigl((1 - h) \cdot f\bigr) \\
+                &= (1 - h) \cdot D(f) + D(1 - h) \cdot f
+        \end{align*}
+        \[
+            D(f)(p) = \underbrace{\bigl(1 - h(p)\bigr)}_{\substack{= 0 \text{ perché} \\ p \in K \text{ e } h(p) = 1}} D(f)(p) + D(1 - h)(p) \underbrace{f(p)}_{\substack{= 0 \text{ perché} \\ p \in A \text{ e } f|_A = 0}} = 0
+        \]
+        \end{proof}
+
+        \begin{osservazione}
+        \label{oss:coincidenza_derivazioni_su_aperto_per_funzioni_coincidenti}
+        \mbox{}
+
+        Sia $D \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)$ derivazione. Sia $A \subset M$ aperto e siano $f, g \in \mathcal{F}(M)$ tali che $f|_A = g|_A$. Allora $D(f)|_A = D(g)|_A$.
+
+        Infatti $f - g \in \mathcal{F}(M)$ e $(f - g)|_A = 0 \implies$ per il Lemma~\ref{lem:annullamento_derivazione_su_aperto_dove_funzione_e_nulla} $D(f - g)|_A = 0 \implies D(f)|_A = D(g)|_A$.
+        \end{osservazione}
+        
