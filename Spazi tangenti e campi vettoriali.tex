@@ -2219,8 +2219,9 @@
 
     \section{Derivazioni dell'algebra delle funzioni differenziabili}
         \label{sec:derivazioni_algebra_funzioni_differenziabili}
-
-        Si ricordi che $\mathcal{F}(M) = \{ f \colon M \longrightarrow \mathbb{R} \mid f \text{ è differenziabile} \}$ ha una struttura di algebra reale mediante
+        Si ricordi che $\mathcal{F}(M) = \{ f \colon M \longrightarrow \mathbb{R} \mid f \text{ è differenziabile} \}$ ha
+        una struttura di algebra reale \textcolor{violet}{(cioè uno spazio vettoriale reale più una moltiplicazione 
+        tra funzioni che è bilineare)} mediante
         \begin{align*}
             + &\colon \mathcal{F}(M) \times \mathcal{F}(M) \longrightarrow \mathcal{F}(M) & (f, g) &\longmapsto f + g \\
             \cdot &\colon \mathbb{R} \times \mathcal{F}(M) \longrightarrow \mathcal{F}(M) & (\lambda, f) &\longmapsto \lambda \cdot f \\
@@ -2231,25 +2232,28 @@
         \label{def:derivazione_algebra_funzioni_differenziabili}
         \mbox{}
 
-        Si definisce \textcolor{red}{derivazione} dell'algebra $\mathcal{F}(M)$ ogni applicazione $\textcolor{red}{D \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)}$ tale che
+        Si definisce \textcolor{red}{derivazione dell'algebra $\mathcal{F}(M)$} ogni applicazione $\textcolor{red}{D \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)}$ tale che
         \begin{enumerate}
             \item \textcolor{red}{$D$ è $\mathbb{R}$-lineare}
             \item $\textcolor{red}{\forall f, g \in \mathcal{F}(M) \qquad D(f \cdot g) = f \cdot D(g) + D(f) \cdot g}$
         \end{enumerate}
-        \textcolor{blu}{La 2) è detta regola di Leibniz}.
+        \textcolor{blu}{La 2. è detta regola di Leibniz}.
         \end{definizione}
 
         Denotiamo con $\overline{\mathcal{X}(M)}$ l'insieme delle derivazioni
         \[
-            \textcolor{red}{\overline{\mathcal{X}(M)} = \{ D \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M) \mid D \text{ è derivazione} \}}
+            \textcolor{red}{\overline{\mathcal{X}(M)} = \{ D \colon \mathcal{F}(M) \to \mathcal{F}(M) \mid D \text{ è derivazione} \}}
         \]
+        \textcolor{violet}{Vedremo adesso che questo insieme ha struttura di $\mathcal{F}(M)$-modulo dobbiamo definire $2$ leggi 
+        di composizione}
+
         Su $\overline{\mathcal{X}(M)}$ si possono definire le seguenti leggi:
         \[
             \textcolor{red}{+ \colon \overline{\mathcal{X}(M)} \times \overline{\mathcal{X}(M)} \longrightarrow \overline{\mathcal{X}(M)}}
         \]
         tale che $\forall D, D' \in \overline{\mathcal{X}(M)}$ l'applicazione $D + D' \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)$ è definita da
         \[
-            (D + D')(f) = D(f) + D'(f)
+            \color{red} (D + D')(f) = D(f) + D'(f)
         \]
         \textcolor{celeste}{Esercizio: verificare che $D + D'$ è derivazione.}
         \[
@@ -2257,34 +2261,67 @@
         \]
         tale che $\forall g \in \mathcal{F}(M) \quad \forall D \in \overline{\mathcal{X}(M)}$ l'applicazione $g \cdot D \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)$ è definita da
         \[
-            (g \cdot D)(f) = g \cdot D(f)
+           \color{red} (g \cdot D)(f) = g \cdot D(f)
         \]
         \textcolor{celeste}{Esercizio: verificare che $g \cdot D$ è derivazione.}
+        
+        \textcolor{violet}{Chiaramente se al posto delle funzioni $g \in \mathcal{F}(M)$ 
+        prendessimo delle costanti avremmo la struttura di spazio vettoriale ma non siamo interessati a questo}
 
         Allora $\textcolor{red}{(\overline{\mathcal{X}(M)}, +, \cdot)}$ è un \textcolor{red}{modulo su $\mathcal{F}(M)$}.
-
+        \newpage
         \begin{lemma}
         \label{lem:annullamento_derivazione_su_aperto_dove_funzione_e_nulla}
         \mbox{}
 
-        Sia $\textcolor{red}{D \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)}$ derivazione. Sia $\textcolor{red}{f \in \mathcal{F}(M)}$ e sia $A \subset M$ aperto tale che $\textcolor{red}{f|_A = 0}$. Allora $D(f)|_A = 0$.
+        Sia $D \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)$ derivazione,
+        sia $f \in \mathcal{F}(M)$ e sia $A \subset M$ aperto. Allora
+        \[
+            \textcolor{red}{f|_A = 0} \Rightarrow \textcolor{red}{D(f)|_A = 0}
+        \]
         \end{lemma}
 
         \begin{proof}
-        Sia $p \in A$. Sia $K$ intorno compatto di $p$ tale che $K \subset A$. Sia $h \colon M \longrightarrow [0, 1]$ funzione bump ovvero funzione differenziabile tale che
+        \mbox{}
+
+        Sia $p \in A$ voglio provare che $D(f)(p) = 0$.
+
+        $\exists K$ intorno compatto di $p$ tale che $K \subset A$
+        \textcolor{violet}{(poiché $M$ è localmente compatta, gli intorni compatti di
+        $p$ formano un sistema fondamentale di intorni di $p$ 
+        \eqref{eq:M_varieta_topologica_intorni_compatti_sistema_fondamentale_di_intorni})}.
+
+        Sia \textcolor{red}{$h \colon M \longrightarrow [0, 1]$ funzione bump}
+        \textcolor{violet}{(esiste per il
+        \textcolor{hotpink}{Corollario~\ref{cor:esistenza_funzioni_bump}} applicato
+        al chiuso $K$, chiuso perché compatto in $M$ di Hausdorff, contenuto
+        nell'aperto $A$)} ovvero funzione differenziabile
+        tale che
         \begin{itemize}
             \item $\forall q \in K \qquad h(q) = 1$
-            \item $\supp(h) \subset A \qquad (M \setminus A \subset M \setminus \supp(h))$
+            \item $\supp(h) \subset A \qquad
+            \textcolor{blu}{(M \setminus A \subset M \setminus \supp(h))}$
         \end{itemize}
-        Verifichiamo che $f = (1 - h) f$. Infatti $f|_A = 0$ e $\forall q \notin A \quad h(q) = 0$.
+        Verifichiamo che $f = (1 - h) f$
+        \textcolor{violet}{(equivale a $h \cdot f = 0$ su $M$: su $A$ si annulla $f$,
+        fuori da $A$ si annulla $h$)}
 
-        Pertanto
+        Infatti \textcolor{orange}{$f|_A = 0$} e
+        $\forall q \notin A \quad h(q) = 0$
+        \textcolor{violet}{(se fosse $\neq 0$ apparterrebbe a $\supp(h)$ ma $\supp(h) \subset A$)}.
+
+        Pertanto \textcolor{violet}{(poiché $1 - h \in \mathcal{F}(M)$)}
         \begin{align*}
             D(f) &= D\bigl((1 - h) \cdot f\bigr) \\
-                &= (1 - h) \cdot D(f) + D(1 - h) \cdot f
+                &\overset{\textcolor{violet}{\substack{\text{Leibniz} \\
+                \text{Def.~\ref{def:derivazione_algebra_funzioni_differenziabili}}}}}{=}
+                (1 - h) \cdot D(f) + D(1 - h) \cdot f
         \end{align*}
         \[
-            D(f)(p) = \underbrace{\bigl(1 - h(p)\bigr)}_{\substack{= 0 \text{ perché} \\ p \in K \text{ e } h(p) = 1}} D(f)(p) + D(1 - h)(p) \underbrace{f(p)}_{\substack{= 0 \text{ perché} \\ p \in A \text{ e } f|_A = 0}} = 0
+            D(f)(p) = \textcolor{blu}{\underbrace{\textcolor{verde}{\bigl(1 - h(p)\bigr)}}_{\substack{= 0 \text{ perché} \\
+            p \in K \text{ e } h(p) = 1}}} D(f)(p)
+            + D(1 - h)(p) \textcolor{blu}{\underbrace{\textcolor{verde}{f(p)}}_{\substack{= 0 \text{ perché} \\
+            p \in A \text{ e} \\ \textcolor{orange}{f|_A = 0}}}} = 0
         \]
         \end{proof}
 
@@ -2292,8 +2329,10 @@
         \label{oss:coincidenza_derivazioni_su_aperto_per_funzioni_coincidenti}
         \mbox{}
 
-        Sia $D \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)$ derivazione. Sia $A \subset M$ aperto e siano $f, g \in \mathcal{F}(M)$ tali che $f|_A = g|_A$. Allora $D(f)|_A = D(g)|_A$.
+        Sia $D \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)$ derivazione e $A \subset M$ aperto e siano
+        $f, g \in \mathcal{F}(M)$ tali che $f|_A = g|_A$ allora $D(f)|_A = D(g)|_A$.
 
-        Infatti $f - g \in \mathcal{F}(M)$ e $(f - g)|_A = 0 \implies$ per il Lemma~\ref{lem:annullamento_derivazione_su_aperto_dove_funzione_e_nulla} $D(f - g)|_A = 0 \implies D(f)|_A = D(g)|_A$.
+        Infatti $f - g \in \mathcal{F}(M)$ e $(f - g)|_A = 0 \Rightarrow$ per il 
+        Lemma~\ref{lem:annullamento_derivazione_su_aperto_dove_funzione_e_nulla} $D(f - g)|_A = 0 \Rightarrow D(f)|_A = D(g)|_A$.
         \end{osservazione}
         
