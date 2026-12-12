@@ -2250,20 +2250,27 @@
 
         Su $\overline{\mathcal{X}(M)}$ si possono definire le seguenti leggi:
         \[
-            \textcolor{red}{+ \colon \overline{\mathcal{X}(M)} \times \overline{\mathcal{X}(M)} \longrightarrow \overline{\mathcal{X}(M)}}
+            \textcolor{red}{+ \colon \overline{\mathcal{X}(M)} \times
+            \overline{\mathcal{X}(M)} \longrightarrow \overline{\mathcal{X}(M)}}
         \]
-        tale che $\forall D, D' \in \overline{\mathcal{X}(M)}$ l'applicazione $D + D' \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)$ è definita da
-        \[
+        tale che $\forall D, D' \in \overline{\mathcal{X}(M)}$ l'applicazione
+        $D + D' \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)$ è definita da
+        \begin{equation}
+        \label{eq:operazione_somma_interna_nel_modulo}
             \color{red} (D + D')(f) = D(f) + D'(f)
-        \]
+        \end{equation}
         \textcolor{celeste}{Esercizio: verificare che $D + D'$ è derivazione.}
         \[
-            \textcolor{red}{\cdot \colon \mathcal{F}(M) \times \overline{\mathcal{X}(M)} \longrightarrow \overline{\mathcal{X}(M)}}
+            \color{red} \cdot \colon \mathcal{F}(M) \times
+            \overline{\mathcal{X}(M)} \longrightarrow \overline{\mathcal{X}(M)}
         \]
-        tale che $\forall g \in \mathcal{F}(M) \quad \forall D \in \overline{\mathcal{X}(M)}$ l'applicazione $g \cdot D \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)$ è definita da
-        \[
-           \color{red} (g \cdot D)(f) = g \cdot D(f)
-        \]
+        tale che $\forall g \in \mathcal{F}(M) \quad
+        \forall D \in \overline{\mathcal{X}(M)}$ l'applicazione
+        $g \cdot D \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)$ è definita da
+        \begin{equation}
+        \label{eq:operazione_prodotto_esterno_nel_modulo}
+            \color{red} (g \cdot D)(f) = g \cdot D(f)
+        \end{equation}
         \textcolor{celeste}{Esercizio: verificare che $g \cdot D$ è derivazione.}
         
         \textcolor{violet}{Chiaramente se al posto delle funzioni $g \in \mathcal{F}(M)$ 
@@ -2766,6 +2773,8 @@
             \label{eq:bracket_prodotto_funzioni}
             [fX, gY] = fg[X, Y] + f X(g) Y - g Y(f) X
             \end{equation}
+            \textcolor{violet}{Il bracket è bilineare rispetto alla struttura di spazio vettoriale reale 
+            ma non è $\mathcal{F}(M)$-bilineare.}
             \item $\forall p \in M \quad \forall f \in \mathcal{F}(M)$
             \begin{equation}
             \label{eq:bracket_puntuale}
@@ -2799,26 +2808,34 @@
 
         \begin{enumerate}
             \item Sia $h \in \mathcal{F}(M)$
-            \begin{align*}
+           \begin{align*}
             [fX, gY](h)
             &\overset{\textcolor{violet}{\eqref{eq:definizione_bracket_campi}}}{=}
                 (fX)\bigl((gY)(h)\bigr) - (gY)\bigl((fX)(h)\bigr) \\
-            &\overset{\textcolor{violet}{\substack{\text{modulo} \\ \overline{\mathcal{X}(M)}}}}{=}
+            &\overset{\textcolor{violet}{\eqref{eq:operazione_prodotto_esterno_nel_modulo}}}{=}
                 f \cdot X\bigl(g \cdot Y(h)\bigr) - g \cdot Y\bigl(f \cdot X(h)\bigr) \\
             &\overset{\textcolor{violet}{\text{Leibniz}}}{=}
-                f \cdot \bigl(X(g) \cdot Y(h) + g \cdot X(Y(h))\bigr) \\
-            &\quad - g \cdot \bigl(Y(f) \cdot X(h) + f \cdot Y(X(h))\bigr) \\
-            &\overset{\textcolor{violet}{\substack{\eqref{eq:definizione_bracket_campi} \text{ e} \\ \text{modulo}}}}{=}
+                f \cdot \bigl(X(g) \cdot Y(h) + g \cdot X(Y(h))\bigr) 
+             - g \cdot \bigl(Y(f) \cdot X(h) + f \cdot Y(X(h))\bigr) \\
+            &{\color{violet}
+               \quad  = f \cdot X(g) \cdot Y(h) + f \cdot g \cdot X(Y(h))} 
+             {\color{violet}
+                {}- g \cdot Y(f) \cdot X(h) - g \cdot f \cdot Y(X(h))} \\
+            &\overset{\textcolor{violet}{\substack{\eqref{eq:definizione_bracket_campi} \\
+                \eqref{eq:operazione_prodotto_esterno_nel_modulo}}}}{=}
                 f \cdot g [X, Y](h) + \bigl(f \cdot X(g) \cdot Y\bigr)(h)
-                - \bigl(g \cdot Y(f) \cdot X\bigr)(h)
+                - \bigl(g \cdot Y(f) \cdot X\bigr)(h) \\
+            &\overset{\textcolor{violet}{\substack{\eqref{eq:operazione_somma_interna_nel_modulo} \\
+                \eqref{eq:operazione_prodotto_esterno_nel_modulo}}}}{=}
+                \textcolor{violet}{\bigl(fg[X, Y] + f X(g) Y - g Y(f) X\bigr)(h)}
             \end{align*}
 
             \item $\forall p \in M \quad \forall f \in \mathcal{F}(M)$
             \begin{align*}
             [X, Y]_p(f)
             &\overset{\textcolor{violet}{\text{Teor.~\ref{th:isomorfismo_moduli_campi_vettoriali_differenziabili_e_derivazioni}}}}{=}
-                [X, Y](f)(p) \\
-            &\overset{\textcolor{violet}{\eqref{eq:definizione_bracket_campi}}}{=}
+                [X, Y](f)(p) 
+            \overset{\textcolor{violet}{\eqref{eq:definizione_bracket_campi}}}{=}
                 X(Y(f))(p) - Y(X(f))(p) \\
             &\overset{\textcolor{violet}{\text{Teor.~\ref{th:isomorfismo_moduli_campi_vettoriali_differenziabili_e_derivazioni}}}}{=}
                 X_p\bigl(Y(f)\bigr) - Y_p\bigl(X(f)\bigr)
