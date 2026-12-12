@@ -2921,8 +2921,7 @@
         \label{prop:estensione_locale_campo_vettoriale}
         \mbox{}
 
-        Siano $M$ una varietà differenziabile $\dim M = n \geq 1$
-        $A \subset M$ aperto e
+        Siano $M$ una varietà differenziabile $\dim M = n \geq 1 \quad A \subset M$ aperto e
         $X = (X_p)_{p \in A} \in \mathcal{X}(A)$.
 
         Allora $\forall p \in A \quad \exists W$ intorno aperto di $p$
@@ -2947,16 +2946,18 @@
         \begin{itemize}
             \item $\forall q \in K \quad f(q) = 1$
             \item $\supp(f) \subset A \quad
-            \bigl(M \setminus A \subset M \setminus \supp(f)\bigr)$
+            \textcolor{blu}{\bigl(M \setminus A \subset M \setminus \supp(f)\bigr)}$
         \end{itemize}
-        Definiamo $\widetilde{X} = (\widetilde{X}_q)_{q \in M}$ come segue:
-        \[
-        \forall q \in M \qquad \widetilde{X}(q) =
+        Definiamo \textcolor{red}{$\widetilde{X} = (\widetilde{X}_q)_{q \in M}$} come segue:
+        \[ \color{red}
+        \forall q \in M \qquad \widetilde{X}_q =
         \begin{cases}
-        f(q) \cdot X(q) & \text{se } q \in A \\
+        f(q) \cdot X_q & \text{se } q \in A \\
         0 & \text{se } q \notin A
         \end{cases}
         \]
+        \textcolor{violet}{(Verifichiamo che $\widetilde{X}$ sia differenziabile su $M$ ma basta farlo su un ricoprimento aperto di $M$)}
+
         La famiglia $\{A, M \setminus \supp(f)\}$ è un ricoprimento aperto di $M$
         \textcolor{violet}{($M \setminus \supp(f)$ è aperto poiché $\supp(f)$
         è chiuso per definizione)} infatti
@@ -2976,13 +2977,13 @@
         Prop.~\ref{prop:caratterizzazione_locale_differenziabilita_campo_vettoriale})}.
 
         Se $W$ è un intorno aperto di $p$ tale che $W \subset K$
-        \textcolor{violet}{(ad esempio $W = \operatorname{Int}(K)$)} allora
+        allora
         \[
-        \forall q \in W \qquad \widetilde{X}_q = f(q) X_q = X_q
+        \forall q \in W \qquad \widetilde{X}_q = \textcolor{blu}{\underbrace{\textcolor{verde}{f(q)}}_{\substack{=1 \\ q \in K}}} X_q = X_q
         \Rightarrow \widetilde{X}|_W = X|_W
         \]
         \end{proof}
-
+        \newpage
         \begin{proposizione}[Estensione di un vettore tangente a un campo vettoriale]
         \label{prop:estensione_vettore_tangente}
         \mbox{}
