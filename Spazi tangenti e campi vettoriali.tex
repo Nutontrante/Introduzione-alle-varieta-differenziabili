@@ -2988,9 +2988,8 @@
         \label{prop:estensione_vettore_tangente}
         \mbox{}
 
-        Siano $M$ una varietà differenziabile $\dim M = n \geq 1$.
-        $p \in M$ e $v \in T_p M$ allora esiste 
-        $\widetilde{X} \in \mathcal{X}(M)$ campo vettoriale
+        Siano $M$ una varietà differenziabile $\dim M = n \geq 1 \quad p \in M$ e $v \in T_p M$ allora 
+        \textcolor{red}{$\exists \widetilde{X} \in \mathcal{X}(M)$} campo vettoriale
         differenziabile su $M$ tale che \textcolor{red}{$\widetilde{X}_p = v$}.
         \end{proposizione}
 
@@ -3000,14 +2999,10 @@
         Sia $(U, \varphi)$ una carta locale di $M$ in $p$ e siano
         $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ le coordinate locali.
 
-        Siano $v^1, \dots, v^n \in \mathbb{R}$ tali che
-        \textcolor{violet}{(per il
-        \textcolor{hotpink}{Teorema~\ref{th:dimensione_spazio_tangente}}
-        e \eqref{eq:sviluppo_vettore_base_coordinata}, dove $v^i = v(x^i)$ per
-        l'Oss.~\ref{oss:componenti_vettore_base_coordinata})}
-        \[
-        v = \sum_{i=1}^n v^i \left( \frac{\partial}{\partial x^i} \right)_p
-        \]
+        $v \in T_p M\overset{\text{Teorema~\ref{th:dimensione_spazio_tangente}}}{\Rightarrow}
+        \exists ! (v^1, \dots, v^n) \in \mathbb{R}^n$ tale che  
+        $\displaystyle v = \sum_{i=1}^n v^i \left( \frac{\partial}{\partial x^i} \right)_p$
+
         Poniamo
         \[
         X = \sum_{i=1}^n v^i \frac{\partial}{\partial x^i}
@@ -3018,15 +3013,30 @@
         Prop.~\ref{prop:differenziabilita_campi_vettoriali_coordinati} e
         $\mathcal{X}(U)$ è chiuso per combinazioni lineari per la
         Sez.~\ref{sec:strutture_algebriche_insieme_campi_vettoriali_differenziabili})}
-        poiché le funzioni costanti $v^i$ sono differenziabili
-        \textcolor{violet}{(Esempio~\ref{es:funzioni_costanti_differenziabili})}.
+        poiché le funzioni costanti $v^i$ sono differenziabili.
 
         Per la Proposizione~\ref{prop:estensione_locale_campo_vettoriale}
-        \textcolor{violet}{(applicata all'aperto $A = U$)}
-        esiste $W$ intorno aperto di $p$ con $W \subset U$ ed esiste
-        $\widetilde{X}$ campo vettoriale differenziabile su $M$ tale che
-        $\widetilde{X}|_W = X|_W$. Dunque \textcolor{violet}{(essendo $p \in W$)}
+        \textcolor{violet}{(applicata all'aperto $U$)}
+        esiste $W$ intorno aperto di $p$ con $W \subset U$ ed
+        $\exists \widetilde{X} \in \mathcal{X}(M)$ tale che
+        $\widetilde{X}|_W = X|_W$. 
+        
+        Dunque \textcolor{violet}{(essendo $p \in W$)}
         \[
         \widetilde{X}_p = X_p = \sum_{i=1}^n v^i \left( \frac{\partial}{\partial x^i} \right)_p = v
         \]
         \end{proof}
+        {\color{violet}
+        \textbf{Osservazione:} la proposizione garantisce l'esistenza di
+        $\widetilde{X} \in \mathcal{X}(M)$ con $\widetilde{X}_p = v$, ma non
+        che $\widetilde{X}$ sia mai nullo su $M$ (anche quando $v \neq 0$).
+        Nella costruzione usata sopra, infatti, $\widetilde{X}$ si annulla
+        fuori da $U$ per via della funzione bump.
+
+        Non si tratta però di un limite della dimostrazione ma di una
+        proprietà topologica globale della varietà: per il teorema della
+        sfera non pettinabile, ogni campo vettoriale continuo (e dunque ogni
+        $X \in \mathcal{X}(S^2)$) si annulla in almeno un punto di $S^2$.
+        Di conseguenza su $S^2$ non esiste alcun riferimento globale, cioè il
+        modulo $\mathcal{X}(S^2)$ non ammette una base globale (si confronti
+        il Richiamo~\ref{ric:modulo_su_anello_e_differenza_con_spazio_vettoriale}).}
