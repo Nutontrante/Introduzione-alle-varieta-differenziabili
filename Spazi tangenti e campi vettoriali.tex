@@ -2790,18 +2790,18 @@
             [X, Y]\,\bigr|_A = [X|_A, Y|_A]
             \end{equation}
             \item Sia $(U, \varphi)$ carta locale di coordinate
-            $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$.
-            Allora $\forall i, j = 1, \dots, n$
+            $x^1, \dots, x^n \colon U \to \mathbb{R}$ allora $\forall i, j = 1, \dots, n$
             \begin{equation}
             \label{eq:bracket_campi_coordinati}
             \left[ \frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j} \right] = 0
             \end{equation}
+            \textcolor{violet}{(I campi coordinati commutano)}
             \item Se $(U, \varphi)$ è carta locale e
             $X|_U = X^i \dfrac{\partial}{\partial x^i} \quad
             Y|_U = Y^i \dfrac{\partial}{\partial x^i}$ allora
             \begin{equation}
             \label{eq:bracket_espressione_locale}
-            [X, Y]|_U = \left( X^j \frac{\partial Y^i}{\partial x^j}
+            [X, Y]\,\bigr|_U = \left( X^j \frac{\partial Y^i}{\partial x^j}
                 - Y^j \frac{\partial X^i}{\partial x^j} \right) \frac{\partial}{\partial x^i}
             \end{equation}
         \end{enumerate}
@@ -2879,36 +2879,38 @@
                 \overset{\textcolor{violet}{\eqref{eq:bracket_puntuale}}}{=} [X, Y]_p(f)
             \end{align*}
 
-            \item Sia $(U, \varphi)$ carta locale di coordinate $x^1, \dots, x^n$.
-            Per ogni $i \in \{1, \dots, n\}$ si ha
+            \item Sia $(U, \varphi)$ carta locale di coordinate $x^1, \dots, x^n$
+            
+            $\forall i \in \{1, \dots, n\}$ si ha \textcolor{violet}{per la proposizione \ref{prop:differenziabilita_campi_vettoriali_coordinati}}
             $\dfrac{\partial}{\partial x^i} \in \mathcal{X}(U)$.
+
             $\forall i, j = 1, \dots, n \quad \forall f \in \mathcal{F}(U)$
             \begin{align*}
             \left[ \frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j} \right](f)
-            &\overset{\textcolor{violet}{\substack{\eqref{eq:definizione_bracket_campi} \text{ e} \\ \text{Def.~\ref{def:derivata_parziale_coordinata_locale}}}}}{=}
+            &\overset{\textcolor{violet}{\substack{\eqref{eq:definizione_bracket_campi}}}}{=}
                 \frac{\partial}{\partial x^i} \left( \frac{\partial f}{\partial x^j} \right)
-                - \frac{\partial}{\partial x^j} \left( \frac{\partial f}{\partial x^i} \right) \\
-            &\overset{\textcolor{violet}{\text{Oss.~\ref{oss:derivate_parziali_seconde_schwarz}}}}{=}
+                - \frac{\partial}{\partial x^j} \left( \frac{\partial f}{\partial x^i} \right) 
+            \overset{\textcolor{violet}{\text{Oss.~\ref{oss:derivate_parziali_seconde_schwarz}}}}{=}
                 \frac{\partial^2 f}{\partial x^i \partial x^j}
                 - \frac{\partial^2 f}{\partial x^j \partial x^i}
                 \overset{\textcolor{violet}{\substack{\text{Schwarz} \\ \text{Oss.~\ref{oss:derivate_parziali_seconde_schwarz}}}}}{=} 0
             \end{align*}
 
-            \item Applicando~\eqref{eq:bracket_restrizione_aperto},
-            \eqref{eq:bracket_prodotto_funzioni} e~\eqref{eq:bracket_campi_coordinati}
-            si ottiene
+            \item Applicando \textcolor{black}{\eqref{eq:bracket_restrizione_aperto}},
+            \textcolor{black}{\eqref{eq:bracket_prodotto_funzioni}} e \textcolor{black}{\eqref{eq:bracket_campi_coordinati}}
+            si ottiene \textcolor{violet}{(sottointendendo la somma)}
             \begin{align*}
-            [X, Y]|_U
-            &\overset{\textcolor{violet}{\eqref{eq:bracket_restrizione_aperto}}}{=}
-                [X|_U, Y|_U] \\
-            &\overset{\textcolor{violet}{\eqref{eq:Restrizione_di_un_campo_vettoriale_differenziabile_su_una_carta}}}{=}
+            [X, Y]\,\bigr|_U
+            &\overset{\textcolor{black}{\eqref{eq:bracket_restrizione_aperto}}}{=}
+                [X|_U, Y|_U] 
+            \overset{\textcolor{violet}{\eqref{eq:Restrizione_di_un_campo_vettoriale_differenziabile_su_una_carta}}}{=}
                 \left[ X^i \frac{\partial}{\partial x^i}, Y^j \frac{\partial}{\partial x^j} \right] \\
-            &\overset{\textcolor{violet}{\substack{\mathbb{R}\text{-bilin. e} \\ \eqref{eq:bracket_prodotto_funzioni}}}}{=}
+            &\overset{\textcolor{black}{\substack{\mathbb{R}\text{-bilin. e} \\ \eqref{eq:bracket_prodotto_funzioni}}}}{=}
                 X^i Y^j \underbrace{\left[ \frac{\partial}{\partial x^i},
-                \frac{\partial}{\partial x^j} \right]}_{= 0 \;\textcolor{violet}{\eqref{eq:bracket_campi_coordinati}}}
+                \frac{\partial}{\partial x^j} \right]}_{= 0 \;\textcolor{black}{\eqref{eq:bracket_campi_coordinati}}}
                 + X^i \frac{\partial Y^j}{\partial x^i} \frac{\partial}{\partial x^j}
                 - Y^j \frac{\partial X^i}{\partial x^j} \frac{\partial}{\partial x^i} \\
-            &\overset{\textcolor{violet}{\substack{\text{scambio } i \leftrightarrow j \\ \text{nel } 1^\circ \text{ termine}}}}{=}
+            &\overset{\textcolor{violet}{\substack{\text{scambio } i \leftrightarrow j \\ \text{nel } 2^\circ \text{ termine}}}}{=}
                 \left( X^j \frac{\partial Y^i}{\partial x^j}
                 - Y^j \frac{\partial X^i}{\partial x^j} \right) \frac{\partial}{\partial x^i}
             \end{align*}
