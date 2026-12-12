@@ -2780,10 +2780,14 @@
             \label{eq:bracket_puntuale}
             [X, Y]_p(f) = X_p\bigl(Y(f)\bigr) - Y_p\bigl(X(f)\bigr)
             \end{equation}
+            \textcolor{violet}{Riguardando il bracket come campo vettoriale
+            $([X, Y]_p)_{p \in M}$ questa formula esprime l'azione del singolo vettore
+            tangente $[X, Y]_p \in T_p M$ su una funzione differenziabile
+            $f \in \mathcal{F}(M)$.}
             \item Se $A \subset M$ è aperto
             \begin{equation}
             \label{eq:bracket_restrizione_aperto}
-            [X, Y]|_A = [X|_A, Y|_A]
+            [X, Y]\,\bigr|_A = [X|_A, Y|_A]
             \end{equation}
             \item Sia $(U, \varphi)$ carta locale di coordinate
             $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$.
@@ -2832,30 +2836,46 @@
 
             \item $\forall p \in M \quad \forall f \in \mathcal{F}(M)$
             \begin{align*}
-            [X, Y]_p(f)
-            &\overset{\textcolor{violet}{\text{Teor.~\ref{th:isomorfismo_moduli_campi_vettoriali_differenziabili_e_derivazioni}}}}{=}
-                [X, Y](f)(p) 
-            \overset{\textcolor{violet}{\eqref{eq:definizione_bracket_campi}}}{=}
-                X(Y(f))(p) - Y(X(f))(p) \\
-            &\overset{\textcolor{violet}{\text{Teor.~\ref{th:isomorfismo_moduli_campi_vettoriali_differenziabili_e_derivazioni}}}}{=}
-                X_p\bigl(Y(f)\bigr) - Y_p\bigl(X(f)\bigr)
+            \textcolor{violet}{\underbrace{\textcolor{verde}{[X, Y]_p}}_{\substack{\text{campo in } p \\ (\in T_p M)}}}(f)
+            &\overset{\textcolor{violet}{\substack{\text{Teor.~\ref{th:isomorfismo_moduli_campi_vettoriali_differenziabili_e_derivazioni}} \\
+                \text{campo} \to \text{deriv.}}}}{=}
+                \textcolor{violet}{\underbrace{\textcolor{verde}{[X, Y]}}_{\substack{\text{derivazione} \\ (\in \overline{\mathcal{X}(M)})}}}(f)(p) 
+            \overset{\textcolor{violet}{\substack{\eqref{eq:definizione_bracket_campi} \\
+                \text{(derivazioni)}}}}{=}
+                \textcolor{violet}{\underbrace{\textcolor{verde}{X}}_{\text{deriv.}}}\bigl(
+                \textcolor{violet}{\underbrace{\textcolor{verde}{Y(f)}}_{\in \mathcal{F}(M)}}
+                \bigr)(p)
+                - \textcolor{violet}{\underbrace{\textcolor{verde}{Y}}_{\text{deriv.}}}\bigl(
+                \textcolor{violet}{\underbrace{\textcolor{verde}{X(f)}}_{\in \mathcal{F}(M)}}
+                \bigr)(p) \\
+            &\overset{\textcolor{violet}{\substack{\text{Teor.~\ref{th:isomorfismo_moduli_campi_vettoriali_differenziabili_e_derivazioni}} \\
+                \text{deriv.} \to \text{campo}}}}{=}
+                \textcolor{violet}{\underbrace{\textcolor{verde}{X_p}}_{\in T_p M}}\bigl(
+                \textcolor{violet}{\underbrace{\textcolor{verde}{Y(f)}}_{\substack{\in \mathcal{F}(M) \\ (Y \text{ deriv.})}}}
+                \bigr)
+                - \textcolor{violet}{\underbrace{\textcolor{verde}{Y_p}}_{\in T_p M}}\bigl(
+                \textcolor{violet}{\underbrace{\textcolor{verde}{X(f)}}_{\substack{\in \mathcal{F}(M) \\ (X \text{ deriv.})}}}
+                \bigr)
             \end{align*}
 
-            \item Poiché $X \in \mathcal{X}(M) \implies \forall p \in A \quad
+            \item Poiché $X \in \mathcal{X}(M) \Rightarrow \forall p \in A \quad
             X_p \in T_p M \equiv T_p A \Rightarrow X|_A \in \mathcal{X}(A)$ e analogamente
-            $Y \in \mathcal{X}(M) \implies Y|_A \in \mathcal{X}(A)$ segue che
-            $[X|_A, Y|_A] \in \mathcal{X}(A)$ e quindi
-            $\forall p \in A \quad [X|_A, Y|_A]_p \in T_p A \equiv T_p M$.
+
+            $Y \in \mathcal{X}(M) \Rightarrow Y|_A \in \mathcal{X}(A)$ 
+            \textcolor{violet}{(ha senso considerare il bracket delle restrizioni)}
+            segue che $[X|_A, Y|_A] \in \mathcal{X}(A)$ 
+            
+            \textcolor{blu}{Quindi $\forall p \in A \quad [X|_A, Y|_A]_p \in T_p A \equiv T_p M$.}
 
             Siano $p \in A$ e $f \in \mathcal{F}(M)$
             \begin{align*}
             [X|_A, Y|_A]_p(f)
             &\overset{\textcolor{violet}{\substack{\text{Prop.~\ref{prop:spazio_tangente_aperto}} \\ (T_p A \equiv T_p M)}}}{=}
                 [X|_A, Y|_A]_p(f|_A) \\
-            &\overset{\textcolor{violet}{\substack{\eqref{eq:bracket_puntuale} \\ \text{su } A}}}{=}
+            &\overset{\textcolor{black}{\substack{\eqref{eq:bracket_puntuale} \\ \text{su } A}}}{=}
                 X_p\bigl(Y|_A(f|_A)\bigr) - Y_p\bigl(X|_A(f|_A)\bigr) \\
             &\overset{\textcolor{violet}{\substack{\text{Prop.~\ref{prop:proprieta_vettori_tangenti}} \\ \text{punto 2}}}}{=}
-                X_p(Yf) - Y_p(Xf)
+                X_p(Y(f)) - Y_p(X(f))
                 \overset{\textcolor{violet}{\eqref{eq:bracket_puntuale}}}{=} [X, Y]_p(f)
             \end{align*}
 
