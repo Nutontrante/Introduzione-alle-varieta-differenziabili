@@ -2916,22 +2916,38 @@
             \end{align*}
         \end{enumerate}
         \end{proof}
-
     \section{Estensioni di campi vettoriali e di vettori tangenti}
         \begin{proposizione}[Estensione locale di un campo vettoriale]
         \label{prop:estensione_locale_campo_vettoriale}
         \mbox{}
 
-        Sia $M$ una varietà differenziabile $\dim M = n \geq 1$. Sia $A \subset M$ aperto e sia $\textcolor{red}{X = (X_p)_{p \in A} \in \mathcal{X}(A)}$.
+        Siano $M$ una varietà differenziabile $\dim M = n \geq 1$
+        $A \subset M$ aperto e
+        $X = (X_p)_{p \in A} \in \mathcal{X}(A)$.
 
-        Allora $\forall p \in A \quad \exists W$ intorno aperto di $p$ con $W \subset A$ ed esiste $\widetilde{X} \in \mathcal{X}(M)$ tale che $\widetilde{X}|_W = X|_W$.
+        Allora $\forall p \in A \quad \exists W$ intorno aperto di $p$
+        con $W \subset A$ ed esiste $\widetilde{X} \in \mathcal{X}(M)$
+        tale che \textcolor{red}{$\widetilde{X}|_W = X|_W$}.
         \end{proposizione}
 
         \begin{proof}
-        Sia $p \in A$ e sia $K$ un intorno compatto di $p$ tale che $K \subset A$. Sia $f \colon M \longrightarrow [0, 1]$ una funzione bump ovvero una funzione differenziabile tale che
+        \mbox{}
+
+        Sia $p \in A$ e sia $K$ un intorno compatto di $p$ tale che
+        $K \subset A$
+        \textcolor{violet}{(esiste per la
+        \eqref{eq:M_varieta_topologica_intorni_compatti_sistema_fondamentale_di_intorni})}.
+
+        Sia $f \colon M \to [0, 1]$ una funzione bump
+        \textcolor{violet}{(esiste per il
+        \textcolor{hotpink}{Corollario~\ref{cor:esistenza_funzioni_bump}}
+        applicato al chiuso $K$, chiuso perché compatto in $M$ di Hausdorff,
+        contenuto nell'aperto $A$)}
+        ovvero una funzione differenziabile tale che
         \begin{itemize}
             \item $\forall q \in K \quad f(q) = 1$
-            \item $\supp(f) \subset A \quad \bigl(M \setminus A \subset M \setminus \supp(f)\bigr)$
+            \item $\supp(f) \subset A \quad
+            \bigl(M \setminus A \subset M \setminus \supp(f)\bigr)$
         \end{itemize}
         Definiamo $\widetilde{X} = (\widetilde{X}_q)_{q \in M}$ come segue:
         \[
@@ -2941,15 +2957,29 @@
         0 & \text{se } q \notin A
         \end{cases}
         \]
-        La famiglia $\{A, M \setminus \supp(f)\}$ è un ricoprimento aperto di $M$ infatti
+        La famiglia $\{A, M \setminus \supp(f)\}$ è un ricoprimento aperto di $M$
+        \textcolor{violet}{($M \setminus \supp(f)$ è aperto poiché $\supp(f)$
+        è chiuso per definizione)} infatti
         \[
         M = A \cup (M \setminus A) \subset A \cup \bigl(M \setminus \supp(f)\bigr)
         \]
-        Poiché $\widetilde{X}|_A = f|_A \cdot X$ è differenziabile e $\widetilde{X}|_{M \setminus \supp(f)} = 0$ segue che $\widetilde{X} \in \mathcal{X}(M)$.
+        Poiché $\widetilde{X}|_A = f|_A \cdot X$ è differenziabile
+        \textcolor{violet}{($f|_A \in \mathcal{F}(A)$ per la
+        Prop.~\ref{prop:funzione_diff_tra_varieta_ristretta_ad_un_aperto_rimane_diff}
+        e $\mathcal{X}(A)$ è un $\mathcal{F}(A)$-modulo per
+        l'Oss.~\ref{oss:campo_vettoriale_differenziabile_su_aperto_di_varieta})}
+        e $\widetilde{X}|_{M \setminus \supp(f)} = 0$
+        \textcolor{violet}{(se $q \in A \setminus \supp(f)$ allora $f(q) = 0$
+        quindi $\widetilde{X}_q = 0$, mentre se $q \notin A$ è $0$ per definizione)}
+        segue che $\widetilde{X} \in \mathcal{X}(M)$
+        \textcolor{violet}{(per la
+        Prop.~\ref{prop:caratterizzazione_locale_differenziabilita_campo_vettoriale})}.
 
-        Se $W$ è un intorno aperto di $p$ tale che $W \subset K$ allora
+        Se $W$ è un intorno aperto di $p$ tale che $W \subset K$
+        \textcolor{violet}{(ad esempio $W = \operatorname{Int}(K)$)} allora
         \[
-        \forall q \in W \qquad \widetilde{X}_q = f(q) X_q = X_q \implies \widetilde{X}|_W = X|_W
+        \forall q \in W \qquad \widetilde{X}_q = f(q) X_q = X_q
+        \Rightarrow \widetilde{X}|_W = X|_W
         \]
         \end{proof}
 
@@ -2957,11 +2987,23 @@
         \label{prop:estensione_vettore_tangente}
         \mbox{}
 
-        Sia $M$ una varietà differenziabile $\dim M = n \geq 1$. Siano $p \in M$ e $\textcolor{red}{v \in T_p M}$. Allora esiste $\widetilde{X} \in \mathcal{X}(M)$ campo vettoriale differenziabile su $M$ tale che $\widetilde{X}_p = v$.
+        Siano $M$ una varietà differenziabile $\dim M = n \geq 1$.
+        $p \in M$ e $v \in T_p M$ allora esiste 
+        $\widetilde{X} \in \mathcal{X}(M)$ campo vettoriale
+        differenziabile su $M$ tale che \textcolor{red}{$\widetilde{X}_p = v$}.
         \end{proposizione}
 
         \begin{proof}
-        Sia $(U, \varphi)$ una carta locale di $M$ in $p$ e siano $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ le coordinate locali. Siano $v^1, \dots, v^n \in \mathbb{R}$ tali che
+        \mbox{}
+
+        Sia $(U, \varphi)$ una carta locale di $M$ in $p$ e siano
+        $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ le coordinate locali.
+
+        Siano $v^1, \dots, v^n \in \mathbb{R}$ tali che
+        \textcolor{violet}{(per il
+        \textcolor{hotpink}{Teorema~\ref{th:dimensione_spazio_tangente}}
+        e \eqref{eq:sviluppo_vettore_base_coordinata}, dove $v^i = v(x^i)$ per
+        l'Oss.~\ref{oss:componenti_vettore_base_coordinata})}
         \[
         v = \sum_{i=1}^n v^i \left( \frac{\partial}{\partial x^i} \right)_p
         \]
@@ -2969,9 +3011,20 @@
         \[
         X = \sum_{i=1}^n v^i \frac{\partial}{\partial x^i}
         \]
-        $X$ è un campo vettoriale differenziabile su $U$ poiché le funzioni costanti $v^i$ sono differenziabili.
+        $X$ è un campo vettoriale differenziabile su $U$
+        \textcolor{violet}{(i campi coordinati $\frac{\partial}{\partial x^i}$
+        appartengono a $\mathcal{X}(U)$ per la
+        Prop.~\ref{prop:differenziabilita_campi_vettoriali_coordinati} e
+        $\mathcal{X}(U)$ è chiuso per combinazioni lineari per la
+        Sez.~\ref{sec:strutture_algebriche_insieme_campi_vettoriali_differenziabili})}
+        poiché le funzioni costanti $v^i$ sono differenziabili
+        \textcolor{violet}{(Esempio~\ref{es:funzioni_costanti_differenziabili})}.
 
-        Per la Proposizione~\ref{prop:estensione_locale_campo_vettoriale} esiste $W$ intorno aperto di $p$ con $W \subset U$ ed esiste $\widetilde{X}$ campo vettoriale differenziabile su $M$ tale che $\widetilde{X}|_W = X|_W$. Dunque
+        Per la Proposizione~\ref{prop:estensione_locale_campo_vettoriale}
+        \textcolor{violet}{(applicata all'aperto $A = U$)}
+        esiste $W$ intorno aperto di $p$ con $W \subset U$ ed esiste
+        $\widetilde{X}$ campo vettoriale differenziabile su $M$ tale che
+        $\widetilde{X}|_W = X|_W$. Dunque \textcolor{violet}{(essendo $p \in W$)}
         \[
         \widetilde{X}_p = X_p = \sum_{i=1}^n v^i \left( \frac{\partial}{\partial x^i} \right)_p = v
         \]
