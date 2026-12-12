@@ -2605,6 +2605,16 @@
         \end{enumerate}
         La legge di composizione interna \textcolor{red}{$[\, \, ,\, \,]$} è detta \textcolor{red}{parentesi di Lie} o \textcolor{red}{Lie bracket} o \textcolor{red}{bracket}.
         \end{definizione}
+        {\color{violet}(usando l'antisimmetria \eqref{eq:antisimmetria_bracket}
+            si riscrive come
+            $[u, [v, w]] = -[w, [u, v]] - [v, [w, u]] = [[u, v], w] + [v, [u, w]]$:
+            fissato $u \in g$ e considerata la mappa lineare
+            $D_u \colon g \to g$ definita da $D_u(v) := [u, v]$
+            tale uguaglianza diventa
+            \[
+            D_u([v, w]) = [D_u(v), w] + [v, D_u(w)]
+            \]
+            ovvero $D_u$ soddisfa la regola di Leibniz rispetto al bracket)}
 
         \begin{osservazione}[Antisimmetria]
         \label{oss:antisimmetria_bracket}
@@ -2654,13 +2664,14 @@
 
         Sia $M$ una varietà differenziabile di dimensione $n \geq 1$.
 
-        $\textcolor{red}{\mathcal{X}(M)}$ ammette struttura di algebra di Lie reale detta \textcolor{red}{algebra di Lie dei campi vettoriali differenziabili su $M$}.
+        $\textcolor{red}{\mathcal{X}(M)}$ ammette struttura di algebra di Lie reale
+        detta \textcolor{red}{algebra di Lie dei campi vettoriali differenziabili su $M$}.
         \end{proposizione}
         \begin{proof}
         \mbox{}
 
-        $\mathcal{X}(M)$ ha struttura di spazio vettoriale reale. 
-        
+        $\mathcal{X}(M)$ ha struttura di spazio vettoriale reale.
+
         Si definisce su $\mathcal{X}(M)$ la seguente legge di composizione interna
         \[
         [\,,\,] \colon \mathcal{X}(M) \times \mathcal{X}(M) \longrightarrow \mathcal{X}(M)
@@ -2672,35 +2683,50 @@
         \end{equation}
         dove $X$ e $Y$ vengono riguardati come derivazioni di $\mathcal{F}(M)$.
 
-        Si verifica che $[X, Y] \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)$ è una derivazione:
+        Si verifica che $[X, Y] \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)$
+        è una derivazione:
         \begin{itemize}
-            \item $[X, Y]$ è $\mathbb{R}$-lineare (la composizione e la somma di applicazioni lineari è lineare).
+            \item $[X, Y]$ è $\mathbb{R}$-lineare (la composizione e la somma di
+            applicazioni lineari è lineare).
             \item Verifichiamo la regola di Leibniz. $\forall f, g \in \mathcal{F}(M)$
             \begin{align*}
-            [X, Y](f \cdot g) &= X\bigl(Y(f \cdot g)\bigr) - Y\bigl(X(f \cdot g)\bigr) \\
-            &= X\bigl(Y(f) \cdot g + f \cdot Y(g)\bigr) - Y\bigl(X(f) \cdot g + f \cdot X(g)\bigr) \\
-            &= X(Y(f)) \cdot g + Y(f) \cdot X(g) + X(f) \cdot Y(g) + f \cdot X(Y(g)) \\
+            [X, Y](f \cdot g)
+            &\overset{\textcolor{violet}{\eqref{eq:definizione_bracket_campi}}}{=}
+                X\bigl(Y(f \cdot g)\bigr) - Y\bigl(X(f \cdot g)\bigr) \\
+            &\overset{\textcolor{violet}{\substack{\text{Leibniz} \\ \text{per } X, Y}}}{=}
+                X\bigl(Y(f) \cdot g + f \cdot Y(g)\bigr)
+                - Y\bigl(X(f) \cdot g + f \cdot X(g)\bigr) \\
+            &\overset{\textcolor{violet}{\substack{\mathbb{R}\text{-lin. e} \\ \text{Leibniz}}}}{=}
+                X(Y(f)) \cdot g + Y(f) \cdot X(g) + X(f) \cdot Y(g) + f \cdot X(Y(g)) \\
             &\quad - Y(X(f)) \cdot g - X(f) \cdot Y(g) - Y(f) \cdot X(g) - f \cdot Y(X(g)) \\
-            &= [X, Y](f) \cdot g + f \cdot [X, Y](g)
+            &\overset{\textcolor{violet}{\eqref{eq:definizione_bracket_campi}}}{=}
+                [X, Y](f) \cdot g + f \cdot [X, Y](g)
             \end{align*}
         \end{itemize}
 
         Verifichiamo che $(\mathcal{X}(M), [\,,\,])$ è un'algebra di Lie:
         \begin{itemize}
-            \item Bilinearità del bracket: $\forall X, Y, Z \in \mathcal{X}(M) \quad \forall \lambda, \mu \in \mathbb{R}$
+            \item Bilinearità del bracket:
+            $\forall X, Y, Z \in \mathcal{X}(M) \quad \forall \lambda, \mu \in \mathbb{R}$
             \begin{align*}
             [\lambda X + \mu Y, Z] &= \lambda [X, Z] + \mu [Y, Z] \\
             [Z, \lambda X + \mu Y] &= \lambda [Z, X] + \mu [Z, Y]
             \end{align*}
             (esercizio).
-            \item $\forall X \in \mathcal{X}(M) \qquad [X, X] = X \circ X - X \circ X = 0$.
+            \item $\forall X \in \mathcal{X}(M) \qquad
+            [X, X] \overset{\textcolor{violet}{\eqref{eq:definizione_bracket_campi}}}{=}
+            X \circ X - X \circ X = 0$.
             \item Identità di Jacobi: $\forall X, Y, Z \in \mathcal{X}(M)$
             \begin{align*}
             [X, [Y, Z]] &+ [Y, [Z, X]] + [Z, [X, Y]] \\
-            &= [X, Y \circ Z - Z \circ Y] + [Y, Z \circ X - X \circ Z] + [Z, X \circ Y - Y \circ X] \\
-            &= X \circ (Y \circ Z - Z \circ Y) - (Y \circ Z - Z \circ Y) \circ X \\
+            &\overset{\textcolor{violet}{\eqref{eq:definizione_bracket_campi}}}{=}
+                [X, Y \circ Z - Z \circ Y] + [Y, Z \circ X - X \circ Z]
+                + [Z, X \circ Y - Y \circ X] \\
+            &\overset{\textcolor{violet}{\eqref{eq:definizione_bracket_campi}}}{=}
+                X \circ (Y \circ Z - Z \circ Y) - (Y \circ Z - Z \circ Y) \circ X \\
             &\quad + Y \circ (Z \circ X - X \circ Z) - (Z \circ X - X \circ Z) \circ Y \\
-            &\quad + Z \circ (X \circ Y - Y \circ X) - (X \circ Y - Y \circ X) \circ Z = 0
+            &\quad + Z \circ (X \circ Y - Y \circ X) - (X \circ Y - Y \circ X) \circ Z
+                \overset{\textcolor{violet}{\substack{\text{distr. e assoc.} \\ \text{di } \circ}}}{=} 0
             \end{align*}
         \end{itemize}
         \end{proof}
@@ -2709,8 +2735,8 @@
         \label{prop:proprieta_del_bracket}
         \mbox{}
 
-        Sia $M$ una varietà differenziabile di dimensione $n \geq 1$. 
-        
+        Sia $M$ una varietà differenziabile di dimensione $n \geq 1$.
+
         Siano $\textcolor{red}{X, Y \in \mathcal{X}(M)}$ allora:
         \begin{enumerate}
             \item $\forall f, g \in \mathcal{F}(M)$
@@ -2728,15 +2754,20 @@
             \label{eq:bracket_restrizione_aperto}
             [X, Y]|_A = [X|_A, Y|_A]
             \end{equation}
-            \item Sia $(U, \varphi)$ carta locale di coordinate $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$. Allora $\forall i, j = 1, \dots, n$
+            \item Sia $(U, \varphi)$ carta locale di coordinate
+            $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$.
+            Allora $\forall i, j = 1, \dots, n$
             \begin{equation}
             \label{eq:bracket_campi_coordinati}
             \left[ \frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j} \right] = 0
             \end{equation}
-            \item Se $(U, \varphi)$ è carta locale e $X|_U = X^i \dfrac{\partial}{\partial x^i} \quad Y|_U = Y^i \dfrac{\partial}{\partial x^i}$ allora
+            \item Se $(U, \varphi)$ è carta locale e
+            $X|_U = X^i \dfrac{\partial}{\partial x^i} \quad
+            Y|_U = Y^i \dfrac{\partial}{\partial x^i}$ allora
             \begin{equation}
             \label{eq:bracket_espressione_locale}
-            [X, Y]|_U = \left( X^j \frac{\partial Y^i}{\partial x^j} - Y^j \frac{\partial X^i}{\partial x^j} \right) \frac{\partial}{\partial x^i}
+            [X, Y]|_U = \left( X^j \frac{\partial Y^i}{\partial x^j}
+                - Y^j \frac{\partial X^i}{\partial x^j} \right) \frac{\partial}{\partial x^i}
             \end{equation}
         \end{enumerate}
         \end{proposizione}
@@ -2747,44 +2778,80 @@
         \begin{enumerate}
             \item Sia $h \in \mathcal{F}(M)$
             \begin{align*}
-            [fX, gY](h) &= (fX)\bigl((gY)(h)\bigr) - (gY)\bigl((fX)(h)\bigr) \\
-            &= f \cdot X\bigl(g \cdot Y(h)\bigr) - g \cdot Y\bigl(f \cdot X(h)\bigr) \\
-            &= f \cdot \bigl(X(g) \cdot Y(h) + g \cdot X(Y(h))\bigr) \\
+            [fX, gY](h)
+            &\overset{\textcolor{violet}{\eqref{eq:definizione_bracket_campi}}}{=}
+                (fX)\bigl((gY)(h)\bigr) - (gY)\bigl((fX)(h)\bigr) \\
+            &\overset{\textcolor{violet}{\substack{\text{modulo} \\ \overline{\mathcal{X}(M)}}}}{=}
+                f \cdot X\bigl(g \cdot Y(h)\bigr) - g \cdot Y\bigl(f \cdot X(h)\bigr) \\
+            &\overset{\textcolor{violet}{\text{Leibniz}}}{=}
+                f \cdot \bigl(X(g) \cdot Y(h) + g \cdot X(Y(h))\bigr) \\
             &\quad - g \cdot \bigl(Y(f) \cdot X(h) + f \cdot Y(X(h))\bigr) \\
-            &= f \cdot g [X, Y](h) + \bigl(f \cdot X(g) \cdot Y\bigr)(h) - \bigl(g \cdot Y(f) \cdot X\bigr)(h)
+            &\overset{\textcolor{violet}{\substack{\eqref{eq:definizione_bracket_campi} \text{ e} \\ \text{modulo}}}}{=}
+                f \cdot g [X, Y](h) + \bigl(f \cdot X(g) \cdot Y\bigr)(h)
+                - \bigl(g \cdot Y(f) \cdot X\bigr)(h)
             \end{align*}
 
             \item $\forall p \in M \quad \forall f \in \mathcal{F}(M)$
             \begin{align*}
-            [X, Y]_p(f) &= [X, Y](f)(p) \\
-            &= X(Y(f))(p) - Y(X(f))(p) \\
-            &= X_p\bigl(Y(f)\bigr) - Y_p\bigl(X(f)\bigr)
+            [X, Y]_p(f)
+            &\overset{\textcolor{violet}{\text{Teor.~\ref{th:isomorfismo_moduli_campi_vettoriali_differenziabili_e_derivazioni}}}}{=}
+                [X, Y](f)(p) \\
+            &\overset{\textcolor{violet}{\eqref{eq:definizione_bracket_campi}}}{=}
+                X(Y(f))(p) - Y(X(f))(p) \\
+            &\overset{\textcolor{violet}{\text{Teor.~\ref{th:isomorfismo_moduli_campi_vettoriali_differenziabili_e_derivazioni}}}}{=}
+                X_p\bigl(Y(f)\bigr) - Y_p\bigl(X(f)\bigr)
             \end{align*}
 
-            \item Poiché $X \in \mathcal{X}(M) \implies \forall p \in A \quad X_p \in T_p M \equiv T_p A \Rightarrow 
-            X|_A \in \mathcal{X}(A)$ e analogamente $Y \in \mathcal{X}(M) \implies Y|_A \in \mathcal{X}(A)$ segue che $[X|_A, Y|_A] \in \mathcal{X}(A)$ 
-            e quindi $\forall p \in A \quad [X|_A, Y|_A]_p \in T_p A \equiv T_p M$.
+            \item Poiché $X \in \mathcal{X}(M) \implies \forall p \in A \quad
+            X_p \in T_p M \equiv T_p A \Rightarrow X|_A \in \mathcal{X}(A)$ e analogamente
+            $Y \in \mathcal{X}(M) \implies Y|_A \in \mathcal{X}(A)$ segue che
+            $[X|_A, Y|_A] \in \mathcal{X}(A)$ e quindi
+            $\forall p \in A \quad [X|_A, Y|_A]_p \in T_p A \equiv T_p M$.
 
             Siano $p \in A$ e $f \in \mathcal{F}(M)$
             \begin{align*}
-            [X|_A, Y|_A]_p(f) &= [X|_A, Y|_A]_p(f|_A) \\
-            &= X_p\bigl(Y|_A(f|_A)\bigr) - Y_p\bigl(X|_A(f|_A)\bigr) \\
-            &= X_p(Yf) - Y_p(Xf) = [X, Y]_p(f)
+            [X|_A, Y|_A]_p(f)
+            &\overset{\textcolor{violet}{\substack{\text{Prop.~\ref{prop:spazio_tangente_aperto}} \\ (T_p A \equiv T_p M)}}}{=}
+                [X|_A, Y|_A]_p(f|_A) \\
+            &\overset{\textcolor{violet}{\substack{\eqref{eq:bracket_puntuale} \\ \text{su } A}}}{=}
+                X_p\bigl(Y|_A(f|_A)\bigr) - Y_p\bigl(X|_A(f|_A)\bigr) \\
+            &\overset{\textcolor{violet}{\substack{\text{Prop.~\ref{prop:proprieta_vettori_tangenti}} \\ \text{punto 2}}}}{=}
+                X_p(Yf) - Y_p(Xf)
+                \overset{\textcolor{violet}{\eqref{eq:bracket_puntuale}}}{=} [X, Y]_p(f)
             \end{align*}
 
-            \item Sia $(U, \varphi)$ carta locale di coordinate $x^1, \dots, x^n$. Per ogni $i \in \{1, \dots, n\}$ si ha $\dfrac{\partial}{\partial x^i} \in \mathcal{X}(U)$.
+            \item Sia $(U, \varphi)$ carta locale di coordinate $x^1, \dots, x^n$.
+            Per ogni $i \in \{1, \dots, n\}$ si ha
+            $\dfrac{\partial}{\partial x^i} \in \mathcal{X}(U)$.
             $\forall i, j = 1, \dots, n \quad \forall f \in \mathcal{F}(U)$
             \begin{align*}
-            \left[ \frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j} \right](f) &= \frac{\partial}{\partial x^i} \left( \frac{\partial f}{\partial x^j} \right) - \frac{\partial}{\partial x^j} \left( \frac{\partial f}{\partial x^i} \right) \\
-            &= \frac{\partial^2 f}{\partial x^i \partial x^j} - \frac{\partial^2 f}{\partial x^j \partial x^i} = 0
+            \left[ \frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j} \right](f)
+            &\overset{\textcolor{violet}{\substack{\eqref{eq:definizione_bracket_campi} \text{ e} \\ \text{Def.~\ref{def:derivata_parziale_coordinata_locale}}}}}{=}
+                \frac{\partial}{\partial x^i} \left( \frac{\partial f}{\partial x^j} \right)
+                - \frac{\partial}{\partial x^j} \left( \frac{\partial f}{\partial x^i} \right) \\
+            &\overset{\textcolor{violet}{\text{Oss.~\ref{oss:derivate_parziali_seconde_schwarz}}}}{=}
+                \frac{\partial^2 f}{\partial x^i \partial x^j}
+                - \frac{\partial^2 f}{\partial x^j \partial x^i}
+                \overset{\textcolor{violet}{\substack{\text{Schwarz} \\ \text{Oss.~\ref{oss:derivate_parziali_seconde_schwarz}}}}}{=} 0
             \end{align*}
 
-            \item Applicando~\eqref{eq:bracket_restrizione_aperto}, \eqref{eq:bracket_prodotto_funzioni} e~\eqref{eq:bracket_campi_coordinati} si ottiene
+            \item Applicando~\eqref{eq:bracket_restrizione_aperto},
+            \eqref{eq:bracket_prodotto_funzioni} e~\eqref{eq:bracket_campi_coordinati}
+            si ottiene
             \begin{align*}
-            [X, Y]|_U &= [X|_U, Y|_U] \\
-            &= \left[ X^i \frac{\partial}{\partial x^i}, Y^j \frac{\partial}{\partial x^j} \right] \\
-            &= X^i Y^j \underbrace{\left[ \frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j} \right]}_{= 0} + X^i \frac{\partial Y^j}{\partial x^i} \frac{\partial}{\partial x^j} - Y^j \frac{\partial X^i}{\partial x^j} \frac{\partial}{\partial x^i} \\
-            &= \left( X^j \frac{\partial Y^i}{\partial x^j} - Y^j \frac{\partial X^i}{\partial x^j} \right) \frac{\partial}{\partial x^i}
+            [X, Y]|_U
+            &\overset{\textcolor{violet}{\eqref{eq:bracket_restrizione_aperto}}}{=}
+                [X|_U, Y|_U] \\
+            &\overset{\textcolor{violet}{\eqref{eq:Restrizione_di_un_campo_vettoriale_differenziabile_su_una_carta}}}{=}
+                \left[ X^i \frac{\partial}{\partial x^i}, Y^j \frac{\partial}{\partial x^j} \right] \\
+            &\overset{\textcolor{violet}{\substack{\mathbb{R}\text{-bilin. e} \\ \eqref{eq:bracket_prodotto_funzioni}}}}{=}
+                X^i Y^j \underbrace{\left[ \frac{\partial}{\partial x^i},
+                \frac{\partial}{\partial x^j} \right]}_{= 0 \;\textcolor{violet}{\eqref{eq:bracket_campi_coordinati}}}
+                + X^i \frac{\partial Y^j}{\partial x^i} \frac{\partial}{\partial x^j}
+                - Y^j \frac{\partial X^i}{\partial x^j} \frac{\partial}{\partial x^i} \\
+            &\overset{\textcolor{violet}{\substack{\text{scambio } i \leftrightarrow j \\ \text{nel } 1^\circ \text{ termine}}}}{=}
+                \left( X^j \frac{\partial Y^i}{\partial x^j}
+                - Y^j \frac{\partial X^i}{\partial x^j} \right) \frac{\partial}{\partial x^i}
             \end{align*}
         \end{enumerate}
         \end{proof}
