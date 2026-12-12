@@ -2679,16 +2679,21 @@
         tale che $\forall X, Y \in \mathcal{X}(M)$
         \begin{equation}
         \label{eq:definizione_bracket_campi}
-        [X, Y] = X \circ Y - Y \circ X
+        \color{red} [X, Y] = X \circ Y - Y \circ X
         \end{equation}
-        dove $X$ e $Y$ vengono riguardati come derivazioni di $\mathcal{F}(M)$.
+        dove $X$ e $Y$ vengono riguardati come derivazioni di $\mathcal{F}(M)$ \textcolor{violet}{(perchè se penso 
+        ad un campo vettoriale come famiglia di vettori tangenti non ha molto senso scrivere $X \circ Y$ quindi è 
+        fondamentale il teorema \ref{th:isomorfismo_moduli_campi_vettoriali_differenziabili_e_derivazioni} che
+        garantisce l'isomorfismo tra campi vettoriali differenziabili e derivazioni di $\mathcal{F}(M)$)}.
 
         Si verifica che $[X, Y] \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)$
         è una derivazione:
         \begin{itemize}
-            \item $[X, Y]$ è $\mathbb{R}$-lineare (la composizione e la somma di
-            applicazioni lineari è lineare).
-            \item Verifichiamo la regola di Leibniz. $\forall f, g \in \mathcal{F}(M)$
+            \item $[X, Y]$ è $\mathbb{R}$-lineare \textcolor{blu}{(la composizione e la somma di
+            applicazioni lineari è lineare)}.
+            \item Verifichiamo la regola di Leibniz. 
+            
+            $\forall f, g \in \mathcal{F}(M)$
             \begin{align*}
             [X, Y](f \cdot g)
             &\overset{\textcolor{violet}{\eqref{eq:definizione_bracket_campi}}}{=}
@@ -2697,38 +2702,55 @@
                 X\bigl(Y(f) \cdot g + f \cdot Y(g)\bigr)
                 - Y\bigl(X(f) \cdot g + f \cdot X(g)\bigr) \\
             &\overset{\textcolor{violet}{\substack{\mathbb{R}\text{-lin. e} \\ \text{Leibniz}}}}{=}
-                X(Y(f)) \cdot g + Y(f) \cdot X(g) + X(f) \cdot Y(g) + f \cdot X(Y(g)) \\
-            &\quad - Y(X(f)) \cdot g - X(f) \cdot Y(g) - Y(f) \cdot X(g) - f \cdot Y(X(g)) \\
+                X(Y(f)) \cdot g + \textcolor{red}{\underline{\textcolor{verde}{Y(f) \cdot X(g)}}} + \textcolor{blu}{\underline{\textcolor{verde}{X(f) \cdot Y(g)}}} + f \cdot X(Y(g)) \\
+            &\quad - Y(X(f)) \cdot g - \textcolor{blu}{\underline{\textcolor{verde}{X(f) \cdot Y(g)}}} - \textcolor{red}{\underline{\textcolor{verde}{Y(f) \cdot X(g)}}} - f \cdot Y(X(g)) \\
             &\overset{\textcolor{violet}{\eqref{eq:definizione_bracket_campi}}}{=}
                 [X, Y](f) \cdot g + f \cdot [X, Y](g)
             \end{align*}
         \end{itemize}
+        \textcolor{violet}{Quindi ho effettivamente definito una legge di composizione interna in $\mathcal{X}(M)$}
 
         Verifichiamo che $(\mathcal{X}(M), [\,,\,])$ è un'algebra di Lie:
-        \begin{itemize}
-            \item Bilinearità del bracket:
+        
+            $\bullet$ Bilinearità del bracket:
             $\forall X, Y, Z \in \mathcal{X}(M) \quad \forall \lambda, \mu \in \mathbb{R}$
             \begin{align*}
             [\lambda X + \mu Y, Z] &= \lambda [X, Z] + \mu [Y, Z] \\
             [Z, \lambda X + \mu Y] &= \lambda [Z, X] + \mu [Z, Y]
             \end{align*}
             (esercizio).
-            \item $\forall X \in \mathcal{X}(M) \qquad
+
+            $\bullet$ $\forall X \in \mathcal{X}(M) \qquad
             [X, X] \overset{\textcolor{violet}{\eqref{eq:definizione_bracket_campi}}}{=}
             X \circ X - X \circ X = 0$.
-            \item Identità di Jacobi: $\forall X, Y, Z \in \mathcal{X}(M)$
+
+            $\bullet$ Identità di Jacobi: $\forall X, Y, Z \in \mathcal{X}(M)$
             \begin{align*}
-            [X, [Y, Z]] &+ [Y, [Z, X]] + [Z, [X, Y]] \\
-            &\overset{\textcolor{violet}{\eqref{eq:definizione_bracket_campi}}}{=}
+            &[X, [Y, Z]] + [Y, [Z, X]] + [Z, [X, Y]] \\
+            &\quad \overset{\textcolor{violet}{\eqref{eq:definizione_bracket_campi}}}{=}
                 [X, Y \circ Z - Z \circ Y] + [Y, Z \circ X - X \circ Z]
                 + [Z, X \circ Y - Y \circ X] \\
-            &\overset{\textcolor{violet}{\eqref{eq:definizione_bracket_campi}}}{=}
+            &\quad \overset{\textcolor{violet}{\eqref{eq:definizione_bracket_campi}}}{=}
                 X \circ (Y \circ Z - Z \circ Y) - (Y \circ Z - Z \circ Y) \circ X \\
-            &\quad + Y \circ (Z \circ X - X \circ Z) - (Z \circ X - X \circ Z) \circ Y \\
-            &\quad + Z \circ (X \circ Y - Y \circ X) - (X \circ Y - Y \circ X) \circ Z
-                \overset{\textcolor{violet}{\substack{\text{distr. e assoc.} \\ \text{di } \circ}}}{=} 0
-            \end{align*}
-        \end{itemize}
+            &\qquad + Y \circ (Z \circ X - X \circ Z) - (Z \circ X - X \circ Z) \circ Y \\
+            &\qquad + Z \circ (X \circ Y - Y \circ X) - (X \circ Y - Y \circ X) \circ Z \\
+            &\quad \overset{\textcolor{violet}{\substack{\text{distr. e assoc.} \\ \text{di } \circ}}}{=}
+                {\color{violet}
+                \underset{(1)}{\underline{X \circ Y \circ Z}}
+                - \underset{(2)}{\underline{X \circ Z \circ Y}}
+                - \underset{(3)}{\underline{Y \circ Z \circ X}}
+                + \underset{(4)}{\underline{Z \circ Y \circ X}}} \\[4pt]
+            &\qquad {\color{violet}
+                {}+ \underset{(3)}{\underline{Y \circ Z \circ X}}
+                - \underset{(5)}{\underline{Y \circ X \circ Z}}
+                - \underset{(6)}{\underline{Z \circ X \circ Y}}
+                + \underset{(2)}{\underline{X \circ Z \circ Y}}} \\[4pt]
+            &\qquad {\color{violet}
+                {}+ \underset{(6)}{\underline{Z \circ X \circ Y}}
+                - \underset{(4)}{\underline{Z \circ Y \circ X}}
+                - \underset{(1)}{\underline{X \circ Y \circ Z}}
+                + \underset{(5)}{\underline{Y \circ X \circ Z}}} = 0
+            \end{align*}   
         \end{proof}
         \newpage
         \begin{proposizione}[Proprietà del bracket]
