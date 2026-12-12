@@ -2571,13 +2571,15 @@
         
         $X \colon \mathcal{F}(M) \to \mathcal{F}(M)$ tale che
         $\forall f \in \mathcal{F}(M) \quad \forall p \in M \quad \textcolor{red}{X(f)(p) = X_p(f)}$
+
+        \textcolor{violet}{Questa identificazione ci aiuta a definire su $\mathcal{X}(M)$ un'ulteriore struttura algebrica.}
     \section{Algebre di Lie}
         \begin{definizione}[Algebra di Lie]
         \label{def:algebra_di_Lie}
         \mbox{}
 
         Sia $\textcolor{red}{g}$ un'algebra reale ovvero uno spazio vettoriale reale munito di una legge di composizione interna 
-        \textcolor{violet}{(bilineare)}
+        \textcolor{violet}{(bilineare rispetto alla struttura di spazio vettoriale)}
         \[\begin{aligned}
         [\, \, ,\, \,] \colon &g \times g \longrightarrow g\\
         &(u, v)  \longmapsto [u, v] 
@@ -2589,7 +2591,11 @@
         \end{align*}
         Si dice che \textcolor{red}{$g$} è un'\textcolor{red}{algebra di Lie} se
         \begin{enumerate}
-            \item \label{it:alternanza_bracket} $\forall v \in g \quad [v, v] = 0$
+            \item $\forall v \in g$
+            \begin{equation}
+            \label{eq:alternanza_bracket}
+             [v, v] = 0   
+            \end{equation}
             \item $\forall u, v, w \in g$
             \begin{equation}
             \label{eq:identita_Jacobi}
@@ -2604,7 +2610,7 @@
         \label{oss:antisimmetria_bracket}
         \mbox{}
 
-        La condizione~\ref{it:alternanza_bracket} della Definizione~\ref{def:algebra_di_Lie} è equivalente all'antisimmetria del bracket:
+        La condizione \eqref{eq:alternanza_bracket} è equivalente all'antisimmetria del bracket:
         \begin{equation}
         \label{eq:antisimmetria_bracket}
         \forall u, v \in g \qquad [u, v] = -[v, u]
@@ -2612,13 +2618,12 @@
         \end{osservazione}
 
         \begin{proof}
+        \mbox{}
+        
         L'implicazione $(\Leftarrow)$ è ovvia.
 
         Supponendo $[v, v] = 0$ per ogni $v \in g$ si ha
-        \begin{align*}
-        0 = [u + v, u + v] &= [u, u] + [u, v] + [v, u] + [v, v] \\
-        &= [u, v] + [v, u]
-        \end{align*}
+        \[  0 = [u + v, u + v] = [u, u] + [u, v] + [v, u] + [v, v] = [u, v] + [v, u] \]
         da cui $[u, v] = -[v, u]$.
         \end{proof}
 
@@ -2633,7 +2638,7 @@
         \end{itemize}
         \end{esempio}
 
-        \begin{osservazione}[Algebra di Lie abeliana]
+        \begin{osservazione}[Algebra di Lie abeliana \textcolor{violet}{(diventa banale il bracket)}]
         \label{oss:algebra_di_Lie_abeliana}
         \mbox{}
 
@@ -2704,7 +2709,9 @@
         \label{prop:proprieta_del_bracket}
         \mbox{}
 
-        Sia $M$ una varietà differenziabile di dimensione $n \geq 1$. Siano $\textcolor{red}{X, Y \in \mathcal{X}(M)}$. Allora:
+        Sia $M$ una varietà differenziabile di dimensione $n \geq 1$. 
+        
+        Siano $\textcolor{red}{X, Y \in \mathcal{X}(M)}$ allora:
         \begin{enumerate}
             \item $\forall f, g \in \mathcal{F}(M)$
             \begin{equation}
@@ -2735,6 +2742,8 @@
         \end{proposizione}
 
         \begin{proof}
+        \mbox{}
+
         \begin{enumerate}
             \item Sia $h \in \mathcal{F}(M)$
             \begin{align*}
