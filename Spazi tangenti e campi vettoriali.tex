@@ -2571,3 +2571,271 @@
         
         $X \colon \mathcal{F}(M) \to \mathcal{F}(M)$ tale che
         $\forall f \in \mathcal{F}(M) \quad \forall p \in M \quad \textcolor{red}{X(f)(p) = X_p(f)}$
+    \section{Algebre di Lie}
+        \begin{definizione}[Algebra di Lie]
+        \label{def:algebra_di_Lie}
+        \mbox{}
+
+        Sia $\textcolor{red}{g}$ un'algebra reale ovvero uno spazio vettoriale reale munito di una legge di composizione interna 
+        \textcolor{violet}{(bilineare)}
+        \[\begin{aligned}
+        [\, \, ,\, \,] \colon &g \times g \longrightarrow g\\
+        &(u, v)  \longmapsto [u, v] 
+        \end{aligned}\]
+        tale che $\forall \lambda, \mu \in \mathbb{R} \quad \forall u, v, w \in g$
+        \begin{align*}
+        [\lambda u + \mu v, w] &= \lambda [u, w] + \mu [v, w] \\
+        [w, \lambda u + \mu v] &= \lambda [w, u] + \mu [w, v]
+        \end{align*}
+        Si dice che \textcolor{red}{$g$} è un'\textcolor{red}{algebra di Lie} se
+        \begin{enumerate}
+            \item \label{it:alternanza_bracket} $\forall v \in g \quad [v, v] = 0$
+            \item $\forall u, v, w \in g$
+            \begin{equation}
+            \label{eq:identita_Jacobi}
+            [u, [v, w]] + [v, [w, u]] + [w, [u, v]] = 0
+            \end{equation}
+            (detta \textcolor{red}{identità di Jacobi})
+        \end{enumerate}
+        La legge di composizione interna \textcolor{red}{$[\, \, ,\, \,]$} è detta \textcolor{red}{parentesi di Lie} o \textcolor{red}{Lie bracket} o \textcolor{red}{bracket}.
+        \end{definizione}
+
+        \begin{osservazione}[Antisimmetria]
+        \label{oss:antisimmetria_bracket}
+        \mbox{}
+
+        La condizione~\ref{it:alternanza_bracket} della Definizione~\ref{def:algebra_di_Lie} è equivalente all'antisimmetria del bracket:
+        \begin{equation}
+        \label{eq:antisimmetria_bracket}
+        \forall u, v \in g \qquad [u, v] = -[v, u]
+        \end{equation}
+        \end{osservazione}
+
+        \begin{proof}
+        L'implicazione $(\Leftarrow)$ è ovvia.
+
+        Supponendo $[v, v] = 0$ per ogni $v \in g$ si ha
+        \begin{align*}
+        0 = [u + v, u + v] &= [u, u] + [u, v] + [v, u] + [v, v] \\
+        &= [u, v] + [v, u]
+        \end{align*}
+        da cui $[u, v] = -[v, u]$.
+        \end{proof}
+
+        \begin{esempio}[Prodotto vettoriale in $\mathbb{R}^3$]
+        \label{es:algebra_di_Lie_prodotto_vettoriale_R3}
+        \mbox{}
+
+        $(\mathbb{R}^3, \times)$ dove $\times$ indica il prodotto vettoriale è un'algebra di Lie, infatti:
+        \begin{itemize}
+            \item $v \times v = 0$
+            \item $u \times (v \times w) + v \times (w \times u) + w \times (u \times v) = 0$
+        \end{itemize}
+        \end{esempio}
+
+        \begin{osservazione}[Algebra di Lie abeliana]
+        \label{oss:algebra_di_Lie_abeliana}
+        \mbox{}
+
+        Se si chiede che il bracket sia commutativo si ha $\forall u, v \in g \quad [u, v] = [v, u] = -[v, u]$ e quindi $[u, v] = 0$.
+
+        L'algebra di Lie tale che $\forall u, v \in g \quad [u, v] = 0$ è detta \textcolor{red}{algebra di Lie abeliana}.
+        \end{osservazione}
+        \newpage
+
+        \begin{proposizione}[Algebra di Lie dei campi vettoriali differenziabili]
+        \label{prop:algebra_di_Lie_campi_vettoriali}
+        \mbox{}
+
+        Sia $M$ una varietà differenziabile di dimensione $n \geq 1$.
+
+        $\textcolor{red}{\mathcal{X}(M)}$ ammette struttura di algebra di Lie reale detta \textcolor{red}{algebra di Lie dei campi vettoriali differenziabili su $M$}.
+        \end{proposizione}
+        \begin{proof}
+        \mbox{}
+
+        $\mathcal{X}(M)$ ha struttura di spazio vettoriale reale. 
+        
+        Si definisce su $\mathcal{X}(M)$ la seguente legge di composizione interna
+        \[
+        [\,,\,] \colon \mathcal{X}(M) \times \mathcal{X}(M) \longrightarrow \mathcal{X}(M)
+        \]
+        tale che $\forall X, Y \in \mathcal{X}(M)$
+        \begin{equation}
+        \label{eq:definizione_bracket_campi}
+        [X, Y] = X \circ Y - Y \circ X
+        \end{equation}
+        dove $X$ e $Y$ vengono riguardati come derivazioni di $\mathcal{F}(M)$.
+
+        Si verifica che $[X, Y] \colon \mathcal{F}(M) \longrightarrow \mathcal{F}(M)$ è una derivazione:
+        \begin{itemize}
+            \item $[X, Y]$ è $\mathbb{R}$-lineare (la composizione e la somma di applicazioni lineari è lineare).
+            \item Verifichiamo la regola di Leibniz. $\forall f, g \in \mathcal{F}(M)$
+            \begin{align*}
+            [X, Y](f \cdot g) &= X\bigl(Y(f \cdot g)\bigr) - Y\bigl(X(f \cdot g)\bigr) \\
+            &= X\bigl(Y(f) \cdot g + f \cdot Y(g)\bigr) - Y\bigl(X(f) \cdot g + f \cdot X(g)\bigr) \\
+            &= X(Y(f)) \cdot g + Y(f) \cdot X(g) + X(f) \cdot Y(g) + f \cdot X(Y(g)) \\
+            &\quad - Y(X(f)) \cdot g - X(f) \cdot Y(g) - Y(f) \cdot X(g) - f \cdot Y(X(g)) \\
+            &= [X, Y](f) \cdot g + f \cdot [X, Y](g)
+            \end{align*}
+        \end{itemize}
+
+        Verifichiamo che $(\mathcal{X}(M), [\,,\,])$ è un'algebra di Lie:
+        \begin{itemize}
+            \item Bilinearità del bracket: $\forall X, Y, Z \in \mathcal{X}(M) \quad \forall \lambda, \mu \in \mathbb{R}$
+            \begin{align*}
+            [\lambda X + \mu Y, Z] &= \lambda [X, Z] + \mu [Y, Z] \\
+            [Z, \lambda X + \mu Y] &= \lambda [Z, X] + \mu [Z, Y]
+            \end{align*}
+            (esercizio).
+            \item $\forall X \in \mathcal{X}(M) \qquad [X, X] = X \circ X - X \circ X = 0$.
+            \item Identità di Jacobi: $\forall X, Y, Z \in \mathcal{X}(M)$
+            \begin{align*}
+            [X, [Y, Z]] &+ [Y, [Z, X]] + [Z, [X, Y]] \\
+            &= [X, Y \circ Z - Z \circ Y] + [Y, Z \circ X - X \circ Z] + [Z, X \circ Y - Y \circ X] \\
+            &= X \circ (Y \circ Z - Z \circ Y) - (Y \circ Z - Z \circ Y) \circ X \\
+            &\quad + Y \circ (Z \circ X - X \circ Z) - (Z \circ X - X \circ Z) \circ Y \\
+            &\quad + Z \circ (X \circ Y - Y \circ X) - (X \circ Y - Y \circ X) \circ Z = 0
+            \end{align*}
+        \end{itemize}
+        \end{proof}
+        \newpage
+        \begin{proposizione}[Proprietà del bracket]
+        \label{prop:proprieta_del_bracket}
+        \mbox{}
+
+        Sia $M$ una varietà differenziabile di dimensione $n \geq 1$. Siano $\textcolor{red}{X, Y \in \mathcal{X}(M)}$. Allora:
+        \begin{enumerate}
+            \item $\forall f, g \in \mathcal{F}(M)$
+            \begin{equation}
+            \label{eq:bracket_prodotto_funzioni}
+            [fX, gY] = fg[X, Y] + f X(g) Y - g Y(f) X
+            \end{equation}
+            \item $\forall p \in M \quad \forall f \in \mathcal{F}(M)$
+            \begin{equation}
+            \label{eq:bracket_puntuale}
+            [X, Y]_p(f) = X_p\bigl(Y(f)\bigr) - Y_p\bigl(X(f)\bigr)
+            \end{equation}
+            \item Se $A \subset M$ è aperto
+            \begin{equation}
+            \label{eq:bracket_restrizione_aperto}
+            [X, Y]|_A = [X|_A, Y|_A]
+            \end{equation}
+            \item Sia $(U, \varphi)$ carta locale di coordinate $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$. Allora $\forall i, j = 1, \dots, n$
+            \begin{equation}
+            \label{eq:bracket_campi_coordinati}
+            \left[ \frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j} \right] = 0
+            \end{equation}
+            \item Se $(U, \varphi)$ è carta locale e $X|_U = X^i \dfrac{\partial}{\partial x^i} \quad Y|_U = Y^i \dfrac{\partial}{\partial x^i}$ allora
+            \begin{equation}
+            \label{eq:bracket_espressione_locale}
+            [X, Y]|_U = \left( X^j \frac{\partial Y^i}{\partial x^j} - Y^j \frac{\partial X^i}{\partial x^j} \right) \frac{\partial}{\partial x^i}
+            \end{equation}
+        \end{enumerate}
+        \end{proposizione}
+
+        \begin{proof}
+        \begin{enumerate}
+            \item Sia $h \in \mathcal{F}(M)$
+            \begin{align*}
+            [fX, gY](h) &= (fX)\bigl((gY)(h)\bigr) - (gY)\bigl((fX)(h)\bigr) \\
+            &= f \cdot X\bigl(g \cdot Y(h)\bigr) - g \cdot Y\bigl(f \cdot X(h)\bigr) \\
+            &= f \cdot \bigl(X(g) \cdot Y(h) + g \cdot X(Y(h))\bigr) \\
+            &\quad - g \cdot \bigl(Y(f) \cdot X(h) + f \cdot Y(X(h))\bigr) \\
+            &= f \cdot g [X, Y](h) + \bigl(f \cdot X(g) \cdot Y\bigr)(h) - \bigl(g \cdot Y(f) \cdot X\bigr)(h)
+            \end{align*}
+
+            \item $\forall p \in M \quad \forall f \in \mathcal{F}(M)$
+            \begin{align*}
+            [X, Y]_p(f) &= [X, Y](f)(p) \\
+            &= X(Y(f))(p) - Y(X(f))(p) \\
+            &= X_p\bigl(Y(f)\bigr) - Y_p\bigl(X(f)\bigr)
+            \end{align*}
+
+            \item Poiché $X \in \mathcal{X}(M) \implies \forall p \in A \quad X_p \in T_p M \equiv T_p A \Rightarrow 
+            X|_A \in \mathcal{X}(A)$ e analogamente $Y \in \mathcal{X}(M) \implies Y|_A \in \mathcal{X}(A)$ segue che $[X|_A, Y|_A] \in \mathcal{X}(A)$ 
+            e quindi $\forall p \in A \quad [X|_A, Y|_A]_p \in T_p A \equiv T_p M$.
+
+            Siano $p \in A$ e $f \in \mathcal{F}(M)$
+            \begin{align*}
+            [X|_A, Y|_A]_p(f) &= [X|_A, Y|_A]_p(f|_A) \\
+            &= X_p\bigl(Y|_A(f|_A)\bigr) - Y_p\bigl(X|_A(f|_A)\bigr) \\
+            &= X_p(Yf) - Y_p(Xf) = [X, Y]_p(f)
+            \end{align*}
+
+            \item Sia $(U, \varphi)$ carta locale di coordinate $x^1, \dots, x^n$. Per ogni $i \in \{1, \dots, n\}$ si ha $\dfrac{\partial}{\partial x^i} \in \mathcal{X}(U)$.
+            $\forall i, j = 1, \dots, n \quad \forall f \in \mathcal{F}(U)$
+            \begin{align*}
+            \left[ \frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j} \right](f) &= \frac{\partial}{\partial x^i} \left( \frac{\partial f}{\partial x^j} \right) - \frac{\partial}{\partial x^j} \left( \frac{\partial f}{\partial x^i} \right) \\
+            &= \frac{\partial^2 f}{\partial x^i \partial x^j} - \frac{\partial^2 f}{\partial x^j \partial x^i} = 0
+            \end{align*}
+
+            \item Applicando~\eqref{eq:bracket_restrizione_aperto}, \eqref{eq:bracket_prodotto_funzioni} e~\eqref{eq:bracket_campi_coordinati} si ottiene
+            \begin{align*}
+            [X, Y]|_U &= [X|_U, Y|_U] \\
+            &= \left[ X^i \frac{\partial}{\partial x^i}, Y^j \frac{\partial}{\partial x^j} \right] \\
+            &= X^i Y^j \underbrace{\left[ \frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j} \right]}_{= 0} + X^i \frac{\partial Y^j}{\partial x^i} \frac{\partial}{\partial x^j} - Y^j \frac{\partial X^i}{\partial x^j} \frac{\partial}{\partial x^i} \\
+            &= \left( X^j \frac{\partial Y^i}{\partial x^j} - Y^j \frac{\partial X^i}{\partial x^j} \right) \frac{\partial}{\partial x^i}
+            \end{align*}
+        \end{enumerate}
+        \end{proof}
+
+    \section{Estensioni di campi vettoriali e di vettori tangenti}
+        \begin{proposizione}[Estensione locale di un campo vettoriale]
+        \label{prop:estensione_locale_campo_vettoriale}
+        \mbox{}
+
+        Sia $M$ una varietà differenziabile $\dim M = n \geq 1$. Sia $A \subset M$ aperto e sia $\textcolor{red}{X = (X_p)_{p \in A} \in \mathcal{X}(A)}$.
+
+        Allora $\forall p \in A \quad \exists W$ intorno aperto di $p$ con $W \subset A$ ed esiste $\widetilde{X} \in \mathcal{X}(M)$ tale che $\widetilde{X}|_W = X|_W$.
+        \end{proposizione}
+
+        \begin{proof}
+        Sia $p \in A$ e sia $K$ un intorno compatto di $p$ tale che $K \subset A$. Sia $f \colon M \longrightarrow [0, 1]$ una funzione bump ovvero una funzione differenziabile tale che
+        \begin{itemize}
+            \item $\forall q \in K \quad f(q) = 1$
+            \item $\supp(f) \subset A \quad \bigl(M \setminus A \subset M \setminus \supp(f)\bigr)$
+        \end{itemize}
+        Definiamo $\widetilde{X} = (\widetilde{X}_q)_{q \in M}$ come segue:
+        \[
+        \forall q \in M \qquad \widetilde{X}(q) =
+        \begin{cases}
+        f(q) \cdot X(q) & \text{se } q \in A \\
+        0 & \text{se } q \notin A
+        \end{cases}
+        \]
+        La famiglia $\{A, M \setminus \supp(f)\}$ è un ricoprimento aperto di $M$ infatti
+        \[
+        M = A \cup (M \setminus A) \subset A \cup \bigl(M \setminus \supp(f)\bigr)
+        \]
+        Poiché $\widetilde{X}|_A = f|_A \cdot X$ è differenziabile e $\widetilde{X}|_{M \setminus \supp(f)} = 0$ segue che $\widetilde{X} \in \mathcal{X}(M)$.
+
+        Se $W$ è un intorno aperto di $p$ tale che $W \subset K$ allora
+        \[
+        \forall q \in W \qquad \widetilde{X}_q = f(q) X_q = X_q \implies \widetilde{X}|_W = X|_W
+        \]
+        \end{proof}
+
+        \begin{proposizione}[Estensione di un vettore tangente a un campo vettoriale]
+        \label{prop:estensione_vettore_tangente}
+        \mbox{}
+
+        Sia $M$ una varietà differenziabile $\dim M = n \geq 1$. Siano $p \in M$ e $\textcolor{red}{v \in T_p M}$. Allora esiste $\widetilde{X} \in \mathcal{X}(M)$ campo vettoriale differenziabile su $M$ tale che $\widetilde{X}_p = v$.
+        \end{proposizione}
+
+        \begin{proof}
+        Sia $(U, \varphi)$ una carta locale di $M$ in $p$ e siano $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ le coordinate locali. Siano $v^1, \dots, v^n \in \mathbb{R}$ tali che
+        \[
+        v = \sum_{i=1}^n v^i \left( \frac{\partial}{\partial x^i} \right)_p
+        \]
+        Poniamo
+        \[
+        X = \sum_{i=1}^n v^i \frac{\partial}{\partial x^i}
+        \]
+        $X$ è un campo vettoriale differenziabile su $U$ poiché le funzioni costanti $v^i$ sono differenziabili.
+
+        Per la Proposizione~\ref{prop:estensione_locale_campo_vettoriale} esiste $W$ intorno aperto di $p$ con $W \subset U$ ed esiste $\widetilde{X}$ campo vettoriale differenziabile su $M$ tale che $\widetilde{X}|_W = X|_W$. Dunque
+        \[
+        \widetilde{X}_p = X_p = \sum_{i=1}^n v^i \left( \frac{\partial}{\partial x^i} \right)_p = v
+        \]
+        \end{proof}
