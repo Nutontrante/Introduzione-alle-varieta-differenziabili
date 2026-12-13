@@ -3090,53 +3090,52 @@
     \section{Strutture algebriche sull'insieme delle 1-forme differenziabili}
         \label{sec:strutture_algebriche_insieme_1_forme_differenziabili}
 
-        Sia $M$ varietà differenziabile di dimensione $n \geq 1$. Poniamo
+        Sia $M$ varietà differenziabile di dimensione $n \geq 1$, poniamo
         \[
-            \textcolor{red}{\boxed{\textcolor{black}{\textcolor{red}{\Lambda^1(M)} = \{ \omega = (\omega_p)_{p \in M} \mid \omega \text{ è 1-forma differenziabile} \}}}}
+         \color{red} {\Lambda^1(M)} = \{ \omega = (\omega_p)_{p \in M} \mid \omega \text{ è 1-forma differenziabile} \}
         \]
+        $\Lambda^1(M)$ ha struttura di spazio vettoriale reale mediante le seguenti leggi di composizione
+        \begin{align*}
+            + \colon \Lambda^1(M) \times \Lambda^1(M) &\longrightarrow \Lambda^1(M) \\
+            \cdot \, \colon \mathbb{R} \times \Lambda^1(M) &\longrightarrow \Lambda^1(M)
+        \end{align*}
+        $\forall \omega, \omega' \in \Lambda^1(M) \qquad \omega + \omega' = (\omega_p + \omega'_p)_{p \in M} 
+        \textcolor{violet}{\underset{\text{si prova}}{\underline{\textcolor{black}{\in \Lambda^1(M)}}}}$
 
-        Su $\Lambda^1(M)$ si definiscono le leggi di composizione
-        \[
-            \color{red} + \colon \Lambda^1(M) \times \Lambda^1(M) \longrightarrow \Lambda^1(M)
-        \]
-        t.c. $\forall \omega, \omega' \in \Lambda^1(M) \qquad \omega + \omega' = (\omega_p + \omega'_p)_{p \in M}$
-        \[
-            \color{red} \cdot \colon \mathbb{R} \times \Lambda^1(M) \longrightarrow \Lambda^1(M)
-        \]
-        t.c. $\forall \alpha \in \mathbb{R} \quad \forall \omega \in \Lambda^1(M) \qquad \alpha \cdot \omega = (\alpha \cdot \omega_p)_{p \in M}$
+        $\forall \alpha \in \mathbb{R} \quad \forall \omega \in \Lambda^1(M) \qquad \alpha \cdot \omega = (\alpha \cdot \omega_p)_{p \in M}
+        \textcolor{violet}{\underset{\text{si prova}}{\underline{\textcolor{black}{\in \Lambda^1(M)}}}}$
 
         $\bigl(\Lambda^1(M), +, \cdot\bigr)$ è \textcolor{red}{spazio vettoriale reale}.
 
-        Si definisce inoltre
+        Si definisce inoltre \textcolor{violet}{(una legge esterna)}
         \[
             \color{red} \cdot \colon \mathcal{F}(M) \times \Lambda^1(M) \longrightarrow \Lambda^1(M)
         \]
-        $\forall f \in \mathcal{F}(M) \quad \forall \omega \in \Lambda^1(M) \qquad f \cdot \omega = \bigl(f(p) \cdot \omega_p\bigr)_{p \in M}$
+        $\forall f \in \mathcal{F}(M) \quad \forall \omega=(\omega_p)_{p \in M} \in \Lambda^1(M) \qquad f \cdot \omega = \bigl(f(p) \cdot \omega_p\bigr)_{p \in M} \, \,
+        \textcolor{violet}{\underset{\text{si prova}}{\underline{\textcolor{black}{\in \Lambda^1(M)}}}}$
 
-        $\bigl(\Lambda^1(M), +, \cdot\bigr)$ è \textcolor{red}{modulo su $\mathcal{F}(M)$} \textcolor{violet}{(si confronti il Richiamo~\ref{ric:modulo_su_anello_e_differenza_con_spazio_vettoriale})}.
-
-        \textcolor{celeste}{Esercizio: verificare che $\omega + \omega'$, $\alpha \omega$ e $f \cdot \omega$ sono 1-forme differenziabili.}
-    \section{1-forme coordinate}
-        \label{sec:1_forme_coordinate}
-
+        $\bigl(\Lambda^1(M), +, \cdot\bigr)$ è \textcolor{red}{modulo su $\mathcal{F}(M)$}
         \begin{osservazione}
-        \label{oss:1_forma_differenziabile_su_aperto_di_varieta}
+        \label{oss:forma_differenziabile_su_aperto_di_varieta}
         \mbox{}
 
-        Sia $A \subset M$ aperto e sia $\omega = (\omega_p)_{p \in A}$ 1-forma su $A$
+        Sia $A \subset M$ aperto e sia \textcolor{red}{$\omega = (\omega_p)_{p \in A}$ 1-forma su $A$}
         \[
             \forall p \in A \qquad \omega_p \in T_p^* A \overset{\textcolor{violet}{\text{Prop.~\ref{prop:spazio_tangente_aperto}}}}{\equiv} T_p^* M
         \]
-        $\omega$ è 1-forma differenziabile ($\omega \in \Lambda^1(A)$) se per ogni $(U, \varphi)$ carta locale di $M$ t.c. $U \cap A \neq \emptyset$ le funzioni componenti di $\omega$ in $U \cap A$ sono differenziabili.
+        $\omega$ è 1-forma \textcolor{red}{differenziabile} ($\omega \in \Lambda^1(A)$) 
+        \textcolor{red}{se per ogni $(U, \varphi)$ carta locale di $M$ t.c. $U \cap A \neq \emptyset$ le funzioni componenti di $\omega$ in $U \cap A$ sono differenziabili}.
         \end{osservazione}
-
+        
+    \section{1-forme coordinate}
+        \label{sec:1_forme_coordinate}
         \begin{definizione}[1-forme coordinate]
         \label{def:1_forme_coordinate_relative_a_carta_locale}
         \mbox{}
 
-        Sia $(U, \varphi)$ carta locale di $M$. Siano $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ coordinate locali.
+        Sia $(U, \varphi)$ carta locale di $M$ di coordinate locali $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$.
 
-        Si definiscono le 1-forme su $U$
+        Si definiscono \textcolor{red}{le 1-forme su $U$}
         \[
             \color{red} dx^i = \bigl((dx^i)_p\bigr)_{p \in U} \qquad i = 1, \dots, n
         \]
@@ -3164,38 +3163,26 @@
         \textcolor{violet}{(differenziabili per la Prop.~\ref{prop:differenziabilita_derivata_parziale_locale} applicata alle coordinate locali $x^i \in \mathcal{F}(U)$, differenziabili per l'Esempio~\ref{es:funzioni_coordinate_locali_differenziabili})}.
         \end{proof}
 
-        \begin{definizione}[Restrizione di una 1-forma a un aperto]
-        \label{def:restrizione_1_forma_su_aperto}
+        \begin{osservazione}
         \mbox{}
 
-        Se $\omega = (\omega_p)_{p \in M}$ è 1-forma su $M$ e $A \subset M$ è aperto poniamo
-        \[
-            \color{red} \omega|_A = (\omega_p)_{p \in A}
-        \]
-        \end{definizione}
+        Sia $\omega \in \Lambda^1(M)$ e $(U, \varphi)$ carta locale di $M$ di coordinate
+        $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ e $\omega^1, \dots, \omega^n \colon U \longrightarrow \mathbb{R}$
+        le funzioni componenti di $\omega$ nella carta $(U, \varphi)$.
+        \[ \forall p \in U \quad \omega_p = \sum_{i=1}^n \omega^i(p) (dx^i)_p \Rightarrow \omega|_U = \sum_{i=1}^n \omega^i \, dx^i \textcolor{violet}{(= \omega_i dx^i)} \in \Lambda^1(U) \]
+        \end{osservazione}
 
         \begin{proposizione}[Caratterizzazione locale della differenziabilità di una 1-forma]
         \label{prop:caratterizzazione_locale_differenziabilita_1_forma}
         \mbox{}
 
         Sia $\omega = (\omega_p)_{p \in M}$ 1-forma su $M$.
-        \[
+        \begin{equation}  
+        \label{eq:caratterizzazione_locale_differenziabilità_1_forma}
             \omega \in \Lambda^1(M) \iff \forall p \in M \quad \exists A \text{ intorno aperto di } p \text{ t.c. } \omega|_A \in \Lambda^1(A)
-        \]
-        \end{proposizione}
-
-        Supponiamo $\omega \in \Lambda^1(M)$. Sia $(U, \varphi)$ carta locale di coordinate locali $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$.
-
-        Siano $\omega_1, \dots, \omega_n \colon U \longrightarrow \mathbb{R}$ le funzioni componenti di $\omega$ nella carta $(U, \varphi)$.
-
-        $\forall p \in U \qquad \displaystyle \omega_p = \sum_{i=1}^n \omega_i(p) (dx^i)_p$
-
-        Pertanto
-        \begin{equation}
-        \label{eq:espressione_locale_1_forma_su_carta}
-            \color{red} \omega|_U = \sum_{i=1}^n \omega_i \, dx^i \in \Lambda^1(U)
         \end{equation}
-
+        \end{proposizione}
+        \newpage
         \begin{esempio}[Differenziale di una funzione come 1-forma differenziabile]
         \label{es:differenziale_funzione_1_forma_differenziabile}
         \mbox{}
