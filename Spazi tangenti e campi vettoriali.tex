@@ -3042,7 +3042,8 @@
         il Richiamo~\ref{ric:modulo_su_anello_e_differenza_con_spazio_vettoriale}).}
     \section{1-forme differenziabili}
         \label{sec:1_forme_differenziabili}
-
+        \textcolor{violet}{Un campo vettoriale l'abbiamo definito come una famiglia di vettori tangenti alla varietà in un punto 
+        specularmente una 1-forma la definiamo come una famiglia di covettori.}
         \begin{definizione}[1-forma]
         \label{def:1_forma_su_varieta_differenziabile}
         \mbox{}
@@ -3054,7 +3055,8 @@
             \color{red} \forall p \in M \qquad \omega_p \in T_p^* M
         \]
         \end{definizione}
-
+        \textcolor{violet}{Si procede analogamente a quanto fatto per i campi vettoriali quindi bisogna dare la definizione di 
+        1-forma differenziabile.}
         \begin{definizione}[Funzioni componenti di una 1-forma]
         \label{def:funzioni_componenti_1_forma_in_carta_locale}
         \mbox{}
@@ -3065,24 +3067,25 @@
 
         Per ogni $\textcolor{red}{p \in U}$ si può considerare la base coordinata $\textcolor{red}{\{(dx^i)_p\}_{1 \leq i \leq n}}$ di $T_p^* M$ \textcolor{violet}{(base duale della base coordinata di $T_p M$ per la Prop.~\ref{prop:base_duale_spazio_cotangente})}.
 
-        Pertanto $\forall p \in U \quad \exists ! \bigl(\omega_1(p), \dots, \omega_n(p)\bigr) \in \mathbb{R}^n$ t.c.
+        Pertanto $\forall p \in U \quad \exists ! \bigl(\omega_1(p), \dots, \omega_n(p)\bigr) \in \mathbb{R}^n$ tale che
         \[
-            \color{red} \omega_p = \sum_{i=1}^n \omega_i(p) (dx^i)_p
+            \color{red} \omega_p = \sum_{i=1}^n \textcolor{celeste}{\omega_i(p)} (dx^i)_p \qquad \textcolor{celeste}{\omega_i(p) = \omega_p\left(\left(\frac{\partial}{\partial x^i}\right)_p\right)}
         \]
-        \textcolor{blu}{(in particolare $\displaystyle \omega_i(p) = \omega_p\left(\left(\frac{\partial}{\partial x^i}\right)_p\right)$)}
-
         Restano quindi definite le funzioni
         \[
-            \color{red} \omega_i \colon U \longrightarrow \mathbb{R} \qquad p \longmapsto \omega_i(p) = \omega_p\left(\left(\frac{\partial}{\partial x^i}\right)_p\right)
+            \color{celeste} \omega_i \colon U \longrightarrow \mathbb{R} \qquad p \longmapsto \omega_i(p) = \omega_p\left(\left(\frac{\partial}{\partial x^i}\right)_p\right)
         \]
-        Le funzioni $\omega_1, \dots, \omega_n$ sono dette \textcolor{red}{funzioni componenti della 1-forma $\omega$} nella carta $(U, \varphi)$.
+        Le funzioni \textcolor{celeste}{$\omega_1, \dots, \omega_n \colon U \to \mathbb{R}$} sono dette
+        \textcolor{celeste}{funzioni componenti della 1-forma $\omega$ nella carta locale $(U, \varphi)$}.
         \end{definizione}
 
         \begin{definizione}[1-forma differenziabile]
         \label{def:1_forma_differenziabile}
         \mbox{}
 
-        Si dice che $\omega$ è una \textcolor{red}{1-forma differenziabile} su $M$ se per ogni $(U, \varphi)$ carta locale di $M$ le funzioni componenti di $\omega$ sono differenziabili \textcolor{violet}{($\forall i = 1, \dots, n \quad \omega_i \in \mathcal{F}(U)$)}.
+        Si dice che \textcolor{red}{$\omega$} è una \textcolor{red}{1-forma differenziabile} su $M$ 
+        \textcolor{red}{se per ogni $(U, \varphi)$ carta locale} di $M$ \textcolor{celeste}{le funzioni componenti di $\omega$ sono differenziabili} 
+        \textcolor{violet}{($\forall (U, \varphi)$ carta locale di $M \;\forall i = 1, \dots, n \quad \omega_i \in \mathcal{F}(U)$)}.
         \end{definizione}
     \section{Strutture algebriche sull'insieme delle 1-forme differenziabili}
         \label{sec:strutture_algebriche_insieme_1_forme_differenziabili}
