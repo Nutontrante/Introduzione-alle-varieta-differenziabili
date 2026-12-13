@@ -3042,7 +3042,7 @@
         il Richiamo~\ref{ric:modulo_su_anello_e_differenza_con_spazio_vettoriale}).}
     \section{1-forme differenziabili}
         \label{sec:1_forme_differenziabili}
-        \textcolor{violet}{Un campo vettoriale l'abbiamo definito come una famiglia di vettori tangenti alla varietà in un punto 
+        \textcolor{violet}{Un campo vettoriale l'abbiamo definito come una famiglia di vettori tangenti alla varietà in ciascun punto 
         specularmente una 1-forma la definiamo come una famiglia di covettori.}
         \begin{definizione}[1-forma]
         \label{def:1_forma_su_varieta_differenziabile}
@@ -3094,7 +3094,7 @@
         \[
          \color{red} {\Lambda^1(M)} = \{ \omega = (\omega_p)_{p \in M} \mid \omega \text{ è 1-forma differenziabile} \}
         \]
-        $\Lambda^1(M)$ ha struttura di spazio vettoriale reale mediante le seguenti leggi di composizione
+        $\Lambda^1(M)$ \textcolor{violet}{(come per $\mathcal{X}(M)$)} ha struttura di spazio vettoriale reale mediante le seguenti leggi di composizione
         \begin{align*}
             + \colon \Lambda^1(M) \times \Lambda^1(M) &\longrightarrow \Lambda^1(M) \\
             \cdot \, \colon \mathbb{R} \times \Lambda^1(M) &\longrightarrow \Lambda^1(M)
@@ -3107,7 +3107,7 @@
 
         $\bigl(\Lambda^1(M), +, \cdot\bigr)$ è \textcolor{red}{spazio vettoriale reale}.
 
-        Si definisce inoltre \textcolor{violet}{(una legge esterna)}
+        Si definisce inoltre \textcolor{violet}{(una legge esterna prodotto di forme per funzioni)}
         \[
             \color{red} \cdot \colon \mathcal{F}(M) \times \Lambda^1(M) \longrightarrow \Lambda^1(M)
         \]
@@ -3124,11 +3124,12 @@
             \forall p \in A \qquad \omega_p \in T_p^* A \overset{\textcolor{violet}{\text{Prop.~\ref{prop:spazio_tangente_aperto}}}}{\equiv} T_p^* M
         \]
         $\omega$ è 1-forma \textcolor{red}{differenziabile} ($\omega \in \Lambda^1(A)$) 
-        \textcolor{red}{se per ogni $(U, \varphi)$ carta locale di $M$ t.c. $U \cap A \neq \emptyset$ le funzioni componenti di $\omega$ in $U \cap A$ sono differenziabili}.
+        se \textcolor{red}{per ogni $(U, \varphi)$ carta locale di $M$ t.c. $U \cap A \neq \emptyset$ le funzioni componenti di $\omega$ in $U \cap A$ sono differenziabili}.
         \end{osservazione}
         
     \section{1-forme coordinate}
         \label{sec:1_forme_coordinate}
+        \textcolor{violet}{Determiniamo delle $1$-forme differenziabili notevoli}
         \begin{definizione}[1-forme coordinate]
         \label{def:1_forme_coordinate_relative_a_carta_locale}
         \mbox{}
@@ -3153,6 +3154,8 @@
         \mbox{}
 
         Se $(U', \varphi')$ è carta locale di $M$ tale che $U \cap U' \neq \emptyset$ risulta
+
+        \textcolor{violet}{$x'^1, \dots, x'^n$ sono le coordinate locali della carta $(U', \varphi')$}
         \[
             \forall p \in U \cap U' \qquad (dx^i)_p \overset{\textcolor{violet}{\text{Oss.~\ref{oss:cambio_coordinate_base_duale}}}}{=} \sum_{j=1}^n \left(\frac{\partial x^i}{\partial x'^j}\right)_p (dx'^j)_p
         \]
@@ -3160,16 +3163,24 @@
         \[
             \frac{\partial x^i}{\partial x'^j} \in \mathcal{F}(U \cap U')
         \]
-        \textcolor{violet}{(differenziabili per la Prop.~\ref{prop:differenziabilita_derivata_parziale_locale} applicata alle coordinate locali $x^i \in \mathcal{F}(U)$, differenziabili per l'Esempio~\ref{es:funzioni_coordinate_locali_differenziabili})}.
+        \textcolor{violet}{(sono le derivate parziali delle coordinate locali $x^i$ rispetto alle nuove coordinate $x'^j$, 
+        quindi differenziabili per la Prop.~\ref{prop:differenziabilita_derivata_parziale_locale} applicata alle coordinate locali
+         $x^i \in \mathcal{F}(U)$, differenziabili per l'Esempio~\ref{es:funzioni_coordinate_locali_differenziabili})}.
         \end{proof}
 
         \begin{osservazione}
         \mbox{}
 
         Sia $\omega \in \Lambda^1(M)$ e $(U, \varphi)$ carta locale di $M$ di coordinate
-        $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ e $\omega^1, \dots, \omega^n \colon U \longrightarrow \mathbb{R}$
+        $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ e $\omega_1, \dots, \omega_n \colon U \longrightarrow \mathbb{R}$
         le funzioni componenti di $\omega$ nella carta $(U, \varphi)$.
-        \[ \forall p \in U \quad \omega_p = \sum_{i=1}^n \omega^i(p) (dx^i)_p \Rightarrow \omega|_U = \sum_{i=1}^n \omega^i \, dx^i \textcolor{violet}{(= \omega_i dx^i)} \in \Lambda^1(U) \]
+        \[ \forall p \in U \quad \omega_p = \sum_{i=1}^n \omega_i(p) (dx^i)_p \]
+        allora
+        \begin{equation}
+        \label{eq:espressione_1_forma_ristretta}
+        \omega|_U = \sum_{i=1}^n \omega_i \, dx^i \textcolor{violet}{(= \omega_i dx^i)} \in \Lambda^1(U)     
+        \end{equation}
+        
         \end{osservazione}
 
         \begin{proposizione}[Caratterizzazione locale della differenziabilità di una 1-forma]
@@ -3178,29 +3189,39 @@
 
         Sia $\omega = (\omega_p)_{p \in M}$ 1-forma su $M$.
         \begin{equation}  
-        \label{eq:caratterizzazione_locale_differenziabilità_1_forma}
+        \label{eq:caratterizzazione_locale_differenziabilita_1_forma}
             \omega \in \Lambda^1(M) \iff \forall p \in M \quad \exists A \text{ intorno aperto di } p \text{ t.c. } \omega|_A \in \Lambda^1(A)
         \end{equation}
         \end{proposizione}
         \newpage
-        \begin{esempio}[Differenziale di una funzione come 1-forma differenziabile]
+        \begin{esempio}[Differenziale di una funzione come 1-forma differenziabile \textcolor{violet}{(riprenderemo questo esempio con il 
+            Prof Lotta)}]
         \label{es:differenziale_funzione_1_forma_differenziabile}
         \mbox{}
 
-        Sia $f \in \mathcal{F}(M)$. Consideriamo la 1-forma
+        Sia $f \in \mathcal{F}(M)$ e definiamo la 1-forma
         \[
             \color{red} df = \bigl((df)_p\bigr)_{p \in M}
         \]
+        \textcolor{violet}{(sappiamo chi è il differenziale di $f$ in $p$ ma lo richiamiamo)}
+
         dove $\forall p \in M \quad (df)_p \colon T_p M \longrightarrow \mathbb{R} \qquad v \longmapsto (df)_p(v) = v(f)$ \textcolor{violet}{(Esempio~\ref{es:1_forma_in_un_punto} e Def.~\ref{def:differenziale_di_f_in_p})}.
 
-        $df$ è una 1-forma differenziabile. Infatti se $(U, \varphi)$ è carta locale di coordinate locali $x^1, \dots, x^n$:
+        $(df)_p \in T_p^* M$
+
+        $df$ è una 1-forma differenziabile \textcolor{violet}{($df \in \Lambda^1(M)$)}. 
+        
+        Infatti se $(U, \varphi)$ è carta locale di coordinate locali $x^1, \dots, x^n$:
         \[
             \forall p \in U \qquad (df)_p \overset{\textcolor{violet}{\eqref{eq:espressione_locale_differenziale}}}{=} \sum_{i=1}^n \left(\frac{\partial f}{\partial x^i}\right)_p (dx^i)_p
         \]
         ovvero
         \[
-            \color{red} (df)|_U = \sum_{i=1}^n \underbrace{\frac{\partial f}{\partial x^i}}_{\substack{\textcolor{celeste}{\text{funzioni differenziabili}} \\ \textcolor{violet}{\text{(Prop.~\ref{prop:differenziabilita_derivata_parziale_locale})}}}} dx^i
+            \color{red} (df)|_U = \sum_{i=1}^n 
+            \textcolor{violet}{\underbrace{\textcolor{red}{\frac{\partial f}{\partial x^i}}}_{\substack{\text{funzioni} \\ \text{differenziabili} \\ \text{(Prop.~\ref{prop:differenziabilita_derivata_parziale_locale})}}}} dx^i
         \]
+        \textcolor{violet}{Quindi ad ogni funzione differenziabile si associa la $1$-forma differenziabile $df$ 
+        che ha come funzioni componenti in ogni carta locale le derivate parziali di $f$}
         \end{esempio}
     \section{Applicazioni \texorpdfstring{$\mathcal{F}(M)$}{F(M)}-lineari su campi vettoriali differenziabili}
         \label{sec:applicazioni_FM_lineari_su_campi_vettoriali}
@@ -3266,5 +3287,6 @@
         \label{eq:restrizione_azione_1_forma_su_aperto}
             \color{red} \omega(X)|_A = \omega|_A(X|_A)
         \end{equation}
-        \textcolor{violet}{(dove $X|_A \in \mathcal{X}(A)$ per la Def.~\ref{def:restrizione_campo_vettoriale_su_aperto} e $\omega|_A \in \Lambda^1(A)$ per la Def.~\ref{def:restrizione_1_forma_su_aperto})}.
+        \textcolor{violet}{(dove $X|_A \in \mathcal{X}(A)$ per la Def.~\ref{def:restrizione_campo_vettoriale_su_aperto} e 
+        $\omega|_A \in \Lambda^1(A)$ per la \eqref{eq:espressione_1_forma_ristretta})}.
         \end{osservazione}
