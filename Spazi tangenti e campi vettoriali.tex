@@ -3040,3 +3040,241 @@
         Di conseguenza su $S^2$ non esiste alcun riferimento globale, cioè il
         modulo $\mathcal{X}(S^2)$ non ammette una base globale (si confronti
         il Richiamo~\ref{ric:modulo_su_anello_e_differenza_con_spazio_vettoriale}).}
+    \section{1-forme differenziabili}
+        \label{sec:1_forme_differenziabili}
+
+        \begin{definizione}[1-forma]
+        \label{def:1_forma_su_varieta_differenziabile}
+        \mbox{}
+
+        Sia $M$ varietà differenziabile $\dim M = n \geq 1$.
+
+        Si definisce \textcolor{red}{1-forma} su $M$ una famiglia $\textcolor{red}{\omega = (\omega_p)_{p \in M}}$ tale che
+        \[
+            \color{red} \forall p \in M \qquad \omega_p \in T_p^* M
+        \]
+        \end{definizione}
+
+        \begin{definizione}[Funzioni componenti di una 1-forma]
+        \label{def:funzioni_componenti_1_forma_in_carta_locale}
+        \mbox{}
+
+        Sia $\omega = (\omega_p)_{p \in M}$ una 1-forma su $M$. Sia $(U, \varphi)$ carta locale di $M$.
+
+        Siano $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ coordinate locali relative a $(U, \varphi)$.
+
+        Per ogni $\textcolor{red}{p \in U}$ si può considerare la base coordinata $\textcolor{red}{\{(dx^i)_p\}_{1 \leq i \leq n}}$ di $T_p^* M$ \textcolor{violet}{(base duale della base coordinata di $T_p M$ per la Prop.~\ref{prop:base_duale_spazio_cotangente})}.
+
+        Pertanto $\forall p \in U \quad \exists ! \bigl(\omega_1(p), \dots, \omega_n(p)\bigr) \in \mathbb{R}^n$ t.c.
+        \[
+            \color{red} \omega_p = \sum_{i=1}^n \omega_i(p) (dx^i)_p
+        \]
+        \textcolor{blu}{(in particolare $\displaystyle \omega_i(p) = \omega_p\left(\left(\frac{\partial}{\partial x^i}\right)_p\right)$)}
+
+        Restano quindi definite le funzioni
+        \[
+            \color{red} \omega_i \colon U \longrightarrow \mathbb{R} \qquad p \longmapsto \omega_i(p) = \omega_p\left(\left(\frac{\partial}{\partial x^i}\right)_p\right)
+        \]
+        Le funzioni $\omega_1, \dots, \omega_n$ sono dette \textcolor{red}{funzioni componenti della 1-forma $\omega$} nella carta $(U, \varphi)$.
+        \end{definizione}
+
+        \begin{definizione}[1-forma differenziabile]
+        \label{def:1_forma_differenziabile}
+        \mbox{}
+
+        Si dice che $\omega$ è una \textcolor{red}{1-forma differenziabile} su $M$ se per ogni $(U, \varphi)$ carta locale di $M$ le funzioni componenti di $\omega$ sono differenziabili \textcolor{violet}{($\forall i = 1, \dots, n \quad \omega_i \in \mathcal{F}(U)$)}.
+        \end{definizione}
+    \section{Strutture algebriche sull'insieme delle 1-forme differenziabili}
+        \label{sec:strutture_algebriche_insieme_1_forme_differenziabili}
+
+        Sia $M$ varietà differenziabile di dimensione $n \geq 1$. Poniamo
+        \[
+            \textcolor{red}{\boxed{\textcolor{black}{\textcolor{red}{\Lambda^1(M)} = \{ \omega = (\omega_p)_{p \in M} \mid \omega \text{ è 1-forma differenziabile} \}}}}
+        \]
+
+        Su $\Lambda^1(M)$ si definiscono le leggi di composizione
+        \[
+            \color{red} + \colon \Lambda^1(M) \times \Lambda^1(M) \longrightarrow \Lambda^1(M)
+        \]
+        t.c. $\forall \omega, \omega' \in \Lambda^1(M) \qquad \omega + \omega' = (\omega_p + \omega'_p)_{p \in M}$
+        \[
+            \color{red} \cdot \colon \mathbb{R} \times \Lambda^1(M) \longrightarrow \Lambda^1(M)
+        \]
+        t.c. $\forall \alpha \in \mathbb{R} \quad \forall \omega \in \Lambda^1(M) \qquad \alpha \cdot \omega = (\alpha \cdot \omega_p)_{p \in M}$
+
+        $\bigl(\Lambda^1(M), +, \cdot\bigr)$ è \textcolor{red}{spazio vettoriale reale}.
+
+        Si definisce inoltre
+        \[
+            \color{red} \cdot \colon \mathcal{F}(M) \times \Lambda^1(M) \longrightarrow \Lambda^1(M)
+        \]
+        $\forall f \in \mathcal{F}(M) \quad \forall \omega \in \Lambda^1(M) \qquad f \cdot \omega = \bigl(f(p) \cdot \omega_p\bigr)_{p \in M}$
+
+        $\bigl(\Lambda^1(M), +, \cdot\bigr)$ è \textcolor{red}{modulo su $\mathcal{F}(M)$} \textcolor{violet}{(si confronti il Richiamo~\ref{ric:modulo_su_anello_e_differenza_con_spazio_vettoriale})}.
+
+        \textcolor{celeste}{Esercizio: verificare che $\omega + \omega'$, $\alpha \omega$ e $f \cdot \omega$ sono 1-forme differenziabili.}
+    \section{1-forme coordinate}
+        \label{sec:1_forme_coordinate}
+
+        \begin{osservazione}
+        \label{oss:1_forma_differenziabile_su_aperto_di_varieta}
+        \mbox{}
+
+        Sia $A \subset M$ aperto e sia $\omega = (\omega_p)_{p \in A}$ 1-forma su $A$
+        \[
+            \forall p \in A \qquad \omega_p \in T_p^* A \overset{\textcolor{violet}{\text{Prop.~\ref{prop:spazio_tangente_aperto}}}}{\equiv} T_p^* M
+        \]
+        $\omega$ è 1-forma differenziabile ($\omega \in \Lambda^1(A)$) se per ogni $(U, \varphi)$ carta locale di $M$ t.c. $U \cap A \neq \emptyset$ le funzioni componenti di $\omega$ in $U \cap A$ sono differenziabili.
+        \end{osservazione}
+
+        \begin{definizione}[1-forme coordinate]
+        \label{def:1_forme_coordinate_relative_a_carta_locale}
+        \mbox{}
+
+        Sia $(U, \varphi)$ carta locale di $M$. Siano $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$ coordinate locali.
+
+        Si definiscono le 1-forme su $U$
+        \[
+            \color{red} dx^i = \bigl((dx^i)_p\bigr)_{p \in U} \qquad i = 1, \dots, n
+        \]
+        dette \textcolor{red}{1-forme coordinate} relative alla carta $(U, \varphi)$.
+        \end{definizione}
+
+        \begin{proposizione}[Differenziabilità delle 1-forme coordinate]
+        \label{prop:differenziabilita_1_forme_coordinate}
+        \mbox{}
+
+        $\forall i = 1, \dots, n$ la 1-forma $\textcolor{red}{dx^i}$ è \textcolor{red}{differenziabile} \textcolor{blu}{($dx^i \in \Lambda^1(U)$)}.
+        \end{proposizione}
+
+        \begin{proof}
+        \mbox{}
+
+        Se $(U', \varphi')$ è carta locale di $M$ tale che $U \cap U' \neq \emptyset$ risulta
+        \[
+            \forall p \in U \cap U' \qquad (dx^i)_p \overset{\textcolor{violet}{\text{Oss.~\ref{oss:cambio_coordinate_base_duale}}}}{=} \sum_{j=1}^n \left(\frac{\partial x^i}{\partial x'^j}\right)_p (dx'^j)_p
+        \]
+        Pertanto le funzioni componenti di $dx^i$ nella carta $(U', \varphi')$ su $U \cap U'$ sono
+        \[
+            \frac{\partial x^i}{\partial x'^j} \in \mathcal{F}(U \cap U')
+        \]
+        \textcolor{violet}{(differenziabili per la Prop.~\ref{prop:differenziabilita_derivata_parziale_locale} applicata alle coordinate locali $x^i \in \mathcal{F}(U)$, differenziabili per l'Esempio~\ref{es:funzioni_coordinate_locali_differenziabili})}.
+        \end{proof}
+
+        \begin{definizione}[Restrizione di una 1-forma a un aperto]
+        \label{def:restrizione_1_forma_su_aperto}
+        \mbox{}
+
+        Se $\omega = (\omega_p)_{p \in M}$ è 1-forma su $M$ e $A \subset M$ è aperto poniamo
+        \[
+            \color{red} \omega|_A = (\omega_p)_{p \in A}
+        \]
+        \end{definizione}
+
+        \begin{proposizione}[Caratterizzazione locale della differenziabilità di una 1-forma]
+        \label{prop:caratterizzazione_locale_differenziabilita_1_forma}
+        \mbox{}
+
+        Sia $\omega = (\omega_p)_{p \in M}$ 1-forma su $M$.
+        \[
+            \omega \in \Lambda^1(M) \iff \forall p \in M \quad \exists A \text{ intorno aperto di } p \text{ t.c. } \omega|_A \in \Lambda^1(A)
+        \]
+        \end{proposizione}
+
+        Supponiamo $\omega \in \Lambda^1(M)$. Sia $(U, \varphi)$ carta locale di coordinate locali $x^1, \dots, x^n \colon U \longrightarrow \mathbb{R}$.
+
+        Siano $\omega_1, \dots, \omega_n \colon U \longrightarrow \mathbb{R}$ le funzioni componenti di $\omega$ nella carta $(U, \varphi)$.
+
+        $\forall p \in U \qquad \displaystyle \omega_p = \sum_{i=1}^n \omega_i(p) (dx^i)_p$
+
+        Pertanto
+        \begin{equation}
+        \label{eq:espressione_locale_1_forma_su_carta}
+            \color{red} \omega|_U = \sum_{i=1}^n \omega_i \, dx^i \in \Lambda^1(U)
+        \end{equation}
+
+        \begin{esempio}[Differenziale di una funzione come 1-forma differenziabile]
+        \label{es:differenziale_funzione_1_forma_differenziabile}
+        \mbox{}
+
+        Sia $f \in \mathcal{F}(M)$. Consideriamo la 1-forma
+        \[
+            \color{red} df = \bigl((df)_p\bigr)_{p \in M}
+        \]
+        dove $\forall p \in M \quad (df)_p \colon T_p M \longrightarrow \mathbb{R} \qquad v \longmapsto (df)_p(v) = v(f)$ \textcolor{violet}{(Esempio~\ref{es:1_forma_in_un_punto} e Def.~\ref{def:differenziale_di_f_in_p})}.
+
+        $df$ è una 1-forma differenziabile. Infatti se $(U, \varphi)$ è carta locale di coordinate locali $x^1, \dots, x^n$:
+        \[
+            \forall p \in U \qquad (df)_p \overset{\textcolor{violet}{\eqref{eq:espressione_locale_differenziale}}}{=} \sum_{i=1}^n \left(\frac{\partial f}{\partial x^i}\right)_p (dx^i)_p
+        \]
+        ovvero
+        \[
+            \color{red} (df)|_U = \sum_{i=1}^n \underbrace{\frac{\partial f}{\partial x^i}}_{\substack{\textcolor{celeste}{\text{funzioni differenziabili}} \\ \textcolor{violet}{\text{(Prop.~\ref{prop:differenziabilita_derivata_parziale_locale})}}}} dx^i
+        \]
+        \end{esempio}
+    \section{Applicazioni \texorpdfstring{$\mathcal{F}(M)$}{F(M)}-lineari su campi vettoriali differenziabili}
+        \label{sec:applicazioni_FM_lineari_su_campi_vettoriali}
+
+        Consideriamo l'insieme
+        \[
+            \textcolor{red}{\overline{\Lambda^1(M)}} = \{ k \colon \mathcal{X}(M) \longrightarrow \mathcal{F}(M) \mid k \text{ è } \mathcal{F}(M)\text{-lineare} \}
+        \]
+        \textcolor{blu}{$\bigl(k \text{ è } \mathcal{F}(M)\text{-lineare} \iff \forall f, g \in \mathcal{F}(M) \quad \forall X, Y \in \mathcal{X}(M) \qquad k(f X + g Y) = f k(X) + g k(Y)\bigr)$}
+
+        $\textcolor{red}{\overline{\Lambda^1(M)}}$ possiede struttura di \textcolor{red}{modulo su $\mathcal{F}(M)$} con le leggi di composizione
+        \[
+            \color{red} + \colon \overline{\Lambda^1(M)} \times \overline{\Lambda^1(M)} \longrightarrow \overline{\Lambda^1(M)}
+        \]
+        $\forall k, k' \in \overline{\Lambda^1(M)} \qquad k + k' \colon \mathcal{X}(M) \longrightarrow \mathcal{F}(M)$
+        \[
+            \forall X \in \mathcal{X}(M) \qquad \textcolor{red}{(k + k')(X) = k(X) + k'(X)}
+        \]
+        \[
+            \color{red} \cdot \colon \mathcal{F}(M) \times \overline{\Lambda^1(M)} \longrightarrow \overline{\Lambda^1(M)}
+        \]
+        $\forall f \in \mathcal{F}(M) \quad \forall k \in \overline{\Lambda^1(M)} \qquad f \cdot k \colon \mathcal{X}(M) \longrightarrow \mathcal{F}(M)$
+        \[
+            \forall X \in \mathcal{X}(M) \qquad \textcolor{red}{(f \cdot k)(X) = f \cdot k(X)}
+        \]
+
+        \textcolor{celeste}{Verificare per esercizio che $\bigl(\overline{\Lambda^1(M)}, +, \cdot\bigr)$ è $\mathcal{F}(M)$-modulo.}
+    \section{Isomorfismo di moduli}
+        \label{sec:isomorfismo_moduli_1_forme}
+
+        \begin{teorema}[Isomorfismo tra 1-forme differenziabili e applicazioni $\mathcal{F}(M)$-lineari]
+        \label{th:isomorfismo_moduli_1_forme_differenziabili}
+        \mbox{}
+
+        Sia $M$ varietà differenziabile $\dim M = n \geq 1$.
+
+        Esiste un \textcolor{red}{isomorfismo di $\mathcal{F}(M)$-moduli}
+        \[
+            \color{red} \Phi \colon \Lambda^1(M) \longrightarrow \overline{\Lambda^1(M)}
+        \]
+        \end{teorema}
+
+        In particolare ogni 1-forma differenziabile $\omega = (\omega_p)_{p \in M}$ si può riguardare come applicazione
+        \[
+            \color{red} \omega \colon \mathcal{X}(M) \longrightarrow \mathcal{F}(M)
+        \]
+        tale che $\forall X \in \mathcal{X}(M) \quad \omega(X) \colon M \longrightarrow \mathbb{R}$ è l'applicazione differenziabile definita ponendo
+        \begin{equation}
+        \label{eq:azione_1_forma_su_campo_vettoriale}
+            \textcolor{red}{\boxed{\forall p \in M \qquad \omega(X)(p) = \omega_p(X_p)}}
+        \end{equation}
+        $\omega$ è $\mathcal{F}(M)$-lineare ovvero $\forall f, g \in \mathcal{F}(M) \quad \forall X, Y \in \mathcal{X}(M)$
+        \[
+            \color{red} \omega(f X + g Y) = f \cdot \omega(X) + g \cdot \omega(Y)
+        \]
+
+        \begin{osservazione}[Restrizione dell'azione di una 1-forma a un aperto]
+        \label{oss:restrizione_azione_1_forma_su_aperto}
+        \mbox{}
+
+        Si prova che $\forall \omega \in \Lambda^1(M) \quad \forall X \in \mathcal{X}(M) \quad \forall A \subset M$ aperto
+        \begin{equation}
+        \label{eq:restrizione_azione_1_forma_su_aperto}
+            \color{red} \omega(X)|_A = \omega|_A(X|_A)
+        \end{equation}
+        \textcolor{violet}{(dove $X|_A \in \mathcal{X}(A)$ per la Def.~\ref{def:restrizione_campo_vettoriale_su_aperto} e $\omega|_A \in \Lambda^1(A)$ per la Def.~\ref{def:restrizione_1_forma_su_aperto})}.
+        \end{osservazione}
