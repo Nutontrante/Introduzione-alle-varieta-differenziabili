@@ -3224,31 +3224,55 @@
         che ha come funzioni componenti in ogni carta locale le derivate parziali di $f$}
         \end{esempio}
     \section{Applicazioni \texorpdfstring{$\mathcal{F}(M)$}{F(M)}-lineari su campi vettoriali differenziabili}
-        \label{sec:applicazioni_FM_lineari_su_campi_vettoriali}
+            \label{sec:applicazioni_FM_lineari_su_campi_vettoriali}
 
-        Consideriamo l'insieme
-        \[
-            \textcolor{red}{\overline{\Lambda^1(M)}} = \{ k \colon \mathcal{X}(M) \longrightarrow \mathcal{F}(M) \mid k \text{ è } \mathcal{F}(M)\text{-lineare} \}
-        \]
-        \textcolor{blu}{$\bigl(k \text{ è } \mathcal{F}(M)\text{-lineare} \iff \forall f, g \in \mathcal{F}(M) \quad \forall X, Y \in \mathcal{X}(M) \qquad k(f X + g Y) = f k(X) + g k(Y)\bigr)$}
+            Consideriamo l'insieme
+            \[
+                \color{red} \overline{\Lambda^1(M)}
+                = \{ k \colon \mathcal{X}(M) \longrightarrow \mathcal{F}(M)
+                \mid k \text{ è } \mathcal{F}(M)\text{-lineare} \}
+            \]
+            \textcolor{blu}{($k$ è $\mathcal{F}(M)$-lineare
+            $\iff \forall f, g \in \mathcal{F}(M) \quad \forall X, Y \in \mathcal{X}(M)
+            \quad k(f X + g Y) = f k(X) + g k(Y)$)}
 
-        $\textcolor{red}{\overline{\Lambda^1(M)}}$ possiede struttura di \textcolor{red}{modulo su $\mathcal{F}(M)$} con le leggi di composizione
-        \[
-            \color{red} + \colon \overline{\Lambda^1(M)} \times \overline{\Lambda^1(M)} \longrightarrow \overline{\Lambda^1(M)}
-        \]
-        $\forall k, k' \in \overline{\Lambda^1(M)} \qquad k + k' \colon \mathcal{X}(M) \longrightarrow \mathcal{F}(M)$
-        \[
-            \forall X \in \mathcal{X}(M) \qquad \textcolor{red}{(k + k')(X) = k(X) + k'(X)}
-        \]
-        \[
-            \color{red} \cdot \colon \mathcal{F}(M) \times \overline{\Lambda^1(M)} \longrightarrow \overline{\Lambda^1(M)}
-        \]
-        $\forall f \in \mathcal{F}(M) \quad \forall k \in \overline{\Lambda^1(M)} \qquad f \cdot k \colon \mathcal{X}(M) \longrightarrow \mathcal{F}(M)$
-        \[
-            \forall X \in \mathcal{X}(M) \qquad \textcolor{red}{(f \cdot k)(X) = f \cdot k(X)}
-        \]
+            $\overline{\Lambda^1(M)}$ \textcolor{violet}{(come per $\Lambda^1(M)$)}
+            ha struttura di modulo su $\mathcal{F}(M)$ mediante le seguenti leggi di
+            composizione
+            \begin{align*}
+                + \colon \overline{\Lambda^1(M)} \times \overline{\Lambda^1(M)}
+                    &\longrightarrow \overline{\Lambda^1(M)} \\
+                \cdot \, \colon \mathcal{F}(M) \times \overline{\Lambda^1(M)}
+                    &\longrightarrow \overline{\Lambda^1(M)}
+            \end{align*}
+            $\forall k, k' \in \overline{\Lambda^1(M)} \qquad
+            k + k' \colon \mathcal{X}(M) \longrightarrow \mathcal{F}(M)$ tale che
+            \[
+                \forall X \in \mathcal{X}(M) \qquad
+                (k + k')(X) = k(X) + k'(X)
+                \qquad
+                \textcolor{violet}{\underset{\text{si prova}}{\underline{
+                    \textcolor{black}{k + k' \in \overline{\Lambda^1(M)}}
+                }}}
+            \]
 
-        \textcolor{celeste}{Verificare per esercizio che $\bigl(\overline{\Lambda^1(M)}, +, \cdot\bigr)$ è $\mathcal{F}(M)$-modulo.}
+            $\forall f \in \mathcal{F}(M) \quad \forall k \in \overline{\Lambda^1(M)}
+            \qquad f \cdot k \colon \mathcal{X}(M) \longrightarrow \mathcal{F}(M)$
+            tale che
+            \[
+                \forall X \in \mathcal{X}(M) \qquad
+                (f \cdot k)(X) = f \cdot k(X)
+                \qquad
+                \textcolor{violet}{\underset{\text{si prova}}{\underline{
+                    \textcolor{black}{f \cdot k \in \overline{\Lambda^1(M)}}
+                }}}
+            \]
+
+            $\bigl(\overline{\Lambda^1(M)}, +, \cdot\bigr)$ è
+            \textcolor{red}{modulo su $\mathcal{F}(M)$}.
+
+            \textcolor{celeste}{Verificare per esercizio che
+            $\bigl(\overline{\Lambda^1(M)}, +, \cdot\bigr)$ è $\mathcal{F}(M)$-modulo.}
     \section{Isomorfismo di moduli}
         \label{sec:isomorfismo_moduli_1_forme}
 
