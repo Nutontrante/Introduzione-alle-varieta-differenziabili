@@ -3316,28 +3316,49 @@
         \end{proposizione}
         \textcolor{violet}{Con il Prof Lotta lavoreremo ancora sulle forme}
     \section{Fibrato tangente di una varietà differenziabile}
-        \label{sec:fibrato_tangente_varieta_differenziabile}
-        \textcolor{violet}{Qui iniziano gli appunti del Prof.~Lotta sul fibrato tangente.}
+    \label{sec:fibrato_tangente_varieta_differenziabile}
+        \textcolor{violet}{Qui iniziano gli appunti del Prof.~Lotta sul fibrato
+        tangente.}
 
-        In questo paragrafo descriviamo una costruzione basilare in geometria differenziale: risulta che l'insieme di tutti i vettori tangenti ad una assegnata varietà costituisce un'altra varietà la cui dimensione è il doppio della dimensione della varietà di partenza. Si tratta del cosiddetto fibrato tangente che è il più basilare esempio del concetto di fibrato vettoriale che sarà studiato in corsi successivi.
+        In questo paragrafo descriviamo una costruzione basilare in geometria
+        differenziale: risulta che l'insieme di tutti i vettori tangenti ad una
+        assegnata varietà costituisce un'altra varietà la cui dimensione è il
+        doppio della dimensione della varietà di partenza. Si tratta del
+        cosiddetto fibrato tangente che è il più basilare esempio del concetto di
+        fibrato vettoriale che sarà studiato in corsi successivi.
 
         \begin{definizione}[Fibrato tangente e proiezione canonica]
         \label{def:fibrato_tangente}
         \mbox{}
 
-        Si chiama \textcolor{red}{fibrato tangente} di una varietà differenziabile $M$ l'insieme
+        Si chiama \textcolor{red}{fibrato tangente} di una varietà differenziabile
+        $M$ l'insieme
         \[
-            \color{red} TM := \bigcup_{p \in M} T_p M \qquad \textcolor{blu}{(\text{unione disgiunta})}
+            \color{red} TM := \bigcup_{p \in M} T_p M
+            \qquad \textcolor{blu}{(\text{unione disgiunta})}
         \]
-        Per definizione ogni vettore $v \in TM$ appartiene ad uno ed un solo spazio tangente $T_p M$ alla varietà; pertanto resta definita un'applicazione
+        \textcolor{violet}{(L'unione disgiunta garantisce che per $p \neq q$ si
+        abbia $T_p M \cap T_q M = \emptyset$, così da non perdere traccia del
+        punto di applicazione $p$ nemmeno quando si identifica $T_p M$ con
+        $\mathbb{R}^n$; ciò rende ben definita $\pi$.)}
+
+        Per definizione ogni vettore $v \in TM$ appartiene ad uno ed un solo
+        spazio tangente $T_p M$ alla varietà; pertanto resta definita
+        un'applicazione
         \[
             \color{red} \pi \colon TM \longrightarrow M
         \]
-        tale che per ogni $v \in TM$ \textcolor{red}{$\pi(v)$ è l'unico punto $p \in M$ tale che $v \in T_p M$} \textcolor{blu}{(spesso chiamato punto di applicazione del vettore tangente $v$)}.
+        tale che per ogni $v \in TM$ \textcolor{red}{$\pi(v)$ è l'unico punto
+        $p \in M$ tale che $v \in T_p M$} \textcolor{blu}{(spesso chiamato punto
+        di applicazione del vettore tangente $v$)}.
 
         Essa si chiama \textcolor{red}{proiezione del fibrato tangente su $M$}.
 
-        In termini più precisi il fibrato tangente è la terna \textcolor{red}{$(TM, \pi, M)$} di cui \textcolor{red}{$TM$} è detto \textcolor{red}{spazio totale} e \textcolor{red}{$M$} \textcolor{red}{base} del fibrato; nel seguito comunque con questo termine intendiamo riferirci direttamente a $TM$.
+        In termini più precisi il fibrato tangente è la terna
+        \textcolor{red}{$(TM, \pi, M)$} di cui \textcolor{red}{$TM$} è detto
+        \textcolor{red}{spazio totale} e \textcolor{red}{$M$}
+        \textcolor{red}{base} del fibrato; nel seguito comunque con questo termine
+        intendiamo riferirci direttamente a $TM$.
         \end{definizione}
 
         Prima di procedere premettiamo una costruzione basilare.
@@ -3346,35 +3367,73 @@
         \label{def:carta_locale_subordinata_fibrato_tangente}
         \mbox{}
 
-        Sia $(U, \varphi)$ una carta locale ammissibile di $M$ con coordinate locali $(x^1, \dots, x^n)$.
+        Sia $(U, \varphi)$ una carta locale ammissibile di $M$ con coordinate
+        locali $(x^1, \dots, x^n)$.
 
-        Chiameremo \textcolor{red}{carta locale su $TM$ subordinata a $(U, \varphi)$} la coppia \textcolor{red}{$(\pi^{-1}(U), \Phi)$} dove
+        Chiameremo \textcolor{red}{carta locale su $TM$ subordinata a
+        $(U, \varphi)$} la coppia \textcolor{red}{$(\pi^{-1}(U), \Phi)$}
+        \textcolor{violet}{(dove $\pi^{-1}(U) = \bigcup_{p \in U} T_p M \subset TM$
+        è l'insieme di tutti i vettori tangenti applicati in punti di $U$, ossia
+        l'esatto dominio su cui sono definite sia $\varphi(p)$ sia la base
+        coordinata di $T_p M$)} dove
         \[
-            \color{red} \Phi \colon \pi^{-1}(U) \longrightarrow \varphi(U) \times \mathbb{R}^n
+            \color{red} \Phi \colon \pi^{-1}(U) \longrightarrow
+            \varphi(U) \times \mathbb{R}^n
         \]
-        è l'applicazione definita come segue: per ogni vettore $v \in \pi^{-1}(U)$ tangente a $M$ nel punto $p = \pi(v) \in U$ si pone
+        è l'applicazione definita come segue: per ogni vettore $v \in \pi^{-1}(U)$
+        tangente a $M$ nel punto $p = \pi(v) \in U$ si pone
         \begin{equation}
         \label{eq:definizione_carta_subordinata_TM}
-            \color{red} \Phi(v) := \bigl(\varphi(p), v^1, \dots, v^n\bigr) = \bigl(x^1(p), \dots, x^n(p), v^1, \dots, v^n\bigr)
+            \color{red} \Phi(v) := \bigl(\varphi(p), v^1, \dots, v^n\bigr)
+            = \bigl(x^1(p), \dots, x^n(p), v^1, \dots, v^n\bigr)
         \end{equation}
-        dove $v^1, \dots, v^n$ sono le componenti di $v$ rispetto alla base coordinata $\left\{\left(\frac{\partial}{\partial x^i}\right)_p\right\}$ di $T_p M$
-        \textcolor{violet}{(base di $T_p M$ per il \textcolor{hotpink}{Teorema~\ref{th:dimensione_spazio_tangente}} con $v^i = v(x^i)$ per \eqref{eq:sviluppo_vettore_base_coordinata} e Oss.~\ref{oss:componenti_vettore_base_coordinata})}.
+        dove $v^1, \dots, v^n$ sono le componenti di $v$ rispetto alla base
+        coordinata $\left\{\left(\frac{\partial}{\partial x^i}\right)_p\right\}$
+        di $T_p M$
+        \textcolor{violet}{(base di $T_p M$ per il
+        \textcolor{hotpink}{Teorema~\ref{th:dimensione_spazio_tangente}} con
+        $v^i = v(x^i)$ per \eqref{eq:sviluppo_vettore_base_coordinata} e
+        Oss.~\ref{oss:componenti_vettore_base_coordinata})}.
         \end{definizione}
 
-        \begin{osservazione}[Inversa della carta subordinata e idea della costruzione]
+        \begin{osservazione}[Inversa della carta subordinata e idea della
+        costruzione]
         \label{oss:inversa_carta_subordinata_TM}
         \mbox{}
 
-        È immediato riconoscere che $\Phi$ è una bigiezione la cui inversa è definita come segue:
+        È immediato riconoscere che $\Phi$ è una bigiezione la cui inversa è
+        definita come segue:
         \begin{equation}
         \label{eq:inversa_carta_subordinata_TM}
-            \Phi^{-1}(x, \xi) = \Phi^{-1}(x^1, \dots, x^n, \xi^1, \dots, \xi^n) := \sum_{i=1}^n \xi^i \left(\frac{\partial}{\partial x^i}\right)_{\varphi^{-1}(x)}
+            \Phi^{-1}(x, \xi) = \Phi^{-1}(x^1, \dots, x^n, \xi^1, \dots, \xi^n)
+            := \sum_{i=1}^n \xi^i
+            \left(\frac{\partial}{\partial x^i}\right)_{\varphi^{-1}(x)}
         \end{equation}
-        L'idea alla base della costruzione di una struttura di varietà differenziabile su $TM$ è quella di far sì che tutte queste carte siano effettivamente carte locali ammissibili. In tal modo le $2n$ coordinate che vengono attribuite ad un generico vettore tangente $v$ sono costituite dalle coordinate del suo punto di applicazione insieme alle componenti dello stesso vettore nella base coordinata di $T_p M$.
+        L'idea alla base della costruzione di una struttura di varietà
+        differenziabile su $TM$ è quella di far sì che tutte queste carte siano
+        effettivamente carte locali ammissibili. In tal modo le $2n$ coordinate
+        che vengono attribuite ad un generico vettore tangente $v$ sono costituite
+        dalle coordinate del suo punto di applicazione insieme alle componenti
+        dello stesso vettore nella base coordinata di $T_p M$.
 
-        Notiamo che al momento non abbiamo definito alcuna topologia su $TM$ per cui queste carte subordinate alle carte di $M$ non possono ancora essere riguardate come omeomorfismi.
+        Notiamo che al momento non abbiamo definito alcuna topologia su $TM$ per
+        cui queste carte subordinate alle carte di $M$ non possono ancora essere
+        riguardate come omeomorfismi.
+
+        \textcolor{violet}{(Attenzione all'ordine logico: non possiamo ancora
+        parlare di $\Phi$ come omeomorfismo o diffeomorfismo perché $TM$ è fin qui
+        un puro insieme. Per dotare $TM$ di struttura differenziabile dovremo:
+        1)~definire una topologia $\tau$ su $TM$ che renda aperti i
+        $\pi^{-1}(U_\alpha)$ e omeomorfismi le $\Phi_\alpha$;
+        2)~provare che $(TM, \tau)$ è $T_2$ e a base numerabile;
+        3)~verificare che le funzioni di transizione
+        $\Phi_\beta \circ \Phi_\alpha^{-1}$ tra aperti di $\mathbb{R}^{2n}$ siano
+        diffeomorfismi. Solo dopo aver ottenuto la struttura differenziabile
+        (\textcolor{hotpink}{Teorema~\ref{th:esistenza_di_atlanti_massimali}})
+        ogni carta $\Phi_\alpha$ risulterà a posteriori un diffeomorfismo per la
+        Prop.~\ref{prop:carta_locale_e_diffeomorfismo}.)}
         \end{osservazione}
-
+        \newpage
         \begin{proposizione}[Espressione della carta subordinata tramite il differenziale]
         \label{prop:carta_subordinata_tramite_differenziale}
         \mbox{}
@@ -3414,12 +3473,12 @@
         \end{proof}
 
         \textcolor{violet}{Il nostro obiettivo è ora dimostrare che il fibrato tangente $TM$ di una varietà differenziabile di dimensione $n \geq 1$ ammette una struttura naturale di varietà differenziabile di dimensione $2n$ rispetto alla quale la proiezione $\pi \colon TM \to M$ è differenziabile ed è una sommersione. Prima di enunciare e dimostrare il teorema premettiamo due strumenti preliminari: un lemma che permette di analizzare le funzioni di transizione tra le carte subordinate e la proposizione di Lindelöf che ci servirà per la seconda numerabilità di $TM$.}
-
+        \newpage
         \begin{lemma}[Diffeomorfismo indotto su $U \times \mathbb{R}^n$]
         \label{lem:diffeomorfismo_indotto_su_prodotto_aperto_Rn}
         \mbox{}
 
-        Sia $\textcolor{red}{f \colon U \longrightarrow V}$ un diffeomorfismo tra due aperti $U$ e $V$ di $\mathbb{R}^n$ ($n \geq 1$).
+        Sia $\textcolor{red}{f \colon U \to V}$ un diffeomorfismo tra due aperti $U$ e $V$ di $\mathbb{R}^n$ ($n \geq 1$).
 
         Allora l'applicazione
         \[
