@@ -3332,35 +3332,44 @@
         \mbox{}
 
         Si chiama \textcolor{red}{fibrato tangente} di una varietà differenziabile
-        $M$ l'insieme
+        \textcolor{amber}{$M$} l'insieme
         \[
-            \color{red} TM := \bigcup_{p \in M} T_p M
-            \qquad \textcolor{blu}{(\text{unione disgiunta})}
+            \textcolor{red}{TM := \bigcup_{p \in M} T_p M}
+            \qquad \textcolor{blu}{(\text{unione disgiunta }
+            T_p M \cap T_{p'} M = \emptyset \text{ se } p \neq p')}
         \]
-        \textcolor{violet}{(L'unione disgiunta garantisce che per $p \neq q$ si
-        abbia $T_p M \cap T_q M = \emptyset$, così da non perdere traccia del
-        punto di applicazione $p$ nemmeno quando si identifica $T_p M$ con
-        $\mathbb{R}^n$; ciò rende ben definita $\pi$.)}
+        \textcolor{blu}{Alcuni autori scrivono
+        $\displaystyle TM = \bigcup_{p \in M} \{p\} \times T_p M$}
 
-        Per definizione ogni vettore $v \in TM$ appartiene ad uno ed un solo
-        spazio tangente $T_p M$ alla varietà; pertanto resta definita
+        \textcolor{violet}{(La scrittura con $\{p\} \times T_p M$ serve proprio
+        a tenere traccia del punto di applicazione $p$ anche quando si identifica
+        $T_p M$ con $\mathbb{R}^n$, garantendo che l'unione resti disgiunta e che
+        $\pi$ sia ben definita.)}
+
+        Per definizione ogni vettore $v \in \textcolor{red}{TM}$ appartiene ad uno
+        ed un solo spazio tangente $T_p M$ alla varietà; pertanto resta definita
         un'applicazione
         \[
-            \color{red} \pi \colon TM \longrightarrow M
+            \color{celeste} \pi \colon \textcolor{red}{TM}
+            \longrightarrow \textcolor{amber}{M}
         \]
-        tale che per ogni $v \in TM$ \textcolor{red}{$\pi(v)$ è l'unico punto
-        $p \in M$ tale che $v \in T_p M$} \textcolor{blu}{(spesso chiamato punto
-        di applicazione del vettore tangente $v$)}.
+        tale che per ogni $v \in \textcolor{red}{TM}$
+        \textcolor{celeste}{$\pi(v) = p \in \textcolor{amber}{M}$ è l'unico punto
+        tale che $v \in T_p M$} \textcolor{blu}{($p$ è spesso chiamato punto di
+        applicazione del vettore tangente $v$)}.
 
-        Essa si chiama \textcolor{red}{proiezione del fibrato tangente su $M$}.
+        \textcolor{celeste}{$\pi$} si chiama
+        \textcolor{celeste}{proiezione del fibrato tangente} su
+        \textcolor{amber}{$M$} \textcolor{violet}{(dimostreremo che $\pi$ è differenziabile ed è una sommersione)}.
 
         In termini più precisi il fibrato tangente è la terna
-        \textcolor{red}{$(TM, \pi, M)$} di cui \textcolor{red}{$TM$} è detto
-        \textcolor{red}{spazio totale} e \textcolor{red}{$M$}
-        \textcolor{red}{base} del fibrato; nel seguito comunque con questo termine
-        intendiamo riferirci direttamente a $TM$.
+        $(\textcolor{red}{TM}, \textcolor{celeste}{\pi}, \textcolor{amber}{M})$
+        di cui \textcolor{red}{$TM$} è detto \textcolor{red}{spazio totale} e
+        \textcolor{amber}{$M$} \textcolor{amber}{base del fibrato}; nel seguito
+        comunque con questo termine intendiamo riferirci direttamente a
+        \textcolor{red}{$TM$}.
         \end{definizione}
-
+        \newpage
         Prima di procedere premettiamo una costruzione basilare.
 
         \begin{definizione}[Carta locale su $TM$ subordinata a una carta di $M$]
@@ -3378,10 +3387,13 @@
         coordinata di $T_p M$)} dove
         \[
             \color{red} \Phi \colon \pi^{-1}(U) \longrightarrow
-            \varphi(U) \times \mathbb{R}^n
+            \varphi(U) \times \mathbb{R}^n \textcolor{blu}{\subset \mathbb{R}^n \times \mathbb{R}^n = \mathbb{R}^{2n}}
         \]
-        è l'applicazione definita come segue: per ogni vettore $v \in \pi^{-1}(U)$
-        tangente a $M$ nel punto $p = \pi(v) \in U$ si pone
+        è l'applicazione definita come segue:
+
+        per ogni vettore $v \in \pi^{-1}(U)$
+        tangente a $M$ nel punto 
+        $p = \pi(v) \in U$ si pone
         \begin{equation}
         \label{eq:definizione_carta_subordinata_TM}
             \color{red} \Phi(v) := \bigl(\varphi(p), v^1, \dots, v^n\bigr)
@@ -3465,6 +3477,50 @@
         (\textcolor{hotpink}{Teorema~\ref{th:esistenza_di_atlanti_massimali}})
         ogni carta $\Phi_\alpha$ risulterà a posteriori un diffeomorfismo per la
         Prop.~\ref{prop:carta_locale_e_diffeomorfismo}. }
+        \end{osservazione}
+        \begin{osservazione}[Identificazione di $(d\varphi)_p$ come isomorfismo
+        $T_p M \to \mathbb{R}^n$]
+        \label{oss:identificazione_differenziale_carta_su_TM}
+        \mbox{}
+
+        $\varphi \colon U \longrightarrow \varphi(U)$ è un diffeomorfismo
+        \textcolor{violet}{(Prop.~\ref{prop:carta_locale_e_diffeomorfismo})}
+        e quindi per ogni $p \in U$
+        \[
+            (d\varphi)_p \colon
+            \underbrace{T_p U}_{\substack{\equiv \, T_p M \\
+            \textcolor{violet}{\text{(Prop.~\ref{prop:spazio_tangente_aperto})}}}}
+            \longrightarrow
+            \underbrace{T_{\varphi(p)} \varphi(U)}_{\substack{\equiv \,
+            T_{\varphi(p)} \mathbb{R}^n \equiv \, \mathbb{R}^n \\
+            \textcolor{violet}{\text{(Prop.~\ref{prop:spazio_tangente_aperto} e
+            \ref{prop:spazio_tangente_spazio_vettoriale_canonico})}}}}
+        \]
+        è un isomorfismo \textcolor{violet}{(per la
+        Prop.~\ref{prop:proprieta_differenziale_applicazione_tra_varieta},
+        punto~3, \eqref{eq:differenziale_tra_varieta_diffeomorfismo})}.
+
+        Ricordiamo che l'isomorfismo canonico $T_{\varphi(p)} \mathbb{R}^n
+        \longrightarrow \mathbb{R}^n$ \textcolor{violet}{(relativo alla carta
+        globale $(\mathbb{R}^n, id_{\mathbb{R}^n})$ di coordinate standard
+        $u^1, \dots, u^n$)} agisce sulla base coordinata come
+        \[
+            \left(\frac{\partial}{\partial u^i}\right)_{\varphi(p)}
+            \longmapsto \varepsilon_i \qquad i = 1, \dots, n
+        \]
+        dove $\varepsilon_i$ è l'$i$-esimo vettore della base canonica di
+        $\mathbb{R}^n$.
+
+        Per cui d'ora in avanti riguarderemo in modo naturale
+        \[
+            (d\varphi)_p \colon T_p M \longrightarrow \mathbb{R}^n
+        \]
+        come un isomorfismo lineare
+        
+        \textcolor{violet}{(e simmetricamente il suo
+        inverso $(d\varphi^{-1})_x = (d\varphi)_{\varphi^{-1}(x)}^{-1} \colon
+        \mathbb{R}^n \to T_{\varphi^{-1}(x)} M$ per ogni
+        $x \in \varphi(U)$)}.
         \end{osservazione}
         \newpage
         \begin{proposizione}[Espressione della carta subordinata tramite il differenziale]
