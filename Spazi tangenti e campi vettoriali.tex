@@ -3315,3 +3315,334 @@
         Prop.~\ref{prop:funzione_diff_tra_varieta_ristretta_ad_un_aperto_rimane_diff})}.
         \end{proposizione}
         \textcolor{violet}{Con il Prof Lotta lavoreremo ancora sulle forme}
+    \section{Fibrato tangente di una varietà differenziabile}
+        \label{sec:fibrato_tangente_varieta_differenziabile}
+        \textcolor{violet}{Qui iniziano gli appunti del Prof.~Lotta sul fibrato tangente.}
+
+        In questo paragrafo descriviamo una costruzione basilare in geometria differenziale: risulta che l'insieme di tutti i vettori tangenti ad una assegnata varietà costituisce un'altra varietà la cui dimensione è il doppio della dimensione della varietà di partenza. Si tratta del cosiddetto fibrato tangente che è il più basilare esempio del concetto di fibrato vettoriale che sarà studiato in corsi successivi.
+
+        \begin{definizione}[Fibrato tangente e proiezione canonica]
+        \label{def:fibrato_tangente}
+        \mbox{}
+
+        Si chiama \textcolor{red}{fibrato tangente} di una varietà differenziabile $M$ l'insieme
+        \[
+            \color{red} TM := \bigcup_{p \in M} T_p M \qquad \textcolor{blu}{(\text{unione disgiunta})}
+        \]
+        Per definizione ogni vettore $v \in TM$ appartiene ad uno ed un solo spazio tangente $T_p M$ alla varietà; pertanto resta definita un'applicazione
+        \[
+            \color{red} \pi \colon TM \longrightarrow M
+        \]
+        tale che per ogni $v \in TM$ \textcolor{red}{$\pi(v)$ è l'unico punto $p \in M$ tale che $v \in T_p M$} \textcolor{blu}{(spesso chiamato punto di applicazione del vettore tangente $v$)}.
+
+        Essa si chiama \textcolor{red}{proiezione del fibrato tangente su $M$}.
+
+        In termini più precisi il fibrato tangente è la terna \textcolor{red}{$(TM, \pi, M)$} di cui \textcolor{red}{$TM$} è detto \textcolor{red}{spazio totale} e \textcolor{red}{$M$} \textcolor{red}{base} del fibrato; nel seguito comunque con questo termine intendiamo riferirci direttamente a $TM$.
+        \end{definizione}
+
+        Prima di procedere premettiamo una costruzione basilare.
+
+        \begin{definizione}[Carta locale su $TM$ subordinata a una carta di $M$]
+        \label{def:carta_locale_subordinata_fibrato_tangente}
+        \mbox{}
+
+        Sia $(U, \varphi)$ una carta locale ammissibile di $M$ con coordinate locali $(x^1, \dots, x^n)$.
+
+        Chiameremo \textcolor{red}{carta locale su $TM$ subordinata a $(U, \varphi)$} la coppia \textcolor{red}{$(\pi^{-1}(U), \Phi)$} dove
+        \[
+            \color{red} \Phi \colon \pi^{-1}(U) \longrightarrow \varphi(U) \times \mathbb{R}^n
+        \]
+        è l'applicazione definita come segue: per ogni vettore $v \in \pi^{-1}(U)$ tangente a $M$ nel punto $p = \pi(v) \in U$ si pone
+        \begin{equation}
+        \label{eq:definizione_carta_subordinata_TM}
+            \color{red} \Phi(v) := \bigl(\varphi(p), v^1, \dots, v^n\bigr) = \bigl(x^1(p), \dots, x^n(p), v^1, \dots, v^n\bigr)
+        \end{equation}
+        dove $v^1, \dots, v^n$ sono le componenti di $v$ rispetto alla base coordinata $\left\{\left(\frac{\partial}{\partial x^i}\right)_p\right\}$ di $T_p M$
+        \textcolor{violet}{(base di $T_p M$ per il \textcolor{hotpink}{Teorema~\ref{th:dimensione_spazio_tangente}} con $v^i = v(x^i)$ per \eqref{eq:sviluppo_vettore_base_coordinata} e Oss.~\ref{oss:componenti_vettore_base_coordinata})}.
+        \end{definizione}
+
+        \begin{osservazione}[Inversa della carta subordinata e idea della costruzione]
+        \label{oss:inversa_carta_subordinata_TM}
+        \mbox{}
+
+        È immediato riconoscere che $\Phi$ è una bigiezione la cui inversa è definita come segue:
+        \begin{equation}
+        \label{eq:inversa_carta_subordinata_TM}
+            \Phi^{-1}(x, \xi) = \Phi^{-1}(x^1, \dots, x^n, \xi^1, \dots, \xi^n) := \sum_{i=1}^n \xi^i \left(\frac{\partial}{\partial x^i}\right)_{\varphi^{-1}(x)}
+        \end{equation}
+        L'idea alla base della costruzione di una struttura di varietà differenziabile su $TM$ è quella di far sì che tutte queste carte siano effettivamente carte locali ammissibili. In tal modo le $2n$ coordinate che vengono attribuite ad un generico vettore tangente $v$ sono costituite dalle coordinate del suo punto di applicazione insieme alle componenti dello stesso vettore nella base coordinata di $T_p M$.
+
+        Notiamo che al momento non abbiamo definito alcuna topologia su $TM$ per cui queste carte subordinate alle carte di $M$ non possono ancora essere riguardate come omeomorfismi.
+        \end{osservazione}
+
+        \begin{proposizione}[Espressione della carta subordinata tramite il differenziale]
+        \label{prop:carta_subordinata_tramite_differenziale}
+        \mbox{}
+
+        Per ogni carta locale $(U, \varphi)$ per la corrispondente carta subordinata $(\pi^{-1}(U), \Phi)$ su $TM$ risulta per ogni $v \in \pi^{-1}(U)$:
+        \begin{equation}
+        \label{eq:carta_subordinata_differenziale}
+            \color{red} \Phi(v) = \bigl(\varphi(p), (d\varphi)_p(v)\bigr) \qquad \text{dove } p := \pi(v)
+        \end{equation}
+        Quindi l'applicazione inversa di $\Phi$ è data da
+        \begin{equation}
+        \label{eq:inversa_carta_subordinata_differenziale}
+            \color{red} \Phi^{-1}(x, \xi) = (d\varphi^{-1})_x(\xi) \qquad (x, \xi) \in \varphi(U) \times \mathbb{R}^n
+        \end{equation}
+        \end{proposizione}
+
+        Nella \eqref{eq:carta_subordinata_differenziale} il differenziale $(d\varphi)_p$ di $\varphi \colon U \to \varphi(U)$ nel punto $p$ è considerato in modo naturale come applicazione lineare $(d\varphi)_p \colon T_p M \to \mathbb{R}^n$ stante l'isomorfismo canonico tra lo spazio tangente $T_p U$ e $T_p M$ \textcolor{violet}{(Prop.~\ref{prop:spazio_tangente_aperto})} e l'isomorfismo canonico tra lo spazio tangente $T_{\varphi(p)} \varphi(U) = T_{\varphi(p)} \mathbb{R}^n$ e $\mathbb{R}^n$ \textcolor{violet}{(Prop.~\ref{prop:spazio_tangente_aperto} e Prop.~\ref{prop:spazio_tangente_spazio_vettoriale_canonico})}. Ricordiamo che quest'ultimo è l'isomorfismo che trasforma ordinatamente la base coordinata $\left\{\left(\frac{\partial}{\partial u^i}\right)_{\varphi(p)}\right\}$ relativa alle coordinate standard $u^1, \dots, u^n$ nella base canonica $\{\varepsilon_i\}$ di $\mathbb{R}^n$.
+
+        \begin{proof}
+        \mbox{}
+
+        Sia $p \in U$; sappiamo \textcolor{violet}{(per la Prop.~\ref{prop:matrice_associata_differenziale_rispetto_a_basi_coordinate})} che la matrice associata al differenziale $(d\varphi)_p$ rispetto alle basi coordinate di $T_p M$ e di $T_{\varphi(p)} \varphi(U)$ è la matrice Jacobiana nel punto $\varphi(p)$ della funzione $id_{\varphi(U)} \circ \varphi \circ \varphi^{-1} = id_{\varphi(U)}$ che è la matrice identica $I_n$. Pertanto
+        \[
+            (d\varphi)_p\left(\left(\frac{\partial}{\partial x^i}\right)_p\right) = \left(\frac{\partial}{\partial u^i}\right)_{\varphi(p)} \qquad i = 1, \dots, n
+        \]
+        Quindi utilizzando l'isomorfismo canonico $T_{\varphi(p)} \varphi(U) \cong \mathbb{R}^n$ possiamo scrivere
+        \[
+            (d\varphi)_p\left(\left(\frac{\partial}{\partial x^i}\right)_p\right) = \varepsilon_i
+        \]
+        Ciò premesso dato un vettore tangente $\displaystyle v = \sum_{i=1}^n v^i \left(\frac{\partial}{\partial x^i}\right)_p$ in $\pi^{-1}(U)$ si ha
+        \[
+            (d\varphi)_p(v) = \sum_{i=1}^n v^i (d\varphi)_p\left(\left(\frac{\partial}{\partial x^i}\right)_p\right) = \sum_{i=1}^n v^i \varepsilon_i = (v^1, \dots, v^n)
+        \]
+        Ciò giustifica la \eqref{eq:carta_subordinata_differenziale} stante la definizione \eqref{eq:definizione_carta_subordinata_TM} di $\Phi$.
+
+        \textcolor{violet}{(Per la \eqref{eq:inversa_carta_subordinata_differenziale} ricordiamo che $\varphi \colon U \to \varphi(U)$ è un diffeomorfismo per la Prop.~\ref{prop:carta_locale_e_diffeomorfismo} quindi per la \eqref{eq:differenziale_tra_varieta_diffeomorfismo} $(d\varphi)_p$ è invertibile con inversa $(d\varphi)_p^{-1} = (d\varphi^{-1})_{\varphi(p)}$; posto $p = \varphi^{-1}(x)$ si ha infatti $\Phi\bigl((d\varphi^{-1})_x(\xi)\bigr) = \bigl(\varphi(p), (d\varphi)_p((d\varphi^{-1})_x(\xi))\bigr) = (x, \xi)$.)}
+        \end{proof}
+
+        \textcolor{violet}{Il nostro obiettivo è ora dimostrare che il fibrato tangente $TM$ di una varietà differenziabile di dimensione $n \geq 1$ ammette una struttura naturale di varietà differenziabile di dimensione $2n$ rispetto alla quale la proiezione $\pi \colon TM \to M$ è differenziabile ed è una sommersione. Prima di enunciare e dimostrare il teorema premettiamo due strumenti preliminari: un lemma che permette di analizzare le funzioni di transizione tra le carte subordinate e la proposizione di Lindelöf che ci servirà per la seconda numerabilità di $TM$.}
+
+        \begin{lemma}[Diffeomorfismo indotto su $U \times \mathbb{R}^n$]
+        \label{lem:diffeomorfismo_indotto_su_prodotto_aperto_Rn}
+        \mbox{}
+
+        Sia $\textcolor{red}{f \colon U \longrightarrow V}$ un diffeomorfismo tra due aperti $U$ e $V$ di $\mathbb{R}^n$ ($n \geq 1$).
+
+        Allora l'applicazione
+        \[
+            \color{red} F \colon U \times \mathbb{R}^n \longrightarrow V \times \mathbb{R}^n
+        \]
+        definita da
+        \begin{equation}
+        \label{eq:diffeomorfismo_indotto_su_prodotto_aperto_Rn}
+            \color{red} F(x, \xi) := \bigl(f(x), (df)_x(\xi)\bigr)
+        \end{equation}
+        è un \textcolor{red}{diffeomorfismo} tra aperti di $\mathbb{R}^{2n} = \mathbb{R}^n \times \mathbb{R}^n$ e inoltre
+        \[
+            \color{red} \det\bigl(J(F)_{(x, \xi)}\bigr) > 0
+        \]
+        per ogni $(x, \xi) \in U \times \mathbb{R}^n$.
+        \end{lemma}
+
+        \begin{proof}
+        \mbox{}
+
+        Si tratta di esplicitare $F$; denotate con $f^i$ le funzioni componenti di $f$ risulta per ogni $x \in U$ e $\xi = (\xi^1, \dots, \xi^n) \in \mathbb{R}^n$ \textcolor{violet}{(poiché per la Prop.~\ref{prop:matrice_associata_differenziale_rispetto_a_basi_coordinate} $(df)_x$ è rappresentato dalla matrice Jacobiana $(Jf)_x$)}:
+        \[
+            F(x, \xi) = \bigl(f(x), (Jf)_x \xi\bigr) = \left(f^1(x), \dots, f^n(x), \sum_{j=1}^n \frac{\partial f^1}{\partial x^j}(x) \xi^j, \dots, \sum_{j=1}^n \frac{\partial f^n}{\partial x^j}(x) \xi^j\right)
+        \]
+        e quindi $F$ è di classe $C^\infty$ \textcolor{violet}{(le sue componenti sono funzioni $C^\infty$ in $(x, \xi)$ essendo \textcolor{orange}{$f$ di classe $C^\infty$})}.
+
+        Notiamo che $F$ è invertibile con funzione inversa
+        \[
+            F^{-1}(y, \xi) = \bigl(f^{-1}(y), (df^{-1})_y(\xi)\bigr)
+        \]
+        \textcolor{violet}{(verifica immediata usando la \eqref{eq:differenziale_tra_varieta_diffeomorfismo} poiché \textcolor{orange}{$f$ è diffeomorfismo})} che è dello stesso tipo; pertanto $F$ è un diffeomorfismo.
+
+        Infine utilizzando il fatto che le $f^i$ non dipendono dalle coordinate $\xi^j$ per ogni $(x, \xi) \in U \times \mathbb{R}^n$ è semplice ricavare che la matrice Jacobiana di $F$ nel punto $(x, \xi)$ è della forma a blocchi
+        \[
+            J(F)_{(x, \xi)} = \begin{pmatrix} Jf_x & 0 \\ * & Jf_x \end{pmatrix}
+        \]
+        il cui determinante è pari a $\bigl(\det(Jf)_x\bigr)^2 > 0$ \textcolor{violet}{(poiché \textcolor{orange}{$f$ è diffeomorfismo} $(df)_x$ è un isomorfismo per la \eqref{eq:differenziale_tra_varieta_diffeomorfismo} quindi $\det(Jf)_x \neq 0$)}.
+        \end{proof}
+
+        Nel corso della dimostrazione dovremo anche discutere per $TM$ l'esistenza di una base numerabile della topologia soggiacente. Utilizzeremo il seguente fatto di topologia generale:
+
+        \begin{proposizione}[Lindelöf]
+        \label{prop:lindelof}
+        \mbox{}
+
+        Sia $\textcolor{red}{(X, \tau)}$ uno spazio topologico a base numerabile. Allora \textcolor{red}{ogni ricoprimento aperto di $X$ ammette un sottoricoprimento numerabile}.
+        \end{proposizione}
+
+        \begin{osservazione}[Esistenza di un atlante numerabile]
+        \label{oss:esistenza_atlante_numerabile}
+        \mbox{}
+
+        Nel caso di una varietà topologica $M$ \textcolor{violet}{(che per definizione è a base numerabile)} abbiamo in particolare che fissato un atlante qualsiasi $\mathcal{A}$ esiste sempre un atlante numerabile di $M$ costituito da carte appartenenti a $\mathcal{A}$.
+
+        Non discuteremo in dettaglio la dimostrazione del risultato di Lindelöf; ci limitiamo a indicare che data una base numerabile $\mathfrak{B}$ e un ricoprimento $\mathcal{A}$ l'idea chiave per estrarne un ricoprimento numerabile è considerare gli aperti di $\mathfrak{B}$ che sono contenuti in qualche aperto di $\mathcal{A}$.
+        \end{osservazione}
+
+        \textcolor{violet}{Ora disponiamo di tutti gli strumenti per enunciare e dimostrare il teorema principale sulla struttura di varietà differenziabile del fibrato tangente.}
+        \newpage
+        \begin{teorema}[Struttura di varietà differenziabile del fibrato tangente]
+        \label{th:struttura_varieta_differenziabile_fibrato_tangente}
+        \mbox{}
+
+        Il \textcolor{red}{fibrato tangente $TM$} di una varietà differenziabile di dimensione $n \geq 1$ ammette una \textcolor{red}{struttura naturale di varietà differenziabile di dimensione $2n$} rispetto alla quale la proiezione \textcolor{red}{$\pi \colon TM \longrightarrow M$ è differenziabile ed è una sommersione}.
+        \end{teorema}
+
+        \begin{proof}
+        \mbox{}
+
+        Fissiamo un \textcolor{orange}{atlante massimale $\mathcal{A} = \{(U_\alpha, \varphi_\alpha)\}$} che determina la struttura differenziabile su $M$. Per ciascuna carta $(U_\alpha, \varphi_\alpha)$ continuiamo a denotare con $(\pi^{-1}(U_\alpha), \Phi_\alpha)$ la corrispondente carta subordinata su $TM$ secondo la Def.~\ref{def:carta_locale_subordinata_fibrato_tangente}.
+
+        \textbf{\textcolor{red}{I. Analisi delle funzioni di transizione}}
+
+        Il primo obiettivo è munire $TM$ di una topologia rispetto alla quale gli insiemi $\pi^{-1}(U_\alpha)$ risultino aperti e le $\Phi_\alpha$ siano tutte omeomorfismi. A tal scopo conviene premettere l'analisi delle funzioni di transizione
+        \[
+            \Phi_\beta \circ \Phi_\alpha^{-1} \colon \Phi_\alpha\bigl(\pi^{-1}(U_\alpha) \cap \pi^{-1}(U_\beta)\bigr) \longrightarrow \Phi_\beta\bigl(\pi^{-1}(U_\alpha) \cap \pi^{-1}(U_\beta)\bigr)
+        \]
+        ovvero
+        \[
+            \Phi_\beta \circ \Phi_\alpha^{-1} \colon \Phi_\alpha\bigl(\pi^{-1}(U_\alpha \cap U_\beta)\bigr) \longrightarrow \Phi_\beta\bigl(\pi^{-1}(U_\alpha \cap U_\beta)\bigr)
+        \]
+        nell'ipotesi che $U_\alpha \cap U_\beta \neq \emptyset$. Intanto risulta per ogni $\alpha$:
+        \begin{equation}
+        \label{eq:immagine_carta_subordinata_intersezione}
+            \Phi_\alpha\bigl(\pi^{-1}(U_\alpha \cap U_\beta)\bigr) = \varphi_\alpha(U_\alpha \cap U_\beta) \times \mathbb{R}^n
+        \end{equation}
+        Ciò segue facilmente dalla \eqref{eq:carta_subordinata_differenziale} perché $\pi\bigl(\pi^{-1}(U_\alpha \cap U_\beta)\bigr) = U_\alpha \cap U_\beta$ e per ogni $p \in U_\alpha \cap U_\beta$ si ha $(d\varphi_\alpha)_p(T_p M) = \mathbb{R}^n$ perché $\varphi_\alpha$ è un diffeomorfismo \textcolor{violet}{(Prop.~\ref{prop:carta_locale_e_diffeomorfismo} e \eqref{eq:differenziale_tra_varieta_diffeomorfismo})}.
+
+        Ora utilizzando ancora la \eqref{eq:carta_subordinata_differenziale} e la \eqref{eq:inversa_carta_subordinata_differenziale} abbiamo che l'applicazione
+        \[
+            \Phi_\beta \circ \Phi_\alpha^{-1} \colon \varphi_\alpha(U_\alpha \cap U_\beta) \times \mathbb{R}^n \longrightarrow \varphi_\beta(U_\alpha \cap U_\beta) \times \mathbb{R}^n
+        \]
+        è data da
+        \begin{equation}
+        \label{eq:funzione_transizione_carte_subordinate_TM}
+            (\Phi_\beta \circ \Phi_\alpha^{-1})(x, \xi) = \Bigl((\varphi_\beta \circ \varphi_\alpha^{-1})(x), \, d(\varphi_\beta \circ \varphi_\alpha^{-1})_x(\xi)\Bigr)
+        \end{equation}
+        \textcolor{violet}{(Infatti posto $p = \varphi_\alpha^{-1}(x)$ si ha $(\Phi_\beta \circ \Phi_\alpha^{-1})(x, \xi) = \Phi_\beta\bigl((d\varphi_\alpha^{-1})_x(\xi)\bigr) = \bigl(\varphi_\beta(p), (d\varphi_\beta)_p((d\varphi_\alpha^{-1})_x(\xi))\bigr) = \bigl((\varphi_\beta \circ \varphi_\alpha^{-1})(x), d(\varphi_\beta \circ \varphi_\alpha^{-1})_x(\xi)\bigr)$ per la regola della catena \eqref{eq:differenziale_tra_varieta_composizione}.)}
+
+        Stante il Lemma~\ref{lem:diffeomorfismo_indotto_su_prodotto_aperto_Rn} questa applicazione è un diffeomorfismo tra aperti di $\mathbb{R}^{2n}$ datosi che \textcolor{orange}{$\varphi_\beta \circ \varphi_\alpha^{-1}$ è un diffeomorfismo}. In particolare si tratta di un omeomorfismo \textcolor{violet}{(Prop.~\ref{prop:diffeomorfismo_tra_varieta_omeomorfo})}.
+
+        \textbf{\textcolor{red}{II. Costruzione della topologia $\tau$ su $TM$ e omeomorfismi $\Phi_\alpha$}}
+
+        Ciò dato introduciamo la seguente topologia $\tau$ su $TM$ i cui aperti sono definiti con il criterio seguente:
+        \[
+            \color{red} A \in \tau \iff \forall \alpha \quad \Phi_\alpha\bigl(A \cap \pi^{-1}(U_\alpha)\bigr) \text{ è aperto in } \mathbb{R}^{2n}
+        \]
+
+        \textbf{\textcolor{blu}{\underline{Verifica che $\tau$ è una topologia e che ogni $\pi^{-1}(U_\alpha)$ è aperto}}}
+
+        Si tratta effettivamente di una topologia; intanto è chiaro che $\emptyset \in \tau$ ed inoltre $TM \in \tau$ in quanto ogni insieme $\Phi_\alpha(\pi^{-1}(U_\alpha)) = \varphi_\alpha(U_\alpha) \times \mathbb{R}^n$ è aperto in $\mathbb{R}^{2n}$.
+
+        Se $\{A_i\}_{i \in I}$ è una famiglia di elementi di $\tau$ allora per ogni $\alpha$ si ha
+        \[
+            \Phi_\alpha\left(\left(\bigcup_{i \in I} A_i\right) \cap \pi^{-1}(U_\alpha)\right) = \Phi_\alpha\left(\bigcup_{i \in I} \bigl(A_i \cap \pi^{-1}(U_\alpha)\bigr)\right) = \bigcup_{i \in I} \Phi_\alpha\bigl(A_i \cap \pi^{-1}(U_\alpha)\bigr)
+        \]
+        e quindi $\displaystyle \bigcup_{i \in I} A_i \in \tau$.
+
+        Similmente dati $A$ e $B$ in $\tau$ abbiamo \textcolor{violet}{(usando l'iniettività di $\Phi_\alpha$)}
+        \[
+            \Phi_\alpha\bigl((A \cap B) \cap \pi^{-1}(U_\alpha)\bigr) = \Phi_\alpha\bigl(A \cap \pi^{-1}(U_\alpha)\bigr) \cap \Phi_\alpha\bigl(B \cap \pi^{-1}(U_\alpha)\bigr)
+        \]
+        e ciò implica che $A \cap B \in \tau$.
+
+        Rispetto a questa topologia ogni $\pi^{-1}(U_\alpha)$ è aperto perché la \eqref{eq:immagine_carta_subordinata_intersezione} garantisce che $\Phi_\beta(\pi^{-1}(U_\alpha) \cap \pi^{-1}(U_\beta)) = \varphi_\beta(U_\alpha \cap U_\beta) \times \mathbb{R}^n$ è un aperto di $\mathbb{R}^{2n}$.
+
+        \textbf{\textcolor{blu}{\underline{Verifica che tutte le $\Phi_\alpha$ sono omeomorfismi}}}
+
+        Verifichiamo ora che rispetto a $\tau$ tutte le $\Phi_\alpha$ sono omeomorfismi.
+
+        Risulta innanzitutto che $\Phi_\alpha$ è un'applicazione aperta: infatti se $V$ è aperto in $\pi^{-1}(U_\alpha)$ allora $V$ è anche aperto in $(TM, \tau)$ \textcolor{violet}{(poiché $\pi^{-1}(U_\alpha)$ è aperto in $TM$)} e quindi per definizione di $\tau$ la sua immagine $\Phi_\alpha(V) = \Phi_\alpha(V \cap \pi^{-1}(U_\alpha))$ è aperto in $\mathbb{R}^{2n}$ e quindi anche aperto in $\varphi_\alpha(U_\alpha) \times \mathbb{R}^n$.
+
+        Inoltre $\Phi_\alpha$ risulta continua in forza del fatto che le $\Phi_\beta \circ \Phi_\alpha^{-1}$ sono omeomorfismi: infatti si consideri un aperto $W$ di $\varphi_\alpha(U_\alpha) \times \mathbb{R}^n$. Vogliamo stabilire che $\Phi_\alpha^{-1}(W)$ è aperto e quindi occorre verificare che per ogni $\beta$ per cui $U_\alpha \cap U_\beta \neq \emptyset$ l'insieme $\Phi_\beta(\Phi_\alpha^{-1}(W) \cap \pi^{-1}(U_\beta))$ è aperto. A tal fine utilizziamo il fatto che
+        \[
+            \Phi_\beta \circ \Phi_\alpha^{-1} \colon \varphi_\alpha(U_\alpha \cap U_\beta) \times \mathbb{R}^n \longrightarrow \varphi_\beta(U_\alpha \cap U_\beta) \times \mathbb{R}^n
+        \]
+        è aperta; tenendo conto che l'insieme $\Phi_\alpha^{-1}(W) \cap \pi^{-1}(U_\beta)$ può interpretarsi come
+        \[
+            \Phi_\alpha^{-1}(W) \cap \pi^{-1}(U_\alpha) \cap \pi^{-1}(U_\beta) = \Phi_\alpha^{-1}(W) \cap \pi^{-1}(U_\alpha \cap U_\beta) = \Phi_\alpha^{-1}\bigl(W \cap (\varphi_\alpha(U_\alpha \cap U_\beta) \times \mathbb{R}^n)\bigr)
+        \]
+        si ottiene infatti
+        \[
+            \Phi_\beta\bigl(\Phi_\alpha^{-1}(W) \cap \pi^{-1}(U_\beta)\bigr) = (\Phi_\beta \circ \Phi_\alpha^{-1})\bigl(W \cap (\varphi_\alpha(U_\alpha \cap U_\beta) \times \mathbb{R}^n)\bigr)
+        \]
+        e siccome $\Phi_\beta \circ \Phi_\alpha^{-1}$ è aperta si può concludere \textcolor{violet}{(poiché $W \cap (\varphi_\alpha(U_\alpha \cap U_\beta) \times \mathbb{R}^n)$ è aperto nel dominio di $\Phi_\beta \circ \Phi_\alpha^{-1}$)}.
+
+        \textbf{\textcolor{red}{III. $TM$ è di Hausdorff ($T_2$) e a base numerabile}}
+
+        Proviamo ora che la topologia appena introdotta è di fatto $T_2$ e a base numerabile. Ne consegue che $TM$ è una varietà topologica e che $\widetilde{\mathcal{A}} = \{(\pi^{-1}(U_\alpha), \Phi_\alpha)\}$ è un atlante differenziabile su $TM$ \textcolor{violet}{(le funzioni di transizione \eqref{eq:funzione_transizione_carte_subordinate_TM} sono diffeomorfismi)} che munisce $TM$ di una struttura di varietà differenziabile di dimensione $2n$ \textcolor{violet}{(per il \textcolor{hotpink}{Teorema~\ref{th:esistenza_di_atlanti_massimali}})}.
+
+        \textbf{\textcolor{blu}{\underline{$TM$ è uno spazio di Hausdorff ($T_2$)}}}
+
+        Dati due vettori $v \neq w$ in $TM$ si considerino i punti $p = \pi(v)$ e $q = \pi(w)$ di $M$:
+        \begin{itemize}
+            \item \textbf{Caso $p \neq q$:} esistono due carte ammissibili $(U_\alpha, \varphi_\alpha)$ e $(U_\beta, \varphi_\beta)$ tali che $p \in U_\alpha$, $q \in U_\beta$ e $U_\alpha \cap U_\beta = \emptyset$. Ciò perché \textcolor{orange}{$M$ è di Hausdorff} e le carte di $\mathcal{A}$ passanti per un punto assegnato costituiscono un sistema fondamentale di intorni dello stesso punto \textcolor{violet}{(Prop.~\ref{prop:atlante_differenziabile_massimale_domini_delle_carte_ammettono_un_sistema_fondamentale_di_intorni})}. Allora considerate le corrispondenti carte subordinate su $TM$ abbiamo $\pi^{-1}(U_\alpha) \cap \pi^{-1}(U_\beta) = \emptyset$ e quindi $\pi^{-1}(U_\alpha)$ e $\pi^{-1}(U_\beta)$ sono intorni aperti rispettivamente di $v$ e di $w$ disgiunti tra loro.
+            \item \textbf{Caso $p = q$:} fissata una carta ammissibile $(U_\alpha, \varphi_\alpha)$ passante per $p$ si ha che l'aperto $\pi^{-1}(U_\alpha)$ è uno spazio di Hausdorff (rispetto alla topologia relativa) in quanto è omeomorfo a $\varphi_\alpha(U_\alpha) \times \mathbb{R}^n$. Pertanto in tal caso esistono aperti $A$ e $B$ di $\pi^{-1}(U_\alpha)$ che separano $v$ e $w$ e sono anche aperti di $TM$.
+        \end{itemize}
+        Con ciò resta provato che $TM$ è uno spazio di Hausdorff.
+
+        \textbf{\textcolor{blu}{\underline{$TM$ è a base numerabile}}}
+
+        Per ottenere una base numerabile della topologia di $TM$ basta considerare un atlante numerabile $\{(U_i, \varphi_i)\}_{i \in \mathbb{N}}$ di $M$ costituito da carte di $\mathcal{A}$ \textcolor{violet}{(che esiste per la Prop.~\ref{prop:lindelof} e l'Oss.~\ref{oss:esistenza_atlante_numerabile})}: è chiaro che i domini delle corrispondenti carte subordinate formano un ricoprimento aperto numerabile $\{\pi^{-1}(U_i)\}_{i \in \mathbb{N}}$ di $TM$. Ora ciascuno degli aperti di questo ricoprimento è uno spazio a base numerabile in quanto omeomorfo ad un aperto di $\mathbb{R}^{2n}$. Fissata per ciascuno di essi una base numerabile $\mathfrak{B}_i$ l'unione $\displaystyle \mathfrak{B} = \bigcup_{i \in \mathbb{N}} \mathfrak{B}_i$ di tutte queste basi è una base numerabile della topologia di $TM$ \textcolor{violet}{(unione numerabile di insiemi numerabili)}.
+
+        \textbf{\textcolor{red}{IV. Differenziabilità e sommersione della proiezione $\pi$}}
+
+        Infine verifichiamo che $\pi \colon TM \to M$ è un'applicazione differenziabile ed è una sommersione \textcolor{violet}{(Def.~\ref{def:sommersione_tra_varieta_differenziabili})}.
+
+        Fissiamo $v \in TM$; scelta una carta locale $(U_\alpha, \varphi_\alpha)$ in $\mathcal{A}$ passante per $p = \pi(v)$ risulta
+        \[
+            \pi\bigl(\pi^{-1}(U_\alpha)\bigr) = U_\alpha
+        \]
+        e la rappresentazione locale $\varphi_\alpha \circ \pi \circ \Phi_\alpha^{-1}$ di $\pi$ rispetto alle carte $(\pi^{-1}(U_\alpha), \Phi_\alpha)$ e $(U_\alpha, \varphi_\alpha)$ è data semplicemente dalla proiezione:
+        \begin{equation}
+        \label{eq:rappresentazione_locale_proiezione_TM}
+            (x, \xi) \in \varphi_\alpha(U_\alpha) \times \mathbb{R}^n \longmapsto x \in \varphi_\alpha(U_\alpha)
+        \end{equation}
+        Infatti tenendo conto della \eqref{eq:inversa_carta_subordinata_differenziale}:
+        \[
+            (\varphi_\alpha \circ \pi \circ \Phi_\alpha^{-1})(x, \xi) = \varphi_\alpha\Bigl(\pi\bigl((d\varphi_\alpha^{-1})_x(\xi)\bigr)\Bigr) = \varphi_\alpha\bigl(\varphi_\alpha^{-1}(x)\bigr) = x
+        \]
+        Stante l'arbitrarietà di $v$ resta verificato che $\pi$ è differenziabile \textcolor{violet}{(la proiezione \eqref{eq:rappresentazione_locale_proiezione_TM} è differenziabile per la Prop.~\ref{prop:proiezioni-prodotto-differenziabili})}.
+
+        Notiamo infine che ciascuna rappresentazione locale $F = \varphi_\alpha \circ \pi \circ \Phi_\alpha^{-1}$ di $\pi$ appena discussa è ovviamente una sommersione: il suo differenziale in ogni punto è la corrispondente proiezione
+        \[
+            (x, \xi) \in \mathbb{R}^n \times \mathbb{R}^n \longmapsto x \in \mathbb{R}^n
+        \]
+        \textcolor{violet}{(che è lineare e surgettiva)}. In particolare $\pi \colon \pi^{-1}(U_\alpha) \to U_\alpha$ è una composizione di sommersioni \textcolor{violet}{(coincide con $\varphi_\alpha^{-1} \circ F \circ \Phi_\alpha$ dove $\Phi_\alpha$ e $\varphi_\alpha^{-1}$ sono diffeomorfismi per la Prop.~\ref{prop:carta_locale_e_diffeomorfismo} quindi i loro differenziali sono isomorfismi per la \eqref{eq:differenziale_tra_varieta_diffeomorfismo} e la composizione di applicazioni lineari surgettive è surgettiva per la \eqref{eq:differenziale_tra_varieta_composizione})} e quindi è una sommersione. Siccome gli $\pi^{-1}(U_\alpha)$ formano un ricoprimento aperto di $TM$ possiamo concludere che $\pi$ è una sommersione.
+        \end{proof}
+
+        Concludiamo questo paragrafo dando una descrizione alternativa dei campi vettoriali su una varietà basata direttamente sulla struttura differenziabile del fibrato tangente:
+
+        \begin{proposizione}[Campi vettoriali differenziabili come sezioni del fibrato tangente]
+        \label{prop:campi_vettoriali_come_sezioni_fibrato_tangente}
+        \mbox{}
+
+        I \textcolor{red}{campi vettoriali $X = (X_p)_{p \in M}$ differenziabili} su una varietà differenziabile $M$ sono tutte e sole le \textcolor{red}{applicazioni differenziabili $X \colon M \longrightarrow TM$} tali che
+        \begin{equation}
+        \label{eq:condizione_sezione_fibrato_tangente}
+            \color{red} \pi \circ X = id_M
+        \end{equation}
+        Esse si dicono anche \textcolor{red}{sezioni differenziabili} del fibrato tangente $TM$.
+        \end{proposizione}
+
+        \begin{proof}
+        \mbox{}
+
+        Osserviamo innanzitutto che ogni campo vettoriale $X = (X_p)_{p \in M}$ \textcolor{violet}{(Def.~\ref{def:campo_vettoriale_su_varieta_differenziabile})} è un'applicazione $X \colon M \to TM$ tale che $\pi \circ X = id_M$ in quanto per definizione per ogni punto $p \in M$ si ha $X_p \in T_p M$ e quindi $\pi(X_p) = p$.
+
+        Viceversa ogni funzione $X \colon M \to TM$ con questa proprietà si può pensare canonicamente come una famiglia $X = (X_p)_{p \in M}$ che automaticamente soddisfa la condizione $X_p \in T_p M$ per ogni $p$ ovvero è un campo vettoriale su $M$.
+
+        Riguardo la differenziabilità di un tale campo $X$ consideriamo una carta locale ammissibile $(U, \varphi)$ e la corrispondente carta subordinata $(\pi^{-1}(U), \Phi)$ di $TM$. Notiamo che risulta
+        \[
+            X(U) \subset \pi^{-1}(U)
+        \]
+        come conseguenza della \eqref{eq:condizione_sezione_fibrato_tangente}. La rappresentazione locale del campo rispetto alla carta in questione è \textcolor{violet}{(per la \eqref{eq:Restrizione_di_un_campo_vettoriale_differenziabile_su_una_carta})}
+        \[
+            X|_U = \sum_{i=1}^n X^i \frac{\partial}{\partial x^i} \qquad X^i \in \mathcal{F}(U)
+        \]
+        D'altra parte la rappresentazione locale di $X \colon M \to TM$ rispetto alle due carte $(U, \varphi)$ e $(\pi^{-1}(U), \Phi)$ si può esplicitare come segue ricordando la definizione \eqref{eq:definizione_carta_subordinata_TM} di $\Phi$:
+        \[
+            \bigl(\Phi \circ X|_U \circ \varphi^{-1}\bigr)(x) = \Phi\bigl(X_{\varphi^{-1}(x)}\bigr) = \bigl(x, X^1(\varphi^{-1}(x)), \dots, X^n(\varphi^{-1}(x))\bigr)
+        \]
+        Per definizione \textcolor{violet}{(Def.~\ref{def:campo_vettoriale_differenziabile_tramite_funzioni_componenti})} $X$ è un campo vettoriale differenziabile se e solo se per ogni carta $(U, \varphi)$ le funzioni $X^i \colon U \to \mathbb{R}$ sono differenziabili ma ciò equivale a richiedere che tali siano le funzioni $X^i \circ \varphi^{-1}$ perché $\varphi^{-1}$ è un diffeomorfismo \textcolor{violet}{(Def.~\ref{def:funzione_differenziabile_definita_su_una_varieta} e Prop.~\ref{prop:carta_locale_e_diffeomorfismo})}.
+
+        Ora ciò accade se e solo se per ciascuna coppia di carte $(U, \varphi)$ e $(\pi^{-1}(U), \Phi)$ la rappresentazione locale $\Phi \circ X \circ \varphi^{-1}$ è differenziabile e ciò è vero se e solo se $X \colon M \to TM$ è un'applicazione differenziabile.
+        \end{proof}
