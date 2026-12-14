@@ -3273,21 +3273,17 @@
 
             \textcolor{celeste}{Verificare per esercizio che
             $\bigl(\overline{\Lambda^1(M)}, +, \cdot\bigr)$ è $\mathcal{F}(M)$-modulo.}
-    \section{Isomorfismo di moduli}
-        \label{sec:isomorfismo_moduli_1_forme}
-
         \begin{teorema}[Isomorfismo tra 1-forme differenziabili e applicazioni $\mathcal{F}(M)$-lineari]
         \label{th:isomorfismo_moduli_1_forme_differenziabili}
         \mbox{}
 
-        Sia $M$ varietà differenziabile $\dim M = n \geq 1$.
-
-        Esiste un \textcolor{red}{isomorfismo di $\mathcal{F}(M)$-moduli}
+        Sia $M$ varietà differenziabile $\dim M = n \geq 1$ esiste un \textcolor{red}{isomorfismo di $\mathcal{F}(M)$-moduli}
         \[
             \color{red} \Phi \colon \Lambda^1(M) \longrightarrow \overline{\Lambda^1(M)}
         \]
         \end{teorema}
-
+        \begin{proof}[Dimostrazione non fatta]
+        \end{proof}
         In particolare ogni 1-forma differenziabile $\omega = (\omega_p)_{p \in M}$ si può riguardare come applicazione
         \[
             \color{red} \omega \colon \mathcal{X}(M) \longrightarrow \mathcal{F}(M)
@@ -3295,22 +3291,27 @@
         tale che $\forall X \in \mathcal{X}(M) \quad \omega(X) \colon M \longrightarrow \mathbb{R}$ è l'applicazione differenziabile definita ponendo
         \begin{equation}
         \label{eq:azione_1_forma_su_campo_vettoriale}
-            \textcolor{red}{\boxed{\forall p \in M \qquad \omega(X)(p) = \omega_p(X_p)}}
+            \color{red} \forall p \in M \qquad \omega(X)(p) = \textcolor{celeste}{\underbrace{\textcolor{red}{\omega_p}}_{\in T_p^*M}}(
+                \textcolor{verde}{\underbrace{\textcolor{red}{X_p}}_{\in T_pM}}) \in \mathbb{R}
         \end{equation}
-        $\omega$ è $\mathcal{F}(M)$-lineare ovvero $\forall f, g \in \mathcal{F}(M) \quad \forall X, Y \in \mathcal{X}(M)$
-        \[
-            \color{red} \omega(f X + g Y) = f \cdot \omega(X) + g \cdot \omega(Y)
-        \]
+        $\omega$ è $\mathcal{F}(M)$-lineare ovvero $\forall f, g \in \mathcal{F}(M) \quad \forall X, Y \in \mathcal{X}(M) 
+        \quad \omega(f X + g Y) = f \cdot \omega(X) + g \cdot \omega(Y)$
 
-        \begin{osservazione}[Restrizione dell'azione di una 1-forma a un aperto]
-        \label{oss:restrizione_azione_1_forma_su_aperto}
+        \begin{proposizione}[Restrizione dell'azione di una 1-forma a un aperto]
+        \label{prop:restrizione_azione_1_forma_su_aperto}
         \mbox{}
 
-        Si prova che $\forall \omega \in \Lambda^1(M) \quad \forall X \in \mathcal{X}(M) \quad \forall A \subset M$ aperto
+        $\forall \omega \in \Lambda^1(M) \quad \forall X \in \mathcal{X}(M)
+        \quad \forall A \subset M$ aperto
         \begin{equation}
         \label{eq:restrizione_azione_1_forma_su_aperto}
-            \color{red} \omega(X)|_A = \omega|_A(X|_A)
+            \color{red} \omega(X)\,\bigr|_A = \omega|_A(X|_A)
         \end{equation}
-        \textcolor{violet}{(dove $X|_A \in \mathcal{X}(A)$ per la Def.~\ref{def:restrizione_campo_vettoriale_su_aperto} e 
-        $\omega|_A \in \Lambda^1(A)$ per la \eqref{eq:espressione_1_forma_ristretta})}.
-        \end{osservazione}
+        \textcolor{violet}{(dove $X|_A \in \mathcal{X}(A)$ per
+        Def.~\ref{def:restrizione_campo_vettoriale_su_aperto} e
+        Oss.~\ref{oss:campo_vettoriale_differenziabile_su_aperto_di_varieta}, e
+        $\omega|_A \in \Lambda^1(A)$ per
+        Oss.~\ref{oss:forma_differenziabile_su_aperto_di_varieta} e
+        Prop.~\ref{prop:funzione_diff_tra_varieta_ristretta_ad_un_aperto_rimane_diff})}.
+        \end{proposizione}
+        \textcolor{violet}{Con il Prof Lotta lavoreremo ancora sulle forme}

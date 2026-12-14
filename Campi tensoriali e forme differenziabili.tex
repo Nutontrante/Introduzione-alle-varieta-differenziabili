@@ -1,2 +1,239 @@
 \chapter{Campi tensoriali e forme differenziabili}
     \section{Elementi di algebra tensoriale su uno spazio vettoriale reale}
+        \label{sec:elementi_algebra_tensoriale_spazio_vettoriale}
+
+        \begin{definizione}[Tensori di tipo $(r, s)$ su uno spazio vettoriale]
+        \label{def:spazio_tensori_tipo_rs}
+        \mbox{}
+
+        Sia $\textcolor{verde}{V}$ spazio vettoriale reale $\dim_{\mathbb{R}} V = n \geq 1$
+        e sia $\textcolor{hotpink}{V^*}$ lo spazio vettoriale duale di $V$.
+
+        \textcolor{violet}{(alla fine quello che diremo lo trasferiremo su $T_p M$ e $T_p^* M$)}
+
+        Siano $\textcolor{hotpink}{r}, \textcolor{verde}{s} \in \mathbb{N}$ tali che
+        $(\textcolor{hotpink}{r}, \textcolor{verde}{s}) \neq (0, 0)$
+        \textcolor{blu}{(equivalentemente $\textcolor{hotpink}{r} + \textcolor{verde}{s} > 0$)}.
+
+        Poniamo
+        \[
+            \textcolor{celeste}{W^{\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}}
+            = \textcolor{violet}{\underbrace{
+                \textcolor{hotpink}{V^* \times \dots \times V^*}
+            }_{\textcolor{hotpink}{r} \text{ volte}}}
+            \times
+            \textcolor{violet}{\underbrace{
+                \textcolor{verde}{V \times \dots \times V}
+            }_{\textcolor{verde}{s} \text{ volte}}}
+        \]
+        \textcolor{violet}{$\textcolor{celeste}{W^{\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}}$ ha struttura di spazio vettoriale reale}
+
+        Si definisce \textcolor{red}{spazio dei tensori \textcolor{blu}{(o spazio tensoriale)} di tipo
+        $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$} su $V$ lo spazio
+        \begin{equation}
+        \label{eq:spazio_tensori_tipo_rs}
+            \color{red} T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)
+            = \bigl\{ t \colon
+            \textcolor{celeste}{W^{\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}}
+            \longrightarrow \mathbb{R}
+            \;\big|\; t \text{ è multilineare} \bigr\}
+        \end{equation}
+        {\color{violet}
+        (cioè fissati tutti gli argomenti tranne uno l'applicazione risultante
+        è $\mathbb{R}$-lineare in quell'argomento: $\forall \alpha, \beta \in \mathbb{R}$
+        \begin{align*}
+            t\bigl(\dots, \textcolor{hotpink}{\alpha v^i + \beta \widetilde{v}^i}, \dots\bigr)
+                &= \alpha\, t\bigl(\dots, \textcolor{hotpink}{v^i}, \dots\bigr)
+                + \beta\, t\bigl(\dots, \textcolor{hotpink}{\widetilde{v}^i}, \dots\bigr)
+                \qquad (\textcolor{hotpink}{v^i, \widetilde{v}^i \in V^*}) \\
+            t\bigl(\dots, \textcolor{verde}{\alpha u_j + \beta \widetilde{u}_j}, \dots\bigr)
+                &= \alpha\, t\bigl(\dots, \textcolor{verde}{u_j}, \dots\bigr)
+                + \beta\, t\bigl(\dots, \textcolor{verde}{\widetilde{u}_j}, \dots\bigr)
+                \qquad (\textcolor{verde}{u_j, \widetilde{u}_j \in V})
+        \end{align*}
+        Attenzione: multilineare non significa lineare sul prodotto diretto
+        $\textcolor{celeste}{W^{\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}}$,
+        poiché riscalando tutti gli argomenti di $\lambda \in \mathbb{R}$ esce
+        $\lambda^{\textcolor{hotpink}{r} + \textcolor{verde}{s}}$ e non $\lambda$.) }
+        \newpage
+        Un elemento $\textcolor{red}{t \in
+        T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)}$ è detto
+        \textcolor{red}{tensore di tipo $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$}:
+        \begin{itemize}
+            \item $\textcolor{hotpink}{r}$ è detto
+            \textcolor{hotpink}{indice di controvarianza}
+            \textcolor{violet}{(numero di argomenti in $\textcolor{hotpink}{V^*}$)};
+            \item $\textcolor{verde}{s}$ è detto
+            \textcolor{verde}{indice di covarianza}
+            \textcolor{violet}{(numero di argomenti in $\textcolor{verde}{V}$)}.
+        \end{itemize}
+
+        In particolare $t \in T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)$
+        si dice:
+        \begin{itemize}
+            \item \textcolor{hotpink}{controvariante} se $\textcolor{verde}{s = 0}$
+            \textcolor{violet}{(agisce solo su $\textcolor{hotpink}{V^*}$)};
+            \item \textcolor{verde}{covariante} se $\textcolor{hotpink}{r = 0}$
+            \textcolor{violet}{(agisce solo su $\textcolor{verde}{V}$)};
+            \item \textcolor{red}{misto} se $\textcolor{hotpink}{r \neq 0}$ e
+            $\textcolor{verde}{s \neq 0}$.
+        \end{itemize}
+        \textcolor{violet}{Le forme bilineari sono esattamente i tensori di tipo
+        $(\textcolor{hotpink}{0}, \textcolor{verde}{2})$}
+
+        {\color{blu}Si pone per convenzione
+        \[
+             T^{\,0}_0(V) = \mathbb{R}
+        \]}
+        \end{definizione}
+
+        \begin{osservazione}[Casi particolari]
+        \label{oss:casi_particolari_di_spazi_tensoriali}
+        \mbox{}
+
+        Si osservi che
+        \begin{align*}
+            \textcolor{red}{T^{\,\textcolor{hotpink}{1}}_{\textcolor{verde}{0}}(V)}
+                &= \bigl\{ t \colon \textcolor{hotpink}{V^*} \longrightarrow \mathbb{R}
+                \;\big|\; t \text{ è lineare} \bigr\}
+                = (\textcolor{hotpink}{V^*})^* = \textcolor{red}{V} \\
+            \textcolor{red}{T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{1}}(V)}
+                &= \bigl\{ t \colon \textcolor{verde}{V} \longrightarrow \mathbb{R}
+                \;\big|\; t \text{ è lineare} \bigr\}
+                = \textcolor{red}{V^*} \\
+            \textcolor{red}{T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{2}}(V)}
+                &= \bigl\{ t \colon \textcolor{verde}{V} \times \textcolor{verde}{V} \longrightarrow \mathbb{R}
+                \;\big|\; t \text{ è bilineare} \bigr\}
+        \end{align*}
+        \textcolor{violet}{(dove $(V^*)^* = V$ tramite l'isomorfismo canonico tra uno
+        spazio vettoriale di dimensione finita e il suo biduale: i vettori di $V$ sono
+        quindi tensori $(1, 0)$ controvarianti mentre i covettori di $V^*$ sono
+        tensori $(0, 1)$ covarianti)}.
+        \end{osservazione}
+        \begin{osservazione}[Lo spazio tensoriale è uno spazio vettoriale]
+        \label{oss:lo_spazio_tensoriale_ha_struttura_di_spazio_vettoriale_reale}
+        \mbox{}
+
+        $T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)$ ha struttura
+        di \textcolor{red}{spazio vettoriale reale} 
+        
+        (in quanto sottospazio vettoriale
+        di $\{ t \colon
+        \textcolor{celeste}{W^{\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}}
+        \longrightarrow \mathbb{R} \}$).
+
+        Il \textcolor{red}{tensore nullo}
+        $t_0 \colon \textcolor{celeste}{W^{\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}}
+        \longrightarrow \mathbb{R}$ è l'applicazione costante di costante valore $0$.
+        \end{osservazione}
+        \newpage
+        \begin{definizione}[Prodotto tensoriale]
+        \label{def:prodotto_tensoriale}
+        \mbox{}
+
+        Siano $\textcolor{red}{t \in
+        T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)}$ e
+        $\textcolor{red}{t' \in
+        T^{\,\textcolor{hotpink}{r'}}_{\textcolor{verde}{s'}}(V)}$.
+
+        Si definisce \textcolor{red}{prodotto tensoriale} di $t$ e $t'$ e si denota
+        con $\textcolor{red}{t \otimes t'}$ il tensore di tipo
+        $(\textcolor{hotpink}{r + r'}, \textcolor{verde}{s + s'})$ definito come segue:
+        \begin{equation}
+        \label{eq:prodotto_tensoriale_dominio}
+            \textcolor{red}{t \otimes t'} \colon
+            \textcolor{celeste}{W^{\textcolor{hotpink}{r+r'}}_{\textcolor{verde}{s+s'}}}
+            \longrightarrow \mathbb{R}
+        \end{equation}
+        tale che
+        \begin{equation}
+        \label{eq:prodotto_tensoriale_formula}
+        \begin{aligned}
+            &(\textcolor{red}{t \otimes t'})\Bigl(
+                \textcolor{violet}{\underbrace{
+                    \textcolor{hotpink}{v^1, \dots, v^{r+r'}}
+                }_{\in \textcolor{hotpink}{V^*}}}, \;
+                \textcolor{violet}{\underbrace{
+                    \textcolor{verde}{u_1, \dots, u_{s+s'}}
+                }_{\in \textcolor{verde}{V}}}
+            \Bigr) \\
+            &\qquad = \textcolor{violet}{\underbrace{
+                \textcolor{black}{t\bigl(
+                    \textcolor{hotpink}{v^1, \dots, v^r}, \;
+                    \textcolor{verde}{u_1, \dots, u_s}
+                \bigr)}
+            }_{\in \mathbb{R}}}
+            \;\textcolor{red}{\cdot}\;
+            \textcolor{violet}{\underbrace{
+                \textcolor{black}{t'\bigl(
+                    \textcolor{hotpink}{v^{r+1}, \dots, v^{r+r'}}, \;
+                    \textcolor{verde}{u_{s+1}, \dots, u_{s+s'}}
+                \bigr)}
+            }_{\in \mathbb{R}}}
+        \end{aligned}
+        \end{equation}
+        \textcolor{violet}{(il punto $\textcolor{red}{\cdot}$ al secondo membro indica
+        il prodotto usuale tra numeri reali)}.
+
+        Si verifica facilmente che $t \otimes t'$ è multilineare
+        \textcolor{violet}{(pertanto $t \otimes t' \in
+        T^{\,\textcolor{hotpink}{r+r'}}_{\textcolor{verde}{s+s'}}(V)$)}.
+        \end{definizione}
+
+        \begin{osservazione}[Prodotto tensoriale con scalari]
+        \label{oss:prodotto_tensoriale_scalari}
+        \mbox{}
+
+        Per $\alpha \in \mathbb{R} = T^{\,0}_0(V)$ e
+        $t \in T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)$ si pone
+        \[
+            \color{red} \alpha \otimes t = \alpha \cdot t = t \otimes \alpha
+        \]
+        \end{osservazione}
+
+        \begin{proposizione}[Proprietà algebriche del prodotto tensoriale]
+        \label{prop:proprieta_prodotto_tensoriale}
+        \mbox{}
+
+        Il \textcolor{red}{prodotto tensoriale} su $V$ soddisfa le seguenti
+        proprietà \textcolor{violet}{(bilinearità e associatività, per tensori
+        di tipo opportuno affinché le somme siano definite)}:
+
+        \textcolor{violet}{(distributività a sinistra)}
+        \begin{equation}
+        \label{eq:prodotto_tensoriale_distributivita_sinistra}
+            t \otimes (t' + t'') = t \otimes t' + t \otimes t''
+        \end{equation}
+        \textcolor{violet}{(distributività a destra)}
+        \begin{equation}
+        \label{eq:prodotto_tensoriale_distributivita_destra}
+            (t + t') \otimes t'' = t \otimes t'' + t' \otimes t''
+        \end{equation}
+        \textcolor{violet}{(omogeneità rispetto agli scalari $\alpha \in \mathbb{R}$)}
+        \begin{equation}
+        \label{eq:prodotto_tensoriale_omogeneita}
+            (\alpha t) \otimes t' = \alpha (t \otimes t') = t \otimes (\alpha t')
+            \qquad \forall \alpha \in \mathbb{R}
+        \end{equation}
+        \textcolor{violet}{(associatività)}
+        \begin{equation}
+        \label{eq:prodotto_tensoriale_associativita}
+            (t \otimes t') \otimes t'' = t \otimes (t' \otimes t'')
+        \end{equation}
+        \end{proposizione}
+
+        \begin{osservazione}[Non commutatività del prodotto tensoriale]
+        \label{oss:non_commutativita_prodotto_tensoriale}
+        \mbox{}
+
+        In generale $t \otimes t' \neq t' \otimes t$
+        \textcolor{violet}{(ad esempio per
+        $\alpha, \beta \in \textcolor{hotpink}{V^*}
+        = T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{1}}(V)$
+        si ha $(\alpha \otimes \beta)(u_1, u_2) = \alpha(u_1)\beta(u_2)$, mentre
+        $(\beta \otimes \alpha)(u_1, u_2) = \beta(u_1)\alpha(u_2)$)}.
+        \end{osservazione}
+        \textcolor{violet}{Dobbiamo individuare una base dello spazio tensoriale
+        $T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)$ e poi lavoreremo
+        soltanto con i tensori in $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$
+        (di tipo $(\textcolor{hotpink}{0}, \textcolor{verde}{s})$), cioè quelli covarianti.}
