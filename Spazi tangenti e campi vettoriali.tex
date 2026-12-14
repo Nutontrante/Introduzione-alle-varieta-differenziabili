@@ -3409,9 +3409,35 @@
             := \sum_{i=1}^n \xi^i
             \left(\frac{\partial}{\partial x^i}\right)_{\varphi^{-1}(x)}
         \end{equation}
+        {\color{violet}
+        $\Phi^{-1} \colon \varphi(U) \times \mathbb{R}^n \longrightarrow \pi^{-1}(U)$
+
+        Fissata $(x, \xi) \in \varphi(U) \times \mathbb{R}^n$ vogliamo costruire
+        l'unico vettore tangente $v \in \pi^{-1}(U)$ tale che $\Phi(v) = (x, \xi)$
+        (provando così che $\Phi$ è bigettiva e determinando $\Phi^{-1}(x, \xi) = v$)
+
+        Posto $p = \pi(v)$ sappiamo che le prime $n$ entrate devono soddisfare
+        $\varphi(p) = x \overset{\substack{\varphi \\ \text{bigiezione}}}{\Rightarrow}
+        \exists ! \, p \in U$ tale che $p = \varphi^{-1}(x)$; questo fissa lo
+        spazio tangente $T_p M = T_{\varphi^{-1}(x)} M$ in cui deve vivere il
+        vettore $v$
+
+        Una volta noto $p = \varphi^{-1}(x)$ nello spazio $T_p M$ è fissata la
+        base coordinata
+        $\left\{\left(\frac{\partial}{\partial x^i}\right)_{\varphi^{-1}(x)}\right\}_{i=1,\dots,n}$
+        e le ultime $n$ entrate $(\xi^1, \dots, \xi^n)$ devono essere esattamente
+        le componenti di $v$ rispetto a questa base: esiste quindi un unico
+        vettore con tali componenti
+        \[
+            v = \sum_{i=1}^n \xi^i
+            \left(\frac{\partial}{\partial x^i}\right)_{\varphi^{-1}(x)}
+        \]}
+
         L'idea alla base della costruzione di una struttura di varietà
         differenziabile su $TM$ è quella di far sì che tutte queste carte siano
-        effettivamente carte locali ammissibili. In tal modo le $2n$ coordinate
+        effettivamente carte locali ammissibili. 
+        
+        In tal modo le $2n$ coordinate
         che vengono attribuite ad un generico vettore tangente $v$ sono costituite
         dalle coordinate del suo punto di applicazione insieme alle componenti
         dello stesso vettore nella base coordinata di $T_p M$.
@@ -3420,18 +3446,25 @@
         cui queste carte subordinate alle carte di $M$ non possono ancora essere
         riguardate come omeomorfismi.
 
-        \textcolor{violet}{(Attenzione all'ordine logico: non possiamo ancora
+        { \color{violet} Attenzione all'ordine logico: non possiamo ancora
         parlare di $\Phi$ come omeomorfismo o diffeomorfismo perché $TM$ è fin qui
-        un puro insieme. Per dotare $TM$ di struttura differenziabile dovremo:
+        un puro insieme. 
+        
+        Per dotare $TM$ di struttura differenziabile dovremo:
+        
         1)~definire una topologia $\tau$ su $TM$ che renda aperti i
         $\pi^{-1}(U_\alpha)$ e omeomorfismi le $\Phi_\alpha$;
+        
         2)~provare che $(TM, \tau)$ è $T_2$ e a base numerabile;
+        
         3)~verificare che le funzioni di transizione
         $\Phi_\beta \circ \Phi_\alpha^{-1}$ tra aperti di $\mathbb{R}^{2n}$ siano
-        diffeomorfismi. Solo dopo aver ottenuto la struttura differenziabile
+        diffeomorfismi. 
+        
+        Solo dopo aver ottenuto la struttura differenziabile
         (\textcolor{hotpink}{Teorema~\ref{th:esistenza_di_atlanti_massimali}})
         ogni carta $\Phi_\alpha$ risulterà a posteriori un diffeomorfismo per la
-        Prop.~\ref{prop:carta_locale_e_diffeomorfismo}.)}
+        Prop.~\ref{prop:carta_locale_e_diffeomorfismo}. }
         \end{osservazione}
         \newpage
         \begin{proposizione}[Espressione della carta subordinata tramite il differenziale]
