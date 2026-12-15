@@ -3542,7 +3542,7 @@
         Quindi l'applicazione inversa di $\Phi$ è data da
         \begin{equation}
         \label{eq:inversa_carta_subordinata_differenziale}
-            \Phi^{-1}(x, \xi) = (d\varphi^{-1})_x(\xi)= (x, \xi) \in \varphi(U) \times \mathbb{R}^n
+            \Phi^{-1}(x, \xi) = (d\varphi^{-1})_x(\xi) \qquad \forall (x, \xi) \in \varphi(U) \times \mathbb{R}^n
         \end{equation}}
         \end{proposizione}
         \begin{proof}
@@ -3604,7 +3604,7 @@
         \end{align*}}
 
         Quindi utilizzando l'isomorfismo canonico
-        $T_{\varphi(p)} \varphi(U) \cong \mathbb{R}^n$
+        $T_{\varphi(p)} \varphi(U) \equiv \mathbb{R}^n$
 
         \textcolor{violet}{(Prop.~\ref{prop:spazio_tangente_aperto} e
         \ref{prop:spazio_tangente_spazio_vettoriale_canonico}, che manda
@@ -3645,7 +3645,10 @@
         \]}
         \end{proof}
 
-        \textcolor{violet}{Il nostro obiettivo è ora dimostrare che il fibrato tangente $TM$ di una varietà differenziabile di dimensione $n \geq 1$ ammette una struttura naturale di varietà differenziabile di dimensione $2n$ rispetto alla quale la proiezione $\pi \colon TM \to M$ è differenziabile ed è una sommersione. Prima di enunciare e dimostrare il teorema premettiamo due strumenti preliminari: un lemma che permette di analizzare le funzioni di transizione tra le carte subordinate e la proposizione di Lindelöf che ci servirà per la seconda numerabilità di $TM$.}
+        \textcolor{violet}{Il nostro obiettivo è ora dimostrare che il fibrato tangente $TM$ di una varietà differenziabile di dimensione $n \geq 1$ ammette
+         una struttura naturale di varietà differenziabile di dimensione $2n$ rispetto alla quale la proiezione $\pi \colon TM \to M$ è differenziabile 
+         ed è una sommersione. Prima di enunciare e dimostrare il teorema premettiamo due strumenti preliminari: un lemma che permette di analizzare le
+          funzioni di transizione tra le carte subordinate e la proposizione di Lindelöf che ci servirà per la seconda numerabilità di $TM$.}
         \newpage
         \begin{lemma}[Diffeomorfismo indotto su $U \times \mathbb{R}^n$]
         \label{lem:diffeomorfismo_indotto_su_prodotto_aperto_Rn}
@@ -3664,9 +3667,8 @@
         \end{equation}
         è un \textcolor{red}{diffeomorfismo} tra aperti di $\mathbb{R}^{2n} = \mathbb{R}^n \times \mathbb{R}^n$ e inoltre
         \[
-            \color{red} \det\bigl(J(F)_{(x, \xi)}\bigr) > 0
+            \color{red} \det\bigl(J(F)_{(x, \xi)}\bigr) > 0 \qquad \forall (x, \xi) \in U \times \mathbb{R}^n
         \]
-        per ogni $(x, \xi) \in U \times \mathbb{R}^n$.
         \end{lemma}
 
         \begin{proof}
@@ -3715,9 +3717,17 @@
         \label{th:struttura_varieta_differenziabile_fibrato_tangente}
         \mbox{}
 
-        Il \textcolor{red}{fibrato tangente $TM$} di una varietà differenziabile di dimensione $n \geq 1$ ammette una \textcolor{red}{struttura naturale di varietà differenziabile di dimensione $2n$} rispetto alla quale la proiezione \textcolor{red}{$\pi \colon TM \longrightarrow M$ è differenziabile ed è una sommersione}.
-        \end{teorema}
+        Il \textcolor{red}{fibrato tangente $TM$} di una varietà differenziabile di dimensione $n \geq 1$ ammette una \textcolor{red}{struttura naturale di varietà differenziabile di dimensione $2n$} 
+        rispetto alla quale la proiezione \textcolor{red}{$\pi \colon TM \longrightarrow M$ è differenziabile ed è una sommersione}.
 
+        \textcolor{blu}{(Localmente $TM$ si identifica con
+        $U \times \mathbb{R}^n$: $\pi^{-1}(U) \equiv \varphi(U) \times \mathbb{R}^n
+        \equiv U \times \mathbb{R}^n$)}
+
+        \textcolor{violet}{(diffeomorfismi locali tramite $\Phi$ e
+        $\varphi^{-1} \times id_{\mathbb{R}^n}$; globalmente in generale
+        $TM \not\equiv M \times \mathbb{R}^n$, es.\ $S^2$)}
+        \end{teorema}
         \begin{proof}
         \mbox{}
 
