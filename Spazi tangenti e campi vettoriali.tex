@@ -3516,7 +3516,7 @@
             (d\varphi)_p \colon T_p M \longrightarrow \mathbb{R}^n
         \]
         come un isomorfismo lineare
-        
+
         \textcolor{violet}{(e simmetricamente il suo
         inverso $(d\varphi^{-1})_x = (d\varphi)_{\varphi^{-1}(x)}^{-1} \colon
         \mathbb{R}^n \to T_{\varphi^{-1}(x)} M$ per ogni
@@ -3527,19 +3527,19 @@
         \label{prop:carta_subordinata_tramite_differenziale}
         \mbox{}
 
-        Per ogni carta locale $(U, \varphi)$ per la corrispondente carta subordinata $(\pi^{-1}(U), \Phi)$ su $TM$ risulta per ogni $v \in \pi^{-1}(U)$:
+        Sia $(U, \varphi)$ carta locale di $M$ allora la carta locale $(\pi^{-1}(U), \Phi)$ di $TM$ 
+        subordinata a $(U, \varphi)$ soddisfa:
         \begin{equation}
         \label{eq:carta_subordinata_differenziale}
-            \color{red} \Phi(v) = \bigl(\varphi(p), (d\varphi)_p(v)\bigr) \qquad \text{dove } p := \pi(v)
+            \color{red} \Phi(v) = \bigl(\varphi(p), (d\varphi)_p(v)\bigr) \qquad \text{dove } p := \pi(v) \quad \forall v \in \pi^{-1}(U)
         \end{equation}
+        {\color{blu}
         Quindi l'applicazione inversa di $\Phi$ è data da
         \begin{equation}
         \label{eq:inversa_carta_subordinata_differenziale}
-            \color{red} \Phi^{-1}(x, \xi) = (d\varphi^{-1})_x(\xi) \qquad (x, \xi) \in \varphi(U) \times \mathbb{R}^n
-        \end{equation}
+            \Phi^{-1}(x, \xi) = (d\varphi^{-1})_x(\xi) \qquad (x, \xi) \in \varphi(U) \times \mathbb{R}^n
+        \end{equation}}
         \end{proposizione}
-
-        Nella \eqref{eq:carta_subordinata_differenziale} il differenziale $(d\varphi)_p$ di $\varphi \colon U \to \varphi(U)$ nel punto $p$ è considerato in modo naturale come applicazione lineare $(d\varphi)_p \colon T_p M \to \mathbb{R}^n$ stante l'isomorfismo canonico tra lo spazio tangente $T_p U$ e $T_p M$ \textcolor{violet}{(Prop.~\ref{prop:spazio_tangente_aperto})} e l'isomorfismo canonico tra lo spazio tangente $T_{\varphi(p)} \varphi(U) = T_{\varphi(p)} \mathbb{R}^n$ e $\mathbb{R}^n$ \textcolor{violet}{(Prop.~\ref{prop:spazio_tangente_aperto} e Prop.~\ref{prop:spazio_tangente_spazio_vettoriale_canonico})}. Ricordiamo che quest'ultimo è l'isomorfismo che trasforma ordinatamente la base coordinata $\left\{\left(\frac{\partial}{\partial u^i}\right)_{\varphi(p)}\right\}$ relativa alle coordinate standard $u^1, \dots, u^n$ nella base canonica $\{\varepsilon_i\}$ di $\mathbb{R}^n$.
 
         \begin{proof}
         \mbox{}
