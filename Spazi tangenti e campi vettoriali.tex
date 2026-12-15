@@ -3531,34 +3531,118 @@
         subordinata a $(U, \varphi)$ soddisfa:
         \begin{equation}
         \label{eq:carta_subordinata_differenziale}
-            \color{red} \Phi(v) = \bigl(\varphi(p), (d\varphi)_p(v)\bigr) \qquad \text{dove } p := \pi(v) \quad \forall v \in \pi^{-1}(U)
+        \color{red}
+        \begin{aligned}
+            \Phi(v) &= \bigl(\varphi(p), (d\varphi)_p(v)\bigr)
+                \qquad \qquad  \text{ dove } p := \pi(v) \quad \forall v \in \pi^{-1}(U) \\
+            &= \bigl((\varphi \circ \pi)(v), (d\varphi)_{\pi(v)}(v)\bigr) 
+        \end{aligned}
         \end{equation}
         {\color{blu}
         Quindi l'applicazione inversa di $\Phi$ è data da
         \begin{equation}
         \label{eq:inversa_carta_subordinata_differenziale}
-            \Phi^{-1}(x, \xi) = (d\varphi^{-1})_x(\xi) \qquad (x, \xi) \in \varphi(U) \times \mathbb{R}^n
+            \Phi^{-1}(x, \xi) = (d\varphi^{-1})_x(\xi)= (x, \xi) \in \varphi(U) \times \mathbb{R}^n
         \end{equation}}
         \end{proposizione}
-
         \begin{proof}
         \mbox{}
 
-        Sia $p \in U$; sappiamo \textcolor{violet}{(per la Prop.~\ref{prop:matrice_associata_differenziale_rispetto_a_basi_coordinate})} che la matrice associata al differenziale $(d\varphi)_p$ rispetto alle basi coordinate di $T_p M$ e di $T_{\varphi(p)} \varphi(U)$ è la matrice Jacobiana nel punto $\varphi(p)$ della funzione $id_{\varphi(U)} \circ \varphi \circ \varphi^{-1} = id_{\varphi(U)}$ che è la matrice identica $I_n$. Pertanto
-        \[
-            (d\varphi)_p\left(\left(\frac{\partial}{\partial x^i}\right)_p\right) = \left(\frac{\partial}{\partial u^i}\right)_{\varphi(p)} \qquad i = 1, \dots, n
-        \]
-        Quindi utilizzando l'isomorfismo canonico $T_{\varphi(p)} \varphi(U) \cong \mathbb{R}^n$ possiamo scrivere
-        \[
-            (d\varphi)_p\left(\left(\frac{\partial}{\partial x^i}\right)_p\right) = \varepsilon_i
-        \]
-        Ciò premesso dato un vettore tangente $\displaystyle v = \sum_{i=1}^n v^i \left(\frac{\partial}{\partial x^i}\right)_p$ in $\pi^{-1}(U)$ si ha
-        \[
-            (d\varphi)_p(v) = \sum_{i=1}^n v^i (d\varphi)_p\left(\left(\frac{\partial}{\partial x^i}\right)_p\right) = \sum_{i=1}^n v^i \varepsilon_i = (v^1, \dots, v^n)
-        \]
-        Ciò giustifica la \eqref{eq:carta_subordinata_differenziale} stante la definizione \eqref{eq:definizione_carta_subordinata_TM} di $\Phi$.
+        \textcolor{violet}{\textbf{Obiettivo:} confrontando
+        \eqref{eq:definizione_carta_subordinata_TM} e
+        \eqref{eq:carta_subordinata_differenziale} basta provare che
+        $(d\varphi)_p(v) = (v^1, \dots, v^n)$; per linearità
+        (Prop.~\ref{prop:linearita_differenziale_applicazione}) è sufficiente
+        valutare $(d\varphi)_p$ sulla base coordinata
+        $\left\{\left(\frac{\partial}{\partial x^i}\right)_p\right\}$}
 
-        \textcolor{violet}{(Per la \eqref{eq:inversa_carta_subordinata_differenziale} ricordiamo che $\varphi \colon U \to \varphi(U)$ è un diffeomorfismo per la Prop.~\ref{prop:carta_locale_e_diffeomorfismo} quindi per la \eqref{eq:differenziale_tra_varieta_diffeomorfismo} $(d\varphi)_p$ è invertibile con inversa $(d\varphi)_p^{-1} = (d\varphi^{-1})_{\varphi(p)}$; posto $p = \varphi^{-1}(x)$ si ha infatti $\Phi\bigl((d\varphi^{-1})_x(\xi)\bigr) = \bigl(\varphi(p), (d\varphi)_p((d\varphi^{-1})_x(\xi))\bigr) = (x, \xi)$.)}
+        Sia $p \in U$; sappiamo \textcolor{violet}{(per la
+        Prop.~\ref{prop:matrice_associata_differenziale_rispetto_a_basi_coordinate}
+        applicata all'applicazione $\textcolor{red}{\varphi} \colon U \to
+        \varphi(U)$ scegliendo come carta sul dominio la stessa
+        $(U, \textcolor{celeste}{\varphi})$ e come carta sul codominio
+        $(\varphi(U), \textcolor{amber}{id_{\varphi(U)}})$)} che la matrice
+        associata al differenziale $(d\varphi)_p$ rispetto alle basi coordinate
+        di $T_p M$ e di $T_{\varphi(p)} \varphi(U)$ è la matrice Jacobiana nel
+        punto $\varphi(p)$ della funzione
+        \[
+            \underbrace{\textcolor{amber}{id_{\varphi(U)}}}_{\substack{
+                \textcolor{violet}{\text{carta su}} \\
+                \textcolor{violet}{\varphi(U)}}}
+            \circ
+            \underbrace{\textcolor{red}{\varphi}}_{\substack{
+                \textcolor{violet}{\text{app. da}} \\
+                \textcolor{violet}{\text{differenziare}}}}
+            \circ
+            \underbrace{\textcolor{celeste}{\varphi^{-1}}}_{\substack{
+                \textcolor{violet}{\text{inversa della}} \\
+                \textcolor{violet}{\text{carta su } U}}}
+            = id_{\varphi(U)}
+        \]
+        che è la matrice identica $I_n$.
+        
+        Pertanto
+        \textcolor{violet}{(poiché una mappa lineare rappresentata da $I_n$
+        manda l'$i$-esimo vettore della prima base nell'$i$-esimo della seconda)}
+        \[
+            (d\varphi)_p\left(\left(\frac{\partial}{\partial x^i}\right)_p\right)
+            = \left(\frac{\partial}{\partial u^i}\right)_{\varphi(p)}
+            \qquad i = 1, \dots, n
+        \]
+        {\color{violet}
+        \textbf{Verifica diretta (senza matrici):} per ogni
+        $f \in \mathcal{F}(\varphi(p))$, applicando la definizione di
+        differenziale (Def.~\ref{def:differenziale_applicazione_differenziabile})
+        e quella di vettore coordinato si ottiene direttamente:
+        \begin{align*}
+            (d\varphi)_p\left(\left(\frac{\partial}{\partial x^i}\right)_p\right)(f)
+            &= \left(\frac{\partial}{\partial x^i}\right)_p (f \circ \varphi)
+            = \frac{\partial\bigl((f \circ \varphi) \circ \varphi^{-1}\bigr)}
+                {\partial u^i}\bigl(\varphi(p)\bigr) \\
+            &= \frac{\partial f}{\partial u^i}\bigl(\varphi(p)\bigr)
+            = \left(\frac{\partial}{\partial u^i}\right)_{\varphi(p)}(f)
+        \end{align*}}
+
+        Quindi utilizzando l'isomorfismo canonico
+        $T_{\varphi(p)} \varphi(U) \cong \mathbb{R}^n$
+
+        \textcolor{violet}{(Prop.~\ref{prop:spazio_tangente_aperto} e
+        \ref{prop:spazio_tangente_spazio_vettoriale_canonico}, che manda
+        $\left(\frac{\partial}{\partial u^i}\right)_{\varphi(p)} \mapsto
+        \varepsilon_i$)} possiamo scrivere
+        \[
+            (d\varphi)_p\left(\left(\frac{\partial}{\partial x^i}\right)_p\right)
+            = \varepsilon_i
+        \]
+        Ciò premesso dato un vettore tangente
+        $\displaystyle v = \sum_{i=1}^n v^i
+        \left(\frac{\partial}{\partial x^i}\right)_p$ in $\pi^{-1}(U)$ si ha
+        \[
+            (d\varphi)_p(v)
+            \overset{\textcolor{violet}{\text{lin.}}}{=}
+            \sum_{i=1}^n v^i
+            (d\varphi)_p\left(\left(\frac{\partial}{\partial x^i}\right)_p\right)
+            = \sum_{i=1}^n v^i \varepsilon_i
+            = (v^1, \dots, v^n)
+        \]
+        Ciò giustifica la \eqref{eq:carta_subordinata_differenziale} stante la
+        definizione \eqref{eq:definizione_carta_subordinata_TM} di $\Phi$.
+
+        {\color{violet}
+        Per giustificare la \eqref{eq:inversa_carta_subordinata_differenziale}
+        ricordiamo che $\varphi \colon U \to \varphi(U)$ è un diffeomorfismo
+        (Prop.~\ref{prop:carta_locale_e_diffeomorfismo}) quindi per la
+        \eqref{eq:differenziale_tra_varieta_diffeomorfismo} $(d\varphi)_p$ è
+        invertibile con inversa $(d\varphi)_p^{-1} = (d\varphi^{-1})_{\varphi(p)}$;
+        fissata $(x, \xi) \in \varphi(U) \times \mathbb{R}^n$ e posto
+        $p = \varphi^{-1}(x)$ si verifica infatti:
+        \[
+            \Phi\bigl((d\varphi^{-1})_x(\xi)\bigr)
+            \overset{\eqref{eq:carta_subordinata_differenziale}}{=}
+            \Bigl(\varphi(p), \, (d\varphi)_p\bigl((d\varphi^{-1})_x(\xi)\bigr)\Bigr)
+            = \bigl(\varphi(\varphi^{-1}(x)), \, \xi\bigr)
+            = (x, \xi)
+        \]}
         \end{proof}
 
         \textcolor{violet}{Il nostro obiettivo è ora dimostrare che il fibrato tangente $TM$ di una varietà differenziabile di dimensione $n \geq 1$ ammette una struttura naturale di varietà differenziabile di dimensione $2n$ rispetto alla quale la proiezione $\pi \colon TM \to M$ è differenziabile ed è una sommersione. Prima di enunciare e dimostrare il teorema premettiamo due strumenti preliminari: un lemma che permette di analizzare le funzioni di transizione tra le carte subordinate e la proposizione di Lindelöf che ci servirà per la seconda numerabilità di $TM$.}
