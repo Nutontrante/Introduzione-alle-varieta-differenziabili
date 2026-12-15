@@ -3674,41 +3674,101 @@
         \begin{proof}
         \mbox{}
 
-        Si tratta di esplicitare $F$; denotate con $f^i$ le funzioni componenti di $f$ risulta per ogni $x \in U$ e $\xi = (\xi^1, \dots, \xi^n) \in \mathbb{R}^n$ \textcolor{violet}{(poiché per la Prop.~\ref{prop:matrice_associata_differenziale_rispetto_a_basi_coordinate} $(df)_x$ è rappresentato dalla matrice Jacobiana $(Jf)_x$)}:
+        Si tratta di esplicitare $F$; denotate con $f^i$ le funzioni componenti
+        di $f$ risulta per ogni $x \in U$ e $\xi = (\xi^1, \dots, \xi^n) \in
+        \mathbb{R}^n$ \textcolor{violet}{(poiché per la
+        Prop.~\ref{prop:matrice_associata_differenziale_rispetto_a_basi_coordinate}
+        $(df)_x$ è rappresentato dalla matrice Jacobiana $J(f)_x$)}:
         \[
-            F(x, \xi) = \bigl(f(x), (Jf)_x \xi\bigr) = \left(f^1(x), \dots, f^n(x), \sum_{j=1}^n \frac{\partial f^1}{\partial x^j}(x) \xi^j, \dots, \sum_{j=1}^n \frac{\partial f^n}{\partial x^j}(x) \xi^j\right)
+            F(x, \xi) = \bigl(f(x), \, J(f)_x \xi\bigr) 
+            = \left(f^1(x), \dots, f^n(x), \,
+            \sum_{k=1}^n \frac{\partial f^1}{\partial x^k}(x) \xi^k, \dots,
+            \sum_{k=1}^n \frac{\partial f^n}{\partial x^k}(x) \xi^k\right)
         \]
-        e quindi $F$ è di classe $C^\infty$ \textcolor{violet}{(le sue componenti sono funzioni $C^\infty$ in $(x, \xi)$ essendo \textcolor{orange}{$f$ di classe $C^\infty$})}.
+        e quindi $F$ è di classe $C^\infty$ \textcolor{violet}{(le sue $2n$
+        componenti sono funzioni $C^\infty$ in $(x, \xi)$ essendo
+        \textcolor{orange}{$f$ di classe $C^\infty$})}.
 
         Notiamo che $F$ è invertibile con funzione inversa
         \[
             F^{-1}(y, \xi) = \bigl(f^{-1}(y), (df^{-1})_y(\xi)\bigr)
         \]
-        \textcolor{violet}{(verifica immediata usando la \eqref{eq:differenziale_tra_varieta_diffeomorfismo} poiché \textcolor{orange}{$f$ è diffeomorfismo})} che è dello stesso tipo; pertanto $F$ è un diffeomorfismo.
+        che è dello stesso tipo \textcolor{violet}{(infatti applicando la
+        \eqref{eq:differenziale_tra_varieta_diffeomorfismo} al
+        \textcolor{orange}{diffeomorfismo $f$} si verifica subito che
+        $F^{-1}\bigl(F(x, \xi)\bigr) = \bigl(f^{-1}(f(x)), \,
+        (df^{-1})_{f(x)}((df)_x(\xi))\bigr) = (x, \xi)$ e analogamente
+        $F \circ F^{-1} = id_{V \times \mathbb{R}^n}$; inoltre $F^{-1}$ è
+        $C^\infty$ ripetendo il ragionamento precedente sul diffeomorfismo
+        $f^{-1}$)}; pertanto $F$ è un diffeomorfismo.
 
-        Infine utilizzando il fatto che le $f^i$ non dipendono dalle coordinate $\xi^j$ per ogni $(x, \xi) \in U \times \mathbb{R}^n$ è semplice ricavare che la matrice Jacobiana di $F$ nel punto $(x, \xi)$ è della forma a blocchi
+        Infine utilizzando il fatto che le $f^i$ non dipendono dalle coordinate
+        $\xi^j$ per ogni $(x, \xi) \in U \times \mathbb{R}^n$ è semplice
+        ricavare che la matrice Jacobiana di $F$ nel punto $(x, \xi)$ è della
+        forma a blocchi \textcolor{violet}{(derivando rispetto a $x$ nelle prime
+        $n$ colonne e rispetto a $\xi$ nelle ultime $n$)}
         \[
-            J(F)_{(x, \xi)} = \begin{pmatrix} Jf_x & 0 \\ * & Jf_x \end{pmatrix}
+            J(F)_{(x, \xi)}
+            \textcolor{violet}{=
+            \begin{pmatrix}
+                \dfrac{\partial f}{\partial x} &
+                \dfrac{\partial f}{\partial \xi} \\[10pt]
+                \dfrac{\partial \bigl(J(f)_x \xi\bigr)}{\partial x} &
+                \dfrac{\partial \bigl(J(f)_x \xi\bigr)}{\partial \xi}
+            \end{pmatrix}}
+            = \begin{pmatrix} J(f)_x & 0 \\ * & J(f)_x \end{pmatrix}
         \]
-        il cui determinante è pari a $\bigl(\det(Jf)_x\bigr)^2 > 0$ \textcolor{violet}{(poiché \textcolor{orange}{$f$ è diffeomorfismo} $(df)_x$ è un isomorfismo per la \eqref{eq:differenziale_tra_varieta_diffeomorfismo} quindi $\det(Jf)_x \neq 0$)}.
-        \end{proof}
+        il cui determinante è pari a $\bigl(\det J(f)_x\bigr)^2 > 0$
+        \textcolor{violet}{(poiché \textcolor{orange}{$f$ è diffeomorfismo}
+        $(df)_x$ è un isomorfismo per la
+        \eqref{eq:differenziale_tra_varieta_diffeomorfismo} quindi
+        $\det J(f)_x \neq 0$; geometricamente questo assicura che i cambi di
+        carta su $TM$ avranno sempre Jacobiano positivo rendendo $TM$ sempre
+        orientabile)}.
 
+        {\color{violet}
+        Nel dettaglio:
+        \begin{itemize}
+            \item $\frac{\partial f}{\partial \xi} = 0$ perché le $f^i(x)$ non
+            dipendono da $\xi$;
+            \item $\frac{\partial (J(f)_x \xi)}{\partial \xi} = J(f)_x$ perché
+            ogni componente $\sum_{k=1}^n \frac{\partial f^i}{\partial x^k}(x)\xi^k$
+            è lineare in $\xi$ e derivando rispetto a $\xi^j$ resta
+            $\frac{\partial f^i}{\partial x^j}(x)$;
+            \item il blocco $*$ raccoglie derivate seconde di $f$ che non
+            incidono sul determinante essendo la matrice triangolare inferiore a
+            blocchi quadrati $n \times n$.
+        \end{itemize}}
+        \end{proof}
+        \newpage
         Nel corso della dimostrazione dovremo anche discutere per $TM$ l'esistenza di una base numerabile della topologia soggiacente. Utilizzeremo il seguente fatto di topologia generale:
 
         \begin{proposizione}[Lindelöf]
         \label{prop:lindelof}
         \mbox{}
 
-        Sia $\textcolor{red}{(X, \tau)}$ uno spazio topologico a base numerabile. Allora \textcolor{red}{ogni ricoprimento aperto di $X$ ammette un sottoricoprimento numerabile}.
+        Sia $\textcolor{red}{(X, \tau)}$ uno spazio topologico a base numerabile 
+        allora \textcolor{red}{ogni ricoprimento aperto di $X$ ammette un sottoricoprimento numerabile}.
         \end{proposizione}
 
         \begin{osservazione}[Esistenza di un atlante numerabile]
         \label{oss:esistenza_atlante_numerabile}
         \mbox{}
 
-        Nel caso di una varietà topologica $M$ \textcolor{violet}{(che per definizione è a base numerabile)} abbiamo in particolare che fissato un atlante qualsiasi $\mathcal{A}$ esiste sempre un atlante numerabile di $M$ costituito da carte appartenenti a $\mathcal{A}$.
+        Nel caso di una varietà topologica $M$
+        \textcolor{violet}{(che per definizione è a base numerabile)} abbiamo in
+        particolare che fissato un atlante qualsiasi $\mathcal{A}$
+        \textcolor{violet}{(che potrebbe non essere numerabile, ad esempio
+        l'atlante massimale)} esiste sempre un atlante numerabile di $M$
+        costituito da carte appartenenti a $\mathcal{A}$
+        \textcolor{violet}{(applicando la Prop.~\ref{prop:lindelof} al
+        ricoprimento aperto formato dai domini delle carte di $\mathcal{A}$)}.
 
-        Non discuteremo in dettaglio la dimostrazione del risultato di Lindelöf; ci limitiamo a indicare che data una base numerabile $\mathfrak{B}$ e un ricoprimento $\mathcal{A}$ l'idea chiave per estrarne un ricoprimento numerabile è considerare gli aperti di $\mathfrak{B}$ che sono contenuti in qualche aperto di $\mathcal{A}$.
+        Non discuteremo in dettaglio la dimostrazione del risultato di Lindelöf;
+        ci limitiamo a indicare che data una base numerabile $\mathfrak{B}$ e un
+        ricoprimento $\mathcal{A}$ l'idea chiave per estrarne un ricoprimento
+        numerabile è considerare gli aperti di $\mathfrak{B}$ che sono contenuti
+        in qualche aperto di $\mathcal{A}$
         \end{osservazione}
 
         \textcolor{violet}{Ora disponiamo di tutti gli strumenti per enunciare e dimostrare il teorema principale sulla struttura di varietà differenziabile del fibrato tangente.}
@@ -3827,7 +3887,7 @@
 
         \textbf{\textcolor{red}{IV. Differenziabilità e sommersione della proiezione $\pi$}}
 
-        Infine verifichiamo che $\pi \colon TM \to M$ è un'applicazione differenziabile ed è una sommersione \textcolor{violet}{(Def.~\ref{def:sommersione_tra_varieta_differenziabili})}.
+        Infine verifichiamo che $\pi \colon TM \to M$ è un'applicazione differenziabile ed è una sommersione
 
         Fissiamo $v \in TM$; scelta una carta locale $(U_\alpha, \varphi_\alpha)$ in $\mathcal{A}$ passante per $p = \pi(v)$ risulta
         \[
@@ -3850,7 +3910,7 @@
         \]
         \textcolor{violet}{(che è lineare e surgettiva)}. In particolare $\pi \colon \pi^{-1}(U_\alpha) \to U_\alpha$ è una composizione di sommersioni \textcolor{violet}{(coincide con $\varphi_\alpha^{-1} \circ F \circ \Phi_\alpha$ dove $\Phi_\alpha$ e $\varphi_\alpha^{-1}$ sono diffeomorfismi per la Prop.~\ref{prop:carta_locale_e_diffeomorfismo} quindi i loro differenziali sono isomorfismi per la \eqref{eq:differenziale_tra_varieta_diffeomorfismo} e la composizione di applicazioni lineari surgettive è surgettiva per la \eqref{eq:differenziale_tra_varieta_composizione})} e quindi è una sommersione. Siccome gli $\pi^{-1}(U_\alpha)$ formano un ricoprimento aperto di $TM$ possiamo concludere che $\pi$ è una sommersione.
         \end{proof}
-
+        \newpage
         Concludiamo questo paragrafo dando una descrizione alternativa dei campi vettoriali su una varietà basata direttamente sulla struttura differenziabile del fibrato tangente:
 
         \begin{proposizione}[Campi vettoriali differenziabili come sezioni del fibrato tangente]
