@@ -3960,21 +3960,64 @@
 
         Verifichiamo ora che rispetto a $\tau$ tutte le $\Phi_\alpha$ sono omeomorfismi.
 
-        Risulta innanzitutto che $\Phi_\alpha$ è un'applicazione aperta: infatti se $V$ è aperto in $\pi^{-1}(U_\alpha)$ allora $V$ è anche aperto in $(TM, \tau)$ \textcolor{violet}{(poiché $\pi^{-1}(U_\alpha)$ è aperto in $TM$)} e quindi per definizione di $\tau$ la sua immagine $\Phi_\alpha(V) = \Phi_\alpha(V \cap \pi^{-1}(U_\alpha))$ è aperto in $\mathbb{R}^{2n}$ e quindi anche aperto in $\varphi_\alpha(U_\alpha) \times \mathbb{R}^n$.
+        Risulta che \underline{$\Phi_\alpha$ è un'applicazione aperta}
+        \textcolor{violet}{(manda aperti di $\pi^{-1}(U_\alpha)$ in aperti di
+        $\varphi_\alpha(U_\alpha) \times \mathbb{R}^n$)}:
 
-        Inoltre $\Phi_\alpha$ risulta continua in forza del fatto che le $\Phi_\beta \circ \Phi_\alpha^{-1}$ sono omeomorfismi: infatti si consideri un aperto $W$ di $\varphi_\alpha(U_\alpha) \times \mathbb{R}^n$. Vogliamo stabilire che $\Phi_\alpha^{-1}(W)$ è aperto e quindi occorre verificare che per ogni $\beta$ per cui $U_\alpha \cap U_\beta \neq \emptyset$ l'insieme $\Phi_\beta(\Phi_\alpha^{-1}(W) \cap \pi^{-1}(U_\beta))$ è aperto. A tal fine utilizziamo il fatto che
+        infatti se \textcolor{orange}{$V$ è aperto in $\pi^{-1}(U_\alpha)$}
+        allora $V$ è anche aperto in $(TM, \tau)$
+        \textcolor{violet}{($V = A \cap \pi^{-1}(U_\alpha)$ con
+        $A, \pi^{-1}(U_\alpha) \in \tau$)}
+        e quindi per definizione di $\tau$
+        \textcolor{violet}{(scelto l'indice $\alpha$)} la sua immagine
+
+        $\Phi_\alpha(V) \overset{\textcolor{violet}{V \subset \pi^{-1}(U_\alpha)}}{=} \Phi_\alpha\bigl(V \cap \pi^{-1}(U_\alpha)\bigr)$
+        è aperto in $\mathbb{R}^{2n}$ e quindi anche aperto in
+        $\varphi_\alpha(U_\alpha) \times \mathbb{R}^n$
+
+        Inoltre \underline{$\Phi_\alpha$ risulta continua} in forza del fatto che le $\Phi_\beta \circ \Phi_\alpha^{-1}$ sono
+        omeomorfismi \textcolor{violet}{(visto in \textcolor{red}{I})} :
+
+        infatti si consideri un aperto $W$ di $\varphi_\alpha(U_\alpha) \times \mathbb{R}^n$. 
+        
+        {\color{blu} Vogliamo stabilire che $\Phi_\alpha^{-1}(W)$ è aperto e quindi occorre verificare che per ogni $\beta$ per cui 
+        $U_\alpha \cap U_\beta \neq \emptyset$ l'insieme $\Phi_\beta(\Phi_\alpha^{-1}(W) \cap \pi^{-1}(U_\beta))$ è aperto.}
+        
+        A tal fine utilizziamo il fatto che
+        $\Phi_\beta \circ \Phi_\alpha^{-1} \colon \varphi_\alpha(U_\alpha \cap U_\beta) \times \mathbb{R}^n \longrightarrow \varphi_\beta(U_\alpha \cap U_\beta) \times \mathbb{R}^n$
+        è aperta \textcolor{violet}{(In \textcolor{red}{I} abbiamo visto che è un diffeomorfismo)} tenendo 
+        conto che l'insieme $\Phi_\alpha^{-1}(W) \cap \pi^{-1}(U_\beta)$ può interpretarsi come
         \[
-            \Phi_\beta \circ \Phi_\alpha^{-1} \colon \varphi_\alpha(U_\alpha \cap U_\beta) \times \mathbb{R}^n \longrightarrow \varphi_\beta(U_\alpha \cap U_\beta) \times \mathbb{R}^n
-        \]
-        è aperta; tenendo conto che l'insieme $\Phi_\alpha^{-1}(W) \cap \pi^{-1}(U_\beta)$ può interpretarsi come
-        \[
-            \Phi_\alpha^{-1}(W) \cap \pi^{-1}(U_\alpha) \cap \pi^{-1}(U_\beta) = \Phi_\alpha^{-1}(W) \cap \pi^{-1}(U_\alpha \cap U_\beta) = \Phi_\alpha^{-1}\bigl(W \cap (\varphi_\alpha(U_\alpha \cap U_\beta) \times \mathbb{R}^n)\bigr)
+        \begin{aligned}
+            \textcolor{violet}{\Phi_\alpha^{-1}(W) \cap \pi^{-1}(U_\beta)}
+            &\overset{\textcolor{violet}{\substack{
+                \Phi_\alpha^{-1}(W) \\ \subset \pi^{-1}(U_\alpha)
+            }}}{=}
+                \Phi_\alpha^{-1}(W) \cap \pi^{-1}(U_\alpha) \cap \pi^{-1}(U_\beta)
+            = \Phi_\alpha^{-1}(W) \cap \pi^{-1}(U_\alpha \cap U_\beta) \\
+            &\overset{\textcolor{violet}{\substack{
+                \eqref{eq:immagine_carta_subordinata_intersezione} \\
+                \Phi_\alpha \text{ bigettiva}
+            }}}{=}
+                \textcolor{violet}{
+                \Phi_\alpha^{-1}(W) \cap \Phi_\alpha^{-1}\bigl(
+                    \varphi_\alpha(U_\alpha \cap U_\beta) \times \mathbb{R}^n
+                \bigr)} \\
+            &\overset{\textcolor{violet}{\substack{
+                \Phi_\alpha^{-1} \text{ su} \\ \text{intersezione}
+            }}}{=}
+                \Phi_\alpha^{-1}\bigl(
+                    W \cap (\varphi_\alpha(U_\alpha \cap U_\beta) \times \mathbb{R}^n)
+                \bigr)
+        \end{aligned}
         \]
         si ottiene infatti
         \[
             \Phi_\beta\bigl(\Phi_\alpha^{-1}(W) \cap \pi^{-1}(U_\beta)\bigr) = (\Phi_\beta \circ \Phi_\alpha^{-1})\bigl(W \cap (\varphi_\alpha(U_\alpha \cap U_\beta) \times \mathbb{R}^n)\bigr)
         \]
-        e siccome $\Phi_\beta \circ \Phi_\alpha^{-1}$ è aperta si può concludere \textcolor{violet}{(poiché $W \cap (\varphi_\alpha(U_\alpha \cap U_\beta) \times \mathbb{R}^n)$ è aperto nel dominio di $\Phi_\beta \circ \Phi_\alpha^{-1}$)}.
+        e siccome $\Phi_\beta \circ \Phi_\alpha^{-1}$ è aperta si può concludere 
+        \textcolor{violet}{(poiché $W \cap (\varphi_\alpha(U_\alpha \cap U_\beta) \times \mathbb{R}^n)$ è aperto nel dominio 
+        di $\Phi_\beta \circ \Phi_\alpha^{-1}$)} che tutte le $\Phi_\alpha$ sono omeomorfismi.
 
         \textbf{\textcolor{red}{III. $TM$ è di Hausdorff ($T_2$) e a base numerabile}}
 
@@ -3983,15 +4026,62 @@
         \textbf{\textcolor{blu}{\underline{$TM$ è uno spazio di Hausdorff ($T_2$)}}}
 
         Dati due vettori $v \neq w$ in $TM$ si considerino i punti $p = \pi(v)$ e $q = \pi(w)$ di $M$:
+
+        {\color{violet} dobbiamo costruire due aperti $A, B \in \tau$ tali che $v \in A$, $w \in B$ e $A \cap B = \emptyset$. }
         \begin{itemize}
-            \item \textbf{Caso $p \neq q$:} esistono due carte ammissibili $(U_\alpha, \varphi_\alpha)$ e $(U_\beta, \varphi_\beta)$ tali che $p \in U_\alpha$, $q \in U_\beta$ e $U_\alpha \cap U_\beta = \emptyset$. Ciò perché \textcolor{orange}{$M$ è di Hausdorff} e le carte di $\mathcal{A}$ passanti per un punto assegnato costituiscono un sistema fondamentale di intorni dello stesso punto \textcolor{violet}{(Prop.~\ref{prop:atlante_differenziabile_massimale_domini_delle_carte_ammettono_un_sistema_fondamentale_di_intorni})}. Allora considerate le corrispondenti carte subordinate su $TM$ abbiamo $\pi^{-1}(U_\alpha) \cap \pi^{-1}(U_\beta) = \emptyset$ e quindi $\pi^{-1}(U_\alpha)$ e $\pi^{-1}(U_\beta)$ sono intorni aperti rispettivamente di $v$ e di $w$ disgiunti tra loro.
-            \item \textbf{Caso $p = q$:} fissata una carta ammissibile $(U_\alpha, \varphi_\alpha)$ passante per $p$ si ha che l'aperto $\pi^{-1}(U_\alpha)$ è uno spazio di Hausdorff (rispetto alla topologia relativa) in quanto è omeomorfo a $\varphi_\alpha(U_\alpha) \times \mathbb{R}^n$. Pertanto in tal caso esistono aperti $A$ e $B$ di $\pi^{-1}(U_\alpha)$ che separano $v$ e $w$ e sono anche aperti di $TM$.
+            \item \textbf{Caso $p \neq q$:} 
+             
+            $\overset{\substack{
+                \textcolor{orange}{M \text{ è } T_2} \\
+                \textcolor{violet}{\text{Prop.~}\ref{prop:atlante_differenziabile_massimale_domini_delle_carte_ammettono_un_sistema_fondamentale_di_intorni}}
+            }}{\Rightarrow} \exists$ 
+            due carte ammissibili $(U_\alpha, \varphi_\alpha)$ e $(U_\beta, \varphi_\beta)$ tali che $p \in U_\alpha$, $q \in U_\beta$ e $U_\alpha \cap U_\beta = \emptyset$. 
+            
+            Le carte di $\mathcal{A}$ passanti per un punto assegnato
+            costituiscono un sistema fondamentale di intorni dello stesso punto
+            \textcolor{violet}{(Prop.~\ref{prop:atlante_differenziabile_massimale_domini_delle_carte_ammettono_un_sistema_fondamentale_di_intorni}:
+            poiché $M$ è $T_2$ esistono intorni aperti disgiunti $A$ di $p$ e
+            $B$ di $q$, e dentro di essi troviamo carte con
+            $p \in U_\alpha \subset A$ e $q \in U_\beta \subset B$, da cui
+            $U_\alpha \cap U_\beta = \emptyset$)}
+
+            Allora considerate le corrispondenti carte subordinate su $TM$ abbiamo 
+            
+            $\textcolor{violet}{\pi^{-1}(\emptyset)= \pi^{-1}(U_\alpha \cap U_\beta) =}\pi^{-1}(U_\alpha) \cap \pi^{-1}(U_\beta) = \emptyset$ e quindi $\pi^{-1}(U_\alpha)$ e $\pi^{-1}(U_\beta)$ 
+            sono intorni aperti rispettivamente di $v$ e di $w$ disgiunti tra loro.
+            \item \textbf{Caso $p = q$:}
+
+            fissata una carta ammissibile $(U_\alpha, \varphi_\alpha)$ passante
+            per $p$ \textcolor{violet}{(così $v, w \in T_p M \subset
+            \pi^{-1}(U_\alpha)$)} si ha che l'aperto $\pi^{-1}(U_\alpha)$ è uno
+            spazio di Hausdorff (rispetto alla topologia indotta) in quanto è
+            omeomorfo a $\varphi_\alpha(U_\alpha) \times \mathbb{R}^n$
+            \textcolor{violet}{(tramite $\Phi_\alpha$, Parte~\textcolor{red}{II};
+            essendo $\varphi_\alpha(U_\alpha) \times \mathbb{R}^n \subset
+            \mathbb{R}^{2n}$ uno spazio $T_2$, la proprietà si conserva per
+            omeomorfismi)}.
+
+            Pertanto in tal caso esistono aperti $A$ e $B$ di
+            $\pi^{-1}(U_\alpha)$ che separano $v$ e $w$
+            \textcolor{violet}{($v \in A$, $w \in B$, $A \cap B = \emptyset$)}
+            e sono anche aperti di $TM$
+            \textcolor{violet}{(per definizione di topologia indotta
+            $A = U \cap \pi^{-1}(U_\alpha)$ con $U \in \tau$, ed essendo
+            $\pi^{-1}(U_\alpha) \in \tau$ dalla Parte~\textcolor{red}{II},
+            $A$ è intersezione di due aperti di $\tau$; analogamente per $B$)}.
         \end{itemize}
         Con ciò resta provato che $TM$ è uno spazio di Hausdorff.
 
         \textbf{\textcolor{blu}{\underline{$TM$ è a base numerabile}}}
 
-        Per ottenere una base numerabile della topologia di $TM$ basta considerare un atlante numerabile $\{(U_i, \varphi_i)\}_{i \in \mathbb{N}}$ di $M$ costituito da carte di $\mathcal{A}$ \textcolor{violet}{(che esiste per la Prop.~\ref{prop:lindelof} e l'Oss.~\ref{oss:esistenza_atlante_numerabile})}: è chiaro che i domini delle corrispondenti carte subordinate formano un ricoprimento aperto numerabile $\{\pi^{-1}(U_i)\}_{i \in \mathbb{N}}$ di $TM$. Ora ciascuno degli aperti di questo ricoprimento è uno spazio a base numerabile in quanto omeomorfo ad un aperto di $\mathbb{R}^{2n}$. Fissata per ciascuno di essi una base numerabile $\mathfrak{B}_i$ l'unione $\displaystyle \mathfrak{B} = \bigcup_{i \in \mathbb{N}} \mathfrak{B}_i$ di tutte queste basi è una base numerabile della topologia di $TM$ \textcolor{violet}{(unione numerabile di insiemi numerabili)}.
+        Per ottenere una base numerabile della topologia di $TM$ basta considerare un atlante numerabile $\{(U_i, \varphi_i)\}_{i \in \mathbb{N}}$ di $M$ costituito da
+        carte di $\mathcal{A}$ \textcolor{violet}{(che esiste per la Prop.~\ref{prop:lindelof} e l'Oss.~\ref{oss:esistenza_atlante_numerabile})}: è chiaro
+        che i domini delle corrispondenti carte subordinate formano un ricoprimento aperto numerabile $\{\pi^{-1}(U_i)\}_{i \in \mathbb{N}}$ di $TM$. 
+          
+        Ora ciascuno degli aperti di questo ricoprimento è uno spazio a base numerabile in quanto omeomorfo ad un aperto di $\mathbb{R}^{2n}$. 
+        
+        Fissata per ciascuno di essi una base numerabile $\mathfrak{B}_i$ l'unione $\displaystyle \mathfrak{B} = \bigcup_{i \in \mathbb{N}} \mathfrak{B}_i$ di tutte
+        queste basi è una base numerabile della topologia di $TM$ \textcolor{violet}{(unione numerabile di insiemi numerabili)}.
 
         \textbf{\textcolor{red}{IV. Differenziabilità e sommersione della proiezione $\pi$}}
 
