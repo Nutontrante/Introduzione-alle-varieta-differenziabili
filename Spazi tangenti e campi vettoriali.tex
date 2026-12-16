@@ -4083,36 +4083,73 @@
         \[ \mathfrak{B} = \bigcup_{i \in \mathbb{N}} \mathfrak{B}_i \] di tutte
         queste basi è una base numerabile della topologia di $TM$ \textcolor{violet}{(unione numerabile di insiemi numerabili)}.
 
-        \textbf{\textcolor{red}{IV. Differenziabilità e sommersione della proiezione $\pi$}}
+        \textbf{\textcolor{red}{IV. Differenziabilità e sommersione della
+        proiezione $\pi$}}
 
-        Infine verifichiamo che $\pi \colon TM \to M$ è un'applicazione differenziabile ed è una sommersione
+        Infine verifichiamo che $\pi \colon TM \to M$ \underline{è
+        un'applicazione differenziabile} ed \underline{è una sommersione}
 
-        Fissiamo $v \in TM$; scelta una carta locale $(U_\alpha, \varphi_\alpha)$ in $\mathcal{A}$ passante per $p = \pi(v)$ risulta
+        Fissiamo $v \in TM$; scelta una carta locale $(U_\alpha, \varphi_\alpha)$
+        in $\mathcal{A}$ passante per $p = \pi(v)$ risulta
         \[
             \pi\bigl(\pi^{-1}(U_\alpha)\bigr) = U_\alpha
         \]
-        e la rappresentazione locale $\varphi_\alpha \circ \pi \circ \Phi_\alpha^{-1}$ di $\pi$ rispetto alle carte $(\pi^{-1}(U_\alpha), \Phi_\alpha)$ e $(U_\alpha, \varphi_\alpha)$ è data semplicemente dalla proiezione:
+        e la rappresentazione locale
+        $\textcolor{celeste}{\varphi_\alpha \circ \pi \circ \Phi_\alpha^{-1}}$
+        di $\pi$ rispetto alle carte $(\pi^{-1}(U_\alpha), \Phi_\alpha)$ e
+        $(U_\alpha, \varphi_\alpha)$ è data semplicemente dalla proiezione:
         \begin{equation}
         \label{eq:rappresentazione_locale_proiezione_TM}
-            (x, \xi) \in \varphi_\alpha(U_\alpha) \times \mathbb{R}^n \longmapsto x \in \varphi_\alpha(U_\alpha)
+            \color{celeste}
+            (x, \xi) \in \varphi_\alpha(U_\alpha) \times \mathbb{R}^n
+            \longmapsto x \in \varphi_\alpha(U_\alpha)
         \end{equation}
         Infatti tenendo conto della \eqref{eq:inversa_carta_subordinata_differenziale}:
         \[
-            (\varphi_\alpha \circ \pi \circ \Phi_\alpha^{-1})(x, \xi) = \varphi_\alpha\Bigl(\pi\bigl((d\varphi_\alpha^{-1})_x(\xi)\bigr)\Bigr) = \varphi_\alpha\bigl(\varphi_\alpha^{-1}(x)\bigr) = x
+            \bigl(\varphi_\alpha \circ \pi \circ
+            \textcolor{amber}{\Phi_\alpha^{-1}}\bigr)(x, \xi)
+            = \varphi_\alpha\Bigl(
+                \textcolor{blu}{\pi\bigl(
+                    \textcolor{amber}{(d\varphi_\alpha^{-1})_x(\xi)}
+                \bigr)}
+            \Bigr)
+            = \varphi_\alpha\bigl(\textcolor{blu}{\varphi_\alpha^{-1}(x)}\bigr)
+            = x
         \]
-        Stante l'arbitrarietà di $v$ resta verificato che $\pi$ è differenziabile \textcolor{violet}{(la proiezione \eqref{eq:rappresentazione_locale_proiezione_TM} è differenziabile per la Prop.~\ref{prop:proiezioni-prodotto-differenziabili})}.
+        Stante l'arbitrarietà di $v$ resta verificato che
+        \underline{$\pi$ è differenziabile}
+        \textcolor{violet}{(la proiezione
+        \eqref{eq:rappresentazione_locale_proiezione_TM} è differenziabile per
+        la Prop.~\ref{prop:proiezioni-prodotto-differenziabili})}.
 
-        Notiamo infine che ciascuna rappresentazione locale $F = \varphi_\alpha \circ \pi \circ \Phi_\alpha^{-1}$ di $\pi$ appena discussa è ovviamente una sommersione: il suo differenziale in ogni punto è la corrispondente proiezione
+        Notiamo infine che ciascuna rappresentazione locale
+        $\textcolor{celeste}{F = \varphi_\alpha \circ \pi \circ \Phi_\alpha^{-1}}$
+        di $\pi$ appena discussa è ovviamente una sommersione: il suo
+        differenziale in ogni punto è la corrispondente proiezione
         \[
-            (x, \xi) \in \mathbb{R}^n \times \mathbb{R}^n \longmapsto x \in \mathbb{R}^n
+            \color{celeste}
+            (x, \xi) \in \mathbb{R}^n \times \mathbb{R}^n
+            \longmapsto x \in \mathbb{R}^n
         \]
         \textcolor{violet}{(che è lineare e surgettiva)}.
+
+        In particolare $\pi \colon \pi^{-1}(U_\alpha) \to U_\alpha$ è una
+        composizione di sommersioni \textcolor{violet}{(coincide con
+        $\textcolor{amber}{\varphi_\alpha^{-1}} \circ \textcolor{celeste}{F}
+        \circ \textcolor{amber}{\Phi_\alpha}$ dove
+        $\textcolor{amber}{\Phi_\alpha}$ e
+        $\textcolor{amber}{\varphi_\alpha^{-1}}$ sono diffeomorfismi per la
+        Prop.~\ref{prop:carta_locale_e_diffeomorfismo} quindi i loro
+        differenziali sono isomorfismi per la
+        \eqref{eq:differenziale_tra_varieta_diffeomorfismo} e la composizione
+        di applicazioni lineari surgettive è surgettiva per la
+        \eqref{eq:differenziale_tra_varieta_composizione})} e quindi è una
+        sommersione.
+
+        Siccome gli $\pi^{-1}(U_\alpha)$ formano un ricoprimento aperto di $TM$
+        possiamo concludere che
         
-        In particolare $\pi \colon \pi^{-1}(U_\alpha) \to U_\alpha$ è una composizione di sommersioni \textcolor{violet}{(coincide con $\varphi_\alpha^{-1} \circ F \circ \Phi_\alpha$ dove $\Phi_\alpha$ e $\varphi_\alpha^{-1}$ sono
-        diffeomorfismi per la Prop.~\ref{prop:carta_locale_e_diffeomorfismo} quindi i loro differenziali sono isomorfismi per la \eqref{eq:differenziale_tra_varieta_diffeomorfismo} e
-        la composizione di applicazioni lineari surgettive è surgettiva per la \eqref{eq:differenziale_tra_varieta_composizione})} e quindi è una sommersione.
-         
-        Siccome gli $\pi^{-1}(U_\alpha)$ formano un ricoprimento aperto di $TM$ possiamo concludere che $\pi$ è una sommersione.
+        \underline{$\pi$ è una sommersione}.
         \end{proof}
         \newpage
         Concludiamo questo paragrafo dando una descrizione alternativa dei campi vettoriali su una varietà basata direttamente sulla struttura differenziabile del fibrato tangente:
