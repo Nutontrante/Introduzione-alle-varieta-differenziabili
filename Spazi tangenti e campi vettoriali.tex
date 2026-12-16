@@ -4077,10 +4077,10 @@
         Per ottenere una base numerabile della topologia di $TM$ basta considerare un atlante numerabile $\{(U_i, \varphi_i)\}_{i \in \mathbb{N}}$ di $M$ costituito da
         carte di $\mathcal{A}$ \textcolor{violet}{(che esiste per la Prop.~\ref{prop:lindelof} e l'Oss.~\ref{oss:esistenza_atlante_numerabile})}: è chiaro
         che i domini delle corrispondenti carte subordinate formano un ricoprimento aperto numerabile $\{\pi^{-1}(U_i)\}_{i \in \mathbb{N}}$ di $TM$. 
-          
-        Ora ciascuno degli aperti di questo ricoprimento è uno spazio a base numerabile in quanto omeomorfo ad un aperto di $\mathbb{R}^{2n}$. 
-        
-        Fissata per ciascuno di essi una base numerabile $\mathfrak{B}_i$ l'unione $\displaystyle \mathfrak{B} = \bigcup_{i \in \mathbb{N}} \mathfrak{B}_i$ di tutte
+        \[ \color{violet} \bigcup_{i \in \mathbb{N}} \pi^{-1}(U_i) = \pi^{-1}\!\left(\bigcup_{i \in \mathbb{N}} U_i\right) = \pi^{-1}(M) = TM \]
+        Ora ciascuno degli aperti di questo ricoprimento è uno spazio a base numerabile in quanto omeomorfo ad un aperto di $\mathbb{R}^{2n}$,
+        fissiamo per ciascuno dei  $\pi^{-1}(U_i)$ una base numerabile $\mathfrak{B}_i$ l'unione 
+        \[ \mathfrak{B} = \bigcup_{i \in \mathbb{N}} \mathfrak{B}_i \] di tutte
         queste basi è una base numerabile della topologia di $TM$ \textcolor{violet}{(unione numerabile di insiemi numerabili)}.
 
         \textbf{\textcolor{red}{IV. Differenziabilità e sommersione della proiezione $\pi$}}
@@ -4106,7 +4106,13 @@
         \[
             (x, \xi) \in \mathbb{R}^n \times \mathbb{R}^n \longmapsto x \in \mathbb{R}^n
         \]
-        \textcolor{violet}{(che è lineare e surgettiva)}. In particolare $\pi \colon \pi^{-1}(U_\alpha) \to U_\alpha$ è una composizione di sommersioni \textcolor{violet}{(coincide con $\varphi_\alpha^{-1} \circ F \circ \Phi_\alpha$ dove $\Phi_\alpha$ e $\varphi_\alpha^{-1}$ sono diffeomorfismi per la Prop.~\ref{prop:carta_locale_e_diffeomorfismo} quindi i loro differenziali sono isomorfismi per la \eqref{eq:differenziale_tra_varieta_diffeomorfismo} e la composizione di applicazioni lineari surgettive è surgettiva per la \eqref{eq:differenziale_tra_varieta_composizione})} e quindi è una sommersione. Siccome gli $\pi^{-1}(U_\alpha)$ formano un ricoprimento aperto di $TM$ possiamo concludere che $\pi$ è una sommersione.
+        \textcolor{violet}{(che è lineare e surgettiva)}.
+        
+        In particolare $\pi \colon \pi^{-1}(U_\alpha) \to U_\alpha$ è una composizione di sommersioni \textcolor{violet}{(coincide con $\varphi_\alpha^{-1} \circ F \circ \Phi_\alpha$ dove $\Phi_\alpha$ e $\varphi_\alpha^{-1}$ sono
+        diffeomorfismi per la Prop.~\ref{prop:carta_locale_e_diffeomorfismo} quindi i loro differenziali sono isomorfismi per la \eqref{eq:differenziale_tra_varieta_diffeomorfismo} e
+        la composizione di applicazioni lineari surgettive è surgettiva per la \eqref{eq:differenziale_tra_varieta_composizione})} e quindi è una sommersione.
+         
+        Siccome gli $\pi^{-1}(U_\alpha)$ formano un ricoprimento aperto di $TM$ possiamo concludere che $\pi$ è una sommersione.
         \end{proof}
         \newpage
         Concludiamo questo paragrafo dando una descrizione alternativa dei campi vettoriali su una varietà basata direttamente sulla struttura differenziabile del fibrato tangente:
