@@ -3791,37 +3791,95 @@
         \begin{proof}
         \mbox{}
 
-        Fissiamo un \textcolor{orange}{atlante massimale $\mathcal{A} = \{(U_\alpha, \varphi_\alpha)\}$} che determina la struttura differenziabile su $M$. Per ciascuna carta $(U_\alpha, \varphi_\alpha)$ continuiamo a denotare con $(\pi^{-1}(U_\alpha), \Phi_\alpha)$ la corrispondente carta subordinata su $TM$ secondo la Def.~\ref{def:carta_locale_subordinata_fibrato_tangente}.
+        Fissiamo un \textcolor{orange}{atlante massimale $\mathcal{A} = \{(U_\alpha, \varphi_\alpha)\}$} che determina la struttura differenziabile su $M$. 
+        Per ciascuna carta $(U_\alpha, \varphi_\alpha)$ continuiamo a denotare con $(\pi^{-1}(U_\alpha), \Phi_\alpha)$ la corrispondente carta subordinata
+        su $TM$ secondo la Def.~\ref{def:carta_locale_subordinata_fibrato_tangente}.
 
         \textbf{\textcolor{red}{I. Analisi delle funzioni di transizione}}
 
-        Il primo obiettivo è munire $TM$ di una topologia rispetto alla quale gli insiemi $\pi^{-1}(U_\alpha)$ risultino aperti e le $\Phi_\alpha$ siano tutte omeomorfismi. A tal scopo conviene premettere l'analisi delle funzioni di transizione
+        {\color{violet}
+        (Anche senza una topologia su $TM$, le
+        $\Phi_\beta \circ \Phi_\alpha^{-1}$ agiscono già tra aperti di
+        $\mathbb{R}^{2n}$: provare subito che sono diffeomorfismi ci servirà
+        nella Parte~II per la continuità di $\Phi_\alpha$ e renderà
+        automatico l'atlante differenziabile dopo le Parti~II e~III.)}
+
+        Il primo obiettivo è munire $TM$ di una topologia rispetto alla quale
+        gli insiemi $\pi^{-1}(U_\alpha)$ risultino aperti e le $\Phi_\alpha$
+        siano tutte omeomorfismi, a tal scopo conviene premettere l'analisi
+        delle funzioni di transizione
         \[
-            \Phi_\beta \circ \Phi_\alpha^{-1} \colon \Phi_\alpha\bigl(\pi^{-1}(U_\alpha) \cap \pi^{-1}(U_\beta)\bigr) \longrightarrow \Phi_\beta\bigl(\pi^{-1}(U_\alpha) \cap \pi^{-1}(U_\beta)\bigr)
+            \Phi_\beta \circ \Phi_\alpha^{-1} \colon
+            \Phi_\alpha\Bigl(
+                \textcolor{violet}{\underbrace{\textcolor{verde}{
+                    \pi^{-1}(U_\alpha) \cap \pi^{-1}(U_\beta)
+                }}_{=\,\pi^{-1}(U_\alpha \cap U_\beta)}}
+            \Bigr)
+            \longrightarrow
+            \Phi_\beta\Bigl(
+                \textcolor{violet}{\underbrace{\textcolor{verde}{
+                    \pi^{-1}(U_\alpha) \cap \pi^{-1}(U_\beta)
+                }}_{=\,\pi^{-1}(U_\alpha \cap U_\beta)}}
+            \Bigr)
         \]
-        ovvero
-        \[
-            \Phi_\beta \circ \Phi_\alpha^{-1} \colon \Phi_\alpha\bigl(\pi^{-1}(U_\alpha \cap U_\beta)\bigr) \longrightarrow \Phi_\beta\bigl(\pi^{-1}(U_\alpha \cap U_\beta)\bigr)
-        \]
-        nell'ipotesi che $U_\alpha \cap U_\beta \neq \emptyset$. Intanto risulta per ogni $\alpha$:
+        nell'ipotesi che \textcolor{orange}{$U_\alpha \cap U_\beta \neq \emptyset$}.
+        
+        Intanto risulta per ogni $\alpha$ \textcolor{violet}{(e analogamente
+        per $\beta$, così determiniamo sia il dominio sia il codominio di
+        $\Phi_\beta \circ \Phi_\alpha^{-1}$)}:
         \begin{equation}
         \label{eq:immagine_carta_subordinata_intersezione}
-            \Phi_\alpha\bigl(\pi^{-1}(U_\alpha \cap U_\beta)\bigr) = \varphi_\alpha(U_\alpha \cap U_\beta) \times \mathbb{R}^n
+            \Phi_\alpha\bigl(\pi^{-1}(U_\alpha \cap U_\beta)\bigr)
+            = \textcolor{violet}{\underbrace{\textcolor{verde}{
+                \varphi_\alpha(U_\alpha \cap U_\beta)}}_{\substack{
+                \text{prima entrata } \varphi_\alpha(p) \\
+                \text{(aperto di } \mathbb{R}^n\text{)}}}}
+            \times
+            \textcolor{violet}{\underbrace{\textcolor{verde}{
+                \mathbb{R}^n}}_{\substack{
+                \text{seconda entrata} \\
+                (d\varphi_\alpha)_p(T_p M)}}}
         \end{equation}
-        Ciò segue facilmente dalla \eqref{eq:carta_subordinata_differenziale} perché $\pi\bigl(\pi^{-1}(U_\alpha \cap U_\beta)\bigr) = U_\alpha \cap U_\beta$ e per ogni $p \in U_\alpha \cap U_\beta$ si ha $(d\varphi_\alpha)_p(T_p M) = \mathbb{R}^n$ perché $\varphi_\alpha$ è un diffeomorfismo \textcolor{violet}{(Prop.~\ref{prop:carta_locale_e_diffeomorfismo} e \eqref{eq:differenziale_tra_varieta_diffeomorfismo})}.
+        Ciò segue facilmente dalla \eqref{eq:carta_subordinata_differenziale}
+        perché $\pi\bigl(\pi^{-1}(U_\alpha \cap U_\beta)\bigr) =
+        U_\alpha \cap U_\beta$ e per ogni $p \in U_\alpha \cap U_\beta$ si ha
+        $(d\varphi_\alpha)_p(T_p M) = \mathbb{R}^n$ perché $\varphi_\alpha$ è un
+        diffeomorfismo \textcolor{violet}{(Prop.~\ref{prop:carta_locale_e_diffeomorfismo}
+        e \eqref{eq:differenziale_tra_varieta_diffeomorfismo})}.
 
-        Ora utilizzando ancora la \eqref{eq:carta_subordinata_differenziale} e la \eqref{eq:inversa_carta_subordinata_differenziale} abbiamo che l'applicazione
+        Ora utilizzando ancora la \eqref{eq:carta_subordinata_differenziale} e
+        la \eqref{eq:inversa_carta_subordinata_differenziale} abbiamo che
+        l'applicazione
         \[
-            \Phi_\beta \circ \Phi_\alpha^{-1} \colon \varphi_\alpha(U_\alpha \cap U_\beta) \times \mathbb{R}^n \longrightarrow \varphi_\beta(U_\alpha \cap U_\beta) \times \mathbb{R}^n
+            \Phi_\beta \circ \Phi_\alpha^{-1} \colon
+            \varphi_\alpha(U_\alpha \cap U_\beta) \times \mathbb{R}^n
+            \longrightarrow
+            \varphi_\beta(U_\alpha \cap U_\beta) \times \mathbb{R}^n
         \]
+        \textcolor{violet}{(ha senso studiare la differenziabilità perché è una funzione tra aperti di $\mathbb{R}^{2n}$)} 
         è data da
         \begin{equation}
         \label{eq:funzione_transizione_carte_subordinate_TM}
-            (\Phi_\beta \circ \Phi_\alpha^{-1})(x, \xi) = \Bigl((\varphi_\beta \circ \varphi_\alpha^{-1})(x), \, d(\varphi_\beta \circ \varphi_\alpha^{-1})_x(\xi)\Bigr)
+        \begin{aligned}
+            (\Phi_\beta \circ \Phi_\alpha^{-1})(x, \xi)
+            &\overset{\textcolor{violet}{\eqref{eq:inversa_carta_subordinata_differenziale}}}{=}
+                \Phi_\beta\Bigl(
+                    (d\varphi_\alpha^{-1})_x(\xi)
+                \Bigr)
+            \overset{\textcolor{violet}{\eqref{eq:carta_subordinata_differenziale}}}{=}
+                \Bigl(\varphi_\beta( \varphi_\alpha^{-1}(x)), \,
+                (d\varphi_\beta)_{\varphi_\alpha^{-1}(x)} \bigl((d\varphi_\alpha^{-1})_x(\xi)\bigr)\Bigr) \\
+            & \, \, \, \, =\Bigl((\textcolor{celeste}{\varphi_\beta \circ \varphi_\alpha^{-1}})(x), \,
+                d(\textcolor{celeste}{\varphi_\beta \circ \varphi_\alpha^{-1}})_x(\xi)\Bigr)
+        \end{aligned}
         \end{equation}
-        \textcolor{violet}{(Infatti posto $p = \varphi_\alpha^{-1}(x)$ si ha $(\Phi_\beta \circ \Phi_\alpha^{-1})(x, \xi) = \Phi_\beta\bigl((d\varphi_\alpha^{-1})_x(\xi)\bigr) = \bigl(\varphi_\beta(p), (d\varphi_\beta)_p((d\varphi_\alpha^{-1})_x(\xi))\bigr) = \bigl((\varphi_\beta \circ \varphi_\alpha^{-1})(x), d(\varphi_\beta \circ \varphi_\alpha^{-1})_x(\xi)\bigr)$ per la regola della catena \eqref{eq:differenziale_tra_varieta_composizione}.)}
-
-        Stante il Lemma~\ref{lem:diffeomorfismo_indotto_su_prodotto_aperto_Rn} questa applicazione è un diffeomorfismo tra aperti di $\mathbb{R}^{2n}$ datosi che \textcolor{orange}{$\varphi_\beta \circ \varphi_\alpha^{-1}$ è un diffeomorfismo}. In particolare si tratta di un omeomorfismo \textcolor{violet}{(Prop.~\ref{prop:diffeomorfismo_tra_varieta_omeomorfo})}.
+        Stante il Lemma~\ref{lem:diffeomorfismo_indotto_su_prodotto_aperto_Rn}
+        \textcolor{violet}{(applicato a
+        $\textcolor{celeste}{f := \varphi_\beta \circ \varphi_\alpha^{-1}}$)}
+        questa applicazione è un diffeomorfismo tra aperti di $\mathbb{R}^{2n}$
+        datosi che \textcolor{orange}{$\varphi_\beta \circ \varphi_\alpha^{-1}$
+        è un diffeomorfismo}; in particolare si tratta di un omeomorfismo
+        \textcolor{violet}{(Prop.~\ref{prop:diffeomorfismo_tra_varieta_omeomorfo})}.
 
         \textbf{\textcolor{red}{II. Costruzione della topologia $\tau$ su $TM$ e omeomorfismi $\Phi_\alpha$}}
 
