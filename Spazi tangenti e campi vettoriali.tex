@@ -4089,6 +4089,30 @@
         Infine verifichiamo che $\pi \colon TM \to M$ \underline{è
         un'applicazione differenziabile} ed \underline{è una sommersione}
 
+        {\color{violet}
+        Per provare che $\pi \colon TM \to M$ è differenziabile, per definizione
+        dobbiamo verificare che:
+        \[
+        \begin{aligned}
+            \forall v \in TM \quad
+            &\exists (\widetilde{U}, \Phi)
+                \text{ carta locale di } TM \text{ tale che }
+                v \in \widetilde{U} \\
+            \text{e }
+            &\exists (U, \varphi)
+                \text{ carta locale di } M \text{ tale che }
+                \pi(\widetilde{U}) \subset U \\
+            \text{tali che }
+            &\varphi \circ \pi \circ \Phi^{-1} \colon
+                \Phi(\widetilde{U}) \subset \mathbb{R}^{2n}
+                \longrightarrow \varphi(U) \subset \mathbb{R}^n
+                \text{ è differenziabile}
+        \end{aligned}
+        \]
+        Nel nostro caso sceglieremo come carta di $TM$ la carta subordinata
+        $(\pi^{-1}(U_\alpha), \Phi_\alpha)$ e come carta di $M$ la carta
+        $(U_\alpha, \varphi_\alpha)$}
+
         Fissiamo $v \in TM$; scelta una carta locale $(U_\alpha, \varphi_\alpha)$
         in $\mathcal{A}$ passante per $p = \pi(v)$ risulta
         \[
@@ -4109,8 +4133,8 @@
             \bigl(\varphi_\alpha \circ \pi \circ
             \textcolor{amber}{\Phi_\alpha^{-1}}\bigr)(x, \xi)
             = \varphi_\alpha\Bigl(
-                \textcolor{blu}{\pi\bigl(
-                    \textcolor{amber}{(d\varphi_\alpha^{-1})_x(\xi)}
+                \textcolor{blu}{\pi\bigl( \, \,
+                    \textcolor{amber}{\underbrace{(d\varphi_\alpha^{-1})_x(\xi)}_{\in T_{\varphi_\alpha^{-1}(x)}M}} \, \,
                 \bigr)}
             \Bigr)
             = \varphi_\alpha\bigl(\textcolor{blu}{\varphi_\alpha^{-1}(x)}\bigr)
