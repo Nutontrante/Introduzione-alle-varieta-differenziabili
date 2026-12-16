@@ -3890,21 +3890,71 @@
 
         \textbf{\textcolor{blu}{\underline{Verifica che $\tau$ è una topologia e che ogni $\pi^{-1}(U_\alpha)$ è aperto}}}
 
-        Si tratta effettivamente di una topologia; intanto è chiaro che $\emptyset \in \tau$ ed inoltre $TM \in \tau$ in quanto ogni insieme $\Phi_\alpha(\pi^{-1}(U_\alpha)) = \varphi_\alpha(U_\alpha) \times \mathbb{R}^n$ è aperto in $\mathbb{R}^{2n}$.
+        Si tratta effettivamente di una topologia; intanto è chiaro che
+        $\emptyset \in \tau$
+        \textcolor{violet}{($\Phi_\alpha(\emptyset \cap \pi^{-1}(U_\alpha)) = \emptyset$)}
+        ed inoltre $TM \in \tau$ in quanto ogni insieme
+        $\textcolor{violet}{\Phi_\alpha\bigl(TM \cap \pi^{-1}(U_\alpha)\bigr) =}
+        \Phi_\alpha\bigl(\pi^{-1}(U_\alpha)\bigr)
+        = \varphi_\alpha(U_\alpha) \times \mathbb{R}^n$
+        è aperto in $\mathbb{R}^{2n}$
+        \textcolor{violet}{(prodotto di aperti di $\mathbb{R}^n$)}.
 
-        Se $\{A_i\}_{i \in I}$ è una famiglia di elementi di $\tau$ allora per ogni $\alpha$ si ha
+        Se \textcolor{orange}{$\{A_i\}_{i \in I}$ è una famiglia di elementi
+        di $\tau$} allora per ogni $\alpha$ si ha
         \[
-            \Phi_\alpha\left(\left(\bigcup_{i \in I} A_i\right) \cap \pi^{-1}(U_\alpha)\right) = \Phi_\alpha\left(\bigcup_{i \in I} \bigl(A_i \cap \pi^{-1}(U_\alpha)\bigr)\right) = \bigcup_{i \in I} \Phi_\alpha\bigl(A_i \cap \pi^{-1}(U_\alpha)\bigr)
+            \Phi_\alpha\left(\left(\bigcup_{i \in I} A_i\right)
+                \cap \pi^{-1}(U_\alpha)\right)
+            = \Phi_\alpha\left(\bigcup_{i \in I}
+                \bigl(A_i \cap \pi^{-1}(U_\alpha)\bigr)\right)
+            = \bigcup_{i \in I}
+                \textcolor{violet}{\underbrace{\textcolor{verde}{
+                    \Phi_\alpha\bigl(A_i \cap \pi^{-1}(U_\alpha)\bigr)
+                }}_{\substack{
+                    \text{aperto in } \mathbb{R}^{2n} \\
+                    (\textcolor{orange}{A_i \in \tau})
+                }}}
         \]
-        e quindi $\displaystyle \bigcup_{i \in I} A_i \in \tau$.
+        e quindi $\displaystyle \bigcup_{i \in I} A_i \in \tau$
+        \textcolor{violet}{(unione di aperti di $\mathbb{R}^{2n}$)}.
 
-        Similmente dati $A$ e $B$ in $\tau$ abbiamo \textcolor{violet}{(usando l'iniettività di $\Phi_\alpha$)}
+        Similmente dati \textcolor{orange}{$A$ e $B$ in $\tau$} abbiamo
         \[
-            \Phi_\alpha\bigl((A \cap B) \cap \pi^{-1}(U_\alpha)\bigr) = \Phi_\alpha\bigl(A \cap \pi^{-1}(U_\alpha)\bigr) \cap \Phi_\alpha\bigl(B \cap \pi^{-1}(U_\alpha)\bigr)
+        \begin{aligned}
+            \Phi_\alpha\bigl((A \cap B) \cap \pi^{-1}(U_\alpha)\bigr)
+            &\textcolor{violet}{{}\overset{\hphantom{\substack{
+                \Phi_\alpha \\ \text{iniettiva}}}}{=}
+                \Phi_\alpha\Bigl(
+                \bigl(A \cap \pi^{-1}(U_\alpha)\bigr) \cap
+                \bigl(B \cap \pi^{-1}(U_\alpha)\bigr)
+            \Bigr)} \\
+            &\overset{\textcolor{violet}{\substack{
+                \Phi_\alpha \\ \text{iniettiva}}}}{=}
+            \textcolor{violet}{\underbrace{\textcolor{verde}{
+                \Phi_\alpha\bigl(A \cap \pi^{-1}(U_\alpha)\bigr)
+            }}_{\substack{
+                \text{aperto in } \mathbb{R}^{2n} \\
+                (\textcolor{orange}{A \in \tau})
+            }}}
+            \cap
+            \textcolor{violet}{\underbrace{\textcolor{verde}{
+                \Phi_\alpha\bigl(B \cap \pi^{-1}(U_\alpha)\bigr)
+            }}_{\substack{
+                \text{aperto in } \mathbb{R}^{2n} \\
+                (\textcolor{orange}{B \in \tau})
+            }}}
+        \end{aligned}
         \]
-        e ciò implica che $A \cap B \in \tau$.
+        e ciò implica che $A \cap B \in \tau$
+        \textcolor{violet}{(intersezione finita di aperti di $\mathbb{R}^{2n}$)}.
 
-        Rispetto a questa topologia ogni $\pi^{-1}(U_\alpha)$ è aperto perché la \eqref{eq:immagine_carta_subordinata_intersezione} garantisce che $\Phi_\beta(\pi^{-1}(U_\alpha) \cap \pi^{-1}(U_\beta)) = \varphi_\beta(U_\alpha \cap U_\beta) \times \mathbb{R}^n$ è un aperto di $\mathbb{R}^{2n}$.
+        Rispetto a questa topologia ogni $\pi^{-1}(U_\alpha)$ è aperto perché
+        \textcolor{violet}{(per ogni $\beta$: se
+        $U_\alpha \cap U_\beta = \emptyset$ si ottiene $\emptyset$; altrimenti)}
+        la \eqref{eq:immagine_carta_subordinata_intersezione} garantisce che
+        $\Phi_\beta\bigl(\pi^{-1}(U_\alpha) \cap \pi^{-1}(U_\beta)\bigr)
+        = \varphi_\beta(U_\alpha \cap U_\beta) \times \mathbb{R}^n$
+        è un aperto di $\mathbb{R}^{2n}$.
 
         \textbf{\textcolor{blu}{\underline{Verifica che tutte le $\Phi_\alpha$ sono omeomorfismi}}}
 
