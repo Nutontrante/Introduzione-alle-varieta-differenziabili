@@ -4049,7 +4049,7 @@
             
             $\textcolor{violet}{\pi^{-1}(\emptyset)= \pi^{-1}(U_\alpha \cap U_\beta) =}\pi^{-1}(U_\alpha) \cap \pi^{-1}(U_\beta) = \emptyset$ e quindi $\pi^{-1}(U_\alpha)$ e $\pi^{-1}(U_\beta)$ 
             sono intorni aperti rispettivamente di $v$ e di $w$ disgiunti tra loro.
-            \item \textbf{Caso $p = q$:}
+            \item \textbf{Caso $p = q$:} \textcolor{violet}{(stesso spazio tangente $T_p M$)}
 
             fissata una carta ammissibile $(U_\alpha, \varphi_\alpha)$ passante
             per $p$ \textcolor{violet}{(così $v, w \in T_p M \subset
@@ -4116,7 +4116,7 @@
         Fissiamo $v \in TM$; scelta una carta locale $(U_\alpha, \varphi_\alpha)$
         in $\mathcal{A}$ passante per $p = \pi(v)$ risulta
         \[
-            \pi\bigl(\pi^{-1}(U_\alpha)\bigr) = U_\alpha
+            \pi\bigl(\pi^{-1}(U_\alpha)\bigr) = U_\alpha \qquad  \textcolor{violet}{\text{per la def bastava } \subset U_\alpha}
         \]
         e la rappresentazione locale
         $\textcolor{celeste}{\varphi_\alpha \circ \pi \circ \Phi_\alpha^{-1}}$
@@ -4146,6 +4146,9 @@
         \eqref{eq:rappresentazione_locale_proiezione_TM} è differenziabile per
         la Prop.~\ref{prop:proiezioni-prodotto-differenziabili})}.
 
+        \textcolor{violet}{(sommersione significa che il differenziale in ogni punto è surgettivo ma per calcolare il differenziale
+        di una funzione è sufficiente controllare questa proprietà localmente quindi basta verificarla sulla restrizione agli aperti di un ricoprimento)}
+
         Notiamo infine che ciascuna rappresentazione locale
         $\textcolor{celeste}{F = \varphi_\alpha \circ \pi \circ \Phi_\alpha^{-1}}$
         di $\pi$ appena discussa è ovviamente una sommersione: il suo
@@ -4163,12 +4166,12 @@
         \circ \textcolor{amber}{\Phi_\alpha}$ dove
         $\textcolor{amber}{\Phi_\alpha}$ e
         $\textcolor{amber}{\varphi_\alpha^{-1}}$ sono diffeomorfismi per la
-        Prop.~\ref{prop:carta_locale_e_diffeomorfismo} quindi i loro
+        Prop.~\ref{prop:carta_locale_e_diffeomorfismo}, quindi i loro
         differenziali sono isomorfismi per la
-        \eqref{eq:differenziale_tra_varieta_diffeomorfismo} e la composizione
-        di applicazioni lineari surgettive è surgettiva per la
-        \eqref{eq:differenziale_tra_varieta_composizione})} e quindi è una
-        sommersione.
+        \eqref{eq:differenziale_tra_varieta_diffeomorfismo}; per la
+        \eqref{eq:differenziale_tra_varieta_composizione} il differenziale di
+        $\pi$ è composizione dei tre differenziali surgettivi, dunque è
+        surgettivo)} e quindi è una sommersione.    
 
         Siccome gli $\pi^{-1}(U_\alpha)$ formano un ricoprimento aperto di $TM$
         possiamo concludere che
