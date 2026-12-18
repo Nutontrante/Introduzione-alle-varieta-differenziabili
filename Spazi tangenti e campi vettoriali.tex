@@ -4147,7 +4147,8 @@
         la Prop.~\ref{prop:proiezioni-prodotto-differenziabili})}.
 
         \textcolor{violet}{(sommersione significa che il differenziale in ogni punto è surgettivo ma per calcolare il differenziale
-        di una funzione è sufficiente controllare questa proprietà localmente quindi basta verificarla sulla restrizione agli aperti di un ricoprimento)}
+        di una funzione è sufficiente controllare questa proprietà localmente quindi basta verificarla sulla restrizione agli aperti di un ricoprimento
+        infatti $\pi$ sarà una sommersione se lo è ciascuna restrizione $\pi|_{\pi^{-1}(U_\alpha)}$)}
 
         Notiamo infine che ciascuna rappresentazione locale
         $\textcolor{celeste}{F = \varphi_\alpha \circ \pi \circ \Phi_\alpha^{-1}}$
@@ -4159,7 +4160,30 @@
             \longmapsto x \in \mathbb{R}^n
         \]
         \textcolor{violet}{(che è lineare e surgettiva)}.
+        \begin{center}
+        \begin{tikzpicture}[color=violet, >=stealth]
+            \begin{scope}[every node/.style={text height=2ex, text depth=0.7ex}]
+                \node (A) at (0,0)    {$\varphi_\alpha(U_\alpha) \times \mathbb{R}^n$};
+                \node (B) at (4.0,0)  {$\pi^{-1}(U_\alpha)$};
+                \node (C) at (7.0,0)  {$U_\alpha$};
+                \node (D) at (10.0,0) {$\varphi_\alpha(U_\alpha)$};
+            \end{scope}
 
+            \draw[->] (A) -- node[above] {$\Phi_\alpha^{-1}$} (B);
+            \draw[->] (B) -- node[above] {$\pi$} (C);
+            \draw[->] (C) -- node[above] {$\varphi_\alpha$} (D);
+
+            \draw[->, rounded corners=12pt, color=celeste]
+                (A.south) -- ++(0,-0.75)
+                -- node[below] {$\textcolor{celeste}{F}$} ([yshift=-0.75cm]D.south)
+                -- (D.south);
+
+            \node at (5.0,-2.15)
+                {$\textcolor{celeste}{F} = \varphi_\alpha \circ \pi \circ \Phi_\alpha^{-1}
+                \quad \Rightarrow \quad
+                \pi\big|_{\pi^{-1}(U_\alpha)} = \varphi_\alpha^{-1} \circ \textcolor{celeste}{F} \circ \Phi_\alpha$};
+        \end{tikzpicture}
+        \end{center}
         In particolare $\pi \colon \pi^{-1}(U_\alpha) \to U_\alpha$ è una
         composizione di sommersioni \textcolor{violet}{(coincide con
         $\textcolor{amber}{\varphi_\alpha^{-1}} \circ \textcolor{celeste}{F}
