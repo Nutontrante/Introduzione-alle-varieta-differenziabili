@@ -3777,7 +3777,7 @@
         \label{th:struttura_varieta_differenziabile_fibrato_tangente}
         \mbox{}
 
-        Il \textcolor{red}{fibrato tangente $TM$} di una varietà differenziabile di dimensione $n \geq 1$ ammette una \textcolor{red}{struttura naturale di varietà differenziabile di dimensione $2n$} 
+        Il \textcolor{red}{fibrato tangente $TM$} di una varietà differenziabile $M$ di dimensione $n \geq 1$ ammette una \textcolor{red}{struttura naturale di varietà differenziabile di dimensione $2n$} 
         rispetto alla quale la proiezione \textcolor{red}{$\pi \colon TM \longrightarrow M$ è differenziabile ed è una sommersione}.
 
         \textcolor{blu}{(Localmente $TM$ si identifica con
@@ -4090,33 +4090,32 @@
         un'applicazione differenziabile} ed \underline{è una sommersione}
 
         {\color{violet}
-        Per provare che $\pi \colon TM \to M$ è differenziabile, per definizione
-        dobbiamo verificare che:
+        Per provare che $\pi \colon TM \to M$ è differenziabile per definizione
+        basta verificare che
         \[
         \begin{aligned}
             \forall v \in TM \quad
-            &\exists (\widetilde{U}, \Phi)
+            &\exists \bigl(\pi^{-1}(U_\alpha), \Phi_\alpha\bigr)
                 \text{ carta locale di } TM \text{ tale che }
-                v \in \widetilde{U} \\
+                v \in \pi^{-1}(U_\alpha) \\
             \text{e }
-            &\exists (U, \varphi)
+            &\exists (U_\alpha, \varphi_\alpha)
                 \text{ carta locale di } M \text{ tale che }
-                \pi(\widetilde{U}) \subset U \\
+                \pi\bigl(\pi^{-1}(U_\alpha)\bigr) \subset U_\alpha \\
             \text{tali che }
-            &\varphi \circ \pi \circ \Phi^{-1} \colon
-                \Phi(\widetilde{U}) \subset \mathbb{R}^{2n}
-                \longrightarrow \varphi(U) \subset \mathbb{R}^n
+            &\varphi_\alpha \circ \pi \circ \Phi_\alpha^{-1} \colon
+                \varphi_\alpha(U_\alpha) \times \mathbb{R}^n
+                \subset \mathbb{R}^{2n}
+                \longrightarrow \varphi_\alpha(U_\alpha) \subset \mathbb{R}^n
                 \text{ è differenziabile}
         \end{aligned}
-        \]
-        Nel nostro caso sceglieremo come carta di $TM$ la carta subordinata
-        $(\pi^{-1}(U_\alpha), \Phi_\alpha)$ e come carta di $M$ la carta
-        $(U_\alpha, \varphi_\alpha)$}
+        \]}
 
         Fissiamo $v \in TM$; scelta una carta locale $(U_\alpha, \varphi_\alpha)$
         in $\mathcal{A}$ passante per $p = \pi(v)$ risulta
         \[
-            \pi\bigl(\pi^{-1}(U_\alpha)\bigr) = U_\alpha \qquad  \textcolor{violet}{\text{per la def bastava } \subset U_\alpha}
+            \pi\bigl(\pi^{-1}(U_\alpha)\bigr) = U_\alpha
+            \qquad \textcolor{violet}{(\text{per la def bastava } \subset U_\alpha)}
         \]
         e la rappresentazione locale
         $\textcolor{celeste}{\varphi_\alpha \circ \pi \circ \Phi_\alpha^{-1}}$
@@ -4133,8 +4132,8 @@
             \bigl(\varphi_\alpha \circ \pi \circ
             \textcolor{amber}{\Phi_\alpha^{-1}}\bigr)(x, \xi)
             = \varphi_\alpha\Bigl(
-                \textcolor{blu}{\pi\bigl( \, \,
-                    \textcolor{amber}{\underbrace{(d\varphi_\alpha^{-1})_x(\xi)}_{\in T_{\varphi_\alpha^{-1}(x)}M}} \, \,
+                \textcolor{blu}{\pi\bigl(\,
+                    \textcolor{amber}{\underbrace{(d\varphi_\alpha^{-1})_x(\xi)}_{\in T_{\varphi_\alpha^{-1}(x)}M}}\,
                 \bigr)}
             \Bigr)
             = \varphi_\alpha\bigl(\textcolor{blu}{\varphi_\alpha^{-1}(x)}\bigr)
@@ -4146,20 +4145,20 @@
         \eqref{eq:rappresentazione_locale_proiezione_TM} è differenziabile per
         la Prop.~\ref{prop:proiezioni-prodotto-differenziabili})}.
 
-        \textcolor{violet}{(sommersione significa che il differenziale in ogni punto è surgettivo ma per calcolare il differenziale
-        di una funzione è sufficiente controllare questa proprietà localmente quindi basta verificarla sulla restrizione agli aperti di un ricoprimento
-        infatti $\pi$ sarà una sommersione se lo è ciascuna restrizione $\pi|_{\pi^{-1}(U_\alpha)}$)}
-
         Notiamo infine che ciascuna rappresentazione locale
         $\textcolor{celeste}{F = \varphi_\alpha \circ \pi \circ \Phi_\alpha^{-1}}$
         di $\pi$ appena discussa è ovviamente una sommersione: il suo
         differenziale in ogni punto è la corrispondente proiezione
         \[
-            \color{celeste}
             (x, \xi) \in \mathbb{R}^n \times \mathbb{R}^n
             \longmapsto x \in \mathbb{R}^n
         \]
-        \textcolor{violet}{(che è lineare e surgettiva)}.
+        \textcolor{violet}{(cioè per ogni $(x_0, \xi_0) \in
+        \varphi_\alpha(U_\alpha) \times \mathbb{R}^n$ il differenziale
+        $(d\textcolor{celeste}{F})_{(x_0, \xi_0)}$ coincide con questa
+        proiezione lineare in quanto $\textcolor{celeste}{F}$ è restrizione di
+        un'applicazione lineare ed è chiaramente surgettivo)}.
+
         \begin{center}
         \begin{tikzpicture}[color=violet, >=stealth]
             \begin{scope}[every node/.style={text height=2ex, text depth=0.7ex}]
@@ -4184,59 +4183,177 @@
                 \pi\big|_{\pi^{-1}(U_\alpha)} = \varphi_\alpha^{-1} \circ \textcolor{celeste}{F} \circ \Phi_\alpha$};
         \end{tikzpicture}
         \end{center}
+
         In particolare $\pi \colon \pi^{-1}(U_\alpha) \to U_\alpha$ è una
-        composizione di sommersioni \textcolor{violet}{(coincide con
+        composizione di sommersioni (coincide con
         $\textcolor{amber}{\varphi_\alpha^{-1}} \circ \textcolor{celeste}{F}
-        \circ \textcolor{amber}{\Phi_\alpha}$ dove
-        $\textcolor{amber}{\Phi_\alpha}$ e
+        \circ \textcolor{amber}{\Phi_\alpha}$) e quindi è una sommersione.
+
+        {\color{violet}
+        Infatti per ogni $v \in \pi^{-1}(U_\alpha)$ posto $p = \pi(v)$ la
+        regola della catena \eqref{eq:differenziale_tra_varieta_composizione}
+        dà
+        \[
+            d\bigl(\pi|_{\pi^{-1}(U_\alpha)}\bigr)_v
+            = \underbrace{
+                (d\textcolor{amber}{\varphi_\alpha^{-1}})_{\varphi_\alpha(p)}
+              }_{\substack{\text{isomorfismo} \\ \Rightarrow \text{ surgettivo}}}
+              \circ
+              \underbrace{
+                (d\textcolor{celeste}{F})_{\Phi_\alpha(v)}
+              }_{\text{surgettivo}}
+              \circ
+              \underbrace{
+                (d\textcolor{amber}{\Phi_\alpha})_v
+              }_{\substack{\text{isomorfismo} \\ \Rightarrow \text{ surgettivo}}}
+        \]
+        dove $\textcolor{amber}{\Phi_\alpha}$ e
         $\textcolor{amber}{\varphi_\alpha^{-1}}$ sono diffeomorfismi per la
-        Prop.~\ref{prop:carta_locale_e_diffeomorfismo}, quindi i loro
+        Prop.~\ref{prop:carta_locale_e_diffeomorfismo} quindi i loro
         differenziali sono isomorfismi per la
-        \eqref{eq:differenziale_tra_varieta_diffeomorfismo}; per la
-        \eqref{eq:differenziale_tra_varieta_composizione} il differenziale di
-        $\pi$ è composizione dei tre differenziali surgettivi, dunque è
-        surgettivo)} e quindi è una sommersione.    
+        \eqref{eq:differenziale_tra_varieta_diffeomorfismo}: la composizione di
+        applicazioni surgettive è surgettiva.}
 
         Siccome gli $\pi^{-1}(U_\alpha)$ formano un ricoprimento aperto di $TM$
-        possiamo concludere che
+        \textcolor{violet}{(preso qualsiasi $v \in TM$ esiste $\alpha$ con
+        $v \in \pi^{-1}(U_\alpha)$ e per la
+        Prop.~\ref{prop:spazio_tangente_aperto} il differenziale globale
+        $(d\pi)_v$ si identifica con $d(\pi|_{\pi^{-1}(U_\alpha)})_v$ quindi è
+        surgettivo)} possiamo concludere che \underline{$\pi$ è una
+        sommersione}. 
         
-        \underline{$\pi$ è una sommersione}.
+        Con ciò il teorema è completamente dimostrato.
         \end{proof}
         \newpage
-        Concludiamo questo paragrafo dando una descrizione alternativa dei campi vettoriali su una varietà basata direttamente sulla struttura differenziabile del fibrato tangente:
+        {\color{violet}
+        Abbiamo visto che un campo vettoriale differenziabile è un modo di
+        assegnare punto per punto un vettore tangente alla varietà in maniera
+        differenziabile.
+        
+        Assegnare una famiglia di vettori tangenti significa
+        però costruire una funzione che a ogni punto di $M$ associa un vettore
+        tangente, cioè di fatto un'applicazione da $M$ in $TM$. Ora che
+        sappiamo che $TM$ è esso stesso una varietà differenziabile, i campi
+        vettoriali differenziabili si possono reinterpretare come tutte e sole
+        le applicazioni differenziabili $X \colon M \to TM$ che soddisfano la
+        condizione $\pi \circ X = id_M$.}
+
+        Concludiamo questo paragrafo dando una descrizione alternativa dei
+        campi vettoriali su una varietà basata direttamente sulla struttura
+        differenziabile del fibrato tangente:
 
         \begin{proposizione}[Campi vettoriali differenziabili come sezioni del fibrato tangente]
         \label{prop:campi_vettoriali_come_sezioni_fibrato_tangente}
         \mbox{}
 
-        I \textcolor{red}{campi vettoriali $X = (X_p)_{p \in M}$ differenziabili} su una varietà differenziabile $M$ sono tutte e sole le \textcolor{red}{applicazioni differenziabili $X \colon M \longrightarrow TM$} tali che
+        I \textcolor{red}{campi vettoriali $X = (X_p)_{p \in M}$ differenziabili}
+        su una varietà differenziabile $M$ sono tutte e sole le
+        \textcolor{red}{applicazioni differenziabili $X \colon M \longrightarrow TM$}
+        tali che
         \begin{equation}
         \label{eq:condizione_sezione_fibrato_tangente}
             \color{red} \pi \circ X = id_M
         \end{equation}
-        Esse si dicono anche \textcolor{red}{sezioni differenziabili} del fibrato tangente $TM$.
+        Esse si dicono anche \textcolor{red}{sezioni differenziabili} del
+        fibrato tangente $TM$.
         \end{proposizione}
 
         \begin{proof}
         \mbox{}
 
-        Osserviamo innanzitutto che ogni campo vettoriale $X = (X_p)_{p \in M}$ \textcolor{violet}{(Def.~\ref{def:campo_vettoriale_su_varieta_differenziabile})} è un'applicazione $X \colon M \to TM$ tale che $\pi \circ X = id_M$ in quanto per definizione per ogni punto $p \in M$ si ha $X_p \in T_p M$ e quindi $\pi(X_p) = p$.
+        \textcolor{violet}{(Struttura della dimostrazione: nella Parte~\textcolor{red}{I}
+        stabiliamo la corrispondenza biunivoca sul piano puramente insiemistico
+        provando $(\Rightarrow)$ e $(\Leftarrow)$ senza ipotesi di
+        differenziabilità; nella Parte~\textcolor{red}{II} dimostriamo
+        l'equivalenza delle due nozioni di differenziabilità in entrambe le
+        direzioni tramite una catena di $\iff$.)}
 
-        Viceversa ogni funzione $X \colon M \to TM$ con questa proprietà si può pensare canonicamente come una famiglia $X = (X_p)_{p \in M}$ che automaticamente soddisfa la condizione $X_p \in T_p M$ per ogni $p$ ovvero è un campo vettoriale su $M$.
+        \textbf{\textcolor{red}{I. Corrispondenza insiemistica}}
+        \textcolor{violet}{(senza differenziabilità)}
 
-        Riguardo la differenziabilità di un tale campo $X$ consideriamo una carta locale ammissibile $(U, \varphi)$ e la corrispondente carta subordinata $(\pi^{-1}(U), \Phi)$ di $TM$. Notiamo che risulta
+        \textcolor{violet}{$(\Rightarrow)$} Osserviamo innanzitutto che ogni
+        campo vettoriale $X = (X_p)_{p \in M}$
+        \textcolor{violet}{(Def.~\ref{def:campo_vettoriale_su_varieta_differenziabile})}
+        è un'applicazione $X \colon M \to TM$ tale che $\pi \circ X = id_M$ in
+        quanto per definizione per ogni punto $p \in M$ si ha $X_p \in T_p M$
+        e quindi $\pi(X_p) = p$.
+
+        \textcolor{violet}{$(\Leftarrow)$} Viceversa ogni funzione
+        $X \colon M \to TM$ con questa proprietà si può pensare canonicamente
+        come una famiglia $X = (X_p)_{p \in M}$
+        \textcolor{violet}{(ponendo $X_p := X(p)$)} che automaticamente
+        soddisfa la condizione $X_p \in T_p M$ per ogni $p$
+        \textcolor{violet}{(poiché $\pi(X(p)) = p$)} ovvero è un campo
+        vettoriale su $M$.
+
+        \textbf{\textcolor{red}{II. Equivalenza delle nozioni di differenziabilità}}
+        \textcolor{violet}{($\iff$)}
+
+        Riguardo la differenziabilità di un tale campo $X$ consideriamo una
+        carta locale ammissibile $(U, \varphi)$ e la corrispondente carta
+        subordinata $(\pi^{-1}(U), \Phi)$ di $TM$. Notiamo che risulta
         \[
             X(U) \subset \pi^{-1}(U)
+            \qquad \textcolor{violet}{(\forall p \in U \quad \pi(X(p)) = p \in U)}
         \]
-        come conseguenza della \eqref{eq:condizione_sezione_fibrato_tangente}. La rappresentazione locale del campo rispetto alla carta in questione è \textcolor{violet}{(per la \eqref{eq:Restrizione_di_un_campo_vettoriale_differenziabile_su_una_carta})}
+        come conseguenza della \eqref{eq:condizione_sezione_fibrato_tangente}.
+        
+        La rappresentazione locale del campo rispetto alla carta in questione è
+        \textcolor{violet}{(per la \eqref{eq:Restrizione_di_un_campo_vettoriale_differenziabile_su_una_carta})}
         \[
-            X|_U = \sum_{i=1}^n X^i \frac{\partial}{\partial x^i} \qquad X^i \in \mathcal{F}(U)
+            X|_U = \sum_{i=1}^n X^i \frac{\partial}{\partial x^i}
+            \qquad X^i \in \mathcal{F}(U)
         \]
-        D'altra parte la rappresentazione locale di $X \colon M \to TM$ rispetto alle due carte $(U, \varphi)$ e $(\pi^{-1}(U), \Phi)$ si può esplicitare come segue ricordando la definizione \eqref{eq:definizione_carta_subordinata_TM} di $\Phi$:
+        D'altra parte la rappresentazione locale di $X \colon M \to TM$
+        rispetto alle due carte $(U, \varphi)$ e $(\pi^{-1}(U), \Phi)$ si può
+        esplicitare come segue ricordando la definizione
+        \eqref{eq:definizione_carta_subordinata_TM} di $\Phi$:
         \[
-            \bigl(\Phi \circ X|_U \circ \varphi^{-1}\bigr)(x) = \Phi\bigl(X_{\varphi^{-1}(x)}\bigr) = \bigl(x, X^1(\varphi^{-1}(x)), \dots, X^n(\varphi^{-1}(x))\bigr)
+            \bigl(\Phi \circ X|_U \circ \varphi^{-1}\bigr)(x)
+            = \Phi\bigl(X_{\varphi^{-1}(x)}\bigr)
+            = \Bigl(
+                \textcolor{violet}{\underbrace{\textcolor{verde}{x}}_{\substack{
+                    \text{identità} \\ \text{(già diff.)}
+                }}}, \,
+                \textcolor{violet}{\underbrace{\textcolor{verde}{
+                    X^1(\varphi^{-1}(x)), \dots, X^n(\varphi^{-1}(x))
+                }}_{(X^i \circ \varphi^{-1})(x)}}
+            \Bigr)
         \]
-        Per definizione \textcolor{violet}{(Def.~\ref{def:campo_vettoriale_differenziabile_tramite_funzioni_componenti})} $X$ è un campo vettoriale differenziabile se e solo se per ogni carta $(U, \varphi)$ le funzioni $X^i \colon U \to \mathbb{R}$ sono differenziabili ma ciò equivale a richiedere che tali siano le funzioni $X^i \circ \varphi^{-1}$ perché $\varphi^{-1}$ è un diffeomorfismo \textcolor{violet}{(Def.~\ref{def:funzione_differenziabile_definita_su_una_varieta} e Prop.~\ref{prop:carta_locale_e_diffeomorfismo})}.
+        \textcolor{violet}{(poiché $X_{\varphi^{-1}(x)} = \sum_{i=1}^n
+        X^i(\varphi^{-1}(x)) \bigl(\frac{\partial}{\partial x^i}\bigr)_{\varphi^{-1}(x)}$,
+        la carta $\Phi$ restituisce $\varphi(\varphi^{-1}(x)) = x$ insieme alle
+        sue $n$ componenti rispetto alla base coordinata).}
 
-        Ora ciò accade se e solo se per ciascuna coppia di carte $(U, \varphi)$ e $(\pi^{-1}(U), \Phi)$ la rappresentazione locale $\Phi \circ X \circ \varphi^{-1}$ è differenziabile e ciò è vero se e solo se $X \colon M \to TM$ è un'applicazione differenziabile.
+        Per definizione
+        \textcolor{violet}{(Def.~\ref{def:campo_vettoriale_differenziabile_tramite_funzioni_componenti})}
+        $X$ è un campo vettoriale differenziabile se e solo se per ogni carta
+        $(U, \varphi)$ le funzioni $X^i \colon U \to \mathbb{R}$ sono
+        differenziabili ma ciò equivale a richiedere che tali siano le funzioni
+        $X^i \circ \varphi^{-1}$ perché $\varphi^{-1}$ è un diffeomorfismo
+        \textcolor{violet}{(Def.~\ref{def:funzione_differenziabile_definita_su_una_varieta}
+        e Prop.~\ref{prop:carta_locale_e_diffeomorfismo})}.
+
+        Ora ciò accade se e solo se per ciascuna coppia di carte $(U, \varphi)$
+        e $(\pi^{-1}(U), \Phi)$ la rappresentazione locale
+        $\Phi \circ X \circ \varphi^{-1}$ è differenziabile
+        \textcolor{violet}{(essendo a valori in $\mathbb{R}^{2n}$ è
+        differenziabile se e solo se lo sono tutte le sue componenti)} e ciò è
+        vero se e solo se $X \colon M \to TM$ è un'applicazione differenziabile.
+
+        {\color{violet}
+        In sintesi la Parte~\textcolor{red}{II} chiude entrambe le implicazioni
+        sulla differenziabilità in un solo colpo:
+        \[
+        \begin{aligned}
+            X \text{ campo vettoriale diff.}
+            &\iff \forall (U, \varphi) \quad X^i \colon U \to \mathbb{R}
+                \text{ differenziabili} \\
+            &\iff \forall (U, \varphi) \quad X^i \circ \varphi^{-1}
+                \text{ differenziabili} \\
+            &\iff \forall (U, \varphi) \quad
+                \Phi \circ X|_U \circ \varphi^{-1} \text{ differenziabile} \\
+            &\iff X \colon M \to TM \text{ applicazione differenziabile}
+        \end{aligned}
+        \]}
         \end{proof}
