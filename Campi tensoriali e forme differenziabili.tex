@@ -237,3 +237,648 @@
         $T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)$ e poi lavoreremo
         soltanto con i tensori in $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$
         (di tipo $(\textcolor{hotpink}{0}, \textcolor{verde}{s})$), cioè quelli covarianti.}
+    \section{Basi degli spazi tensoriali di tipo \texorpdfstring{$(r, s)$}{(r, s)}}
+        \label{sec:basi_spazi_tensoriali_tipo_rs}
+        \begin{richiamo}[Spazio duale, biduale e basi duali]
+        \label{ric:spazio_duale_biduale_basi_duali}
+        \mbox{}
+
+        Sia $V$ uno spazio vettoriale reale $\dim_{\mathbb{R}} V = n \geq 1$ e sia
+        $V^* = \{ \omega \colon V \longrightarrow \mathbb{R} \mid \omega \text{ è } \mathbb{R}\text{-lineare} \}$
+        lo spazio vettoriale duale di $V$.
+
+        Lo spazio biduale di $V$ è il duale dello spazio duale:
+        \[
+            V^{**} = (V^*)^* = \{ F \colon V^* \longrightarrow \mathbb{R} \mid F \text{ è } \mathbb{R}\text{-lineare} \}
+        \]
+        Esso è canonicamente isomorfo a $V$ mediante l'applicazione lineare
+        \[
+            \Phi \colon V \longrightarrow V^{**}
+        \]
+        tale che $\forall v \in V$ il funzionale lineare $\Phi(v) \colon V^* \longrightarrow \mathbb{R}$
+        è definito da
+        \[
+            \forall \omega \in V^* \qquad \Phi(v)(\omega) = \omega(v)
+        \]
+        Identificando ogni $v \in V$ con $\Phi(v) \in V^{**}$ risulta quindi
+        \[
+            \forall v \in V \quad \forall \omega \in V^* \qquad v(\omega) = \omega(v)
+        \]
+        Sia $(e_i)_{1 \leq i \leq n}$ una base di $V$ e sia $(e^j)_{1 \leq j \leq n}$ la
+        base duale di $V^*$ (Richiamo~\ref{ric:base_duale_spazio_vettoriale}) definita da
+        \[
+            \forall i, j = 1, \dots, n \qquad e^j(e_i) = \delta_{ij}
+        \]
+        (in particolare $e_i \in T^{\,1}_0(V) = V$ e $e^j \in T^{\,0}_1(V) = V^*$ per
+        l'Oss.~\ref{oss:casi_particolari_di_spazi_tensoriali}).
+
+        Ogni vettore $v \in V$ e ogni covettore $\omega \in V^*$ si scrivono in modo unico
+        come
+        \begin{align*}
+            v &= \sum_{i=1}^n v^i e_i & \text{dove } v^i &= e^i(v) = v(e^i) \\
+            \omega &= \sum_{i=1}^n \omega_i e^i & \text{dove } \omega_i &= \omega(e_i) = e_i(\omega)
+        \end{align*}
+        \end{richiamo}
+        \newpage
+        \begin{proposizione}[Base dello spazio tensoriale $T^{\,r}_s(V)$]
+        \label{prop:base_spazio_tensoriale_tipo_rs}
+        \mbox{}
+
+        Sia $\textcolor{verde}{V}$ uno spazio vettoriale reale $\dim_{\mathbb{R}} V = n \geq 1$.
+
+        Sia $(e_i)_{1 \leq i \leq n}$ una base di $\textcolor{verde}{V}$ e sia
+        $(e^j)_{1 \leq j \leq n}$ la base di $\textcolor{hotpink}{V^*}$ duale di
+        $(e_i)_{1 \leq i \leq n}$.
+
+        Poniamo $I = \{1, \dots, n\}$ e siano $\textcolor{hotpink}{r}, \textcolor{verde}{s} \in \mathbb{N}$
+        tali che $(\textcolor{hotpink}{r}, \textcolor{verde}{s}) \neq (0, 0)$. 
+
+        Allora la seguente famiglia è una \textcolor{red}{base di $T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)$}.
+        \begin{equation}
+        \label{eq:base_spazio_tensoriale_tipo_rs}
+            \textcolor{red}{\bigl( e_{i_1} \otimes \dots \otimes e_{i_r} \otimes e^{j_1} \otimes \dots \otimes e^{j_s} \bigr)_{(i_1, \dots, i_r, j_1, \dots, j_s) \in I^{r+s}}}
+        \end{equation}
+        \textcolor{violet}{(Dove $I^{r+s} = I \times \dots \times I$ è il prodotto cartesiano
+        di $I$ con sé stesso $r + s$ volte; ogni $e_{i_k} \in T^{\,1}_0(V)$ e ogni
+        $e^{j_l} \in T^{\,0}_1(V)$ quindi il loro prodotto tensoriale appartiene a $T^{\,r}_s(V)$.)}
+
+        In particolare $\forall t \in T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)$
+        \textcolor{violet}{(sottointendendo la somma sugli indici $i_1, \dots, i_r, j_1, \dots, j_s = 1, \dots, n$)}
+        \begin{equation}
+        \label{eq:sviluppo_tensore_base_tensoriale}
+            \color{red} t = t^{\,i_1 \dots i_r}_{j_1 \dots j_s} \, e_{i_1} \otimes \dots \otimes e_{i_r} \otimes e^{j_1} \otimes \dots \otimes e^{j_s}
+        \end{equation}
+        dove i coefficienti sono dati da
+        \begin{equation}
+        \label{eq:componenti_tensore_base_tensoriale}
+            \color{red} t^{\,i_1 \dots i_r}_{j_1 \dots j_s} = t\bigl(
+                \textcolor{violet}{\underbrace{\textcolor{hotpink}{e^{i_1}, \dots, e^{i_r}}}_{\in \textcolor{hotpink}{V^*}}}, \;
+                \textcolor{violet}{\underbrace{\textcolor{verde}{e_{j_1}, \dots, e_{j_s}}}_{\in \textcolor{verde}{V}}}
+            \bigr)
+        \end{equation}
+        \textcolor{blu}{(Pertanto $\dim_{\mathbb{R}} T^{\,r}_s(V) = n^{r+s}$
+        \textcolor{violet}{poiché $\card(I^{r+s}) = n^{r+s}$}.)}
+        \end{proposizione}
+
+        \begin{proof}[Dimostrazione (verifica nei casi particolari)]
+        \mbox{}
+
+        Verifichiamo l'enunciato nei casi più semplici e nel caso $(r, s) = (1, 1)$.
+
+        \begin{itemize}
+            \item \textbf{Caso $(r, s) = (1, 0)$:} $T^{\,1}_0(V) = V$. 
+            
+            Una base di
+            $T^{\,1}_0(V)$ è $(e_i)_{1 \leq i \leq n}$ e per ogni $t = v \in T^{\,1}_0(V)$
+            si ha $v = v^i e_i$ con $v^i = e^i(v) = v(e^i)$.
+
+            \item \textbf{Caso $(r, s) = (0, 1)$:} $T^{\,0}_1(V) = V^*$.
+            
+            Una base di
+            $T^{\,0}_1(V)$ è $(e^j)_{1 \leq j \leq n}$ e per ogni $t = \omega \in T^{\,0}_1(V)$
+            si ha $\omega = \omega_j e^j$ con $\omega_j = \omega(e_j)$.
+
+            \item \textbf{Caso $(r, s) = (1, 1)$:} Proviamo che la famiglia
+            $(e_i \otimes e^j)_{(i, j) \in I^2}$ è base di $T^{\,1}_1(V)$ e che per ogni
+            $t \in T^{\,1}_1(V)$ risulta $t = t^i_j \, e_i \otimes e^j$ con
+            $t^i_j = t(e^i, e_j)$.
+
+            \textbf{\textcolor{blu}{\underline{Lineare indipendenza}}}
+
+            Consideriamo $n^2$ coefficienti reali $(\lambda^i_j)_{(i, j) \in I^2}$ tali che
+            \textcolor{violet}{(sottointendendo la somma su $i, j$)}
+            \[
+                \textcolor{orange}{\lambda^i_j \, e_i \otimes e^j = 0}
+            \]
+            Valutando entrambi i membri sulla coppia $(e^h, e_k) \in V^* \times V$ con
+            $h, k \in \{1, \dots, n\}$ si ottiene
+            \[
+                \lambda^i_j (e_i \otimes e^j)(e^h, e_k) = 0
+                \;\overset{\textcolor{violet}{\text{Def.~\ref{def:prodotto_tensoriale}}}}{\Rightarrow}\;
+                \lambda^i_j \, e_i(e^h) \, e^j(e_k) = 0
+                \;\Rightarrow\;
+                \sum_{i, j = 1}^n \lambda^i_j \, \delta_{ih} \delta_{jk} = 0
+                \;\Rightarrow\;
+                \lambda^h_k = 0
+            \]
+            per ogni $h, k = 1, \dots, n$.
+
+            \textbf{\textcolor{blu}{\underline{Sistema di generatori}}}
+
+            Siano $t \in T^{\,1}_1(V)$ \textcolor{violet}{(quindi $t \colon V^* \times V \longrightarrow \mathbb{R}$ bilineare)},
+            $\omega \in V^*$ e $v \in V$. Scriviamo
+            \[
+                \omega = \omega_i e^i \quad \textcolor{blu}{\bigl(\omega_i = \omega(e_i) = e_i(\omega)\bigr)}
+                \qquad
+                v = v^j e_j \quad \textcolor{blu}{\bigl(v^j = e^j(v)\bigr)}
+            \]
+            Applicando $t$ alla coppia $(\omega, v)$ si ha
+            \begin{align*}
+                t(\omega, v) &= t(\omega_i e^i, v^j e_j)
+                \overset{\textcolor{violet}{\text{bilinearità}}}{=}
+                \omega_i v^j \, \textcolor{celeste}{\underbrace{\textcolor{verde}{t(e^i, e_j)}}_{=:\, t^i_j}} \\
+                &= \sum_{i, j = 1}^n \textcolor{celeste}{t^i_j} \, e_i(\omega) \cdot e^j(v)
+                = \sum_{i, j = 1}^n \textcolor{celeste}{t^i_j} (e_i \otimes e^j)(\omega, v)
+            \end{align*}
+            Per l'arbitrarietà di $(\omega, v) \in V^* \times V$ segue
+            \[
+                t = \sum_{i, j = 1}^n \textcolor{celeste}{t^i_j} \, e_i \otimes e^j
+                \qquad \text{con } \textcolor{celeste}{t^i_j = t(e^i, e_j)}
+            \]
+        \end{itemize}
+        \end{proof}
+
+    \section{Tensori simmetrici e tensori alternanti}
+        \label{sec:tensori_simmetrici_e_alternanti}
+        \begin{richiamo}[Proprietà del gruppo delle permutazioni $G_s$]
+        \label{ric:gruppo_permutazioni_proprieta}
+        \mbox{}
+
+        Fissato un intero $s \geq 2$ una \textbf{permutazione} di $\{1, \dots, s\}$
+        è una qualunque applicazione bigettiva
+        $\sigma \colon \{1, \dots, s\} \longrightarrow \{1, \dots, s\}$.
+        L'insieme $G_s$ di tutte le permutazioni (noto in algebra come gruppo
+        simmetrico $S_s$) è un gruppo rispetto alla composizione $\circ$ (con
+        elemento neutro $id$) e la sua cardinalità è
+        \begin{equation}
+        \label{eq:cardinalita_gruppo_permutazioni}
+            \card(G_s) = s!
+        \end{equation}
+        Una \textbf{trasposizione} (o scambio) è una permutazione
+        $(i\, j) \in G_s$ ($i \neq j$) che scambia $i$ con $j$ e lascia fissi tutti
+        gli altri indici. Ogni permutazione $\sigma \in G_s$ si scrive come
+        composizione finita di trasposizioni; tale scomposizione non è unica ma la
+        parità del numero di trasposizioni impiegate è univocamente determinata da
+        $\sigma$ (classe pari o classe dispari).
+
+        \textbf{Esempio in $G_3$ ($\card(G_3) = 3! = 6$):} consideriamo la
+        permutazione $\sigma \in G_3$ definita da $\sigma(1) = 2$, $\sigma(2) = 3$,
+        $\sigma(3) = 1$ e la trasposizione $\sigma' = (1\, 2)$ (che scambia $1$ e
+        $2$ fissando $3$).
+        \begin{itemize}
+            \item $\sigma$ si scompone in $2$ trasposizioni come
+            $\sigma = (1\, 2) \circ (2\, 3)$ (infatti $1 \mapsto 1 \mapsto 2$,
+            $2 \mapsto 3 \mapsto 3$, $3 \mapsto 2 \mapsto 1$) quindi è di classe
+            pari.
+            \item La composizione $\sigma' \circ \sigma$ manda
+            $1 \mapsto 2 \mapsto 1$, $2 \mapsto 3 \mapsto 3$,
+            $3 \mapsto 1 \mapsto 2$ dunque $\sigma' \circ \sigma = (2\, 3)$
+            (una sola trasposizione, classe dispari).
+        \end{itemize}
+
+        \textbf{1. Proprietà del segno $\varepsilon(\sigma)$}
+
+        Per l'identità ($0$ scambi) e per ogni trasposizione $(i\, j)$ ($1$ scambio)
+        vale
+        \begin{equation}
+        \label{eq:segno_identita_e_trasposizione}
+            \varepsilon(id) = 1 \qquad \varepsilon((i\, j)) = -1
+        \end{equation}
+        Inoltre il segno è moltiplicativo rispetto alla composizione (componendo due
+        permutazioni i numeri di trasposizioni si sommano):
+        \begin{equation}
+        \label{eq:moltiplicativita_segno_permutazione}
+            \forall \sigma, \sigma' \in G_s \qquad
+            \varepsilon(\sigma' \circ \sigma) = \varepsilon(\sigma') \cdot \varepsilon(\sigma)
+        \end{equation}
+        Poiché $\varepsilon(\sigma) \in \{1, -1\}$ seguono immediatamente
+        \begin{equation}
+        \label{eq:quadrato_e_inversa_segno_permutazione}
+            \forall \sigma \in G_s \qquad
+            \varepsilon(\sigma)^2 = 1 \qquad \varepsilon(\sigma^{-1}) = \varepsilon(\sigma)
+        \end{equation}
+
+        \textbf{Esempio:} riprendendo $\sigma = (1\, 2) \circ (2\, 3)$ e
+        $\sigma' = (1\, 2)$ in $G_3$ si ha $\varepsilon(\sigma) = (-1)(-1) = 1$,
+        $\varepsilon(\sigma') = -1$ e
+        $\varepsilon(\sigma' \circ \sigma) = \varepsilon((2\, 3)) = -1
+        = \varepsilon(\sigma') \cdot \varepsilon(\sigma)$.
+
+        \textbf{2. Cambio di variabile nelle somme su $G_s$}
+
+        Fissata $\sigma' \in G_s$ la traslazione
+        $\sigma \longmapsto \sigma' \circ \sigma$ è una bigiezione di $G_s$ in sé
+        (con inversa $\tau \longmapsto (\sigma')^{-1} \circ \tau$). Di conseguenza
+        per qualsiasi funzione $F$ definita su $G_s$ a valori in uno spazio
+        vettoriale vale
+        \begin{equation}
+        \label{eq:cambio_variabile_somma_permutazioni}
+            \sum_{\sigma \in G_s} F(\sigma' \circ \sigma)
+            = \sum_{\tau \in G_s} F(\tau)
+        \end{equation}
+        (e analogamente per la traslazione a destra
+        $\sigma \longmapsto \sigma \circ \sigma'$).
+
+        \textbf{Esempio:} in $G_2 = \{id, (1\, 2)\}$, fissato $\sigma' = (1\, 2)$,
+        al variare di $\sigma \in G_2$ si ottiene $\sigma' \circ id = (1\, 2)$ e
+        $\sigma' \circ (1\, 2) = id$: gli addendi di
+        $\sum_{\sigma \in G_2} F(\sigma' \circ \sigma) = F((1\, 2)) + F(id)$ sono
+        esattamente gli stessi di $\sum_{\tau \in G_2} F(\tau)$ solo in ordine
+        diverso.
+
+        \textbf{3. Composizione degli isomorfismi $\widetilde{\sigma}$ (inversione d'ordine)}
+
+        Considerato l'isomorfismo
+        $\widetilde{\sigma}(u_1, \dots, u_s) = (u_{\sigma(1)}, \dots, u_{\sigma(s)})$
+        per ogni $\sigma, \sigma' \in G_s$ vale
+        \begin{equation}
+        \label{eq:composizione_isomorfismi_permutazione}
+            \widetilde{\sigma} \circ \widetilde{\sigma}' = \widetilde{\sigma' \circ \sigma}
+        \end{equation}
+        Infatti interpretando ogni $s$-upla $u = (u_1, \dots, u_s) \in V^s$ come la
+        funzione $u \colon \{1, \dots, s\} \longrightarrow V$ tale che $u(k) = u_k$
+        l'azione di $\widetilde{\sigma}$ coincide con la composizione a destra
+        $\widetilde{\sigma}(u) = u \circ \sigma$. Per associatività della
+        composizione si ottiene quindi
+        \[
+            (\widetilde{\sigma} \circ \widetilde{\sigma}')(u)
+            = \widetilde{\sigma}\bigl(\widetilde{\sigma}'(u)\bigr)
+            = \widetilde{\sigma}(u \circ \sigma')
+            = (u \circ \sigma') \circ \sigma
+            = u \circ (\sigma' \circ \sigma)
+            = \widetilde{\sigma' \circ \sigma}(u)
+        \]
+
+        \textbf{Esempio:} con $\sigma(1) = 2$, $\sigma(2) = 3$, $\sigma(3) = 1$
+        (quindi $\widetilde{\sigma}$ dispone gli elementi ricevuti nell'ordine
+        $2^\circ$, $3^\circ$, $1^\circ$ posto) e $\sigma' = (1\, 2)$ su una terna
+        $(u_1, u_2, u_3) \in V^3$ si calcola
+        \[
+            (\widetilde{\sigma} \circ \widetilde{\sigma}')(u_1, u_2, u_3)
+            = \widetilde{\sigma}(u_2, u_1, u_3)
+            = (u_1, u_3, u_2)
+        \]
+        Ricordando che nell'esempio iniziale abbiamo calcolato
+        $\sigma' \circ \sigma = (2\, 3)$ tale risultato coincide esattamente con
+        $\widetilde{\sigma' \circ \sigma}(u_1, u_2, u_3)
+        = \widetilde{(2\, 3)}(u_1, u_2, u_3) = (u_1, u_3, u_2)$
+        (mentre $\sigma \circ \sigma' = (1\, 3)$ darebbe
+        $(u_3, u_2, u_1) \neq (u_1, u_3, u_2)$).
+        \end{richiamo}
+        \newpage
+        \begin{definizione}[Azione del gruppo delle permutazioni su $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$]
+        \label{def:azione_gruppo_permutazioni_su_tensori_covarianti}
+        \mbox{}
+
+        Sia $\textcolor{verde}{s} \in \mathbb{N}$ con $\textcolor{verde}{s} \geq 2$.
+
+        Denotiamo con $\textcolor{red}{G_s}$ il
+        \textcolor{red}{gruppo delle permutazioni} di $\{1, \dots, \textcolor{verde}{s}\}$.
+
+        Per ogni $\sigma \in G_s$ denotiamo con $\textcolor{red}{\varepsilon(\sigma)}$
+        il \textcolor{red}{segno} di $\sigma$:
+        \begin{equation}
+        \label{eq:segno_permutazione}
+            \color{red} \varepsilon(\sigma) =
+            \begin{cases}
+                1 & \text{se } \sigma \text{ è di classe pari} \\
+                -1 & \text{se } \sigma \text{ è di classe dispari}
+            \end{cases}
+        \end{equation}
+
+        Siano $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$ e
+        $\sigma \in G_s$. Si definisce il tensore di tipo
+        $(\textcolor{hotpink}{0}, \textcolor{verde}{s})$
+        \begin{equation}
+        \label{eq:tensore_permutato}
+            \color{red} t_\sigma \colon
+            \textcolor{violet}{\underbrace{
+                \textcolor{verde}{V \times \dots \times V}
+            }_{\textcolor{verde}{s} \text{ volte}}}
+            \longrightarrow \mathbb{R}
+            \qquad
+            t_\sigma(\textcolor{verde}{u_1, \dots, u_s})
+            = t(\textcolor{verde}{u_{\sigma(1)}, \dots, u_{\sigma(s)}})
+        \end{equation}
+        Equivalentemente introdotto l'isomorfismo
+        \[
+            \widetilde{\sigma} \colon
+            \textcolor{verde}{V \times \dots \times V}
+            \longrightarrow
+            \textcolor{verde}{V \times \dots \times V}
+            \qquad
+            (\textcolor{verde}{u_1, \dots, u_s})
+            \longmapsto
+            (\textcolor{verde}{u_{\sigma(1)}, \dots, u_{\sigma(s)}})
+        \]
+        si ha $\textcolor{red}{t_\sigma = t \circ \widetilde{\sigma}}$.
+        \end{definizione}
+
+        \begin{esempio}[Azione di $G_2$ su $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{2}}(V)$]
+        \label{es:azione_G2_su_T02}
+        \mbox{}
+
+        Sia $t \colon \textcolor{verde}{V \times V} \longrightarrow \mathbb{R}$
+        con $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{2}}(V)$.
+
+        Poiché $G_2 = \{id, (1\, 2)\}$ ponendo $\sigma = (1\, 2)$ si ha
+        $\varepsilon(\sigma) = -1$ e
+        \[
+            t_\sigma \colon \textcolor{verde}{V \times V} \longrightarrow \mathbb{R}
+            \qquad
+            t_\sigma(\textcolor{verde}{u_1, u_2}) = t(\textcolor{verde}{u_2, u_1})
+        \]
+        \end{esempio}
+
+        \begin{definizione}[Tensore simmetrico e tensore alternante]
+        \label{def:tensore_simmetrico_e_alternante}
+        \mbox{}
+
+        Sia $\textcolor{red}{t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)}$
+        ($\textcolor{verde}{s} \geq 2$). Si dice che $t$ è:
+        \begin{enumerate}
+            \item \textcolor{red}{simmetrico} se
+            $\textcolor{red}{\forall \sigma \in G_s \quad t_\sigma = t}$
+            \item \textcolor{red}{alternante} se
+            $\textcolor{red}{\forall \sigma \in G_s \quad t_\sigma = \varepsilon(\sigma)\, t}$
+            \textcolor{blu}{(equivalentemente $t = \varepsilon(\sigma)\, t_\sigma$
+            \textcolor{violet}{poiché $\varepsilon(\sigma)^2 = 1$})}
+        \end{enumerate}
+        \end{definizione}
+
+        \begin{esempio}[Tensori simmetrici e alternanti in $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{2}}(V)$]
+        \label{es:tensori_simmetrici_e_alternanti_T02}
+        \mbox{}
+
+        Sia $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{2}}(V)$:
+        \begin{itemize}
+            \item $t$ è simmetrico $\iff \forall \textcolor{verde}{u_1, u_2 \in V}
+            \quad t(\textcolor{verde}{u_1, u_2}) = t(\textcolor{verde}{u_2, u_1})$
+            (forma bilineare simmetrica)
+            \item $t$ è alternante $\iff \forall \textcolor{verde}{u_1, u_2 \in V}
+            \quad t(\textcolor{verde}{u_1, u_2}) = -t(\textcolor{verde}{u_2, u_1})$
+            (forma bilineare antisimmetrica)
+        \end{itemize}
+        \end{esempio}
+
+        \begin{osservazione}[Tensore contemporaneamente simmetrico e alternante]
+        \label{oss:tensore_simmetrico_e_alternante_nullo}
+        \mbox{}
+
+        Se $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$
+        ($\textcolor{verde}{s} \geq 2$) è sia simmetrico sia alternante allora $t = 0$.
+
+        Infatti scelta una permutazione $\sigma \in G_s$ di classe dispari
+        ($\varepsilon(\sigma) = -1$) si ha
+        \[
+            t_\sigma = t = -t \;\Rightarrow\; t = 0
+        \]
+        \end{osservazione}
+
+        \begin{osservazione}[Annullamento su argomenti ripetuti]
+        \label{oss:annullamento_tensore_alternante_argomenti_ripetuti}
+        \mbox{}
+
+        Sia $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$
+        alternante e siano $\textcolor{verde}{u_1, \dots, u_s \in V}$.
+
+        Se $\exists i, j \in \{1, \dots, \textcolor{verde}{s}\}$ con $i \neq j$
+        tali che $\textcolor{verde}{u_i = u_j}$ allora
+        $t(\textcolor{verde}{u_1, \dots, u_s}) = 0$.
+
+        Infatti considerata la trasposizione $\sigma = (i\, j)$
+        ($\varepsilon(\sigma) = -1$) risulta
+        \[
+            t(\textcolor{verde}{u_1, \dots, u_i, \dots, u_j, \dots, u_s})
+            = \varepsilon(\sigma)\, t_\sigma(\textcolor{verde}{u_1, \dots, u_i, \dots, u_j, \dots, u_s})
+            = -t(\textcolor{verde}{u_1, \dots, u_j, \dots, u_i, \dots, u_s})
+        \]
+        e poiché $\textcolor{verde}{u_i = u_j}$ segue
+        $t(\textcolor{verde}{u_1, \dots, u_s}) = 0$.
+        \end{osservazione}
+
+        \begin{osservazione}[Annullamento dei tensori alternanti per $\textcolor{verde}{s} > \dim_{\mathbb{R}} \textcolor{verde}{V}$]
+        \label{oss:annullamento_tensore_alternante_s_maggiore_n}
+        \mbox{}
+
+        Sia $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$ alternante.
+        Se $\textcolor{verde}{s} > n = \dim_{\mathbb{R}} \textcolor{verde}{V}$ allora $t = 0$.
+
+        Infatti fissata una base $(\textcolor{verde}{e_i})_{1 \leq i \leq n}$ di
+        $\textcolor{verde}{V}$ per ogni
+        $(i_1, \dots, i_s) \in \{1, \dots, n\}^{\textcolor{verde}{s}}$ tra i vettori
+        $\textcolor{verde}{e_{i_1}, \dots, e_{i_s}}$ ve ne sono almeno due uguali
+        (essendo $\textcolor{verde}{s} > n$); per
+        l'Oss.~\ref{oss:annullamento_tensore_alternante_argomenti_ripetuti} si ha
+        quindi $t(\textcolor{verde}{e_{i_1}, \dots, e_{i_s}}) = 0$ e per la
+        Prop.~\ref{prop:base_spazio_tensoriale_tipo_rs} segue $t = 0$.
+        \end{osservazione}
+
+        Poniamo per ogni $\textcolor{verde}{s} \geq 2$
+        \begin{align*}
+            \textcolor{red}{S^{\textcolor{verde}{s}}(V)}
+                &:= \textcolor{red}{\{ t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)
+                \mid t \text{ è simmetrico} \}} \\
+            \textcolor{red}{\Lambda^{\textcolor{verde}{s}}(V)}
+                &:= \textcolor{red}{\{ t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)
+                \mid t \text{ è alternante} \}}
+        \end{align*}
+        {\color{blu} Per convenzione si pone per $\textcolor{verde}{s} = 1$:
+        \[
+            S^{\textcolor{verde}{1}}(V)
+            = \Lambda^{\textcolor{verde}{1}}(V)
+            = T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{1}}(V)
+            = \textcolor{hotpink}{V^*}
+        \]
+        Inoltre se $\textcolor{verde}{s} > n$ si ha
+        $\Lambda^{\textcolor{verde}{s}}(V) = \{0\}$
+        \textcolor{violet}{(per l'Oss.~\ref{oss:annullamento_tensore_alternante_s_maggiore_n})}.}
+
+        \begin{osservazione}[Sottospazi di $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$]
+        \label{oss:sottospazi_tensori_simmetrici_e_alternanti}
+        \mbox{}
+
+        $S^{\textcolor{verde}{s}}(V)$ e $\Lambda^{\textcolor{verde}{s}}(V)$ sono
+        sottospazi vettoriali di
+        $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$.
+        \end{osservazione}
+
+        \begin{definizione}[Operatori di simmetrizzazione e alternazione]
+        \label{def:operatori_simmetrizzazione_e_alternazione}
+        \mbox{}
+
+        Definiamo i seguenti endomorfismi di
+        $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$:
+        \begin{enumerate}
+            \item l'operatore di \textcolor{red}{simmetrizzazione}
+            $\textcolor{red}{S \colon T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)
+            \longrightarrow T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)}$
+            tale che $\forall t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$
+            \begin{equation}
+            \label{eq:operatore_simmetrizzazione}
+                \color{red} S(t) = \frac{1}{\textcolor{verde}{s}!}
+                \sum_{\sigma \in G_s} t_\sigma
+            \end{equation}
+            \textcolor{blu}{($S(t)$ è detto \textcolor{red}{simmetrizzato} di $t$)}
+
+            \item l'operatore di \textcolor{red}{alternazione}
+            $\textcolor{red}{A \colon T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)
+            \longrightarrow T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)}$
+            tale che $\forall t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$
+            \begin{equation}
+            \label{eq:operatore_alternazione}
+                \color{red} A(t) = \frac{1}{\textcolor{verde}{s}!}
+                \sum_{\sigma \in G_s} \varepsilon(\sigma)\, t_\sigma
+            \end{equation}
+            \textcolor{blu}{($A(t)$ è detto \textcolor{red}{alternato} di $t$)}
+        \end{enumerate}
+        \end{definizione}
+
+        \begin{esempio}[Simmetrizzazione e alternazione in $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{2}}(V)$]
+        \label{es:simmetrizzazione_e_alternazione_T02}
+        \mbox{}
+
+        Sia $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{2}}(V)$. Allora
+        $S(t), A(t) \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{2}}(V)$ sono
+        forme bilineari su $\textcolor{verde}{V}$ tali che
+        $\forall \textcolor{verde}{u_1, u_2 \in V}$:
+        \begin{align*}
+            S(t)(\textcolor{verde}{u_1, u_2}) &= \frac{1}{2}\Bigl(
+                \underbrace{t(\textcolor{verde}{u_1, u_2})}_{t_{id}(u_1, u_2)}
+                + \underbrace{t(\textcolor{verde}{u_2, u_1})}_{t_{(1\, 2)}(u_1, u_2)}
+            \Bigr) \\
+            A(t)(\textcolor{verde}{u_1, u_2})
+                &= \frac{1}{2}\bigl(t(\textcolor{verde}{u_1, u_2})
+                - t(\textcolor{verde}{u_2, u_1})\bigr)
+            \qquad \textcolor{violet}{\bigl(\varepsilon((1\, 2)) = -1\bigr)}
+        \end{align*}
+        \end{esempio}
+
+        \begin{proposizione}[Caratterizzazione tramite $S$ e $A$]
+        \label{prop:caratterizzazione_simmetrici_e_alternanti_tramite_S_A}
+        \mbox{}
+
+        Sia $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$. Allora:
+        \begin{enumerate}
+            \item $\textcolor{red}{t \text{ è simmetrico} \iff t = S(t)}$
+            \item $\textcolor{red}{t \text{ è alternante} \iff t = A(t)}$
+        \end{enumerate}
+        \end{proposizione}
+
+        \begin{proof}[Dimostrazione del punto 2]
+        \mbox{}
+
+        \begin{itemize}
+            \item $(\Rightarrow)$ Supponiamo \textcolor{orange}{$t$ alternante}
+            \textcolor{violet}{(quindi $\forall \sigma \in G_s \quad
+            \varepsilon(\sigma)\, t_\sigma = t$)}:
+            \[
+                A(t) = \frac{1}{s!} \sum_{\sigma \in G_s}
+                \textcolor{violet}{\underbrace{\textcolor{verde}{\varepsilon(\sigma)\, t_\sigma}}_{= \, t}}
+                \overset{\textcolor{violet}{\eqref{eq:cardinalita_gruppo_permutazioni}}}{=}
+                \frac{1}{s!} \cdot s! \, t = t
+            \]
+
+            \item $(\Leftarrow)$ Supponiamo \textcolor{orange}{$A(t) = t$}.
+            Proviamo che $A(t)$ è alternante \textcolor{violet}{(il che prova in realtà
+            $A(t) \in \Lambda^{\textcolor{verde}{s}}(V)$ per ogni
+            $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$)} cioè che
+            $\forall \sigma' \in G_s$ vale
+            $A(t) \circ \widetilde{\sigma}' = \varepsilon(\sigma') A(t)$.
+
+            Fissata $\sigma' \in G_s$:
+            \begin{align*}
+                A(t) \circ \widetilde{\sigma}'
+                &= \frac{1}{s!} \left( \sum_{\sigma \in G_s}
+                    \varepsilon(\sigma)\, t \circ \widetilde{\sigma} \right)
+                    \circ \widetilde{\sigma}' \\
+                &\overset{\textcolor{violet}{\eqref{eq:quadrato_e_inversa_segno_permutazione}}}{=}
+                \frac{1}{s!} \, \varepsilon(\sigma') \sum_{\sigma \in G_s}
+                    \varepsilon(\sigma') \varepsilon(\sigma)\,
+                    t \circ \widetilde{\sigma} \circ \widetilde{\sigma}' \\
+                &\overset{\textcolor{violet}{\substack{
+                    \eqref{eq:moltiplicativita_segno_permutazione} \\
+                    \eqref{eq:composizione_isomorfismi_permutazione}
+                }}}{=}
+                \frac{1}{s!} \, \varepsilon(\sigma') \sum_{\sigma \in G_s}
+                    \varepsilon(\sigma' \circ \sigma)\,
+                    t \circ \widetilde{\sigma' \circ \sigma} \\
+                &\overset{\textcolor{violet}{\substack{
+                    \tau = \sigma' \circ \sigma \\
+                    \eqref{eq:cambio_variabile_somma_permutazioni}
+                }}}{=}
+                \varepsilon(\sigma') \, \frac{1}{s!} \sum_{\tau \in G_s}
+                    \varepsilon(\tau)\, t \circ \widetilde{\tau}
+                = \varepsilon(\sigma') A(t)
+            \end{align*}
+            Poiché \textcolor{orange}{$t = A(t)$} segue che $t$ è alternante.
+        \end{itemize}
+        \textcolor{violet}{(La dimostrazione del punto 1 è del tutto analoga.)}
+        \end{proof}
+
+    \section{Prodotto esterno}
+        \label{sec:prodotto_esterno}
+
+        \begin{definizione}[$k$-forme e prodotto esterno]
+        \label{def:prodotto_esterno}
+        \mbox{}
+
+        Sia $V$ uno spazio vettoriale reale $\dim_{\mathbb{R}} V = n \geq 1$.
+
+        Gli elementi di $\Lambda^k(V)$ si dicono \textcolor{red}{$k$-forme}.
+
+        Siano $h, k \in \mathbb{N}$ con $1 \leq h, k \leq n$ e siano
+        $\textcolor{red}{\omega \in \Lambda^h(V)}$ ed $\textcolor{red}{\eta \in \Lambda^k(V)}$.
+
+        Si definisce \textcolor{red}{prodotto esterno} (o \textcolor{red}{prodotto wedge})
+        di $\omega$ ed $\eta$ e si denota con $\textcolor{red}{\omega \wedge \eta}$ la
+        $(h + k)$-forma
+        \begin{equation}
+        \label{eq:definizione_prodotto_esterno}
+            \color{red} \omega \wedge \eta := \frac{(h + k)!}{h! \, k!} A(\omega \otimes \eta) \in \Lambda^{h+k}(V)
+        \end{equation}
+        {\color{blu} dove $\omega \in \Lambda^h(V) \subset T^{\,0}_h(V)$ ed
+        $\eta \in \Lambda^k(V) \subset T^{\,0}_k(V)$ implicano
+        $\omega \otimes \eta \in T^{\,0}_{h+k}(V)$, e l'operatore di alternazione
+        $A \colon T^{\,0}_{h+k}(V) \longrightarrow T^{\,0}_{h+k}(V)$ è dato da
+        \[
+            A(t) = \frac{1}{(h + k)!} \sum_{\sigma \in G_{h+k}} \varepsilon(\sigma)\, t_\sigma
+        \]}
+        Esplicitando \eqref{eq:definizione_prodotto_esterno} si ottiene quindi
+        \begin{equation}
+        \label{eq:prodotto_esterno_esplicito}
+            \color{red} \omega \wedge \eta
+            = \frac{1}{h! \, k!} \sum_{\sigma \in G_{h+k}} \varepsilon(\sigma)\, (\omega \otimes \eta) \circ \widetilde{\sigma}
+            \in \Lambda^{h+k}(V)
+        \end{equation}
+        \textcolor{violet}{(Se $h + k > n$ allora $\Lambda^{h+k}(V) = \{0\}$ e dunque
+        $\omega \wedge \eta = 0$.)}
+        \end{definizione}
+
+        \begin{esempio}[Prodotto esterno di due $1$-forme]
+        \label{es:prodotto_esterno_due_1_forme}
+        \mbox{}
+
+        Siano $h = 1$, $k = 1$ e $\omega, \eta \in \Lambda^1(V) \Rightarrow \omega \wedge \eta \in \Lambda^2(V)$.
+
+        Per ogni $x, y \in V$:
+        \begin{align*}
+            (\omega \wedge \eta)(x, y)
+            &= \frac{1}{1! \, 1!} \sum_{\sigma \in G_2} \varepsilon(\sigma)\, (\omega \otimes \eta)_\sigma(x, y) \\
+            &= (\omega \otimes \eta)(x, y) - (\omega \otimes \eta)(y, x) \\
+            &= \omega(x)\eta(y) - \omega(y)\eta(x)
+        \end{align*}
+        \end{esempio}
+
+        \begin{proposizione}[Proprietà del prodotto esterno]
+        \label{prop:proprieta_prodotto_esterno}
+        \mbox{}
+
+        Per ogni $h, k, l \in \mathbb{N}^*$ valgono le seguenti proprietà:
+        \begin{enumerate}
+            \item \textcolor{violet}{(Bilinearità)} $\forall \omega, \omega' \in \Lambda^h(V) \quad \forall \eta, \eta' \in \Lambda^k(V) \quad \forall \alpha \in \mathbb{R}$:
+            \begin{align*}
+                \omega \wedge (\eta + \eta') &= \omega \wedge \eta + \omega \wedge \eta' \\
+                (\omega + \omega') \wedge \eta &= \omega \wedge \eta + \omega' \wedge \eta \\
+                \alpha(\omega \wedge \eta) &= (\alpha \omega) \wedge \eta = \omega \wedge (\alpha \eta)
+            \end{align*}
+
+            \item \textcolor{violet}{(Associatività)} $\forall \omega \in \Lambda^h(V) \quad \forall \eta \in \Lambda^k(V) \quad \forall \theta \in \Lambda^l(V)$:
+            \begin{equation}
+            \label{eq:associativita_prodotto_esterno}
+                (\omega \wedge \eta) \wedge \theta
+                = \frac{(h + k + l)!}{h! \, k! \, l!} A(\omega \otimes \eta \otimes \theta)
+                = \omega \wedge (\eta \wedge \theta)
+            \end{equation}
+        \end{enumerate}
+        \end{proposizione}
