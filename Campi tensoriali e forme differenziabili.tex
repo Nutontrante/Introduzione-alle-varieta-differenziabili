@@ -625,7 +625,7 @@
         \]
         \end{osservazione}
 
-        \begin{osservazione}[Annullamento su argomenti ripetuti]
+        \begin{osservazione}[Annullamento tensore alternante su argomenti ripetuti]
         \label{oss:annullamento_tensore_alternante_argomenti_ripetuti}
         \mbox{}
 
@@ -660,10 +660,12 @@
         $\textcolor{verde}{e_{i_1}, \dots, e_{i_s}}$ ve ne sono almeno due uguali
         (essendo $\textcolor{verde}{s} > n$); per
         l'Oss.~\ref{oss:annullamento_tensore_alternante_argomenti_ripetuti} si ha
-        quindi $t(\textcolor{verde}{e_{i_1}, \dots, e_{i_s}}) = 0$ e per la
-        Prop.~\ref{prop:base_spazio_tensoriale_tipo_rs} segue $t = 0$.
+        quindi $t(\textcolor{verde}{e_{i_1}, \dots, e_{i_s}}) = 0$
+        \textcolor{violet}{(poiché tali valori sono tutte le componenti di $t$ nella
+        base tensoriale  $(e^{i_1} \otimes \dots \otimes e^{i_s})$  di $T^{\,0}_s(V)$ per
+        \eqref{eq:componenti_tensore_base_tensoriale})} $\Rightarrow t = 0$.
         \end{osservazione}
-
+        \newpage
         Poniamo per ogni $\textcolor{verde}{s} \geq 2$
         \begin{align*}
             \textcolor{red}{S^{\textcolor{verde}{s}}(V)}
@@ -732,18 +734,24 @@
         $S(t), A(t) \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{2}}(V)$ sono
         forme bilineari su $\textcolor{verde}{V}$ tali che
         $\forall \textcolor{verde}{u_1, u_2 \in V}$:
+
+        \textcolor{violet}{$G_2 = \{id, (1\, 2)\}$}
         \begin{align*}
             S(t)(\textcolor{verde}{u_1, u_2}) &= \frac{1}{2}\Bigl(
                 \underbrace{t(\textcolor{verde}{u_1, u_2})}_{t_{id}(u_1, u_2)}
                 + \underbrace{t(\textcolor{verde}{u_2, u_1})}_{t_{(1\, 2)}(u_1, u_2)}
-            \Bigr) \\
+            \Bigr) 
+        \end{align*}
+        \textcolor{violet}{$S(t)$ è simmetrico perché $S(t)(u_1, u_2) = S(t)(u_2, u_1)$}
+        \begin{align*}
             A(t)(\textcolor{verde}{u_1, u_2})
                 &= \frac{1}{2}\bigl(t(\textcolor{verde}{u_1, u_2})
                 - t(\textcolor{verde}{u_2, u_1})\bigr)
             \qquad \textcolor{violet}{\bigl(\varepsilon((1\, 2)) = -1\bigr)}
         \end{align*}
+        \textcolor{violet}{$A(t)$ è alternante perché $A(t)(u_1, u_2) = -A(t)(u_2, u_1)$}
         \end{esempio}
-
+        \newpage
         \begin{proposizione}[Caratterizzazione tramite $S$ e $A$]
         \label{prop:caratterizzazione_simmetrici_e_alternanti_tramite_S_A}
         \mbox{}
@@ -761,7 +769,7 @@
         \begin{itemize}
             \item $(\Rightarrow)$ Supponiamo \textcolor{orange}{$t$ alternante}
             \textcolor{violet}{(quindi $\forall \sigma \in G_s \quad
-            \varepsilon(\sigma)\, t_\sigma = t$)}:
+            \varepsilon(\sigma)\, t_\sigma = t \iff t_\sigma = \varepsilon(\sigma)\, t$)}:
             \[
                 A(t) = \frac{1}{s!} \sum_{\sigma \in G_s}
                 \textcolor{violet}{\underbrace{\textcolor{verde}{\varepsilon(\sigma)\, t_\sigma}}_{= \, t}}
@@ -769,12 +777,13 @@
                 \frac{1}{s!} \cdot s! \, t = t
             \]
 
-            \item $(\Leftarrow)$ Supponiamo \textcolor{orange}{$A(t) = t$}.
-            Proviamo che $A(t)$ è alternante \textcolor{violet}{(il che prova in realtà
-            $A(t) \in \Lambda^{\textcolor{verde}{s}}(V)$ per ogni
-            $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$)} cioè che
-            $\forall \sigma' \in G_s$ vale
-            $A(t) \circ \widetilde{\sigma}' = \varepsilon(\sigma') A(t)$.
+           \item $(\Leftarrow)$ Supponiamo \textcolor{orange}{$A(t) = t$}.
+           
+            Proviamo che $A(t)$ è alternante \textcolor{violet}{(il che prova
+            in realtà $A(t) \in \Lambda^{\textcolor{verde}{s}}(V)$ per ogni
+            $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$
+            senza ancora usare l'ipotesi)} cioè che $\forall \sigma' \in G_s$
+            vale $A(t) \circ \widetilde{\sigma}' = \varepsilon(\sigma') A(t)$.
 
             Fissata $\sigma' \in G_s$:
             \begin{align*}
@@ -782,7 +791,16 @@
                 &= \frac{1}{s!} \left( \sum_{\sigma \in G_s}
                     \varepsilon(\sigma)\, t \circ \widetilde{\sigma} \right)
                     \circ \widetilde{\sigma}' \\
-                &\overset{\textcolor{violet}{\eqref{eq:quadrato_e_inversa_segno_permutazione}}}{=}
+                &\overset{\textcolor{violet}{\substack{
+                    \text{distr. di } \circ \\ \text{a destra}
+                }}}{=}
+                \frac{1}{s!} \sum_{\sigma \in G_s}
+                    \varepsilon(\sigma)\,
+                    t \circ \widetilde{\sigma} \circ \widetilde{\sigma}' \\
+                &\overset{\textcolor{violet}{\substack{
+                    \varepsilon(\sigma')^2 = 1 \\
+                    \eqref{eq:quadrato_e_inversa_segno_permutazione}
+                }}}{=}
                 \frac{1}{s!} \, \varepsilon(\sigma') \sum_{\sigma \in G_s}
                     \varepsilon(\sigma') \varepsilon(\sigma)\,
                     t \circ \widetilde{\sigma} \circ \widetilde{\sigma}' \\
@@ -802,61 +820,103 @@
                 = \varepsilon(\sigma') A(t)
             \end{align*}
             Poiché \textcolor{orange}{$t = A(t)$} segue che $t$ è alternante.
+
+            {\color{violet}
+            Infatti usando l'ipotesi \textcolor{orange}{$t = A(t)$} insieme
+            a quanto appena provato per $A(t)$ si ottiene
+            $\forall \sigma' \in G_s$:
+            \[
+                t_{\sigma'}
+                \overset{\eqref{eq:tensore_permutato}}{=}
+                t \circ \widetilde{\sigma}'
+                \overset{\textcolor{orange}{t = A(t)}}{=}
+                A(t) \circ \widetilde{\sigma}'
+                \overset{\substack{\text{appena} \\ \text{provato}}}{=}
+                \varepsilon(\sigma') A(t)
+                \overset{\textcolor{orange}{t = A(t)}}{=}
+                \varepsilon(\sigma') t
+            \]}
         \end{itemize}
         \textcolor{violet}{(La dimostrazione del punto 1 è del tutto analoga.)}
         \end{proof}
+        \section{Prodotto wedge}
+        \label{sec:prodotto_wedge}
 
-    \section{Prodotto esterno}
-        \label{sec:prodotto_esterno}
-
-        \begin{definizione}[$k$-forme e prodotto esterno]
-        \label{def:prodotto_esterno}
+        \begin{definizione}[$\textcolor{verde}{k}$-forme e prodotto esterno o prodotto wedge]
+        \label{def:prodotto_wedge}
         \mbox{}
 
-        Sia $V$ uno spazio vettoriale reale $\dim_{\mathbb{R}} V = n \geq 1$.
+        Sia $\textcolor{verde}{V}$ uno spazio vettoriale reale
+        $\dim_{\mathbb{R}} \textcolor{verde}{V} = n \geq 1$.
 
-        Gli elementi di $\Lambda^k(V)$ si dicono \textcolor{red}{$k$-forme}.
+        Gli elementi di $\Lambda^{\textcolor{verde}{k}}(V)$ si dicono
+        \textcolor{red}{$\textcolor{verde}{k}$-forme}.
 
-        Siano $h, k \in \mathbb{N}$ con $1 \leq h, k \leq n$ e siano
-        $\textcolor{red}{\omega \in \Lambda^h(V)}$ ed $\textcolor{red}{\eta \in \Lambda^k(V)}$.
+        Siano $\textcolor{verde}{h, k} \in \mathbb{N}$ con
+        $1 \leq \textcolor{verde}{h, k} \leq n$ e siano
+        $\textcolor{red}{\omega \in \Lambda^{\textcolor{verde}{h}}(V)}$ ed
+        $\textcolor{red}{\eta \in \Lambda^{\textcolor{verde}{k}}(V)}$.
 
-        Si definisce \textcolor{red}{prodotto esterno} (o \textcolor{red}{prodotto wedge})
-        di $\omega$ ed $\eta$ e si denota con $\textcolor{red}{\omega \wedge \eta}$ la
-        $(h + k)$-forma
+        Si definisce \textcolor{red}{prodotto esterno} (o
+        \textcolor{red}{prodotto wedge}) di $\omega$ ed $\eta$ e si denota con
+        $\textcolor{red}{\omega \wedge \eta}$ la
+        $(\textcolor{verde}{h + k})$-forma
         \begin{equation}
         \label{eq:definizione_prodotto_esterno}
-            \color{red} \omega \wedge \eta := \frac{(h + k)!}{h! \, k!} A(\omega \otimes \eta) \in \Lambda^{h+k}(V)
+            \color{red} \omega \wedge \eta
+            := \frac{(\textcolor{verde}{h + k})!}{\textcolor{verde}{h}! \, \textcolor{verde}{k}!}
+            A(\omega \otimes \eta) \in \Lambda^{\textcolor{verde}{h+k}}(V)
         \end{equation}
-        {\color{blu} dove $\omega \in \Lambda^h(V) \subset T^{\,0}_h(V)$ ed
-        $\eta \in \Lambda^k(V) \subset T^{\,0}_k(V)$ implicano
-        $\omega \otimes \eta \in T^{\,0}_{h+k}(V)$, e l'operatore di alternazione
-        $A \colon T^{\,0}_{h+k}(V) \longrightarrow T^{\,0}_{h+k}(V)$ è dato da
+        \textcolor{violet}{$\omega \wedge \eta$ è il prodotto tensoriale
+        $\omega \otimes \eta \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{h+k}}(V)$
+        reso alternante tramite $A$.}
+
+        {\color{blu} dove
+        $\omega \in \Lambda^{\textcolor{verde}{h}}(V)
+        \subset T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{h}}(V)$ ed
+        $\eta \in \Lambda^{\textcolor{verde}{k}}(V)
+        \subset T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(V)$ implicano
+        $\omega \otimes \eta \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{h+k}}(V)$,
+        e l'operatore di alternazione
+        $A \colon T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{h+k}}(V)
+        \longrightarrow T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{h+k}}(V)$
+        è dato da
         \[
-            A(t) = \frac{1}{(h + k)!} \sum_{\sigma \in G_{h+k}} \varepsilon(\sigma)\, t_\sigma
+            A(t) = \frac{1}{(\textcolor{verde}{h + k})!}
+            \sum_{\sigma \in G_{h+k}} \varepsilon(\sigma)\, t_\sigma
         \]}
         Esplicitando \eqref{eq:definizione_prodotto_esterno} si ottiene quindi
         \begin{equation}
         \label{eq:prodotto_esterno_esplicito}
             \color{red} \omega \wedge \eta
-            = \frac{1}{h! \, k!} \sum_{\sigma \in G_{h+k}} \varepsilon(\sigma)\, (\omega \otimes \eta) \circ \widetilde{\sigma}
-            \in \Lambda^{h+k}(V)
+            = \frac{1}{\textcolor{verde}{h}! \, \textcolor{verde}{k}!}
+            \sum_{\sigma \in G_{h+k}} \varepsilon(\sigma)\,
+            (\omega \otimes \eta) \circ \widetilde{\sigma}
+            \in \Lambda^{\textcolor{verde}{h+k}}(V)
         \end{equation}
-        \textcolor{violet}{(Se $h + k > n$ allora $\Lambda^{h+k}(V) = \{0\}$ e dunque
+        \textcolor{violet}{(Se $\textcolor{verde}{h + k} > n$ allora
+        $\Lambda^{\textcolor{verde}{h+k}}(V) = \{0\}$ e dunque
         $\omega \wedge \eta = 0$.)}
         \end{definizione}
 
-        \begin{esempio}[Prodotto esterno di due $1$-forme]
+        \begin{esempio}[Prodotto esterno di due $\textcolor{verde}{1}$-forme]
         \label{es:prodotto_esterno_due_1_forme}
         \mbox{}
 
-        Siano $h = 1$, $k = 1$ e $\omega, \eta \in \Lambda^1(V) \Rightarrow \omega \wedge \eta \in \Lambda^2(V)$.
+        Siano $\textcolor{verde}{h = 1}$, $\textcolor{verde}{k = 1}$ e
+        $\omega, \eta \in \Lambda^{\textcolor{verde}{1}}(V)
+        \Rightarrow \omega \wedge \eta \in \Lambda^{\textcolor{verde}{2}}(V)$.
 
-        Per ogni $x, y \in V$:
+        Per ogni $\textcolor{verde}{x, y \in V}$:
         \begin{align*}
-            (\omega \wedge \eta)(x, y)
-            &= \frac{1}{1! \, 1!} \sum_{\sigma \in G_2} \varepsilon(\sigma)\, (\omega \otimes \eta)_\sigma(x, y) \\
-            &= (\omega \otimes \eta)(x, y) - (\omega \otimes \eta)(y, x) \\
-            &= \omega(x)\eta(y) - \omega(y)\eta(x)
+            (\omega \wedge \eta)(\textcolor{verde}{x, y})
+            &= \frac{1}{\textcolor{verde}{1}! \, \textcolor{verde}{1}!}
+            \sum_{\sigma \in G_2} \varepsilon(\sigma)\,
+            (\omega \otimes \eta)_\sigma(\textcolor{verde}{x, y}) \\
+            &= (\omega \otimes \eta)(\textcolor{verde}{x, y})
+            - (\omega \otimes \eta)(\textcolor{verde}{y, x}) \\
+            &= \omega(\textcolor{verde}{x})\eta(\textcolor{verde}{y})
+            - \omega(\textcolor{verde}{y})\eta(\textcolor{verde}{x})
         \end{align*}
         \end{esempio}
 
@@ -864,21 +924,370 @@
         \label{prop:proprieta_prodotto_esterno}
         \mbox{}
 
-        Per ogni $h, k, l \in \mathbb{N}^*$ valgono le seguenti proprietà:
+        Per ogni $\textcolor{verde}{h, k, l} \in \mathbb{N}^*$ valgono le
+        seguenti proprietà:
         \begin{enumerate}
-            \item \textcolor{violet}{(Bilinearità)} $\forall \omega, \omega' \in \Lambda^h(V) \quad \forall \eta, \eta' \in \Lambda^k(V) \quad \forall \alpha \in \mathbb{R}$:
+            \item \textcolor{violet}{(Bilinearità)}
+            $\forall \omega, \omega' \in \Lambda^{\textcolor{verde}{h}}(V) \quad
+            \forall \eta, \eta' \in \Lambda^{\textcolor{verde}{k}}(V) \quad
+            \forall \alpha \in \mathbb{R}$:
             \begin{align*}
                 \omega \wedge (\eta + \eta') &= \omega \wedge \eta + \omega \wedge \eta' \\
                 (\omega + \omega') \wedge \eta &= \omega \wedge \eta + \omega' \wedge \eta \\
                 \alpha(\omega \wedge \eta) &= (\alpha \omega) \wedge \eta = \omega \wedge (\alpha \eta)
             \end{align*}
 
-            \item \textcolor{violet}{(Associatività)} $\forall \omega \in \Lambda^h(V) \quad \forall \eta \in \Lambda^k(V) \quad \forall \theta \in \Lambda^l(V)$:
+            \item \textcolor{violet}{(Associatività)}
+            $\forall \omega \in \Lambda^{\textcolor{verde}{h}}(V) \quad
+            \forall \eta \in \Lambda^{\textcolor{verde}{k}}(V) \quad
+            \forall \theta \in \Lambda^{\textcolor{verde}{l}}(V)$:
             \begin{equation}
             \label{eq:associativita_prodotto_esterno}
                 (\omega \wedge \eta) \wedge \theta
-                = \frac{(h + k + l)!}{h! \, k! \, l!} A(\omega \otimes \eta \otimes \theta)
+                = \frac{(\textcolor{verde}{h + k + l})!}{\textcolor{verde}{h}! \, \textcolor{verde}{k}! \, \textcolor{verde}{l}!}
+                A(\omega \otimes \eta \otimes \theta)
                 = \omega \wedge (\eta \wedge \theta)
             \end{equation}
         \end{enumerate}
+        \end{proposizione}
+        \begin{osservazione}[Algebra di Grassmann delle forme su $\textcolor{verde}{V}$]
+        \label{oss:algebra_di_grassmann}
+        \mbox{}
+
+        Se $\dim_{\mathbb{R}} \textcolor{verde}{V} = n \geq 1$ poniamo per convenzione
+        $\Lambda^{\textcolor{verde}{0}}(V) = \mathbb{R}$ e
+        $\Lambda^{\textcolor{verde}{1}}(V) = \textcolor{hotpink}{V^*}$.
+
+        Considerando anche
+        $\Lambda^{\textcolor{verde}{2}}(V), \dots, \Lambda^{\textcolor{verde}{n}}(V)$
+        abbiamo $n + 1$ spazi vettoriali reali.
+
+        Poniamo
+        \[
+            \textcolor{red}{\Lambda(V) = \bigoplus_{k=0}^{n} \Lambda^{\textcolor{verde}{k}}(V)}
+        \]
+        ossia $\displaystyle \omega \in \Lambda(V) \iff \omega = \sum_{k=0}^{n} \omega_k$ con
+        $\omega_k \in \Lambda^{\textcolor{verde}{k}}(V)$ in un unico modo.
+
+        Sia ora $\omega' \in \Lambda(V)$ ($\omega' = \sum_{k=0}^{n} \omega'_k$) e poniamo:
+        \begin{enumerate}
+            \item $\omega + \omega' = \sum_{k=0}^{n} (\omega_k + \omega'_k)$
+            \textcolor{violet}{(somma in $\Lambda^{\textcolor{verde}{k}}(V)$)}
+            \item $\alpha \omega = \sum_{k=0}^{n} (\alpha \omega_k) \qquad \alpha \in \mathbb{R}$
+        \end{enumerate}
+        $\Rightarrow (\Lambda(V), +, \cdot)$ è spazio vettoriale reale.
+
+        Ponendo inoltre
+        \[
+            \omega \wedge \omega'
+            = \sum_{h, k = 0}^{n} \omega_h \wedge \omega'_k \in \Lambda(V)
+        \]
+        \textcolor{violet}{(dove per $h = 0$ o $k = 0$ il prodotto esterno coincide con
+        il prodotto per scalare in $\mathbb{R}$ e per $h + k > n$ si ha
+        $\omega_h \wedge \omega'_k = 0$)} la struttura
+        $(\Lambda(V), +, \cdot, \wedge)$ è un'algebra associativa detta
+        \textcolor{red}{algebra di Grassmann delle forme su $\textcolor{verde}{V}$}.
+        \end{osservazione}
+        \newpage
+        \begin{proposizione}[Prodotto esterno di $\textcolor{verde}{1}$-forme]
+        \label{prop:prodotto_esterno_1_forme}
+        \mbox{}
+
+        Sia $\textcolor{verde}{V}$ un $\mathbb{R}$-spazio vettoriale di
+        $\dim_{\mathbb{R}} \textcolor{verde}{V} = n \geq 1$.
+
+        Siano $\vartheta^1, \dots, \vartheta^k \in \Lambda^{\textcolor{verde}{1}}(V)
+        = \textcolor{hotpink}{V^*}$ con $\textcolor{verde}{k} \geq 2$.
+        Siano $(\textcolor{verde}{e_i})_{1 \leq i \leq n}$ base di
+        $\textcolor{verde}{V}$ ed $(e^j)_{1 \leq j \leq n}$ base duale di
+        $\textcolor{hotpink}{V^*}$.
+        Per ogni $i = 1, \dots, \textcolor{verde}{k}$ si ha
+        $\vartheta^i = \sum_{j=1}^{n} \vartheta^i_j e^j = \vartheta^i_j e^j$ con
+        $\vartheta^i_j = \vartheta^i(\textcolor{verde}{e_j})$.
+        \begin{enumerate}
+            \item Poniamo
+            $\omega = \vartheta^1 \wedge \dots \wedge \vartheta^k
+            \in \Lambda^{\textcolor{verde}{k}}(V)
+            \subset T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(V)$.
+            Considerata la base
+            $(e^{i_1} \otimes \dots \otimes e^{i_k})_{(i_1, \dots, i_k) \in I^{\textcolor{verde}{k}}}$
+            scriviamo $\omega = \omega_{i_1 \dots i_k}\, e^{i_1} \otimes \dots \otimes e^{i_k}$
+            \textcolor{violet}{(omettendo $\sum$)} con
+            $\omega_{i_1 \dots i_k} = \omega(\textcolor{verde}{e_{i_1}, \dots, e_{i_k}})$.
+            Allora
+            \begin{equation}
+            \label{eq:componenti_prodotto_esterno_1_forme_determinante}
+                \color{red} \omega_{i_1 \dots i_k} =
+                \begin{vmatrix}
+                    \vartheta^1_{i_1} & \dots & \vartheta^1_{i_k} \\
+                    \vdots & & \vdots \\
+                    \vartheta^k_{i_1} & \dots & \vartheta^k_{i_k}
+                \end{vmatrix}
+            \end{equation}
+
+            \item \textcolor{red}{Le $\textcolor{verde}{1}$-forme
+            $\vartheta^1, \dots, \vartheta^k$ sono linearmente dipendenti
+            $\iff \vartheta^1 \wedge \dots \wedge \vartheta^k = 0$}
+
+            \item $\textcolor{red}{\forall \sigma \in G_k \qquad
+            \vartheta^{\sigma(1)} \wedge \dots \wedge \vartheta^{\sigma(k)}
+            = \varepsilon(\sigma)\, \vartheta^1 \wedge \dots \wedge \vartheta^k}$
+        \end{enumerate}
+        \end{proposizione}
+
+        \begin{proof}
+        \mbox{}
+
+        \begin{enumerate}
+            \item Per l'associatività \eqref{eq:associativita_prodotto_esterno}
+            \textcolor{violet}{(estesa per induzione a $k$ fattori di grado $1$)}
+            e \eqref{eq:prodotto_esterno_esplicito} si calcola
+            \begin{align*}
+                \omega_{i_1 \dots i_k}
+                &= \omega(e_{i_1}, \dots, e_{i_k})
+                = (\vartheta^1 \wedge \dots \wedge \vartheta^k)(e_{i_1}, \dots, e_{i_k}) \\
+                &= \frac{1}{\underbrace{1! \, 1! \cdots 1!}_{k \text{ volte}}}
+                \sum_{\sigma \in G_k} \varepsilon(\sigma)\,
+                (\vartheta^1 \otimes \dots \otimes \vartheta^k)(e_{i_{\sigma(1)}}, \dots, e_{i_{\sigma(k)}}) \\
+                &= \sum_{\sigma \in G_k} \varepsilon(\sigma)\,
+                \vartheta^1(e_{i_{\sigma(1)}}) \, \vartheta^2(e_{i_{\sigma(2)}}) \cdots
+                \vartheta^k(e_{i_{\sigma(k)}}) \\
+                &= \sum_{\sigma \in G_k} \varepsilon(\sigma)\,
+                \vartheta^1_{i_{\sigma(1)}} \cdot \vartheta^2_{i_{\sigma(2)}} \cdots
+                \vartheta^k_{i_{\sigma(k)}}
+                = \begin{vmatrix}
+                    \vartheta^1_{i_1} & \dots & \vartheta^1_{i_k} \\
+                    \vdots & & \vdots \\
+                    \vartheta^k_{i_1} & \dots & \vartheta^k_{i_k}
+                \end{vmatrix}
+            \end{align*}
+            \textcolor{violet}{(per la definizione stessa di determinante)}.
+
+            \item \textcolor{violet}{(Se $k > n$ le $k$ forme di $V^*$ sono
+            automaticamente linearmente dipendenti essendo $\dim_{\mathbb{R}} V^* = n < k$
+            e $\vartheta^1 \wedge \dots \wedge \vartheta^k = 0$ poiché
+            $\Lambda^k(V) = \{0\}$ per l'Oss.~\ref{oss:annullamento_tensore_alternante_s_maggiore_n}.
+            Supponiamo quindi $k \leq n$.)}
+
+            Consideriamo la matrice
+            $C = (\vartheta^i_j)_{\substack{1 \leq i \leq k \\ 1 \leq j \leq n}}$
+            sulla cui $i$-esima riga si trovano le componenti di $\vartheta^i$.
+            Pertanto:
+            \begin{align*}
+                \vartheta^1, \dots, \vartheta^k \text{ linearmente dipendenti}
+                &\iff \text{le righe di } C \text{ sono linearmente dipendenti}
+                \quad \textcolor{violet}{\bigl(\rg(C) < k\bigr)} \\
+                &\iff \forall \, 1 \leq i_1 < \dots < i_k \leq n \qquad
+                \begin{vmatrix}
+                    \vartheta^1_{i_1} & \dots & \vartheta^1_{i_k} \\
+                    \vdots & & \vdots \\
+                    \vartheta^k_{i_1} & \dots & \vartheta^k_{i_k}
+                \end{vmatrix} = 0
+                \quad \textcolor{violet}{(\text{tutti i minori di ordine } k)} \\
+                &\overset{\textcolor{violet}{\text{ovvio}}}{\underset{\textcolor{violet}{*}}{\Longleftrightarrow}}
+                \forall (i_1, \dots, i_k) \in I^k \qquad
+                \begin{vmatrix}
+                    \vartheta^1_{i_1} & \dots & \vartheta^1_{i_k} \\
+                    \vdots & & \vdots \\
+                    \vartheta^k_{i_1} & \dots & \vartheta^k_{i_k}
+                \end{vmatrix} = 0 \\
+                &\overset{\textcolor{violet}{\eqref{eq:componenti_prodotto_esterno_1_forme_determinante}}}{\Longleftrightarrow}
+                \forall (i_1, \dots, i_k) \in I^k \quad \omega_{i_1 \dots i_k} = 0
+                \iff \vartheta^1 \wedge \dots \wedge \vartheta^k = 0
+            \end{align*}
+            \textcolor{violet}{(In $*$ per l'implicazione $(\Rightarrow)$: se due indici
+            coincidono la matrice ha due colonne uguali e il determinante è ovvio che
+            sia $0$; se sono a due a due distinti si permutano le colonne in ordine
+            crescente cambiando solo il segno del determinante che resta comunque $0$.)}
+
+            \item Siano $\sigma \in G_k$ e $(i_1, \dots, i_k) \in I^k$.
+            Applicando il punto 1 \textcolor{violet}{(e ricordando che permutare le righe
+            di un determinante tramite $\sigma$ lo moltiplica per $\varepsilon(\sigma)$)}:
+            \begin{align*}
+                (\vartheta^{\sigma(1)} \wedge \dots \wedge \vartheta^{\sigma(k)})(e_{i_1}, \dots, e_{i_k})
+                &\overset{1.}{=}
+                \begin{vmatrix}
+                    \vartheta^{\sigma(1)}_{i_1} & \dots & \vartheta^{\sigma(1)}_{i_k} \\
+                    \vdots & & \vdots \\
+                    \vartheta^{\sigma(k)}_{i_1} & \dots & \vartheta^{\sigma(k)}_{i_k}
+                \end{vmatrix}
+                = \varepsilon(\sigma)
+                \begin{vmatrix}
+                    \vartheta^1_{i_1} & \dots & \vartheta^1_{i_k} \\
+                    \vdots & & \vdots \\
+                    \vartheta^k_{i_1} & \dots & \vartheta^k_{i_k}
+                \end{vmatrix} \\
+                &\overset{1.}{=}
+                \varepsilon(\sigma) (\vartheta^1 \wedge \dots \wedge \vartheta^k)(e_{i_1}, \dots, e_{i_k})
+            \end{align*}
+            Avendo le stesse componenti rispetto alla base di $T^{\,\textcolor{hotpink}{0}}_k(V)$
+            i due tensori coincidono.
+        \end{enumerate}
+        \end{proof}
+
+        \begin{proposizione}[Base e dimensione di $\Lambda^{\textcolor{verde}{k}}(V)$]
+        \label{prop:base_e_dimensione_Lambda_k}
+        \mbox{}
+
+        Per ogni $\textcolor{verde}{k}$ tale che $2 \leq \textcolor{verde}{k} \leq n$
+        una \textcolor{red}{base di $\Lambda^{\textcolor{verde}{k}}(V)$} è
+        \[
+            \color{red} \bigl(e^{i_1} \wedge \dots \wedge e^{i_k}\bigr)_{1 \leq i_1 < \dots < i_k \leq n}
+        \]
+        In particolare $\forall \omega \in \Lambda^{\textcolor{verde}{k}}(V)
+        \subset T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(V)$ se
+        $\omega = \sum_{j_1, \dots, j_k = 1}^{n} \omega_{j_1 \dots j_k}\,
+        e^{j_1} \otimes \dots \otimes e^{j_k}$ allora
+        \begin{equation}
+        \label{eq:sviluppo_k_forma_base_wedge}
+            \color{red} \omega = \sum_{1 \leq i_1 < \dots < i_k \leq n}
+            \omega_{i_1 \dots i_k}\, e^{i_1} \wedge \dots \wedge e^{i_k}
+        \end{equation}
+        \textcolor{violet}{(con meno termini nella somma rispetto allo sviluppo in
+        $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(V)$)}.
+
+        Inoltre
+        \begin{equation}
+        \label{eq:dimensione_Lambda_k}
+            \color{red} \dim_{\mathbb{R}} \Lambda^{\textcolor{verde}{k}}(V)
+            = \binom{n}{\textcolor{verde}{k}}
+            = \frac{n!}{\textcolor{verde}{k}! \, (n - \textcolor{verde}{k})!}
+        \end{equation}
+        \end{proposizione}
+
+        \begin{proof}
+        \mbox{}
+
+        \begin{itemize}
+            \item \textbf{Lineare indipendenza:} per ogni $1 \leq i_1 < \dots < i_k \leq n$
+            e $1 \leq j_1 < \dots < j_k \leq n$ applicando
+            \eqref{eq:componenti_prodotto_esterno_1_forme_determinante} e la definizione di
+            base duale \textcolor{violet}{($e^{i_r}(e_{j_s}) = \delta^{i_r}_{j_s}$)} si ottiene
+            \[
+                (e^{i_1} \wedge \dots \wedge e^{i_k})(e_{j_1}, \dots, e_{j_k})
+                = \begin{vmatrix}
+                    \delta^{i_1}_{j_1} & \delta^{i_1}_{j_2} & \dots & \delta^{i_1}_{j_k} \\
+                    \vdots & & & \vdots \\
+                    \delta^{i_k}_{j_1} & \dots & \dots & \delta^{i_k}_{j_k}
+                \end{vmatrix}
+                = \begin{cases}
+                    1 & \text{se } (i_1, \dots, i_k) = (j_1, \dots, j_k) \\
+                    0 & \text{altrimenti}
+                \end{cases}
+            \]
+            \textcolor{violet}{(nel primo caso si ha $\det(I_k) = 1$; nel secondo caso
+            essendo entrambe le $k$-uple strettamente crescenti esiste almeno un indice
+            $i_r \notin \{j_1, \dots, j_k\}$ e la riga corrispondente è nulla.
+            Valutando $\sum \alpha_{i_1 \dots i_k}\, e^{i_1} \wedge \dots \wedge e^{i_k} = 0$
+            su $(e_{j_1}, \dots, e_{j_k})$ segue subito $\alpha_{j_1 \dots j_k} = 0$.)}
+
+            \item \textbf{Sistema di generatori e formula \eqref{eq:sviluppo_k_forma_base_wedge}:}
+            sia \textcolor{orange}{$\omega \in \Lambda^k(V)$} con
+            $\omega = \sum_{j_1, \dots, j_k = 1}^{n} \omega_{j_1 \dots j_k}\,
+            e^{j_1} \otimes \dots \otimes e^{j_k}$ e
+            $\omega_{j_1 \dots j_k} = \omega(e_{j_1}, \dots, e_{j_k})$.
+
+            Poiché \textcolor{orange}{$\omega$ è alternante} per la
+            Prop.~\ref{prop:caratterizzazione_simmetrici_e_alternanti_tramite_S_A} si ha
+            $\omega = A(\omega)$ quindi per linearità di $A$:
+            \[
+                \omega = A(\omega)
+                = \sum_{j_1, \dots, j_k = 1}^{n} \omega_{j_1 \dots j_k}\,
+                A(e^{j_1} \otimes \dots \otimes e^{j_k})
+                = \sum_{j_1, \dots, j_k = 1}^{n} \omega_{j_1 \dots j_k}\,
+                \frac{1}{k!}\, e^{j_1} \wedge \dots \wedge e^{j_k}
+            \]
+            \textcolor{violet}{(poiché $e^{j_1} \wedge \dots \wedge e^{j_k}
+            = k! \, A(e^{j_1} \otimes \dots \otimes e^{j_k})$)}.
+
+            Tale somma può essere ristretta alle $k$-uple $(j_1, \dots, j_k)$ con indici
+            a due a due distinti \textcolor{violet}{(se due indici coincidono
+            $e^{j_1} \wedge \dots \wedge e^{j_k} = 0$ per il punto 2 della
+            Prop.~\ref{prop:prodotto_esterno_1_forme} poiché il prodotto esterno si
+            annulla su $1$-forme linearmente dipendenti)}.
+            Ogni $k$-upla di indici distinti si ottiene in modo unico permutando una
+            $k$-upla strettamente crescente $1 \leq j_1 < \dots < j_k \leq n$ tramite
+            $\sigma \in G_k$:
+            \begin{align*}
+                \omega
+                &= \frac{1}{k!} \sum_{1 \leq j_1 < \dots < j_k \leq n} \sum_{\sigma \in G_k}
+                \omega_{j_{\sigma(1)} \dots j_{\sigma(k)}}\,
+                e^{j_{\sigma(1)}} \wedge \dots \wedge e^{j_{\sigma(k)}} \\
+                &\overset{\textcolor{violet}{\substack{
+                    \text{Prop.~\ref{prop:prodotto_esterno_1_forme} (3)} \\
+                    \omega \text{ alternante}
+                }}}{=}
+                \frac{1}{k!} \sum_{1 \leq j_1 < \dots < j_k \leq n} \sum_{\sigma \in G_k}
+                \varepsilon(\sigma)\, \omega_{j_1 \dots j_k}\,
+                \varepsilon(\sigma)\, e^{j_1} \wedge \dots \wedge e^{j_k} \\
+                &\overset{\textcolor{violet}{\substack{
+                    \varepsilon(\sigma)^2 = 1 \\
+                    \card(G_k) = k!
+                }}}{=}
+                \frac{1}{k!} \cdot k! \sum_{1 \leq i_1 < \dots < i_k \leq n}
+                \omega_{i_1 \dots i_k}\, e^{i_1} \wedge \dots \wedge e^{i_k}
+                = \sum_{1 \leq i_1 < \dots < i_k \leq n}
+                \omega_{i_1 \dots i_k}\, e^{i_1} \wedge \dots \wedge e^{i_k}
+            \end{align*}
+            \textcolor{violet}{(poiché essendo $\omega$ alternante si ha
+            $\omega_{j_{\sigma(1)} \dots j_{\sigma(k)}}
+            = \omega(e_{j_{\sigma(1)}}, \dots, e_{j_{\sigma(k)}})
+            = \varepsilon(\sigma)\, \omega(e_{j_1}, \dots, e_{j_k})
+            = \varepsilon(\sigma)\, \omega_{j_1 \dots j_k}$)}.
+        \end{itemize}
+        \end{proof}
+
+        \begin{osservazione}[Spazio delle $\textcolor{verde}{n}$-forme $\Lambda^{\textcolor{verde}{n}}(V)$]
+        \label{oss:spazio_n_forme}
+        \mbox{}
+
+        Se $\dim_{\mathbb{R}} \textcolor{verde}{V} = n \geq 1$ e $\textcolor{verde}{k} = n$
+        allora $\dim_{\mathbb{R}} \Lambda^{\textcolor{verde}{n}}(V) = \binom{n}{n} = 1$.
+
+        Una base di $\Lambda^{\textcolor{verde}{n}}(V)$ è $(e^1 \wedge \dots \wedge e^n)$
+        quindi
+        \[
+            \omega \in \Lambda^{\textcolor{verde}{n}}(V)
+            \;\Rightarrow\;
+            \omega = \alpha\, e^1 \wedge \dots \wedge e^n
+            \qquad \text{con } \alpha = \omega(\textcolor{verde}{e_1, \dots, e_n})
+        \]
+        \end{osservazione}
+
+        \begin{esempio}[Forme su uno spazio di dimensione $3$]
+        \label{es:forme_dimensione_3}
+        \mbox{}
+
+        Sia $\dim_{\mathbb{R}} \textcolor{verde}{V} = 3$:
+        \begin{itemize}
+            \item $\dim_{\mathbb{R}} \Lambda^{\textcolor{verde}{1}}(V) = 3$
+            \textcolor{violet}{($\Lambda^1(V) = V^*$)} con base $(e^1, e^2, e^3)$
+            \item $\dim_{\mathbb{R}} \Lambda^{\textcolor{verde}{2}}(V)
+            = \binom{3}{2} = \frac{3!}{2!(3-2)!} = 3$ con base
+            $(e^1 \wedge e^2, e^1 \wedge e^3, e^2 \wedge e^3)$.
+            Se $\omega \in \Lambda^{\textcolor{verde}{2}}(V)$ allora
+            \[
+                \omega = \omega_{12}\, e^1 \wedge e^2
+                + \omega_{13}\, e^1 \wedge e^3
+                + \omega_{23}\, e^2 \wedge e^3
+            \]
+            dove $\omega_{12} = \omega(\textcolor{verde}{e_1, e_2})$,
+            $\omega_{13} = \omega(\textcolor{verde}{e_1, e_3})$,
+            $\omega_{23} = \omega(\textcolor{verde}{e_2, e_3})$
+            \item $\dim_{\mathbb{R}} \Lambda^{\textcolor{verde}{3}}(V) = 1$
+            con base $(e^1 \wedge e^2 \wedge e^3)$
+        \end{itemize}
+        \end{esempio}
+
+        \begin{proposizione}[Anticommutatività graduata del prodotto esterno]
+        \label{prop:anticommutativita_graduata_prodotto_esterno}
+        \mbox{}
+
+        Se $\omega \in \Lambda^{\textcolor{verde}{h}}(V)$ ed
+        $\eta \in \Lambda^{\textcolor{verde}{k}}(V)$ allora
+        \begin{equation}
+        \label{eq:anticommutativita_graduata_prodotto_esterno}
+            \color{red} \omega \wedge \eta = (-1)^{\textcolor{verde}{h \cdot k}}\, \eta \wedge \omega
+        \end{equation}
+        In particolare in generale il prodotto esterno $\wedge$ \textcolor{red}{non} è commutativo.
         \end{proposizione}
