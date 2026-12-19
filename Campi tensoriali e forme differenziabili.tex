@@ -623,6 +623,7 @@
         \end{itemize}
         \textcolor{violet}{(l'identità non è stata controllata perché banale comunque sia vanno controllate tutte le permutazioni di $G_s$)}
         \end{esempio}
+        \textcolor{violet}{Ci concentreremo sui tensori alternanti}
         \begin{osservazione}[Tensore contemporaneamente simmetrico e alternante]
         \label{oss:tensore_simmetrico_e_alternante_nullo}
         \mbox{}
@@ -655,7 +656,7 @@
             = \varepsilon(\sigma)\, t_\sigma(\textcolor{verde}{u_1, \dots, u_i, \dots, u_j, \dots, u_s})
             = -t(\textcolor{verde}{u_1, \dots, u_j, \dots, u_i, \dots, u_s})
         \]
-        e poiché $\textcolor{verde}{u_i = u_j}$ segue
+        e poiché $\textcolor{verde}{u_i = u_j}$ \textcolor{violet}{(ho un numero reale uguale al suo opposto)} segue
         $t(\textcolor{verde}{u_1, \dots, u_s}) = 0$.
         \end{osservazione}
 
@@ -672,9 +673,10 @@
         $\textcolor{verde}{e_{i_1}, \dots, e_{i_s}}$ ve ne sono almeno due uguali
         (essendo $\textcolor{verde}{s} > n$); per
         l'Oss.~\ref{oss:annullamento_tensore_alternante_argomenti_ripetuti} si ha
-        quindi $t(\textcolor{verde}{e_{i_1}, \dots, e_{i_s}}) = 0$
         \textcolor{violet}{(poiché tali valori sono tutte le componenti di $t$ nella
-        base tensoriale  $(e^{i_1} \otimes \dots \otimes e^{i_s})$  di $T^{\,0}_s(V)$ per
+        base tensoriale
+        $\bigl(e^{i_1} \otimes \dots \otimes e^{i_s}\bigr)_{(i_1, \dots, i_s) \in I^s}$
+        di $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$ per
         \eqref{eq:componenti_tensore_base_tensoriale})} $\Rightarrow t = 0$.
         \end{osservazione}
         \newpage
@@ -925,13 +927,13 @@
             &= \frac{1}{\textcolor{verde}{1}! \, \textcolor{verde}{1}!}
             \sum_{\sigma \in G_2} \varepsilon(\sigma)\,
             (\omega \otimes \eta)_\sigma(\textcolor{verde}{x, y}) \\
-            &= (\omega \otimes \eta)(\textcolor{verde}{x, y})
-            - (\omega \otimes \eta)(\textcolor{verde}{y, x}) \\
+            &= (\omega \otimes \eta)(\textcolor{violet}{\underbrace{\textcolor{verde}{x, y}}_{\substack{ \text{perm.} \\ \text{secondo} \\ \sigma = \text{id}}}})
+            - (\omega \otimes \eta)(\textcolor{violet}{\underbrace{\textcolor{verde}{y, x}}_{\substack{ \text{perm.} \\ \text{secondo} \\ \sigma = (1 \,2)}}}) \\
             &= \omega(\textcolor{verde}{x})\eta(\textcolor{verde}{y})
             - \omega(\textcolor{verde}{y})\eta(\textcolor{verde}{x})
         \end{align*}
         \end{esempio}
-
+        \newpage
         \begin{proposizione}[Proprietà del prodotto esterno]
         \label{prop:proprieta_prodotto_esterno}
         \mbox{}
@@ -960,6 +962,7 @@
                 A(\omega \otimes \eta \otimes \theta)
                 = \omega \wedge (\eta \wedge \theta)
             \end{equation}
+            \textcolor{violet}{Si potrà considerare il prodotto wedge di $3$ forme (e per induzione di $k$) trascurando le parentesi.}
         \end{enumerate}
         \end{proposizione}
         \begin{osservazione}[Algebra di Grassmann delle forme su $\textcolor{verde}{V}$]
@@ -1012,6 +1015,25 @@
         \textcolor{red}{algebra di Grassmann delle forme su $\textcolor{verde}{V}$} 
         \textcolor{violet}{(il wedge è bilineare e associativo)}.
         \end{osservazione}
+        {\color{violet}
+        Dobbiamo ancora determinare la dimensione e una base esplicita di
+        $\Lambda^{\textcolor{verde}{k}}(V)$ per
+        $2 \leq \textcolor{verde}{k} \leq n$ (per $\textcolor{verde}{k} = 0$
+        abbiamo $\Lambda^{\textcolor{verde}{0}}(V) = \mathbb{R}$, per
+        $\textcolor{verde}{k} = 1$ abbiamo
+        $\Lambda^{\textcolor{verde}{1}}(V) = \textcolor{hotpink}{V^*}$ e per
+        $\textcolor{verde}{k} > n$ sappiamo già che
+        $\Lambda^{\textcolor{verde}{k}}(V) = \{0\}$).
+
+        Per lo spazio $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(V)$
+        conosciamo già una base e sappiamo che la sua dimensione è $n^k$.
+
+        Per lo spazio $\Lambda^{\textcolor{verde}{k}}(V)$ sappiamo invece che è
+        un sottospazio di
+        $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(V)$ ma per
+        $2 \leq \textcolor{verde}{k} \leq n$ non conosciamo ancora né la
+        dimensione né una base esplicita.
+        }
         \newpage
         \begin{proposizione}[Prodotto esterno di $\textcolor{verde}{1}$-forme]
         \label{prop:prodotto_esterno_1_forme}
