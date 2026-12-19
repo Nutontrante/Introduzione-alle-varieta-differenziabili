@@ -296,14 +296,22 @@
         Allora la seguente famiglia è una \textcolor{red}{base di $T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)$}.
         \begin{equation}
         \label{eq:base_spazio_tensoriale_tipo_rs}
-            \textcolor{red}{\bigl( e_{i_1} \otimes \dots \otimes e_{i_r} \otimes e^{j_1} \otimes \dots \otimes e^{j_s} \bigr)_{(i_1, \dots, i_r, j_1, \dots, j_s) \in I^{r+s}}}
+            \color{red} \bigl( e_{i_1} \otimes \dots \otimes e_{i_r} \otimes e^{j_1} \otimes \dots \otimes e^{j_s} \bigr)_{(i_1, \dots, i_r, j_1, \dots, j_s) \in I^{r+s}} 
         \end{equation}
-        \textcolor{violet}{(Dove $I^{r+s} = I \times \dots \times I$ è il prodotto cartesiano
-        di $I$ con sé stesso $r + s$ volte; ogni $e_{i_k} \in T^{\,1}_0(V)$ e ogni
-        $e^{j_l} \in T^{\,0}_1(V)$ quindi il loro prodotto tensoriale appartiene a $T^{\,r}_s(V)$.)}
+        { \color{violet} Dove $I^{r+s} = I \times \dots \times I$ è il
+        prodotto cartesiano di $I$ con sé stesso $r + s$ volte; ogni
+        $e_{i_k} \in V \cong T^{\,1}_0(V)$ e ogni
+        $e^{j_l} \in V^* = T^{\,0}_1(V)$ quindi il loro prodotto tensoriale
+        appartiene a $T^{\,r}_s(V)$.
+        
+        Sostanzialmente in \eqref{eq:base_spazio_tensoriale_tipo_rs} si prendono tutti i possibili
+        prodotti tensoriali di $r$ elementi della base di $\textcolor{verde}{V}$
+        e $s$ elementi della base duale di $\textcolor{hotpink}{V^*}$ con ogni
+        possibile scelta ordinata di indici anche ripetuti (ad esempio tutti
+        uguali a $1$: $i_1 = \dots = i_r = j_1 = \dots = j_s = 1$).}
 
         In particolare $\forall t \in T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)$
-        \textcolor{violet}{(sottointendendo la somma sugli indici $i_1, \dots, i_r, j_1, \dots, j_s = 1, \dots, n$)}
+        \textcolor{violet}{(sottintendendo la somma sugli indici $i_1, \dots, i_r, j_1, \dots, j_s = 1, \dots, n$)}
         \begin{equation}
         \label{eq:sviluppo_tensore_base_tensoriale}
             \color{red} t = t^{\,i_1 \dots i_r}_{j_1 \dots j_s} \, e_{i_1} \otimes \dots \otimes e_{i_r} \otimes e^{j_1} \otimes \dots \otimes e^{j_s}
@@ -330,7 +338,8 @@
             
             Una base di
             $T^{\,1}_0(V)$ è $(e_i)_{1 \leq i \leq n}$ e per ogni $t = v \in T^{\,1}_0(V)$
-            si ha $v = v^i e_i$ con $v^i = e^i(v) = v(e^i)$.
+
+            si ha $v = v^i e_i$ con $v^i = e^i(v) \overset{ \textcolor{violet}{ \substack{\text{isomorfismo canonico} \\ \text{con il biduale} }} }{=} v(e^i)$.
 
             \item \textbf{Caso $(r, s) = (0, 1)$:} $T^{\,0}_1(V) = V^*$.
             
@@ -341,12 +350,12 @@
             \item \textbf{Caso $(r, s) = (1, 1)$:} Proviamo che la famiglia
             $(e_i \otimes e^j)_{(i, j) \in I^2}$ è base di $T^{\,1}_1(V)$ e che per ogni
             $t \in T^{\,1}_1(V)$ risulta $t = t^i_j \, e_i \otimes e^j$ con
-            $t^i_j = t(e^i, e_j)$.
+            $t^i_j = t(e^i, e_j)$ \textcolor{violet}{(si legge $t$ calcolato in $(e^i, e_j)$)}.
 
             \textbf{\textcolor{blu}{\underline{Lineare indipendenza}}}
 
             Consideriamo $n^2$ coefficienti reali $(\lambda^i_j)_{(i, j) \in I^2}$ tali che
-            \textcolor{violet}{(sottointendendo la somma su $i, j$)}
+            \textcolor{violet}{(sottintendendo la somma su $i, j$)}
             \[
                 \textcolor{orange}{\lambda^i_j \, e_i \otimes e^j = 0}
             \]
@@ -537,7 +546,7 @@
         \end{equation}
 
         Siano $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$ e
-        $\sigma \in G_s$. Si definisce il tensore di tipo
+        $\sigma \in G_s$, si definisce il tensore di tipo
         $(\textcolor{hotpink}{0}, \textcolor{verde}{s})$
         \begin{equation}
         \label{eq:tensore_permutato}
@@ -550,6 +559,9 @@
             t_\sigma(\textcolor{verde}{u_1, \dots, u_s})
             = t(\textcolor{verde}{u_{\sigma(1)}, \dots, u_{\sigma(s)}})
         \end{equation}
+        \textcolor{violet}{Prendo $t$ e lo applico ai vettori $u_1, \dots, u_s$ permutati secondo $\sigma$ e c'è un modo equivalente
+        per esprimere $t_\sigma$}
+
         Equivalentemente introdotto l'isomorfismo
         \[
             \widetilde{\sigma} \colon
@@ -609,8 +621,8 @@
             \quad t(\textcolor{verde}{u_1, u_2}) = -t(\textcolor{verde}{u_2, u_1})$
             (forma bilineare antisimmetrica)
         \end{itemize}
+        \textcolor{violet}{(l'identità non è stata controllata perché banale comunque sia vanno controllate tutte le permutazioni di $G_s$)}
         \end{esempio}
-
         \begin{osservazione}[Tensore contemporaneamente simmetrico e alternante]
         \label{oss:tensore_simmetrico_e_alternante_nullo}
         \mbox{}
