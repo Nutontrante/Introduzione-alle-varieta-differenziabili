@@ -1452,13 +1452,22 @@
         $\omega \wedge \eta = -\eta \wedge \omega$; in particolare, per ogni forma $\omega$ di grado dispari
         vale sempre $\omega \wedge \omega = 0$ (mentre per una $2$-forma $\omega \wedge \omega$ può essere non nulla).
         }
-    \section{Campi tensoriali su una varietà differenziabile}
+\section{Campi tensoriali su una varietà differenziabile}
+        \textcolor{violet}{Finora abbiamo costruito l'algebra tensoriale su un
+        singolo spazio vettoriale reale $V$. In questa sezione trasportiamo
+        tutta la teoria su una varietà differenziabile $M$ scegliendo
+        $V = T_p M$ al variare di $p \in M$: oltre a definire i campi punto
+        per punto, introdurremo la condizione di differenziabilità (tramite le
+        carte locali) e passeremo dalla struttura di $\mathbb{R}$-spazio
+        vettoriale a quella di $\mathcal{F}(M)$-modulo.}
+
         \begin{definizione}[Spazio tensoriale di tipo $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$ in un punto]
         \label{def:spazio_tensoriale_punto}
         \mbox{}
 
         Sia $M$ una varietà differenziabile di dimensione $n \geq 1$.
         Siano $p \in M$ e $\textcolor{hotpink}{r}, \textcolor{verde}{s} \in \mathbb{N}$.
+
         Denotiamo con $\textcolor{red}{T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(p)}$
         lo \textcolor{red}{spazio tensoriale di tipo
         $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$} associato allo spazio
@@ -1489,7 +1498,7 @@
 
         Si definisce \textcolor{red}{campo tensoriale di tipo
         $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$ su $M$} una famiglia
-        
+
         $\textcolor{red}{t = (t_p)_{p \in M}}$ tale che
         $\textcolor{red}{\forall p \in M \quad t_p \in T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(p)}$.
         \end{definizione}
@@ -1508,6 +1517,8 @@
             \item $f = (f(p))_{p \in M}$ funzione $f \colon M \longrightarrow \mathbb{R}$:
             è un campo tensoriale di tipo $(\textcolor{hotpink}{0}, \textcolor{verde}{0})$
         \end{enumerate}
+        \textcolor{violet}{(Il concetto di campo tensoriale unifica quindi
+        funzioni, campi vettoriali e $1$-forme in un'unica famiglia.)}
         \end{esempio}
 
         \begin{definizione}[Funzioni componenti di un campo tensoriale]
@@ -1519,6 +1530,8 @@
         $\bigl\{\bigl(\frac{\partial}{\partial x^i}\bigr)_p\bigr\}_{1 \leq i \leq n}$
         è base di $T_p M$ e $\bigl\{(dx^i)_p\bigr\}_{1 \leq i \leq n}$ è la base duale
         di $T_p^* M$, quindi
+        \textcolor{violet}{(per la Prop.~\ref{prop:base_spazio_tensoriale_tipo_rs}
+        applicata a $V = T_p M$)}
         \[
             \left(
                 \left(\frac{\partial}{\partial x^{i_1}}\right)_p \otimes \dots \otimes
@@ -1529,7 +1542,8 @@
         è base di $T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(p)$.
 
         Sia $t = (t_p)_{p \in M}$ un campo tensoriale di tipo
-        $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$ su $M$. Per ogni $p \in U$:
+        $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$ su $M$. Per ogni $p \in U$
+        \textcolor{violet}{(per \eqref{eq:sviluppo_tensore_base_tensoriale})}:
         \[
             t_p = \sum_{\substack{i_1, \dots, i_r = 1 \\ j_1, \dots, j_s = 1}}^{n}
             t^{\,i_1 \dots i_r}_{j_1 \dots j_s}(p)\,
@@ -1538,6 +1552,7 @@
             (dx^{j_1})_p \otimes \dots \otimes (dx^{j_s})_p
         \]
         Restano definite le funzioni
+        \textcolor{violet}{(per \eqref{eq:componenti_tensore_base_tensoriale})}
         \[
             \color{red}
             t^{\,i_1 \dots i_r}_{j_1 \dots j_s} \colon U \longrightarrow \mathbb{R}
@@ -1559,6 +1574,11 @@
         Si dice che $\textcolor{red}{t}$ è un \textcolor{red}{campo tensoriale
         differenziabile} se \textcolor{red}{le sue funzioni componenti rispetto a
         una qualsiasi carta sono differenziabili}.
+
+        \textcolor{violet}{(Il campo $t = (t_p)_{p \in M}$ è quindi un oggetto
+        definito globalmente su $M$, ma la sua regolarità si verifica
+        localmente controllando la differenziabilità delle $n^{r+s}$ funzioni
+        reali $t^{\,i_1 \dots i_r}_{j_1 \dots j_s}$ su ogni carta.)}
         \end{definizione}
 
         \begin{definizione}[Campo tensoriale su un aperto $A \subset M$]
@@ -1578,6 +1598,7 @@
 
         \textbf{Notazione:} poniamo
         \[
+            \color{red}
             \mathcal{T}^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(M)
             := \bigl\{ t = (t_p)_{p \in M} \mid t \text{ è campo tensoriale
             differenziabile di tipo } (\textcolor{hotpink}{r}, \textcolor{verde}{s}) \bigr\}
@@ -1619,6 +1640,12 @@
             t \otimes t' = (t_p \otimes t'_p)_{p \in M}
             \in \mathcal{T}^{\,\textcolor{hotpink}{r+r'}}_{\textcolor{verde}{s+s'}}(M)
         \]
+        \textcolor{violet}{(Attenzione alla differenza: $\alpha t$ e $ft$ sono
+        le leggi esterne dello spazio vettoriale e del modulo e lasciano
+        invariato il tipo $(r, s)$; il prodotto tensoriale $\otimes$ combina
+        invece due campi cambiando il tipo in $(r + r', s + s')$, quindi non è
+        un'operazione interna a un singolo
+        $\mathcal{T}^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(M)$.)}
         \end{osservazione}
 
         \begin{osservazione}[Espressione locale di un campo tensoriale]
@@ -1635,8 +1662,21 @@
             \frac{\partial}{\partial x^{i_r}} \otimes
             dx^{j_1} \otimes \dots \otimes dx^{j_s}
         \]
+        \textcolor{violet}{(Passiamo dalla scrittura puntuale di $t_p$ a
+        un'identità tra campi su $U$: qui $\frac{\partial}{\partial x^{i_h}}$
+        sono campi vettoriali locali su $U$, $dx^{j_l}$ sono $1$-forme locali
+        su $U$ e i coefficienti $t^{\,i_1 \dots i_r}_{j_1 \dots j_s} \in
+        \mathcal{F}(U)$ moltiplicano ciascun prodotto tensoriale nel senso
+        dell'$\mathcal{F}(U)$-modulo.)}
         \end{osservazione}
     \section{Forme differenziali e algebra di Grassmann}
+        \textcolor{violet}{Ripetiamo il passaggio da $V$ a $T_p M$ per i
+        tensori alternanti e il prodotto wedge: isoliamo le $k$-forme
+        differenziabili in $\mathcal{T}^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(M)$,
+        ne scriviamo l'espressione locale su carta e infine raccogliamo tutti i
+        gradi nella somma diretta $\Lambda(M)$ per rendere $\wedge$
+        un'operazione interna.}
+
         \begin{definizione}[Campi tensoriali simmetrici e alternanti]
         \label{def:campo_tensoriale_simmetrico_alternante}
         \mbox{}
@@ -1659,13 +1699,20 @@
             \mathcal{T}^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(M)
             \mid \omega \text{ è alternante} \bigr\}
         \]
+        \textcolor{violet}{(Per completare tutti i gradi si usano poi
+        $\Lambda^0(M) = \mathcal{F}(M)$ e $\Lambda^1(M) =
+        \mathcal{T}^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{1}}(M)$.)}
 
         \begin{osservazione}[Struttura algebrica di $\Lambda^{\textcolor{verde}{k}}(M)$]
         \label{oss:struttura_Lambda_k_M}
         \mbox{}
 
         $\Lambda^{\textcolor{verde}{k}}(M)$ è un $\mathbb{R}$-spazio vettoriale
-        ed un $\mathcal{F}(M)$-modulo.
+        ed un $\mathcal{F}(M)$-modulo
+        \textcolor{violet}{(come sottospazio e sottomodulo di
+        $\mathcal{T}^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(M)$,
+        poiché somma e prodotto per scalare o funzione preservano l'alternanza
+        in ogni punto $p$)}.
         \end{osservazione}
 
         \begin{definizione}[$\textcolor{verde}{k}$-forma differenziabile su $M$]
@@ -1695,6 +1742,12 @@
             \omega(X_1, \dots, X_k)(p) = \omega_p(X_{1p}, \dots, X_{kp})
         \]
         con $\omega_p \colon T_p M \times \dots \times T_p M \longrightarrow \mathbb{R}$.
+
+        \textcolor{violet}{(È la doppia lettura di $\omega$: famiglia puntuale
+        $(\omega_p)_{p \in M}$ oppure mappa globale alternante che a $k$ campi
+        vettoriali associa una funzione differenziabile; la
+        $\mathcal{F}(M)$-multilinearità segue dal fatto che la definizione è
+        puntuale.)}
         \end{osservazione}
 
         \begin{definizione}[Prodotto esterno di forme differenziabili]
@@ -1709,6 +1762,10 @@
             \omega \wedge \eta := (\omega_p \wedge \eta_p)_{p \in M}
             \in \Lambda^{\textcolor{verde}{k+h}}(M)
         \]
+        \textcolor{violet}{(Definito punto per punto, preserva la
+        differenziabilità e somma i gradi; proprio perché cambia il grado da
+        $k, h$ a $k+h$ non è ancora un'operazione interna a un singolo
+        $\Lambda^k(M)$.)}
         \end{definizione}
 
         \begin{osservazione}[Espressione locale di una $\textcolor{verde}{k}$-forma differenziabile]
@@ -1716,7 +1773,9 @@
         \mbox{}
 
         Se $\omega \in \Lambda^{\textcolor{verde}{k}}(M)$ e $(U, \varphi)$ è una
-        carta locale allora per ogni $p \in U$:
+        carta locale allora per ogni $p \in U$
+        \textcolor{violet}{(per la Prop.~\ref{prop:base_e_dimensione_Lambda_k}
+        e \eqref{eq:sviluppo_k_forma_base_wedge} applicate a $V = T_p M$)}:
         \[
             \omega_p = \sum_{1 \leq i_1 < \dots < i_k \leq n}
             \omega_{i_1 \dots i_k}(p)\,
@@ -1736,9 +1795,11 @@
             \omega_{i_1 \dots i_k}\, dx^{i_1} \wedge \dots \wedge dx^{i_k}
         \]
         Se $\textcolor{verde}{k} = n$ si ha $\dim_{\mathbb{R}} \Lambda^{\textcolor{verde}{n}}(T_p M) = 1$
-        \textcolor{violet}{(e localmente $\omega|_U = \omega_{1 \dots n}\, dx^1 \wedge \dots \wedge dx^n$;
-        attenzione: come $\mathbb{R}$-spazio vettoriale $\Lambda^n(M)$ non ha dimensione $1$,
-        ma è $\Lambda^n(T_p M)$ ad avere dimensione $1$ in ogni punto $p$)}.
+        \textcolor{violet}{(per l'Oss.~\ref{oss:spazio_n_forme}, quindi
+        localmente $\omega|_U = \omega_{1 \dots n}\, dx^1 \wedge \dots \wedge dx^n$;
+        attenzione: come $\mathbb{R}$-spazio vettoriale $\Lambda^n(M)$ non ha
+        dimensione $1$, ma è $\Lambda^n(T_p M)$ ad avere dimensione $1$ in ogni
+        punto $p$)}.
         \end{osservazione}
 
         \begin{proposizione}[Proprietà del prodotto esterno di forme differenziabili]
@@ -1780,6 +1841,10 @@
                 = \varepsilon(\sigma)\, \omega_1 \wedge \dots \wedge \omega_k
             \]
         \end{enumerate}
+        \textcolor{violet}{(Tutte le proprietà seguono punto per punto dalle
+        corrispondenti proprietà algebriche su $V = T_p M$, in particolare la 5
+        dalla Prop.~\ref{prop:anticommutativita_graduata_prodotto_esterno} e la
+        6 dalla Prop.~\ref{prop:prodotto_esterno_1_forme}.)}
         \end{proposizione}
 
         \begin{definizione}[Algebra di Grassmann di $M$]
@@ -1791,7 +1856,8 @@
             \color{red}
             \Lambda(M) := \bigoplus_{k=0}^{n} \Lambda^{\textcolor{verde}{k}}(M)
         \]
-        \textcolor{violet}{(con $\Lambda^0(M) = \mathcal{F}(M)$)}.
+        \textcolor{violet}{(con $\Lambda^0(M) = \mathcal{F}(M)$; la somma
+        diretta si ferma a $n$ perché $\Lambda^k(M) = \{0\}$ per ogni $k > n$)}.
         $\Lambda(M)$ si munisce della legge di composizione interna
         \[
             \wedge \colon \Lambda(M) \times \Lambda(M) \longrightarrow \Lambda(M)
@@ -1804,4 +1870,10 @@
         \]
         $\textcolor{red}{(\Lambda(M), +, \cdot, \wedge)}$ è un'algebra associativa
         detta \textcolor{red}{algebra di Grassmann} di $M$.
+
+        \textcolor{violet}{(Scopo della somma diretta: raccogliendo tutte le
+        $k$-forme in un unico spazio, il prodotto $\wedge$ diventa finalmente
+        un'operazione interna, con $f \wedge \omega = f\omega$ per le $0$-forme
+        $f \in \Lambda^0(M)$ e $\omega^h \wedge \omega'^k = 0$ appena
+        $h + k > n$.)}
         \end{definizione}
