@@ -1452,3 +1452,356 @@
         $\omega \wedge \eta = -\eta \wedge \omega$; in particolare, per ogni forma $\omega$ di grado dispari
         vale sempre $\omega \wedge \omega = 0$ (mentre per una $2$-forma $\omega \wedge \omega$ può essere non nulla).
         }
+    \section{Campi tensoriali su una varietà differenziabile}
+        \begin{definizione}[Spazio tensoriale di tipo $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$ in un punto]
+        \label{def:spazio_tensoriale_punto}
+        \mbox{}
+
+        Sia $M$ una varietà differenziabile di dimensione $n \geq 1$.
+        Siano $p \in M$ e $\textcolor{hotpink}{r}, \textcolor{verde}{s} \in \mathbb{N}$.
+        Denotiamo con $\textcolor{red}{T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(p)}$
+        lo \textcolor{red}{spazio tensoriale di tipo
+        $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$} associato allo spazio
+        vettoriale $V = T_p M$:
+        \[
+            \color{red}
+            T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(p)
+            = \bigl\{ t \colon
+            \underbrace{T_p^* M \times \dots \times T_p^* M}_{\textcolor{hotpink}{r}\text{-volte}}
+            \times
+            \underbrace{T_p M \times \dots \times T_p M}_{\textcolor{verde}{s}\text{-volte}}
+            \longrightarrow \mathbb{R}
+            \mid t \text{ multilineare} \bigr\}
+        \]
+        In particolare:
+        \[
+            T^{\,\textcolor{hotpink}{1}}_{\textcolor{verde}{0}}(p) = T_p M
+            \qquad
+            T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{1}}(p) = T_p^* M
+            \qquad
+            T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{0}}(p) = \mathbb{R}
+        \]
+        \end{definizione}
+
+        \begin{definizione}[Campo tensoriale di tipo $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$ su $M$]
+        \label{def:campo_tensoriale_su_M}
+        \mbox{}
+
+        Si definisce \textcolor{red}{campo tensoriale di tipo
+        $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$ su $M$} una famiglia
+        
+        $\textcolor{red}{t = (t_p)_{p \in M}}$ tale che
+        $\textcolor{red}{\forall p \in M \quad t_p \in T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(p)}$.
+        \end{definizione}
+
+        \begin{esempio}[Campi tensoriali fondamentali]
+        \label{es:campi_tensoriali_fondamentali}
+        \mbox{}
+
+        \begin{enumerate}
+            \item $X = (X_p)_{p \in M}$ campo vettoriale su $M$:
+            $\forall p \in M \quad X_p \in T_p M = T^{\,\textcolor{hotpink}{1}}_{\textcolor{verde}{0}}(p)$
+            quindi $X$ è un campo tensoriale di tipo $(\textcolor{hotpink}{1}, \textcolor{verde}{0})$
+            \item $\omega = (\omega_p)_{p \in M}$ $1$-forma su $M$:
+            $\forall p \in M \quad \omega_p \in T_p^* M = T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{1}}(p)$
+            quindi $\omega$ è un campo tensoriale di tipo $(\textcolor{hotpink}{0}, \textcolor{verde}{1})$
+            \item $f = (f(p))_{p \in M}$ funzione $f \colon M \longrightarrow \mathbb{R}$:
+            è un campo tensoriale di tipo $(\textcolor{hotpink}{0}, \textcolor{verde}{0})$
+        \end{enumerate}
+        \end{esempio}
+
+        \begin{definizione}[Funzioni componenti di un campo tensoriale]
+        \label{def:funzioni_componenti_campo_tensoriale}
+        \mbox{}
+
+        Sia $(U, \varphi)$ una carta di coordinate $x^1, \dots, x^n$.
+        Per ogni $p \in U$ sappiamo che
+        $\bigl\{\bigl(\frac{\partial}{\partial x^i}\bigr)_p\bigr\}_{1 \leq i \leq n}$
+        è base di $T_p M$ e $\bigl\{(dx^i)_p\bigr\}_{1 \leq i \leq n}$ è la base duale
+        di $T_p^* M$, quindi
+        \[
+            \left(
+                \left(\frac{\partial}{\partial x^{i_1}}\right)_p \otimes \dots \otimes
+                \left(\frac{\partial}{\partial x^{i_r}}\right)_p \otimes
+                (dx^{j_1})_p \otimes \dots \otimes (dx^{j_s})_p
+            \right)_{(i_1, \dots, i_r, j_1, \dots, j_s) \in I^{r+s}}
+        \]
+        è base di $T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(p)$.
+
+        Sia $t = (t_p)_{p \in M}$ un campo tensoriale di tipo
+        $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$ su $M$. Per ogni $p \in U$:
+        \[
+            t_p = \sum_{\substack{i_1, \dots, i_r = 1 \\ j_1, \dots, j_s = 1}}^{n}
+            t^{\,i_1 \dots i_r}_{j_1 \dots j_s}(p)\,
+            \left(\frac{\partial}{\partial x^{i_1}}\right)_p \otimes \dots \otimes
+            \left(\frac{\partial}{\partial x^{i_r}}\right)_p \otimes
+            (dx^{j_1})_p \otimes \dots \otimes (dx^{j_s})_p
+        \]
+        Restano definite le funzioni
+        \[
+            \color{red}
+            t^{\,i_1 \dots i_r}_{j_1 \dots j_s} \colon U \longrightarrow \mathbb{R}
+            \qquad
+            p \longmapsto t^{\,i_1 \dots i_r}_{j_1 \dots j_s}(p)
+            = t_p\!\left(
+                (dx^{i_1})_p, \dots, (dx^{i_r})_p,
+                \left(\frac{\partial}{\partial x^{j_1}}\right)_p, \dots,
+                \left(\frac{\partial}{\partial x^{j_s}}\right)_p
+            \right)
+        \]
+        dette \textcolor{red}{funzioni componenti} di $t$ in $(U, \varphi)$.
+        \end{definizione}
+
+        \begin{definizione}[Campo tensoriale differenziabile]
+        \label{def:campo_tensoriale_differenziabile}
+        \mbox{}
+
+        Si dice che $\textcolor{red}{t}$ è un \textcolor{red}{campo tensoriale
+        differenziabile} se \textcolor{red}{le sue funzioni componenti rispetto a
+        una qualsiasi carta sono differenziabili}.
+        \end{definizione}
+
+        \begin{definizione}[Campo tensoriale su un aperto $A \subset M$]
+        \label{def:campo_tensoriale_su_aperto}
+        \mbox{}
+
+        Se $A \subset M$ è aperto un \textcolor{red}{campo tensoriale di tipo
+        $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$ su $A$} è una famiglia
+        $\textcolor{red}{t = (t_p)_{p \in A}}$ tale che
+        $\textcolor{red}{\forall p \in A \quad t_p \in T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(p)}$.
+
+        Si dice che $\textcolor{red}{t}$ è \textcolor{red}{differenziabile} se
+        \textcolor{red}{per ogni carta locale $(U, \varphi)$ tale che
+        $U \cap A \neq \emptyset$ le funzioni componenti di $t$ su $U \cap A$ sono
+        differenziabili}.
+        \end{definizione}
+
+        \textbf{Notazione:} poniamo
+        \[
+            \mathcal{T}^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(M)
+            := \bigl\{ t = (t_p)_{p \in M} \mid t \text{ è campo tensoriale
+            differenziabile di tipo } (\textcolor{hotpink}{r}, \textcolor{verde}{s}) \bigr\}
+        \]
+
+        \begin{esempio}[Spazi di campi tensoriali differenziabili]
+        \label{es:spazi_campi_tensoriali_differenziabili}
+        \mbox{}
+
+        \begin{enumerate}
+            \item $\mathcal{T}^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{0}}(M) = \mathcal{F}(M)$
+            \item $\mathcal{T}^{\,\textcolor{hotpink}{1}}_{\textcolor{verde}{0}}(M) = \mathcal{X}(M)$
+            \item $\mathcal{T}^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{1}}(M) = \Lambda^{\textcolor{verde}{1}}(M)$
+        \end{enumerate}
+        \end{esempio}
+
+        \begin{osservazione}[Struttura di $\mathcal{F}(M)$-modulo e prodotto tensoriale]
+        \label{oss:struttura_modulo_e_prodotto_tensoriale_campi}
+        \mbox{}
+
+        $\mathcal{T}^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(M)$ ha struttura
+        di $\mathcal{F}(M)$-modulo (oltre che di $\mathbb{R}$-spazio vettoriale) dove
+        per $t = (t_p)_{p \in M}$, $t' = (t'_p)_{p \in M} \in
+        \mathcal{T}^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(M)$,
+        $\alpha \in \mathbb{R}$ ed $f \in \mathcal{F}(M)$:
+        \[
+            t + t' = (t_p + t'_p)_{p \in M}
+            \qquad
+            \alpha t = (\alpha t_p)_{p \in M}
+            \qquad
+            f t = (f(p) t_p)_{p \in M}
+        \]
+        Inoltre se $t = (t_p)_{p \in M} \in
+        \mathcal{T}^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(M)$ e
+        $t' = (t'_p)_{p \in M} \in
+        \mathcal{T}^{\,\textcolor{hotpink}{r'}}_{\textcolor{verde}{s'}}(M)$ si definisce
+        il prodotto tensoriale
+        \[
+            t \otimes t' = (t_p \otimes t'_p)_{p \in M}
+            \in \mathcal{T}^{\,\textcolor{hotpink}{r+r'}}_{\textcolor{verde}{s+s'}}(M)
+        \]
+        \end{osservazione}
+
+        \begin{osservazione}[Espressione locale di un campo tensoriale]
+        \label{oss:espressione_locale_campo_tensoriale}
+        \mbox{}
+
+        Se $(U, \varphi)$ è una carta locale e $t = (t_p)_{p \in M} \in
+        \mathcal{T}^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(M)$ allora
+        localmente:
+        \[
+            t|_U = \sum_{\substack{i_1, \dots, i_r = 1 \\ j_1, \dots, j_s = 1}}^{n}
+            t^{\,i_1 \dots i_r}_{j_1 \dots j_s}\,
+            \frac{\partial}{\partial x^{i_1}} \otimes \dots \otimes
+            \frac{\partial}{\partial x^{i_r}} \otimes
+            dx^{j_1} \otimes \dots \otimes dx^{j_s}
+        \]
+        \end{osservazione}
+    \section{Forme differenziali e algebra di Grassmann}
+        \begin{definizione}[Campi tensoriali simmetrici e alternanti]
+        \label{def:campo_tensoriale_simmetrico_alternante}
+        \mbox{}
+
+        Sia $t = (t_p)_{p \in M} \in
+        \mathcal{T}^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(M)$.
+        $\textcolor{red}{t}$ si dice:
+        \begin{enumerate}
+            \item \textcolor{red}{simmetrico} se
+            \textcolor{red}{$\forall p \in M \quad t_p$ è simmetrico}
+            \item \textcolor{red}{alternante} se
+            \textcolor{red}{$\forall p \in M \quad t_p$ è alternante}
+        \end{enumerate}
+        \end{definizione}
+
+        \textbf{Notazione:} poniamo $\forall \textcolor{verde}{k} \geq 2$
+        \[
+            \Lambda^{\textcolor{verde}{k}}(M)
+            := \bigl\{ \omega \in
+            \mathcal{T}^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(M)
+            \mid \omega \text{ è alternante} \bigr\}
+        \]
+
+        \begin{osservazione}[Struttura algebrica di $\Lambda^{\textcolor{verde}{k}}(M)$]
+        \label{oss:struttura_Lambda_k_M}
+        \mbox{}
+
+        $\Lambda^{\textcolor{verde}{k}}(M)$ è un $\mathbb{R}$-spazio vettoriale
+        ed un $\mathcal{F}(M)$-modulo.
+        \end{osservazione}
+
+        \begin{definizione}[$\textcolor{verde}{k}$-forma differenziabile su $M$]
+        \label{def:k_forma_differenziabile}
+        \mbox{}
+
+        Ogni elemento di $\textcolor{red}{\Lambda^{\textcolor{verde}{k}}(M)}$
+        è detto \textcolor{red}{$\textcolor{verde}{k}$-forma differenziabile} su $M$.
+        \end{definizione}
+
+        \begin{osservazione}[$\textcolor{verde}{k}$-forme come applicazioni $\mathcal{F}(M)$-multilineari]
+        \label{oss:k_forma_applicazione_multilineare}
+        \mbox{}
+
+        Ogni $\textcolor{verde}{k}$-forma differenziabile
+        $\omega \in \Lambda^{\textcolor{verde}{k}}(M)$ si può riguardare come
+        applicazione $\mathcal{F}(M)$-multilineare
+        \[
+            \omega \colon
+            \underbrace{\mathcal{X}(M) \times \dots \times \mathcal{X}(M)}_{\textcolor{verde}{k}\text{-volte}}
+            \longrightarrow \mathcal{F}(M)
+        \]
+        dove per ogni $X_1, \dots, X_k \in \mathcal{X}(M)$ la funzione
+        $\omega(X_1, \dots, X_k) \colon M \longrightarrow \mathbb{R}$ è definita da
+        \[
+            \forall p \in M \qquad
+            \omega(X_1, \dots, X_k)(p) = \omega_p(X_{1p}, \dots, X_{kp})
+        \]
+        con $\omega_p \colon T_p M \times \dots \times T_p M \longrightarrow \mathbb{R}$.
+        \end{osservazione}
+
+        \begin{definizione}[Prodotto esterno di forme differenziabili]
+        \label{def:prodotto_wedge_forme_differenziabili}
+        \mbox{}
+
+        Se $\omega = (\omega_p)_{p \in M} \in \Lambda^{\textcolor{verde}{k}}(M)$
+        ed $\eta = (\eta_p)_{p \in M} \in \Lambda^{\textcolor{verde}{h}}(M)$
+        definiamo il \textcolor{red}{prodotto wedge} (o esterno)
+        \[
+            \color{red}
+            \omega \wedge \eta := (\omega_p \wedge \eta_p)_{p \in M}
+            \in \Lambda^{\textcolor{verde}{k+h}}(M)
+        \]
+        \end{definizione}
+
+        \begin{osservazione}[Espressione locale di una $\textcolor{verde}{k}$-forma differenziabile]
+        \label{oss:espressione_locale_k_forma}
+        \mbox{}
+
+        Se $\omega \in \Lambda^{\textcolor{verde}{k}}(M)$ e $(U, \varphi)$ è una
+        carta locale allora per ogni $p \in U$:
+        \[
+            \omega_p = \sum_{1 \leq i_1 < \dots < i_k \leq n}
+            \omega_{i_1 \dots i_k}(p)\,
+            \underbrace{(dx^{i_1})_p \wedge \dots \wedge (dx^{i_k})_p}_{\text{base di } \Lambda^k(T_p M)}
+        \]
+        con
+        \[
+            \omega_{i_1 \dots i_k}(p)
+            = \omega_p\!\left(
+                \left(\frac{\partial}{\partial x^{i_1}}\right)_p, \dots,
+                \left(\frac{\partial}{\partial x^{i_k}}\right)_p
+            \right)
+        \]
+        Pertanto localmente:
+        \[
+            \omega|_U = \sum_{1 \leq i_1 < \dots < i_k \leq n}
+            \omega_{i_1 \dots i_k}\, dx^{i_1} \wedge \dots \wedge dx^{i_k}
+        \]
+        Se $\textcolor{verde}{k} = n$ si ha $\dim_{\mathbb{R}} \Lambda^{\textcolor{verde}{n}}(T_p M) = 1$
+        \textcolor{violet}{(e localmente $\omega|_U = \omega_{1 \dots n}\, dx^1 \wedge \dots \wedge dx^n$;
+        attenzione: come $\mathbb{R}$-spazio vettoriale $\Lambda^n(M)$ non ha dimensione $1$,
+        ma è $\Lambda^n(T_p M)$ ad avere dimensione $1$ in ogni punto $p$)}.
+        \end{osservazione}
+
+        \begin{proposizione}[Proprietà del prodotto esterno di forme differenziabili]
+        \label{prop:proprieta_prodotto_esterno_forme_differenziabili}
+        \mbox{}
+
+        \begin{enumerate}
+            \item $\forall \textcolor{verde}{k} > n \qquad
+            \Lambda^{\textcolor{verde}{k}}(M) = \{0\}$
+            \item $\forall \omega \in \Lambda^{\textcolor{verde}{h}}(M) \quad
+            \forall \eta \in \Lambda^{\textcolor{verde}{k}}(M) \quad
+            \forall \vartheta \in \Lambda^{\textcolor{verde}{l}}(M)$:
+            \[
+                \omega \wedge (\eta \wedge \vartheta) = (\omega \wedge \eta) \wedge \vartheta
+            \]
+            \item $\forall \omega, \omega' \in \Lambda^{\textcolor{verde}{h}}(M) \quad
+            \forall \eta, \eta' \in \Lambda^{\textcolor{verde}{k}}(M)$:
+            \begin{align*}
+                (\omega + \omega') \wedge \eta &= \omega \wedge \eta + \omega' \wedge \eta \\
+                \omega \wedge (\eta + \eta') &= \omega \wedge \eta + \omega \wedge \eta'
+            \end{align*}
+            \item $\forall \omega \in \Lambda^{\textcolor{verde}{h}}(M) \quad
+            \forall \eta \in \Lambda^{\textcolor{verde}{k}}(M) \quad
+            \forall f \in \mathcal{F}(M) \quad
+            \forall \alpha \in \mathbb{R}$:
+            \begin{align*}
+                \alpha (\omega \wedge \eta) &= (\alpha \omega) \wedge \eta = \omega \wedge (\alpha \eta) \\
+                f (\omega \wedge \eta) &= (f \omega) \wedge \eta = \omega \wedge (f \eta)
+            \end{align*}
+            \item $\forall \omega \in \Lambda^{\textcolor{verde}{h}}(M) \quad
+            \forall \eta \in \Lambda^{\textcolor{verde}{k}}(M)$:
+            \[
+                \omega \wedge \eta = (-1)^{\textcolor{verde}{h \cdot k}}\, \eta \wedge \omega
+            \]
+            \item $\forall \omega_1, \dots, \omega_k \in \Lambda^{\textcolor{verde}{1}}(M) \quad
+            \forall \sigma \in G_k$:
+            \[
+                \omega_{\sigma(1)} \wedge \dots \wedge \omega_{\sigma(k)}
+                = \varepsilon(\sigma)\, \omega_1 \wedge \dots \wedge \omega_k
+            \]
+        \end{enumerate}
+        \end{proposizione}
+
+        \begin{definizione}[Algebra di Grassmann di $M$]
+        \label{def:algebra_di_grassmann}
+        \mbox{}
+
+        Si consideri lo spazio vettoriale reale
+        \[
+            \color{red}
+            \Lambda(M) := \bigoplus_{k=0}^{n} \Lambda^{\textcolor{verde}{k}}(M)
+        \]
+        \textcolor{violet}{(con $\Lambda^0(M) = \mathcal{F}(M)$)}.
+        $\Lambda(M)$ si munisce della legge di composizione interna
+        \[
+            \wedge \colon \Lambda(M) \times \Lambda(M) \longrightarrow \Lambda(M)
+        \]
+        tale che per ogni $\omega = \sum_{k=0}^{n} \omega^k$ ed
+        $\omega' = \sum_{k=0}^{n} \omega'^k \in \Lambda(M)$:
+        \[
+            \color{red}
+            \omega \wedge \omega' := \sum_{h, k = 0}^{n} \omega^h \wedge \omega'^k
+        \]
+        $\textcolor{red}{(\Lambda(M), +, \cdot, \wedge)}$ è un'algebra associativa
+        detta \textcolor{red}{algebra di Grassmann} di $M$.
+        \end{definizione}
