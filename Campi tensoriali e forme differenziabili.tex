@@ -1199,6 +1199,11 @@
         \end{enumerate}
         \end{proof}
         \newpage
+        \textcolor{violet}{Per ora sappiamo che
+        $\Lambda^{\textcolor{verde}{k}}(V)$ è un sottospazio di
+        $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(V)$
+        (che ha dimensione $n^k$); ora troveremo una base e la sua
+        dimensione.}
         \begin{proposizione}[Base e dimensione di $\Lambda^{\textcolor{verde}{k}}(V)$]
         \label{prop:base_e_dimensione_Lambda_k}
         \mbox{}
@@ -1210,15 +1215,19 @@
         \]
         In particolare $\forall \omega \in \Lambda^{\textcolor{verde}{k}}(V)
         \subset T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(V)$ se
-        $\omega = \sum_{j_1, \dots, j_k = 1}^{n} \omega_{j_1 \dots j_k}\,
+        $\displaystyle \omega = \sum_{j_1, \dots, j_k = 1}^{n} \omega_{j_1 \dots j_k}\,
         e^{j_1} \otimes \dots \otimes e^{j_k}$ allora
         \begin{equation}
         \label{eq:sviluppo_k_forma_base_wedge}
             \color{red} \omega = \sum_{1 \leq i_1 < \dots < i_k \leq n}
             \omega_{i_1 \dots i_k}\, e^{i_1} \wedge \dots \wedge e^{i_k}
         \end{equation}
-        \textcolor{violet}{(con meno termini nella somma rispetto allo sviluppo in
-        $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(V)$)}.
+        \textcolor{violet}{(con meno termini nella somma rispetto allo sviluppo
+        in $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(V)$, cioè
+        $\binom{n}{k}$ invece di $n^k$, perché il vincolo
+        $1 \leq i_1 < \dots < i_k \leq n$ esclude sia le $k$-uple con indici
+        ripetuti, \textcolor{celeste}{per esempio $j_1 = j_2 = 1$ }, sia quelle con indici distinti non
+        ordinati in senso crescente, \textcolor{celeste}{per esempio $j_1 = 2,\, j_2 = 1$})}.
 
         Inoltre
         \begin{equation}
@@ -1228,87 +1237,156 @@
             = \frac{n!}{\textcolor{verde}{k}! \, (n - \textcolor{verde}{k})!}
         \end{equation}
         \end{proposizione}
-
-        \begin{proof}
+      \begin{proof}
         \mbox{}
 
+        Si osservi preliminarmente che per ogni
+        $1 \leq i_1 < \dots < i_k \leq n$ e
+        $1 \leq j_1 < \dots < j_k \leq n$ si ha
+        \[
+            (e^{i_1} \wedge \dots \wedge e^{i_k})(e_{j_1}, \dots, e_{j_k})
+            = \delta^{i_1}_{j_1} \cdots \delta^{i_k}_{j_k}
+        \]
+        Infatti \textcolor{violet}{(poiché la $r$-esima riga contiene le
+        componenti $j_1, \dots, j_k$ di $e^{i_r}$ nella base duale
+        $(e^j)_{1 \leq j \leq n}$)}:
+        \begin{align*}
+            (e^{i_1} \wedge \dots \wedge e^{i_k})(e_{j_1}, \dots, e_{j_k})
+            &\overset{\textcolor{red}{\eqref{eq:componenti_prodotto_esterno_1_forme_determinante}}}{=}
+            \begin{vmatrix}
+                e^{i_1}(e_{j_1}) & \dots & e^{i_1}(e_{j_k}) \\
+                \vdots & & \vdots \\
+                e^{i_k}(e_{j_1}) & \dots & e^{i_k}(e_{j_k})
+            \end{vmatrix} \\
+            &\overset{\textcolor{violet}{\substack{
+                \text{base} \\ \text{duale}
+            }}}{=}
+            \begin{vmatrix}
+                \delta^{i_1}_{j_1} & \dots & \delta^{i_1}_{j_k} \\
+                \vdots & & \vdots \\
+                \delta^{i_k}_{j_1} & \dots & \delta^{i_k}_{j_k}
+            \end{vmatrix} \\
+            &= \begin{cases}
+                1 & \text{se } (i_1, \dots, i_k) = (j_1, \dots, j_k) \\
+                0 & \text{se } (i_1, \dots, i_k) \neq (j_1, \dots, j_k)
+            \end{cases}
+            = \delta^{i_1}_{j_1} \cdots \delta^{i_k}_{j_k}
+        \end{align*}
+        \textcolor{violet}{(La matrice è $k \times k$: ha $k$ righe, una per
+        ciascuna $1$-forma $e^{i_r}$, e $k$ colonne, una per ciascun vettore
+        $e_{j_s}$. Nel primo caso essendo $i_1 < \dots < i_k$ a due a due
+        distinti si ha $\delta^{i_r}_{i_s} = \delta_{r, s}$ e si ottiene la
+        matrice identica $I_k$ da cui $\det(I_k) = 1$.)}
+
+        Nel secondo caso esiste $s \in \{1, \dots, k\}$ tale che
+        $i_s \notin \{j_1, \dots, j_k\}$: se fosse per assurdo
+        $i_s \in \{j_1, \dots, j_k\}$ per ogni $s = 1, \dots, k$
+        \textcolor{violet}{(avendo i due insiemi di indici la stessa
+        cardinalità $k$ ed essendo entrambe le $k$-uple strettamente
+        crescenti)} si avrebbe $(i_1, \dots, i_k) = (j_1, \dots, j_k)$.
+
+        Pertanto $\delta^{i_s}_{j_1} = \delta^{i_s}_{j_2} = \dots
+        = \delta^{i_s}_{j_k} = 0$, cioè la $s$-esima riga è nulla e il
+        determinante vale $0$.
+
         \begin{itemize}
-            \item \textbf{Lineare indipendenza:} per ogni $1 \leq i_1 < \dots < i_k \leq n$
-            e $1 \leq j_1 < \dots < j_k \leq n$ applicando
-            \eqref{eq:componenti_prodotto_esterno_1_forme_determinante} e la definizione di
-            base duale \textcolor{violet}{($e^{i_r}(e_{j_s}) = \delta^{i_r}_{j_s}$)} si ottiene
+            \item \textbf{Lineare indipendenza:} siano
+            $\lambda_{i_1 \dots i_k} \in \mathbb{R}$ tali che
             \[
-                (e^{i_1} \wedge \dots \wedge e^{i_k})(e_{j_1}, \dots, e_{j_k})
-                = \begin{vmatrix}
-                    \delta^{i_1}_{j_1} & \delta^{i_1}_{j_2} & \dots & \delta^{i_1}_{j_k} \\
-                    \vdots & & & \vdots \\
-                    \delta^{i_k}_{j_1} & \dots & \dots & \delta^{i_k}_{j_k}
-                \end{vmatrix}
-                = \begin{cases}
-                    1 & \text{se } (i_1, \dots, i_k) = (j_1, \dots, j_k) \\
-                    0 & \text{altrimenti}
-                \end{cases}
+                \sum_{1 \leq i_1 < \dots < i_k \leq n}
+                \lambda_{i_1 \dots i_k}\, e^{i_1} \wedge \dots \wedge e^{i_k} = 0
             \]
-            \textcolor{violet}{(nel primo caso si ha $\det(I_k) = 1$; nel secondo caso
-            essendo entrambe le $k$-uple strettamente crescenti esiste almeno un indice
-            $i_r \notin \{j_1, \dots, j_k\}$ e la riga corrispondente è nulla.
-            Valutando $\sum \alpha_{i_1 \dots i_k}\, e^{i_1} \wedge \dots \wedge e^{i_k} = 0$
-            su $(e_{j_1}, \dots, e_{j_k})$ segue subito $\alpha_{j_1 \dots j_k} = 0$.)}
-
-            \item \textbf{Sistema di generatori e formula \eqref{eq:sviluppo_k_forma_base_wedge}:}
-            sia \textcolor{orange}{$\omega \in \Lambda^k(V)$} con
-            $\omega = \sum_{j_1, \dots, j_k = 1}^{n} \omega_{j_1 \dots j_k}\,
-            e^{j_1} \otimes \dots \otimes e^{j_k}$ e
-            $\omega_{j_1 \dots j_k} = \omega(e_{j_1}, \dots, e_{j_k})$.
-
-            Poiché \textcolor{orange}{$\omega$ è alternante} per la
-            Prop.~\ref{prop:caratterizzazione_simmetrici_e_alternanti_tramite_S_A} si ha
-            $\omega = A(\omega)$ quindi per linearità di $A$:
-            \[
-                \omega = A(\omega)
-                = \sum_{j_1, \dots, j_k = 1}^{n} \omega_{j_1 \dots j_k}\,
-                A(e^{j_1} \otimes \dots \otimes e^{j_k})
-                = \sum_{j_1, \dots, j_k = 1}^{n} \omega_{j_1 \dots j_k}\,
-                \frac{1}{k!}\, e^{j_1} \wedge \dots \wedge e^{j_k}
-            \]
-            \textcolor{violet}{(poiché $e^{j_1} \wedge \dots \wedge e^{j_k}
-            = k! \, A(e^{j_1} \otimes \dots \otimes e^{j_k})$)}.
-
-            Tale somma può essere ristretta alle $k$-uple $(j_1, \dots, j_k)$ con indici
-            a due a due distinti \textcolor{violet}{(se due indici coincidono
-            $e^{j_1} \wedge \dots \wedge e^{j_k} = 0$ per il punto 2 della
-            Prop.~\ref{prop:prodotto_esterno_1_forme} poiché il prodotto esterno si
-            annulla su $1$-forme linearmente dipendenti)}.
-            Ogni $k$-upla di indici distinti si ottiene in modo unico permutando una
-            $k$-upla strettamente crescente $1 \leq j_1 < \dots < j_k \leq n$ tramite
-            $\sigma \in G_k$:
+            Fissata una generica $k$-upla $1 \leq j_1 < \dots < j_k \leq n$
+            e valutando entrambi i membri su $(e_{j_1}, \dots, e_{j_k})$ si
+            ottiene
             \begin{align*}
-                \omega
-                &= \frac{1}{k!} \sum_{1 \leq j_1 < \dots < j_k \leq n} \sum_{\sigma \in G_k}
-                \omega_{j_{\sigma(1)} \dots j_{\sigma(k)}}\,
-                e^{j_{\sigma(1)}} \wedge \dots \wedge e^{j_{\sigma(k)}} \\
+                0 &= \sum_{1 \leq i_1 < \dots < i_k \leq n}
+                \lambda_{i_1 \dots i_k}\,
+                (e^{i_1} \wedge \dots \wedge e^{i_k})(e_{j_1}, \dots, e_{j_k}) \\
+                &= \sum_{1 \leq i_1 < \dots < i_k \leq n}
+                \lambda_{i_1 \dots i_k}\,
+                \delta^{i_1}_{j_1} \cdots \delta^{i_k}_{j_k}
+                = \lambda_{j_1 \dots j_k}
+            \end{align*}
+            Dall'arbitrarietà di $(j_1, \dots, j_k)$ segue che tutti i
+            coefficienti sono nulli.
+
+            \item \textbf{Sistema di generatori e formula
+            \eqref{eq:sviluppo_k_forma_base_wedge}:} 
+            
+            Sia \textcolor{orange}{$\omega \in \Lambda^k(V)$} con
+            $\displaystyle \omega = \sum_{i_1, \dots, i_k = 1}^{n}
+            \omega_{i_1 \dots i_k}\, e^{i_1} \otimes \dots \otimes e^{i_k}$.
+
+            Poiché \textcolor{orange}{$\omega$ è un tensore alternante}
+            \textcolor{violet}{(per la
+            Prop.~\ref{prop:caratterizzazione_simmetrici_e_alternanti_tramite_S_A})}
+            si ha $\omega = A(\omega)$ quindi per linearità di $A$:
+            \begin{align*}
+                \omega = A(\omega)
+                &= \sum_{i_1, \dots, i_k = 1}^{n} \omega_{i_1 \dots i_k}\,
+                A(e^{i_1} \otimes \dots \otimes e^{i_k}) \\
+                &\overset{\textcolor{violet}{\text{def. di } \wedge}}{=}
+                \sum_{i_1, \dots, i_k = 1}^{n} \omega_{i_1 \dots i_k}\,
+                \frac{1}{k!}\, e^{i_1} \wedge \dots \wedge e^{i_k} \\
                 &\overset{\textcolor{violet}{\substack{
-                    \text{Prop.~\ref{prop:prodotto_esterno_1_forme} (3)} \\
+                    \eqref{eq:linearmente_dipendenti_wedge} \\
+                    \text{Oss.~\ref{oss:annullamento_tensore_alternante_argomenti_ripetuti}}
+                }}}{=}
+                \frac{1}{k!}
+                \sum_{\substack{
+                    i_1, \dots, i_k = 1 \\
+                    \text{con indici a due a due distinti}
+                }}^{n}
+                \omega_{i_1 \dots i_k}\, e^{i_1} \wedge \dots \wedge e^{i_k} \\
+                &\overset{\textcolor{violet}{\substack{
+                    \text{riordino} \\
+                    \text{e permuto}
+                }}}{=}
+                \frac{1}{k!} \sum_{1 \leq i_1 < \dots < i_k \leq n} \quad
+                \Biggl( \sum_{\sigma \in G_k}
+                \omega_{i_{\sigma(1)} \dots i_{\sigma(k)}}\,
+                e^{i_{\sigma(1)}} \wedge \dots \wedge e^{i_{\sigma(k)}} \Biggr) \\
+                &\overset{\textcolor{violet}{\substack{
+                    \eqref{eq:permutazione_prodotto_esterno_1_forme} \\
                     \omega \text{ alternante}
                 }}}{=}
-                \frac{1}{k!} \sum_{1 \leq j_1 < \dots < j_k \leq n} \sum_{\sigma \in G_k}
-                \varepsilon(\sigma)\, \omega_{j_1 \dots j_k}\,
-                \varepsilon(\sigma)\, e^{j_1} \wedge \dots \wedge e^{j_k} \\
+                \frac{1}{k!} \sum_{1 \leq i_1 < \dots < i_k \leq n} \quad
+                \Biggl( \sum_{\sigma \in G_k}
+                \varepsilon(\sigma)\, \omega_{i_1 \dots i_k}\,
+                \varepsilon(\sigma)\, e^{i_1} \wedge \dots \wedge e^{i_k} \Biggr) \\
                 &\overset{\textcolor{violet}{\substack{
                     \varepsilon(\sigma)^2 = 1 \\
                     \card(G_k) = k!
                 }}}{=}
-                \frac{1}{k!} \cdot k! \sum_{1 \leq i_1 < \dots < i_k \leq n}
-                \omega_{i_1 \dots i_k}\, e^{i_1} \wedge \dots \wedge e^{i_k}
-                = \sum_{1 \leq i_1 < \dots < i_k \leq n}
+                \frac{1}{k!} \sum_{1 \leq i_1 < \dots < i_k \leq n}
+                k! \, \omega_{i_1 \dots i_k}\, e^{i_1} \wedge \dots \wedge e^{i_k} \\
+                &= \sum_{1 \leq i_1 < \dots < i_k \leq n}
                 \omega_{i_1 \dots i_k}\, e^{i_1} \wedge \dots \wedge e^{i_k}
             \end{align*}
-            \textcolor{violet}{(poiché essendo $\omega$ alternante si ha
-            $\omega_{j_{\sigma(1)} \dots j_{\sigma(k)}}
-            = \omega(e_{j_{\sigma(1)}}, \dots, e_{j_{\sigma(k)}})
-            = \varepsilon(\sigma)\, \omega(e_{j_1}, \dots, e_{j_k})
-            = \varepsilon(\sigma)\, \omega_{j_1 \dots j_k}$)}.
+            (dove nel terzo uguale i termini con indici ripetuti si annullano
+            poiché $e^{i_1} \wedge \dots \wedge e^{i_k} = 0$
+            \textcolor{violet}{per \eqref{eq:linearmente_dipendenti_wedge} e,
+            come ulteriore motivo, anche $\omega_{i_1 \dots i_k} = 0$ per
+            l'Oss.~\ref{oss:annullamento_tensore_alternante_argomenti_ripetuti};
+            nel quarto uguale ogni $k$-upla di indici distinti si ottiene in
+            modo unico permutando tramite $\sigma \in G_k$ una $k$-upla
+            strettamente crescente}; nel quinto si è usato che essendo $\omega$
+            alternante $\omega_{i_{\sigma(1)} \dots i_{\sigma(k)}}
+            = \omega(e_{i_{\sigma(1)}}, \dots, e_{i_{\sigma(k)}})
+            = \varepsilon(\sigma)\, \omega(e_{i_1}, \dots, e_{i_k})
+            = \varepsilon(\sigma)\, \omega_{i_1 \dots i_k}$).
         \end{itemize}
+
+        Conseguentemente la dimensione di $\Lambda^k(V)$ coincide con il
+        numero delle combinazioni di $k$ elementi su $n$ \textcolor{violet}{(cioè il numero di sottoinsiemi di $k$ elementi
+        scelti tra $e^1, \dots, e^n$: senza ripetizioni perché il wedge si
+        annulla e senza ordine perché permutare cambia solo il segno)} ovvero
+        \[
+            \dim_{\mathbb{R}} \Lambda^k(V)
+            = \binom{n}{k}
+            = \frac{n!}{k! \, (n - k)!}
+        \]
         \end{proof}
 
         \begin{osservazione}[Spazio delle $\textcolor{verde}{n}$-forme $\Lambda^{\textcolor{verde}{n}}(V)$]
@@ -1339,6 +1417,7 @@
             \item $\dim_{\mathbb{R}} \Lambda^{\textcolor{verde}{2}}(V)
             = \binom{3}{2} = \frac{3!}{2!(3-2)!} = 3$ con base
             $(e^1 \wedge e^2, e^1 \wedge e^3, e^2 \wedge e^3)$.
+
             Se $\omega \in \Lambda^{\textcolor{verde}{2}}(V)$ allora
             \[
                 \omega = \omega_{12}\, e^1 \wedge e^2
@@ -1365,3 +1444,11 @@
         \end{equation}
         In particolare in generale il prodotto esterno $\wedge$ \textcolor{red}{non} è commutativo.
         \end{proposizione}
+        {\color{violet}
+        Se almeno uno tra $h$ e $k$ è pari, allora $(-1)^{h \cdot k} = 1$ e le due forme commutano
+        (una $2$-forma commuta con qualsiasi forma). 
+        
+        Se $h$ e $k$ sono entrambi dispari, allora
+        $\omega \wedge \eta = -\eta \wedge \omega$; in particolare, per ogni forma $\omega$ di grado dispari
+        vale sempre $\omega \wedge \omega = 0$ (mentre per una $2$-forma $\omega \wedge \omega$ può essere non nulla).
+        }
