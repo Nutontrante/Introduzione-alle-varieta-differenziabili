@@ -1877,3 +1877,289 @@
         $f \in \Lambda^0(M)$ e $\omega^h \wedge \omega'^k = 0$ appena
         $h + k > n$.)}
         \end{definizione}
+    \section{Varietà orientabili}
+        \label{sec:varieta_orientabili}
+        
+        \begin{definizione}[Varietà orientabile e atlante orientato]
+        \label{def:varieta_orientabile_atlante_orientato}
+        \mbox{}
+
+        Una varietà differenziabile $\textcolor{red}{M}$ si dice
+        \textcolor{red}{orientabile} se \textcolor{red}{ammette un atlante
+        differenziabile $\mathcal{A}$ tale che per ogni coppia di carte
+        $(U, \varphi)$ e $(V, \psi)$ di $\mathcal{A}$ la matrice Jacobiana
+        $J(\psi \circ \varphi^{-1})_{\varphi(p)}$ della funzione di transizione
+        $\psi \circ \varphi^{-1}$ ha determinante positivo per ogni punto
+        $p \in U \cap V$}.
+
+        Un tale atlante si dice \textcolor{red}{atlante orientato}.
+        \end{definizione}
+
+        È un esercizio controllare che per ogni punto $p$ tutte le basi
+        coordinate dello spazio tangente $T_p M$ associate alle carte di un
+        fissato atlante orientato passanti per questo punto sono basi concordi
+        tra loro \textcolor{blu}{(si ricordi che la matrice di passaggio da una
+        base coordinata ad un'altra è la matrice Jacobiana della funzione di
+        transizione \textcolor{violet}{\eqref{eq:cambio_di_base_tra_basi_coordinate}})}.
+        Pertanto su una varietà orientabile è possibile assegnare in modo
+        coerente un'orientazione a tutti gli spazi tangenti.
+
+        Non è difficile provare che data una varietà orientabile considerato
+        l'insieme $\mathcal{O}$ di tutti gli atlanti differenziabili orientati
+        su $M$ la relazione definita da
+        \[
+            \color{red} \mathcal{A} \sim \mathcal{B}
+            \iff \mathcal{A} \cup \mathcal{B} \in \mathcal{O}
+        \]
+        è una relazione di equivalenza su $\mathcal{O}$. Vi sono esattamente
+        \emph{due classi} di equivalenza \textcolor{violet}{(supponendo $M$
+        connessa; in generale se $M$ ha $k$ componenti connesse le classi sono
+        $2^k$)} ciascuna delle quali è una \textcolor{red}{orientazione} di $M$.
+
+        \begin{esempio}[Orientabilità di $\mathbb{R}^n$ e degli spazi vettoriali reali]
+        \label{es:orientabilita_Rn_spazi_vettoriali}
+        \mbox{}
+
+        È evidente che $\mathbb{R}^n$ è una varietà orientabile in quanto
+        l'atlante costituito dalla sola carta banale
+        $(\mathbb{R}^n, id_{\mathbb{R}^n})$ è un atlante orientato.
+
+        Ciò vale più in generale per ogni varietà che ammetta una carta
+        definita globalmente ad esempio per ogni spazio vettoriale reale $V$
+        di dimensione finita.
+        \end{esempio}
+
+        \begin{esempio}[Orientabilità delle sfere $S^n$ con $n \geq 2$]
+        \label{es:orientabilita_sfere}
+        \mbox{}
+
+        Le sfere $S^n$ ($n \geq 2$) sono tutte orientabili: consideriamo
+        l'atlante costituito dalle due carte $(A, \varphi)$ e $(B, \psi)$ date
+        dalle proiezioni stereografiche
+        \[
+            \varphi \colon S^n \setminus \{N\} \longrightarrow \mathbb{R}^n
+            \qquad
+            \psi \colon S^n \setminus \{S\} \longrightarrow \mathbb{R}^n
+        \]
+        dove $N \neq S$ sono due punti fissati di $S^n$. Notiamo che
+        l'intersezione dei domini $A = S^n \setminus \{N\}$ e
+        $B = S^n \setminus \{S\}$ di queste carte è omeomorfa allo spazio che
+        si ottiene privando $\mathbb{R}^n$ di un punto. Quindi $A \cap B$ è
+        connesso (per archi) \textcolor{violet}{(perché $n \geq 2$)}. La
+        funzione
+        \[
+            p \longmapsto \det\bigl(J(\psi \circ \varphi^{-1})_{\varphi(p)}\bigr)
+        \]
+        è una funzione continua su $A \cap B$. Poiché essa assume valori sempre
+        non nulli per il Teorema degli zeri deve di fatto assumere sempre segno
+        strettamente positivo o strettamente negativo. Nel primo caso l'atlante
+        considerato risulta orientato. Nel secondo caso è sufficiente
+        considerare l'atlante $\{(A, \varphi), (B, \overline{\psi})\}$ dove
+        $(B, \overline{\psi})$ è la carta ottenuta modificando $(B, \psi)$
+        sostituendo $\psi$ con il diffeomorfismo
+        $\overline{\psi} \colon B \longrightarrow \mathbb{R}^n$:
+        \[
+            \overline{\psi} := L \circ \psi
+        \]
+        dove $L \colon \mathbb{R}^n \longrightarrow \mathbb{R}^n$ è
+        l'isomorfismo lineare
+        \begin{equation}
+        \label{eq:isomorfismo_inversione_orientazione}
+            L(x_1, \dots, x_n) := (-x_1, x_2, \dots, x_n)
+        \end{equation}
+        Questo nuovo atlante è orientato \textcolor{violet}{(poiché
+        $\det(J(L)) = -1$ inverte il segno del determinante Jacobiano di
+        $\overline{\psi} \circ \varphi^{-1} = L \circ \psi \circ \varphi^{-1}$)}.
+        \end{esempio}
+
+        \begin{esempio}[Orientabilità del fibrato tangente $TM$]
+        \label{es:orientabilita_fibrato_tangente}
+        \mbox{}
+
+        Il fibrato tangente $TM$ di qualsiasi varietà è sempre orientabile.
+        Infatti l'atlante $\{(\pi^{-1}(U_\alpha), \Phi_\alpha)\}$ standard su
+        $TM$ costruito nella
+        Sez.~\ref{sec:fibrato_tangente_varieta_differenziabile} a partire da un
+        fissato atlante $\mathcal{A} = \{(U_\alpha, \varphi_\alpha)\}$ di $M$ è
+        sempre orientato (anche se non lo è $\mathcal{A}$): sappiamo infatti che
+        si ha $\det\bigl(J(\Phi_\beta \circ \Phi_\alpha^{-1})_{(x, \xi)}\bigr) > 0$
+        per ogni $(x, \xi) \in \varphi_\alpha(U_\alpha \cap U_\beta) \times \mathbb{R}^n$
+        in virtù del
+        Lemma~\ref{lem:diffeomorfismo_indotto_su_prodotto_aperto_Rn} e della
+        \eqref{eq:funzione_transizione_carte_subordinate_TM}.
+        \end{esempio}
+
+        \begin{osservazione}[Legge di trasformazione delle $n$-forme coordinate]
+        \label{oss:n_forme_coordinate_cambio_carta}
+        \mbox{}
+
+        Nel seguito per ogni carta locale $(U_\alpha, \varphi_\alpha)$ di un
+        fissato atlante differenziabile denoteremo con $\Omega_\alpha$ la
+        $n$-forma mai nulla su $U_\alpha$ definita da
+        \begin{equation}
+        \label{eq:n_forma_coordinata_carta}
+            \Omega_\alpha := dx_\alpha^1 \wedge \dots \wedge dx_\alpha^n
+        \end{equation}
+        Date due carte locali $(U_\alpha, \varphi_\alpha)$ e
+        $(U_\beta, \varphi_\beta)$ con $U_\alpha \cap U_\beta \neq \emptyset$
+        le corrispondenti $n$-forme $\Omega_\alpha$ e $\Omega_\beta$ sono tra
+        loro correlate come segue:
+        \begin{equation}
+        \label{eq:relazione_n_forme_coordinate_cambio_carta}
+            \Omega_\alpha = \det\bigl(J(\varphi_\alpha \circ \varphi_\beta^{-1})\bigr)\, \Omega_\beta
+            \qquad \text{su } U_\alpha \cap U_\beta
+        \end{equation}
+        Qui $\det\bigl(J(\varphi_\alpha \circ \varphi_\beta^{-1})\bigr)$ denota
+        la funzione che a ogni punto $p$ associa il determinante Jacobiano di
+        $\varphi_\alpha \circ \varphi_\beta^{-1}$ calcolato in $\varphi_\beta(p)$.
+
+        Ciò si ottiene direttamente applicando puntualmente le proprietà
+        algebriche del prodotto wedge di $1$-forme
+        \textcolor{violet}{(Prop.~\ref{prop:prodotto_esterno_1_forme}
+        \eqref{eq:componenti_prodotto_esterno_1_forme_determinante} e
+        Oss.~\ref{oss:spazio_n_forme})} tenendo conto del fatto che
+        sull'intersezione dei due domini abbiamo
+        \textcolor{violet}{(Oss.~\ref{oss:cambio_coordinate_base_duale})}
+        \[
+            dx_\alpha^i = \sum_{j=1}^{n} \frac{\partial x_\alpha^i}{\partial x_\beta^j}\, dx_\beta^j
+        \]
+        ed inoltre per ogni $p \in U_\alpha \cap U_\beta$ il determinante
+        $\det\!\left(\dfrac{\partial x_\alpha^i}{\partial x_\beta^j}(p)\right)$
+        coincide com'è noto con il determinante Jacobiano
+        $\det\bigl(J(\varphi_\alpha \circ \varphi_\beta^{-1})_{\varphi_\beta(p)}\bigr)$.
+        \end{osservazione}
+        \newpage
+        Sussiste la seguente rilevante caratterizzazione delle varietà orientabili:
+
+        \begin{teorema}[Caratterizzazione delle varietà orientabili tramite $n$-forme]
+        \label{th:caratterizzazione_varieta_orientabili_n_forma}
+        \mbox{}
+
+        Una varietà differenziabile $\textcolor{red}{M}$ di dimensione $n$ è
+        \textcolor{red}{orientabile} se e solo se \textcolor{red}{ammette una
+        $n$-forma differenziabile $\Omega \in \Lambda^n(M)$ mai nulla}.
+        \end{teorema}
+
+        \begin{proof}
+        \mbox{}
+
+        \textbf{$(\Rightarrow)$} Supponiamo \textcolor{orange}{$M$ orientabile}
+        e fissiamo un \textcolor{orange}{atlante orientato
+        $\mathcal{A} = \{(U_\alpha, \varphi_\alpha)\}$}. Per ogni $\alpha$
+        denotate con $(x_\alpha^1, \dots, x_\alpha^n)$ le coordinate locali
+        relative a $(U_\alpha, \varphi_\alpha)$ possiamo considerare la
+        $n$-forma $\Omega_\alpha \in \Lambda^n(U_\alpha)$ considerata in
+        \eqref{eq:n_forma_coordinata_carta}.
+
+        Fissiamo una partizione dell'unità $\{f_\alpha\}$ subordinata al
+        ricoprimento $\{U_\alpha\}$
+        \textcolor{violet}{(\textcolor{hotpink}{Teorema~\ref{th:esistenza_partizioni_unita}})}
+        e consideriamo la $n$-forma definita come segue:
+        \begin{equation}
+        \label{eq:costruzione_n_forma_globale_partizione_unita}
+            \Omega := \sum_\alpha f_\alpha \Omega_\alpha
+        \end{equation}
+        Qui la $n$-forma $f_\alpha \Omega_\alpha$ (a priori definita solo sulla
+        sottovarietà aperta $U_\alpha$) si intende estesa a tutta la varietà
+        dichiarando $(f_\alpha \Omega_\alpha)_p = 0$ per ogni $p \notin U_\alpha$.
+        Ragionando in modo simile a quanto già visto nelle lezioni riguardanti
+        le partizioni dell'unità
+        \textcolor{violet}{(\textcolor{hotpink}{Teorema~\ref{th:estensione_funzioni_differenziabili_chiuso}}
+        e Prop.~\ref{prop:estensione_locale_campo_vettoriale})} in questo modo
+        si ottiene effettivamente una $n$-forma differenziabile su $M$ perché il
+        supporto di $f_\alpha$ è contenuto in $U_\alpha$.
+
+        La \eqref{eq:costruzione_n_forma_globale_partizione_unita} ha senso
+        stante che per ogni $p \in M$ la somma
+        $\sum_\alpha f_\alpha(p)(\Omega_\alpha)_p$ è una somma finita di
+        $n$-forme su $T_p M$. Inoltre fissato un punto $p$ e un suo intorno
+        aperto $W$ che interseca al più un numero finito degli aperti del
+        ricoprimento \textcolor{violet}{(più precisamente dei supporti
+        $\supp(f_\alpha)$ per la locale finitezza della partizione dell'unità
+        Def.~\ref{def:partizione_unita})} diciamo $U_{\alpha_1}, \dots, U_{\alpha_k}$
+        risulta
+        \[
+            \Omega|_W = \sum_{i=1}^{k} f_{\alpha_i} \Omega_{\alpha_i}|_W
+        \]
+        e quindi $\Omega$ è differenziabile su $W$. Resta verificato che
+        $\Omega$ è una $n$-forma differenziabile.
+
+        Affermiamo che $\Omega$ è non nulla in ogni punto; infatti essendo
+        \textcolor{orange}{l'atlante orientato} in base alla
+        \eqref{eq:relazione_n_forme_coordinate_cambio_carta} sappiamo che
+        fissato un punto $p$ ed una carta $(U_\beta, \varphi_\beta)$ passante
+        per $p$ per ogni altra carta $(U_\alpha, \varphi_\alpha)$ del nostro
+        atlante passante per $p$ si ha
+        \[
+            (\Omega_\alpha)_p = h_\alpha(p) (\Omega_\beta)_p
+        \]
+        dove $h_\alpha(p)$ è un numero strettamente positivo
+        \textcolor{violet}{($h_\alpha(p) = \det(J(\varphi_\alpha \circ \varphi_\beta^{-1})_{\varphi_\beta(p)}) > 0$)}.
+        Quindi
+        \[
+            \Omega_p = \left(\sum_\alpha f_\alpha(p) h_\alpha(p)\right) (\Omega_\beta)_p \neq 0
+        \]
+        essendo $\sum_\alpha f_\alpha(p) h_\alpha(p)$ un numero strettamente
+        positivo in quanto almeno uno degli $f_\alpha(p)$ non è zero
+        \textcolor{violet}{(poiché $f_\alpha \geq 0$ e $\sum_\alpha f_\alpha(p) = 1$,
+        mentre $(\Omega_\beta)_p \neq 0$)}.
+
+        \textbf{$(\Leftarrow)$} Ora viceversa supponiamo che sia assegnata una
+        \textcolor{orange}{$n$-forma mai nulla $\Omega \in \Lambda^n(M)$}.
+        Consideriamo l'insieme $\mathcal{A}$ di tutte le carte locali
+        ammissibili del tipo $(U_\alpha, \varphi_\alpha)$ tali che $U_\alpha$ è
+        connesso ed inoltre
+        \[
+            \Omega|_{U_\alpha} = g_\alpha\, \Omega_\alpha
+            \qquad \text{con } g_\alpha \in \mathcal{F}(U_\alpha)
+            \quad g_\alpha > 0
+        \]
+        dove $\Omega_\alpha$ è ancora la $n$-forma definita mediante la
+        \eqref{eq:n_forma_coordinata_carta}.
+
+        Risulta che $\mathcal{A}$ è un atlante differenziabile; è chiaro che le
+        carte di $\mathcal{A}$ sono a due a due compatibili; dato un punto $p$ e
+        una carta $(U_\alpha, \varphi_\alpha)$ con $U_\alpha$ connesso (una tale
+        carta esiste sempre stante il fatto che $M$ è localmente connessa
+        \textcolor{violet}{\eqref{eq:M_varieta_topologica_localmente_connessa}};
+        ad es.\ si può prendere come dominio di tale carta uno sferoide di
+        centro $p$ relativo ad una carta qualsiasi passante per lo stesso punto
+        \textcolor{violet}{Def.~\ref{def:sferoide}}) allora la restrizione di
+        $\Omega$ a $U_\alpha$ è data da
+        \textcolor{violet}{(Oss.~\ref{oss:espressione_locale_k_forma})}
+        \[
+            \Omega|_{U_\alpha} = g_\alpha\, \Omega_\alpha
+        \]
+        dove $g_\alpha$ è una funzione differenziabile mai nulla su $U_\alpha$.
+        Quindi \textcolor{violet}{(essendo $U_\alpha$ connesso e $g_\alpha$
+        continua)} si ha $g_\alpha > 0$ oppure $g_\alpha < 0$. Nel primo caso la
+        carta in questione appartiene per definizione a $\mathcal{A}$.
+        Altrimenti è sufficiente sostituire tale carta con
+        $(U_\alpha, L \circ \varphi_\alpha)$ dove
+        $L \colon \varphi_\alpha(U_\alpha) \longrightarrow L(\varphi_\alpha(U_\alpha))$
+        è l'isomorfismo lineare considerato in
+        \eqref{eq:isomorfismo_inversione_orientazione}. Si ha infatti che le
+        coordinate locali di questa carta sono
+        $-x_\alpha^1, x_\alpha^2, \dots, x_\alpha^n$ e
+        \[
+            \Omega|_{U_\alpha} = -g_\alpha \bigl(-dx_\alpha^1 \wedge \dots \wedge dx_\alpha^n\bigr)
+        \]
+        con $-g_\alpha > 0$ il che garantisce che
+        $(U_\alpha, L \circ \varphi_\alpha)$ appartiene a $\mathcal{A}$.
+
+        Mostriamo infine che $\mathcal{A}$ è un atlante orientato. Consideriamo
+        due carte $(U_\alpha, \varphi_\alpha)$ e $(U_\beta, \varphi_\beta)$ del
+        nostro atlante. Allora su $U := U_\alpha \cap U_\beta$ risulta
+        \[
+            g_\alpha\, \Omega_\alpha|_U = \Omega|_U = g_\beta\, \Omega_\beta|_U
+        \]
+        con $g_\alpha$ e $g_\beta$ entrambe strettamente positive. Dunque
+        abbiamo
+        \[
+            \Omega_\alpha|_U = \frac{g_\beta}{g_\alpha}\, \Omega_\beta|_U
+        \]
+        e quindi ricordando la
+        \eqref{eq:relazione_n_forme_coordinate_cambio_carta} si ha
+        $\det\bigl(J(\varphi_\alpha \circ \varphi_\beta^{-1})\bigr) = \dfrac{g_\beta}{g_\alpha} > 0$
+        su $U$. Di qui l'asserto.
+        \end{proof}
