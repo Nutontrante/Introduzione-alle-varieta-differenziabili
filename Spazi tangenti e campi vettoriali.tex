@@ -4256,6 +4256,11 @@
         \end{equation}
         Esse si dicono anche \textcolor{red}{sezioni differenziabili} del
         fibrato tangente $TM$.
+
+        {\color{violet}
+        (La nozione di applicazione differenziabile $X \colon M \longrightarrow TM$
+        ha senso proprio perché $TM$ è una varietà differenziabile per il
+        \textcolor{hotpink}{Teorema~\ref{th:struttura_varieta_differenziabile_fibrato_tangente}}.)}
         \end{proposizione}
 
         \begin{proof}
@@ -4264,9 +4269,11 @@
         \textcolor{violet}{(Struttura della dimostrazione: nella Parte~\textcolor{red}{I}
         stabiliamo la corrispondenza biunivoca sul piano puramente insiemistico
         provando $(\Rightarrow)$ e $(\Leftarrow)$ senza ipotesi di
-        differenziabilità; nella Parte~\textcolor{red}{II} dimostriamo
-        l'equivalenza delle due nozioni di differenziabilità in entrambe le
-        direzioni tramite una catena di $\iff$.)}
+        differenziabilità e senza usare la struttura di varietà di $TM$; nella
+        Parte~\textcolor{red}{II} dimostriamo l'equivalenza delle due nozioni di
+        differenziabilità in entrambe le direzioni tramite una catena di $\iff$,
+        sfruttando il
+        \textcolor{hotpink}{Teorema~\ref{th:struttura_varieta_differenziabile_fibrato_tangente}}.)}
 
         \textbf{\textcolor{red}{I. Corrispondenza insiemistica}}
         \textcolor{violet}{(senza differenziabilità)}
@@ -4291,18 +4298,26 @@
 
         Riguardo la differenziabilità di un tale campo $X$ consideriamo una
         carta locale ammissibile $(U, \varphi)$ e la corrispondente carta
-        subordinata $(\pi^{-1}(U), \Phi)$ di $TM$. Notiamo che risulta
+        subordinata $(\pi^{-1}(U), \Phi)$ di $TM$
+        \textcolor{violet}{(che è una carta locale ammissibile della struttura
+        differenziabile di $TM$ in virtù del
+        \textcolor{hotpink}{Teorema~\ref{th:struttura_varieta_differenziabile_fibrato_tangente}})}.
+
+        Notiamo che risulta
         \[
             X(U) \subset \pi^{-1}(U)
             \qquad \textcolor{violet}{(\forall p \in U \quad \pi(X(p)) = p \in U)}
         \]
         come conseguenza della \eqref{eq:condizione_sezione_fibrato_tangente}.
-        
+
         La rappresentazione locale del campo rispetto alla carta in questione è
-        \textcolor{violet}{(per la \eqref{eq:Restrizione_di_un_campo_vettoriale_differenziabile_su_una_carta})}
+        \textcolor{violet}{(per la
+        Def.~\ref{def:funzioni_componenti_campo_vettoriale_in_carta_locale}
+        senza assumere ancora la differenziabilità delle funzioni componenti
+        $X^i$)}
         \[
             X|_U = \sum_{i=1}^n X^i \frac{\partial}{\partial x^i}
-            \qquad X^i \in \mathcal{F}(U)
+            \qquad \textcolor{violet}{X^i \colon U \longrightarrow \mathbb{R}}
         \]
         D'altra parte la rappresentazione locale di $X \colon M \to TM$
         rispetto alle due carte $(U, \varphi)$ e $(\pi^{-1}(U), \Phi)$ si può
@@ -4321,7 +4336,7 @@
             \Bigr)
         \]
         \textcolor{violet}{(poiché $X_{\varphi^{-1}(x)} = \sum_{i=1}^n
-        X^i(\varphi^{-1}(x)) \bigl(\frac{\partial}{\partial x^i}\bigr)_{\varphi^{-1}(x)}$,
+        X^i(\varphi^{-1}(x)) \bigl(\frac{\partial}{\partial x^i}\bigr)_{\varphi^{-1}(x)}$
         la carta $\Phi$ restituisce $\varphi(\varphi^{-1}(x)) = x$ insieme alle
         sue $n$ componenti rispetto alla base coordinata).}
 
@@ -4342,18 +4357,32 @@
         vero se e solo se $X \colon M \to TM$ è un'applicazione differenziabile.
 
         {\color{violet}
+        (Qui il
+        \textcolor{hotpink}{Teorema~\ref{th:struttura_varieta_differenziabile_fibrato_tangente}}
+        chiude entrambe le direzioni dell'ultima equivalenza perché assicura che
+        ogni $(\pi^{-1}(U), \Phi)$ appartenga all'atlante differenziabile di $TM$:
+        in $(\Rightarrow)$ fornisce la carta sul codominio con
+        $X(U) \subset \pi^{-1}(U)$ richiesta dalla definizione di applicazione
+        differenziabile; in $(\Leftarrow)$ per indipendenza dalla scelta delle
+        carte la differenziabilità di $X \colon M \to TM$ implica quella di
+        $\Phi \circ X|_U \circ \varphi^{-1}$ per ogni $(U, \varphi)$.)
+
         In sintesi la Parte~\textcolor{red}{II} chiude entrambe le implicazioni
         sulla differenziabilità in un solo colpo:
         \[
         \begin{aligned}
             X \text{ campo vettoriale diff.}
-            &\iff \forall (U, \varphi) \quad X^i \colon U \to \mathbb{R}
+            &\overset{\hphantom{\text{Teor.~\ref{th:struttura_varieta_differenziabile_fibrato_tangente}}}}{\iff}
+                \forall (U, \varphi) \quad X^i \colon U \to \mathbb{R}
                 \text{ differenziabili} \\
-            &\iff \forall (U, \varphi) \quad X^i \circ \varphi^{-1}
+            &\overset{\hphantom{\text{Teor.~\ref{th:struttura_varieta_differenziabile_fibrato_tangente}}}}{\iff}
+                \forall (U, \varphi) \quad X^i \circ \varphi^{-1}
                 \text{ differenziabili} \\
-            &\iff \forall (U, \varphi) \quad
+            &\overset{\hphantom{\text{Teor.~\ref{th:struttura_varieta_differenziabile_fibrato_tangente}}}}{\iff}
+                \forall (U, \varphi) \quad
                 \Phi \circ X|_U \circ \varphi^{-1} \text{ differenziabile} \\
-            &\iff X \colon M \to TM \text{ applicazione differenziabile}
+            &\iff
+                X \colon M \to TM \text{ applicazione differenziabile}
         \end{aligned}
         \]}
         \end{proof}
