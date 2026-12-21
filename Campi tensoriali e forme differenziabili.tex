@@ -1790,10 +1790,11 @@
             \right)
         \]
         Pertanto localmente:
-        \[
+        \begin{equation}
+        \label{eq:espressione_locale_k_forma}
             \omega|_U = \sum_{1 \leq i_1 < \dots < i_k \leq n}
             \omega_{i_1 \dots i_k}\, dx^{i_1} \wedge \dots \wedge dx^{i_k}
-        \]
+        \end{equation}
         Se $\textcolor{verde}{k} = n$ si ha $\dim_{\mathbb{R}} \Lambda^{\textcolor{verde}{n}}(T_p M) = 1$
         \textcolor{violet}{(per l'Oss.~\ref{oss:spazio_n_forme}, quindi
         localmente $\omega|_U = \omega_{1 \dots n}\, dx^1 \wedge \dots \wedge dx^n$;
@@ -2027,8 +2028,10 @@
         \]
         dove $L \colon \mathbb{R}^n \longrightarrow \mathbb{R}^n$ è
         l'isomorfismo lineare
-        $ L(x_1, \dots, x_n) := (-x_1, x_2, \dots, x_n)$
-         
+        \begin{equation}
+        \label{eq:isomorfismo_inversione_orientazione}  
+        L(x_1, \dots, x_n) := (-x_1, x_2, \dots, x_n)
+        \end{equation}
         Questo nuovo atlante è orientato poiché
         \begin{align*}
             \det\bigl(J(\overline{\psi} \circ \varphi^{-1})\bigr)
@@ -2063,9 +2066,11 @@
         \label{oss:n_forme_coordinate_cambio_carta}
         \mbox{}
 
-        Nel seguito per ogni carta locale $(U_\alpha, \varphi_\alpha)$ di un
-        fissato atlante differenziabile denoteremo con $\Omega_\alpha$ la
-        $n$-forma mai nulla su $U_\alpha$ definita da
+        Nel seguito per ogni carta locale $(U_\alpha, \varphi_\alpha)$
+        \textcolor{violet}{(di coordinate locali
+        $x_\alpha^1, \dots, x_\alpha^n$)} di un fissato atlante differenziabile
+        denoteremo con $\Omega_\alpha$ la $n$-forma mai nulla su $U_\alpha$
+        \textcolor{violet}{(Oss.~\ref{oss:spazio_n_forme})} definita da
         \begin{equation}
         \label{eq:n_forma_coordinata_carta}
             \Omega_\alpha := dx_\alpha^1 \wedge \dots \wedge dx_\alpha^n
@@ -2083,12 +2088,12 @@
         la funzione che a ogni punto $p$ associa il determinante Jacobiano di
         $\varphi_\alpha \circ \varphi_\beta^{-1}$ calcolato in $\varphi_\beta(p)$.
 
+        {\color{verde}
         Ciò si ottiene direttamente applicando puntualmente le proprietà
         algebriche del prodotto wedge di $1$-forme
-        \textcolor{violet}{(Prop.~\ref{prop:prodotto_esterno_1_forme}
-        \eqref{eq:componenti_prodotto_esterno_1_forme_determinante} e
-        Oss.~\ref{oss:spazio_n_forme})} tenendo conto del fatto che
-        sull'intersezione dei due domini abbiamo
+        \textcolor{violet}{(Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}
+        e Prop.~\ref{prop:prodotto_esterno_1_forme})} tenendo conto del fatto
+        che sull'intersezione dei due domini abbiamo
         \textcolor{violet}{(Oss.~\ref{oss:cambio_coordinate_base_duale})}
         \[
             dx_\alpha^i = \sum_{j=1}^{n} \frac{\partial x_\alpha^i}{\partial x_\beta^j}\, dx_\beta^j
@@ -2096,7 +2101,54 @@
         ed inoltre per ogni $p \in U_\alpha \cap U_\beta$ il determinante
         $\det\!\left(\dfrac{\partial x_\alpha^i}{\partial x_\beta^j}(p)\right)$
         coincide com'è noto con il determinante Jacobiano
-        $\det\bigl(J(\varphi_\alpha \circ \varphi_\beta^{-1})_{\varphi_\beta(p)}\bigr)$.
+        $\det\bigl(J(\varphi_\alpha \circ \varphi_\beta^{-1})_{\varphi_\beta(p)}\bigr)$.}
+
+        {\color{violet}
+        Esplicitando la sostituzione su $U_\alpha \cap U_\beta$:
+        \begin{align*}
+            \Omega_\alpha
+            &\overset{\substack{
+                \hphantom{\text{Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}}} \\
+                \eqref{eq:n_forma_coordinata_carta}
+            }}{=}
+                dx_\alpha^1 \wedge \dots \wedge dx_\alpha^n \\
+            &\overset{\substack{
+                \hphantom{\text{Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}}} \\
+                \text{Oss.~\ref{oss:cambio_coordinate_base_duale}}
+            }}{=}
+                \left(\sum_{j_1=1}^{n} \frac{\partial x_\alpha^1}{\partial x_\beta^{j_1}}\, dx_\beta^{j_1}\right)
+                \wedge \dots \wedge
+                \left(\sum_{j_n=1}^{n} \frac{\partial x_\alpha^n}{\partial x_\beta^{j_n}}\, dx_\beta^{j_n}\right) \\
+            &\overset{\substack{
+                \text{Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}} \\
+                \text{punti 3 e 4}
+            }}{=}
+                \sum_{j_1, \dots, j_n = 1}^{n}
+                \frac{\partial x_\alpha^1}{\partial x_\beta^{j_1}} \cdots
+                \frac{\partial x_\alpha^n}{\partial x_\beta^{j_n}}\,
+                \bigl(dx_\beta^{j_1} \wedge \dots \wedge dx_\beta^{j_n}\bigr) \\
+            &\overset{\substack{
+                \eqref{eq:linearmente_dipendenti_wedge} \\
+                \text{Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}} \\
+                \text{punto 6}
+            }}{=}
+                \sum_{\sigma \in G_n}
+                \varepsilon(\sigma)\,
+                \frac{\partial x_\alpha^1}{\partial x_\beta^{\sigma(1)}} \cdots
+                \frac{\partial x_\alpha^n}{\partial x_\beta^{\sigma(n)}}\,
+                \underbrace{\bigl(dx_\beta^1 \wedge \dots \wedge dx_\beta^n\bigr)}_{=\, \Omega_\beta} \\
+            &\overset{\substack{
+                \hphantom{\text{Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}}} \\
+                \text{def. di } \det
+            }}{=}
+                \det\!\left(\frac{\partial x_\alpha^i}{\partial x_\beta^j}\right) \Omega_\beta
+                = \det\bigl(J(\varphi_\alpha \circ \varphi_\beta^{-1})\bigr)\, \Omega_\beta
+        \end{align*}
+        (Nel quarto uguale si annullano tutti i termini con indici ripetuti per
+        \eqref{eq:linearmente_dipendenti_wedge}, quindi restano solo le
+        permutazioni $\sigma \in G_n$ e riordinando i fattori del wedge esce
+        $\varepsilon(\sigma)$ per il punto 6 della
+        Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}.)}
         \end{osservazione}
         \newpage
         Sussiste la seguente rilevante caratterizzazione delle varietà orientabili:
