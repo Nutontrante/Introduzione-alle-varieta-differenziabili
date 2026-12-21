@@ -2175,8 +2175,8 @@
 
         \textbf{$(\Rightarrow)$}
         Supponiamo \textcolor{orange}{$M$ orientabile} e sia
-        \textcolor{orange}{$\mathcal{A} = \{(U_\alpha, \varphi_\alpha)\}$} un
-        atlante orientato.
+        \textcolor{orange}{$\mathcal{A} = \{(U_\alpha, \varphi_\alpha)\}$ un
+        atlante orientato}.
 
         Per ogni $\alpha$ consideriamo la $n$-forma coordinata
         $\Omega_\alpha = dx_\alpha^1 \wedge \dots \wedge dx_\alpha^n
@@ -2220,7 +2220,10 @@
         \[
             (\Omega_\alpha)_p = h_\alpha(p)\, (\Omega_\beta)_p
             \qquad \text{con }
-            h_\alpha(p) \textcolor{violet}{= \det\bigl(J(\varphi_\alpha \circ \varphi_\beta^{-1})_{\varphi_\beta(p)}\bigr)} > 0
+            h_\alpha(p) = \textcolor{orange}{%
+                \det\bigl(J(\varphi_\alpha \circ
+                \varphi_\beta^{-1})_{\varphi_\beta(p)}\bigr) > 0
+            }
         \]
         Pertanto \textcolor{violet}{(nella somma contribuiscono solo gli indici
         $\alpha$ con $f_\alpha(p) > 0$ per i quali $p \in \supp(f_\alpha) \subset U_\alpha$)}
@@ -2232,7 +2235,7 @@
             \neq 0
         \]
         poiché $f_\alpha(p) \geq 0$ e almeno uno degli $f_\alpha(p)$ è diverso
-        da $0$ \textcolor{violet}{(essendo $\sum_\alpha f_\alpha(p) = 1$)
+        da $0$ \textcolor{violet}{(essendo $\sum_\alpha f_\alpha(p) = 1$
         mentre $(\Omega_\beta)_p \neq 0$ perché è base di $\Lambda^n(T_p M)$,
         Oss.~\ref{oss:spazio_n_forme})}.
 
@@ -2246,35 +2249,51 @@
         \textcolor{orange}{$n$-forma $\Omega \in \Lambda^n(M)$ mai nulla}.
 
         Definiamo l'insieme $\mathcal{A}$ di tutte le carte differenziabili
-        $(U_\alpha, \varphi_\alpha)$ su $M$ tali che $U_\alpha$ è connesso e
-        \[
-            \Omega|_{U_\alpha} = g_\alpha\, \Omega_\alpha
-            \qquad g_\alpha \in \mathcal{F}(U_\alpha)
-            \quad g_\alpha > 0
-        \]
+        $(U_\alpha, \varphi_\alpha)$ su $M$ \textcolor{violet}{(estratte
+        dall'atlante massimale di $M$)} tali che
+        \begin{enumerate}
+            \item $U_\alpha$ è connesso
+            \item $\Omega|_{U_\alpha} = g_\alpha\, \Omega_\alpha$ con $g_\alpha \in \mathcal{F}(U_\alpha)$ e $g_\alpha > 0$
+        \end{enumerate}
+        \textcolor{violet}{(la scrittura $\Omega|_{U_\alpha} = g_\alpha \Omega_\alpha$
+        vale automaticamente per ogni carta con un'unica
+        $g_\alpha \in \mathcal{F}(U_\alpha)$, data da
+        $g_\alpha(q) = \Omega_q\bigl((\frac{\partial}{\partial x_\alpha^1})_q,
+        \dots, (\frac{\partial}{\partial x_\alpha^n})_q\bigr)$ per
+        l'Oss.~\ref{oss:espressione_locale_k_forma} e
+        l'Oss.~\ref{oss:spazio_n_forme}; la vera condizione di selezione su
+        $(U_\alpha, \varphi_\alpha)$ è $g_\alpha(q) > 0\ \forall q \in U_\alpha$,
+        cioè che la carta sia concorde con il segno fissato da $\Omega$.)}
+
         Mostriamo che $\mathcal{A}$ è un atlante orientato su $M$.
 
         \textbf{\textcolor{blu}{\underline{$\mathcal{A}$ è un atlante differenziabile}}}
 
         \textcolor{violet}{(Le carte di $\mathcal{A}$ sono già a due a due
         compatibili perché estratte dall'atlante massimale di $M$: resta da
-        verificare che i loro domini ricoprono $M$.)}
+        verificare che i loro domini ricoprono $M$, ossia
+        $\bigcup_{(U, \varphi) \in \mathcal{A}} U = M$, cioè
+        $\forall p \in M \; \exists\, (U, \varphi) \in \mathcal{A}$ tale che
+        $p \in U$)}
 
         Sia $p \in M$ e sia $(U_\alpha, \varphi_\alpha)$ una carta con dominio
-        connesso tale che $p \in U_\alpha$
-        \textcolor{violet}{(esiste perché $M$ è localmente connessa
-        \eqref{eq:M_varieta_topologica_localmente_connessa}, ad es.\ uno
-        sferoide Def.~\ref{def:sferoide})}.
+        connesso tale che $p \in U_\alpha$.
+        \textcolor{violet}{(sono sicuro che $U_\alpha$ esiste perché dalla
+        \eqref{eq:M_varieta_topologica_localmente_connessa} $M$ è localmente connessa)}
 
         Allora \textcolor{violet}{(per \eqref{eq:espressione_locale_k_forma}
         con $k = n$)} si ha
         \[
             \Omega|_{U_\alpha} = g_\alpha\, \Omega_\alpha
-            \qquad \text{dove } g_\alpha(q) \neq 0 \quad \forall q \in U_\alpha
+            \qquad \textcolor{orange}{\text{dove } g_\alpha(q) \neq 0 \quad \forall q \in U_\alpha}
         \]
-        essendo \textcolor{orange}{$\Omega$ mai nulla}. Per il
+        essendo \textcolor{orange}{$\Omega$ mai nulla}. 
+        
+        Per il
         \textcolor{hotpink}{Teorema degli zeri} \textcolor{violet}{(poiché
-        $U_\alpha$ è connesso e $g_\alpha$ è continua)} si ha
+        $U_\alpha$ è connesso e $g_\alpha$ è continua; se $U_\alpha$ fosse
+        sconnesso $g_\alpha$ potrebbe cambiare segno tra una componente e
+        l'altra)} si ha
         \[
             \underline{g_\alpha > 0}
             \qquad \text{oppure} \qquad
@@ -2299,9 +2318,10 @@
             \[
                 \Omega|_{U_\alpha}
                 = (-g_\alpha)\,
-                  \underbrace{\bigl(-dx_\alpha^1 \wedge dx_\alpha^2 \wedge \dots \wedge dx_\alpha^n\bigr)}_{=:\, \overline{\Omega}_\alpha}
+                  \underbrace{\bigl(-dx_\alpha^1 \wedge dx_\alpha^2 \wedge \dots \wedge dx_\alpha^n\bigr)}_{=\, \overline{\Omega}_\alpha}
             \]
             con $-g_\alpha > 0$, pertanto $(U_\alpha, \overline{\varphi}_\alpha) \in \mathcal{A}$.}
+            \textcolor{violet}{(carta ancora nell'atlante massimale poiché $L$ è un diffeomorfismo di $\mathbb{R}^n$)}
         \end{enumerate}
         \textcolor{violet}{(Questo discorso vale $\forall p \in M$, quindi i
         domini delle carte di $\mathcal{A}$ ricoprono $M$.)}
