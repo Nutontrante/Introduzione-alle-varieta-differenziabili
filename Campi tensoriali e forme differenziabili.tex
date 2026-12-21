@@ -1893,6 +1893,8 @@
             \det\bigl(J(\varphi_\beta \circ \varphi_\alpha^{-1})_{\varphi_\alpha(p)}\bigr) > 0
             \qquad \forall p \in U_\alpha \cap U_\beta
         \]
+        \[ \color{violet} \iff  \det\bigl(J(\varphi_\alpha \circ \varphi_\beta^{-1})_{\varphi_\beta(p)}\bigr) > 0
+            \qquad \forall p \in U_\alpha \cap U_\beta \]
         Un tale atlante si dice \textcolor{red}{atlante orientato}.
         \end{definizione}
 
@@ -1924,6 +1926,10 @@
         Pertanto su una varietà orientabile è possibile assegnare in modo
         coerente un'orientazione a tutti gli spazi tangenti.
         \end{esempio}
+
+        \textcolor{violet}{Non tutte le varietà sono orientabili: ad esempio la bottiglia di Klein e il nastro di Möbius non lo sono. 
+        Esistono vari criteri per esempio per le superfici in $\mathbb{R}^3$ dire che la superficie è orientabile equivale a dire che ammette un campo 
+        vettoriale normale globalmente definito, non le analizzeremo qui.}
         \begin{definizione}[Orientazioni di una varietà orientabile]
         \label{def:orientazione_varieta_orientabile}
         \mbox{}
@@ -1966,7 +1972,6 @@
         definita globalmente ad esempio per ogni spazio vettoriale reale $V$
         di dimensione finita.
         \end{esempio}
-        \newpage
         \begin{esempio}[Orientabilità delle sfere $S^n$ con $n \geq 2$]
         \label{es:orientabilita_sfere}
         \mbox{}
@@ -1979,7 +1984,7 @@
             \qquad
             \psi \colon S^n \setminus \{S\} \longrightarrow \mathbb{R}^n
         \]
-        dove $N \neq S$ sono due punti fissati di $S^n$. Notiamo che
+        dove $N \neq S$ sono due punti fissati di $S^n$ e notiamo che
         l'intersezione dei domini $A = S^n \setminus \{N\}$ e
         $B = S^n \setminus \{S\}$ di queste carte è omeomorfa allo spazio che
         si ottiene privando $\mathbb{R}^n$ di un punto. Quindi $A \cap B$ è
@@ -1988,10 +1993,14 @@
         \[
             p \longmapsto \det\bigl(J(\psi \circ \varphi^{-1})_{\varphi(p)}\bigr)
         \]
-        è una funzione continua su $A \cap B$. Poiché essa assume valori sempre
+        è una funzione continua su $A \cap B$ poiché essa assume valori sempre
         non nulli per il Teorema degli zeri deve di fatto assumere sempre segno
-        strettamente positivo o strettamente negativo. Nel primo caso l'atlante
-        considerato risulta orientato. Nel secondo caso è sufficiente
+        strettamente positivo o strettamente negativo. 
+        
+        Nel primo caso l'atlante
+        considerato risulta orientato. 
+        
+        Nel secondo caso è sufficiente
         considerare l'atlante $\{(A, \varphi), (B, \overline{\psi})\}$ dove
         $(B, \overline{\psi})$ è la carta ottenuta modificando $(B, \psi)$
         sostituendo $\psi$ con il diffeomorfismo
@@ -2015,6 +2024,7 @@
         \mbox{}
 
         Il fibrato tangente $TM$ di qualsiasi varietà è sempre orientabile.
+        
         Infatti l'atlante $\{(\pi^{-1}(U_\alpha), \Phi_\alpha)\}$ standard su
         $TM$ costruito nella
         Sez.~\ref{sec:fibrato_tangente_varieta_differenziabile} a partire da un
