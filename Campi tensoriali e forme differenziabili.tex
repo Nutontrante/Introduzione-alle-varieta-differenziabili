@@ -2519,8 +2519,7 @@
         \]
         Per il teorema di estensione
         \textcolor{violet}{(\textcolor{hotpink}{Corollario~\ref{cor:estensione_locale_funzione_aperto}})}
-        esistono un intorno aperto $V$ di $p$ con $V \subset U$ e funzioni
-        differenziabili $a_I, f_i \in \mathcal{F}(M)$ definite su tutta la
+        esistono un intorno aperto $V$ di $p$ con $V \subset U$ e $\exists a_I, f_i \in \mathcal{F}(M)$ definite su tutta la
         varietà $M$ tali che
         \[
             a_I|_V = \omega_I|_V \qquad f_i|_V = x^i|_V \qquad i = 1, \dots, n
@@ -2538,11 +2537,11 @@
 
         Posto per ogni multi-indice crescente $I = (i_1, \dots, i_k)$
         \[
-            \eta_I := df_{i_1} \wedge \dots \wedge df_{i_k}
+            \color{blu} \eta_I := df_{i_1} \wedge \dots \wedge df_{i_k}
         \]
         la $k$-forma
         \[
-            \widetilde{\omega} := \sum_I a_I \eta_I
+           \color{red} \widetilde{\omega} := \sum_I a_I \textcolor{blue}{\eta_I}
         \]
         soddisfa la condizione richiesta.
 
@@ -2602,6 +2601,7 @@
         \]
         \textcolor{blu}{(dove per ogni $k$-forma $\omega \in \Lambda^k(M)$
         si conviene di scrivere sempre $d\omega$ in luogo di $d_k(\omega)$)}
+
         soddisfacente le seguenti condizioni:
         \begin{enumerate}
             \item $\forall \omega \in \Lambda^r(M) \quad
@@ -2612,7 +2612,7 @@
                 = d\omega \wedge \eta + (-1)^r \omega \wedge d\eta
             \end{equation}
 
-            \item $\forall k \quad \forall \omega \in \Lambda^k(M)$
+            \item $\forall \omega \in \Lambda^k(M)$
             \begin{equation}
             \label{eq:quadrato_nullo_differenziale_esterno}
                 \color{red} d^2(\omega) = d(d\omega) = 0
@@ -2658,7 +2658,7 @@
             ed esclude la soluzione banale $d \equiv 0$.
         \end{itemize}
 
-        \textbf{Detto a voce a lezione (non scritto alla lavagna):} una
+        \textbf{Detto a voce a lezione (argomento della magistrale):} una
         $k$-forma $\omega \in \Lambda^k(M)$ si dice \textbf{chiusa} se
         $d\omega = 0$ ed \textbf{esatta} se $k \geq 1$ ed esiste
         $\alpha \in \Lambda^{k-1}(M)$ tale che $\omega = d\alpha$. Da
