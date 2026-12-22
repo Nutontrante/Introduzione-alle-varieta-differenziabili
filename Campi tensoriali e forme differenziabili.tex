@@ -2541,7 +2541,7 @@
         \]
         la $k$-forma
         \[
-           \color{red} \widetilde{\omega} := \sum_I a_I \textcolor{blue}{\eta_I}
+           \color{red} \widetilde{\omega} := \sum_I a_I \textcolor{blu}{\eta_I}
         \]
         soddisfa la condizione richiesta.
 
@@ -2671,3 +2671,141 @@
         $M$; lo studio completo di questo legame porta al \textbf{complesso di
         de Rham} e alla \textbf{coomologia di de Rham} da cui si ricavano
         invarianti topologici per le varietà differenziabili.}
+        \newpage 
+        \begin{lemma}[Localizzabilità del differenziale esterno]
+        \label{lem:localizzabilita_differenziale_esterno}
+        \mbox{}
+
+        Ogni famiglia di operatori $d$ soddisfacente le condizioni della
+        definizione \ref{def:differenziale_esterno} è \textcolor{red}{localizzabile}:
+        ciò significa che per ogni aperto $A \subset M$ l'operatore $d$ induce
+        una famiglia di operatori $\mathbb{R}$-lineari
+        \[
+            \color{red} d|_A \colon \Lambda^k(A) \longrightarrow \Lambda^{k+1}(A)
+        \]
+        avente le stesse proprietà della definizione \ref{def:differenziale_esterno}
+        e tale che
+        \begin{equation}
+        \label{eq:restrizione_differenziale_esterno_aperto}
+            \color{red} \forall \omega \in \Lambda^k(M)  \qquad d|_A(\omega|_A) = (d\omega)|_A
+        \end{equation}
+        \end{lemma}
+        \begin{proof}
+        \mbox{}
+
+        Assumiamo \textcolor{violet}{(e lo dimostreremo in seguito)} che per
+        ogni $\omega \in \Lambda^k(M)$
+        \textcolor{violet}{(e ogni aperto $A \subset M$)} risulti
+        \begin{equation}
+        \label{eq:annullamento_locale_differenziale_esterno}
+            \color{amber!90!black} \omega|_A = 0 \;\Rightarrow\; (d\omega)|_A = 0
+        \end{equation}
+        \textcolor{violet}{(analogo per le $k$-forme del
+        Lemma~\ref{lem:annullamento_derivazione_su_aperto_dove_funzione_e_nulla}
+        sulle derivazioni)}.
+
+        Data $\omega \in \Lambda^k(A)$ e $p \in A$ poniamo
+        \[
+            \bigl(d|_A(\omega)\bigr)_p := (d\widetilde{\omega})_p
+        \]
+        dove $\widetilde{\omega} \in \Lambda^k(M)$ è una $k$-forma che estende
+        $\omega$ in un intorno aperto $V \subset A$ di $p$ in accordo con il
+        Lemma~\ref{lem:estensione_locale_k_forma}
+        \textcolor{violet}{(useremo
+        \textcolor{amber!90!black}{\eqref{eq:annullamento_locale_differenziale_esterno}}
+        proprio per provare che questa definizione è ben posta, cioè
+        indipendente dall'estensione scelta)}.
+
+        \textbf{\textcolor{blu}{\underline{Buona definizione e proprietà di $d|_A$}}}
+
+        La definizione è ben posta: 
+        
+        se $\omega' \in \Lambda^k(M)$ è un'altra
+        estensione che coincide con $\omega$ in un intorno aperto
+        $V' \subset A$ di $p$
+        
+        posto $W := V \cap V'$
+        \textcolor{violet}{(intorno aperto di $p$ contenuto in $A$ su cui
+        $(\widetilde{\omega} - \omega')|_W = 0$)}, da
+        \textcolor{amber!90!black}{\eqref{eq:annullamento_locale_differenziale_esterno}}
+        segue $d(\widetilde{\omega} - \omega')|_W = 0$ e quindi
+        \textcolor{violet}{(valutando in $p \in W$ per $\mathbb{R}$-linearità
+        di $d$)} $(d\widetilde{\omega})_p = (d\omega')_p$.
+
+        Con questa definizione di $d|_A$ è chiaro che vale la
+        \textcolor{red}{\eqref{eq:restrizione_differenziale_esterno_aperto}} ed è semplice
+        controllare che 
+        
+        $d|_A(\omega) \in \Lambda^{k+1}(A)$ e che le proprietà di $d$ si trasferiscono a $d|_A$:
+        {\color{violet}
+        \begin{itemize}
+            \item \textbf{Differenziabilità:} la stessa estensione
+            $\widetilde{\omega}$ vale per ogni $q \in V$, quindi
+            
+            $\bigl(d|_A(\omega)\bigr)|_V = (d\widetilde{\omega})|_V \in
+            \Lambda^{k+1}(V)$; essendo la differenziabilità locale segue
+            $d|_A(\omega) \in \Lambda^{k+1}(A)$.
+
+            \item \textbf{Compatibilità \eqref{eq:restrizione_differenziale_esterno_aperto}:}
+            se $\omega \in \Lambda^k(M)$ è globale si sceglie direttamente
+            $\widetilde{\omega} = \omega$, ottenendo
+            $\bigl(d|_A(\omega|_A)\bigr)_p = (d\omega)_p$.
+
+            \item \textbf{Proprietà della Def.~\ref{def:differenziale_esterno}:}
+            fissato $p \in A$, per la $\mathbb{R}$-linearità e per
+            \eqref{eq:leibniz_graduata_differenziale_esterno} si estendono
+            $\omega$ ed $\eta$ su un intorno aperto comune $W \subset A$ di $p$;
+            per \eqref{eq:quadrato_nullo_differenziale_esterno} basta notare che
+            $d\widetilde{\omega} \in \Lambda^{k+1}(M)$ estende $d|_A(\omega)$
+            su $V$, quindi $\bigl(d|_A(d|_A(\omega))\bigr)_p =
+            \bigl(d(d\widetilde{\omega})\bigr)_p = 0$; per la proprietà~3, se
+            $g \in \mathcal{F}(A)$ e $\widetilde{g}|_V = g|_V$, per
+            \eqref{eq:differenziale_localita} vale
+            $(d|_A g)_p = (d\widetilde{g})_p = (dg)_p$.
+        \end{itemize}}
+
+        \textbf{\textcolor{amber!90!black}{\underline{Dimostrazione della
+        \eqref{eq:annullamento_locale_differenziale_esterno}}}}
+
+        Assunto $\textcolor{orange}{\omega|_A = 0}$
+        \textcolor{violet}{(con $\omega \in \Lambda^k(M)$)}, si fissi $p \in A$
+        e si consideri una funzione bump $f \in \mathcal{F}(M)$ con
+        $\supp(f) \subset A$ e $f(p) = 1$
+        \textcolor{violet}{(\textcolor{hotpink}{Corollario~\ref{cor:esistenza_funzioni_bump}}
+        applicato al chiuso $\{p\} \subset A$, chiuso perché $M$ è $T_2$)}.
+
+        Risulta
+        \[
+            f\omega = 0 \qquad \textcolor{violet}{(\text{su tutta } M)}
+        \]
+        perché per ogni $q \notin A$ si ha $f(q) = 0$
+        \textcolor{violet}{(infatti $\supp(f) \subset A \Rightarrow
+        q \notin \supp(f) \Rightarrow f(q) = 0$, mentre per $q \in A$ si ha
+        $\omega_q = 0$ per $\textcolor{orange}{\omega|_A = 0}$)}.
+
+        Applicando le proprietà degli operatori $d$ segue
+        \begin{align*}
+            0 &\overset{\textcolor{violet}{\mathbb{R}\text{-lin.}}}{=}
+            d(f\omega)
+            \overset{\textcolor{violet}{\eqref{eq:prodotto_esterno_0_forma}}}{=}
+            d(f \wedge \omega) \\
+            &\overset{\textcolor{violet}{\substack{
+                \eqref{eq:leibniz_graduata_differenziale_esterno} \\
+                \text{con } r = 0
+            }}}{=}
+            df \wedge \omega + (-1)^0 f \wedge d\omega
+            \overset{\textcolor{violet}{\eqref{eq:prodotto_esterno_0_forma}}}{=}
+            df \wedge \omega + f\, d\omega
+        \end{align*}
+        Valutando in $p \in A$ si ottiene
+        \[
+            0 = (df)_p \wedge
+            \textcolor{violet}{\underbrace{\textcolor{verde}{\omega_p}}_{%
+                \substack{= \, 0 \\ (\textcolor{orange}{\omega|_A = 0})}%
+            }}
+            + \textcolor{violet}{\underbrace{\textcolor{verde}{f(p)}}_{=\, 1}}
+            (d\omega)_p
+            = (d\omega)_p
+        \]
+        Stante l'arbitrarietà di $p \in A$ resta verificato che $(d\omega)|_A = 0$.
+        \end{proof}
