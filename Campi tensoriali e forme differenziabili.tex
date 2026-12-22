@@ -2737,33 +2737,143 @@
         controllare che 
         
         $d|_A(\omega) \in \Lambda^{k+1}(A)$ e che le proprietà di $d$ si trasferiscono a $d|_A$:
+
         {\color{violet}
-        \begin{itemize}
-            \item \textbf{Differenziabilità:} la stessa estensione
-            $\widetilde{\omega}$ vale per ogni $q \in V$, quindi
-            
-            $\bigl(d|_A(\omega)\bigr)|_V = (d\widetilde{\omega})|_V \in
-            \Lambda^{k+1}(V)$; essendo la differenziabilità locale segue
-            $d|_A(\omega) \in \Lambda^{k+1}(A)$.
+        \textbf{Fatto chiave su $V$:}
+        fissato $p \in A$ se $\widetilde{\omega} \in \Lambda^k(M)$ estende
+        $\omega \in \Lambda^k(A)$ sull'intorno aperto $V \subset A$ di $p$
+        ($\widetilde{\omega}|_V = \omega|_V$) allora $V$ è intorno aperto di
+        ogni suo punto $q \in V$ e quindi la stessa $\widetilde{\omega}$ è
+        un'estensione valida attorno a ogni $q \in V$; per buona posizione si
+        ottiene
+        \[
+            \bigl(d|_A(\omega)\bigr)_q = (d\widetilde{\omega})_q
+            \quad \forall q \in V
+            \qquad \Longleftrightarrow \qquad
+            \bigl(d|_A(\omega)\bigr)|_V = (d\widetilde{\omega})|_V
+        \]
 
-            \item \textbf{Compatibilità \eqref{eq:restrizione_differenziale_esterno_aperto}:}
-            se $\omega \in \Lambda^k(M)$ è globale si sceglie direttamente
-            $\widetilde{\omega} = \omega$, ottenendo
-            $\bigl(d|_A(\omega|_A)\bigr)_p = (d\omega)_p$.
+        \textbf{Differenziabilità su tutto $A$:}
+        poiché $d\widetilde{\omega} \in \Lambda^{k+1}(M)$ dal fatto chiave segue
 
-            \item \textbf{Proprietà della Def.~\ref{def:differenziale_esterno}:}
-            fissato $p \in A$, per la $\mathbb{R}$-linearità e per
-            \eqref{eq:leibniz_graduata_differenziale_esterno} si estendono
-            $\omega$ ed $\eta$ su un intorno aperto comune $W \subset A$ di $p$;
-            per \eqref{eq:quadrato_nullo_differenziale_esterno} basta notare che
-            $d\widetilde{\omega} \in \Lambda^{k+1}(M)$ estende $d|_A(\omega)$
-            su $V$, quindi $\bigl(d|_A(d|_A(\omega))\bigr)_p =
-            \bigl(d(d\widetilde{\omega})\bigr)_p = 0$; per la proprietà~3, se
-            $g \in \mathcal{F}(A)$ e $\widetilde{g}|_V = g|_V$, per
-            \eqref{eq:differenziale_localita} vale
-            $(d|_A g)_p = (d\widetilde{g})_p = (dg)_p$.
-        \end{itemize}}
+        $\bigl(d|_A(\omega)\bigr)|_V = (d\widetilde{\omega})|_V \in
+        \Lambda^{k+1}(V)$ dunque $d|_A(\omega)$ è differenziabile sull'intorno
+        aperto $V$ di $p$, al variare di $p \in A \Rightarrow$ la differenziabilità
+        vale attorno a ogni punto di $A$ essendo una proprietà locale 
+        $\Rightarrow d|_A(\omega) \in \Lambda^{k+1}(A)$.
 
+        \fcolorbox{violet}{violet!5}{%
+            \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+                \color{violet}
+                \textbf{Domanda:} perché l'uguaglianza
+                $\bigl(d|_A(\omega)\bigr)|_V = (d\widetilde{\omega})|_V$ vale
+                solo su $V$ e non su tutto $A$? Questo non manda all'aria
+                l'enunciato su tutto $A$?
+
+                \textbf{Risposta:} per una forma locale $\omega \in \Lambda^k(A)$
+                il Lemma~\ref{lem:estensione_locale_k_forma} garantisce
+                $\widetilde{\omega}|_V = \omega|_V$ solo su uno specifico
+                intorno aperto $V \subset A$ di $p$ (fuori da $V$ l'estensione
+                globale $\widetilde{\omega}$ deve modificarsi per estendersi a
+                tutta $M$ \textcolor{celeste}{come accade per $\frac{1}{x}$ su
+                $A = (0, 1) \subset \mathbb{R}$ che non ammette alcuna
+                estensione globale su tutto $(0, 1)$}). L'enunciato resta però
+                valido su tutto $A$: nella compatibilità
+                \textcolor{red}{\eqref{eq:restrizione_differenziale_esterno_aperto}}
+                la forma $\omega \in \Lambda^k(M)$ è già globale quindi si
+                prende $V = A$ e $\widetilde{\omega} = \omega$; per una generica
+                $\omega \in \Lambda^k(A)$ invece sia la differenziabilità sia
+                tutte le proprietà algebriche si verificano punto per punto al
+                variare di $p \in A$ (cambiando $V$ e $\widetilde{\omega}$ per
+                ogni $p$) quindi valgono comunque su tutto $A$.
+            }%
+        }
+
+        \textbf{Compatibilità
+        \textcolor{red}{\eqref{eq:restrizione_differenziale_esterno_aperto}}
+        su tutto $A$:}
+        se $\omega \in \Lambda^k(M)$ è già globale per estendere
+        $\omega|_A \in \Lambda^k(A)$ possiamo scegliere $V := A$ e
+        $\widetilde{\omega} := \omega$; il fatto chiave con $V = A$ dà
+        direttamente $d|_A(\omega|_A) = (d\omega)|_A$ su tutto $A$.
+
+        \fcolorbox{violet}{violet!5}{%
+            \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+                \color{violet}
+                \textbf{Domanda:} ma allora perché definire $d|_A$ su tutto
+                $\Lambda^k(A)$ e non solo sulle forme provenienti da
+                $\Lambda^k(M)$?
+
+                \textbf{Risposta:} perché in generale
+                $\{\alpha|_A : \alpha \in \Lambda^k(M)\} \subsetneq \Lambda^k(A)$
+                e le forme su cui dovremo applicare $d|_U$ nelle carte locali,
+                cioè le coordinate $x^i \in \mathcal{F}(U)$ e le $1$-forme
+                $dx^i \in \Lambda^1(U)$, spesso non si estendono globalmente
+                a $M$ \textcolor{celeste}{(ad esempio su $S^2$ compatta le
+                coordinate stereografiche su $U = S^2 \setminus \{N\}$ sono
+                illimitate e non possono essere restrizioni di funzioni globali
+                continue su $S^2$)}.
+            }%
+        }
+
+        \textbf{Proprietà della Def.~\ref{def:differenziale_esterno} su tutto $A$:}
+        due forme su $A$ coincidono su tutto $A$ se e solo se coincidono in
+        ogni punto $p \in A$. Fissato un generico $p \in A$:
+
+        \textbf{$\mathbb{R}$-linearità e Leibniz graduata
+        \eqref{eq:leibniz_graduata_differenziale_esterno}:}
+        estendendo $\omega \in \Lambda^r(A)$ su $V_1 \subset A$ con
+        $\widetilde{\omega} \in \Lambda^r(M)$ ed $\eta \in \Lambda^s(A)$ su
+        $V_2 \subset A$ con $\widetilde{\eta} \in \Lambda^s(M)$, sull'intorno
+        aperto comune $W := V_1 \cap V_2 \subset A$ di $p$ le forme globali
+        $\lambda\widetilde{\omega} + \mu\widetilde{\eta}$ (per $r = s$) e
+        $\widetilde{\omega} \wedge \widetilde{\eta}$ estendono rispettivamente
+        $\lambda\omega + \mu\eta$ e $\omega \wedge \eta$. Nel punto $p$ si
+        scarica quindi il conto su $d$: per la $\mathbb{R}$-linearità ($r = s$)
+        \[
+            \bigl(d|_A(\lambda\omega + \mu\eta)\bigr)_p
+            = \bigl(d(\lambda\widetilde{\omega} + \mu\widetilde{\eta})\bigr)_p
+            = \lambda(d\widetilde{\omega})_p + \mu(d\widetilde{\eta})_p
+            = \lambda\bigl(d|_A(\omega)\bigr)_p
+            + \mu\bigl(d|_A(\eta)\bigr)_p
+        \]
+        mentre per la regola di Leibniz graduata
+        \begin{align*}
+            \bigl(d|_A(\omega \wedge \eta)\bigr)_p
+            &= \bigl(d(\widetilde{\omega} \wedge \widetilde{\eta})\bigr)_p
+            = (d\widetilde{\omega})_p \wedge \widetilde{\eta}_p
+            + (-1)^r \widetilde{\omega}_p \wedge (d\widetilde{\eta})_p \\
+            &= \bigl(d|_A(\omega)\bigr)_p \wedge \eta_p
+            + (-1)^r \omega_p \wedge \bigl(d|_A(\eta)\bigr)_p
+        \end{align*}
+
+        \textbf{Nilpotenza \eqref{eq:quadrato_nullo_differenziale_esterno}:}
+        per il fatto chiave su $V$ si ha
+        $\bigl(d|_A(\omega)\bigr)|_V = (d\widetilde{\omega})|_V$, quindi la
+        $(k+1)$-forma globale $d\widetilde{\omega} \in \Lambda^{k+1}(M)$ è
+        un'estensione locale su $V$ della $(k+1)$-forma $d|_A(\omega)$.
+        Applicando allora la definizione (cioè il fatto chiave) al $d|_A$
+        esterno, questo passa al $d$ globale applicato a $d\widetilde{\omega}$:
+        \[
+            \Bigl(d|_A\bigl(
+                \underbrace{d|_A(\omega)}_{\substack{
+                    \text{estesa su } V \\
+                    \text{da } d\widetilde{\omega}
+                }}
+            \bigr)\Bigr)_p
+            = \bigl(d(d\widetilde{\omega})\bigr)_p
+            = 0
+        \]
+
+        \textbf{Proprietà~3 ($k = 0$):}
+        se $g \in \Lambda^0(A) = \mathcal{F}(A)$ e
+        $\widetilde{g} \in \mathcal{F}(M)$ soddisfa $\widetilde{g}|_V = g|_V$,
+        per la proprietà~3 di $d$ e per la località del differenziale
+        \eqref{eq:differenziale_localita} risulta
+        $(d|_A g)_p = (d\widetilde{g})_p = (dg)_p$.
+        %STUDIATO FINO QUA
+        Per l'arbitrarietà di $p \in A$ tutte le proprietà valgono su tutto $A$.}
+        \newpage
         \textbf{\textcolor{amber!90!black}{\underline{Dimostrazione della
         \eqref{eq:annullamento_locale_differenziale_esterno}}}}
 
