@@ -2359,3 +2359,315 @@
         \]
         Pertanto $\mathcal{A}$ è un atlante orientato e $M$ è orientabile.
         \end{proof}
+    \section{Il differenziale esterno}
+        \label{sec:differenziale_esterno}
+
+        In questo paragrafo definiamo un operatore differenziale molto
+        importante nello sviluppo della teoria delle varietà differenziabili
+        che agisce sulle forme differenziali di una varietà qualsiasi.
+
+        Con questo operatore si generalizzano ad esempio i concetti di forma
+        differenziale chiusa ed esatta già noti dal calcolo di più variabili
+        in $\mathbb{R}^n$ dandone una formulazione più generale e intrinseca.
+
+        Nel seguito denotiamo con $\Lambda^k(M)$ lo spazio vettoriale
+        (e modulo su $\mathcal{F}(M)$
+        \textcolor{violet}{Oss.~\ref{oss:struttura_Lambda_k_M}})
+        delle $k$-forme differenziabili su una varietà $M$.
+
+        Ricordiamo che data una $k$-forma $\omega \in \Lambda^k(M)$ e una
+        carta locale $(U, \varphi)$ l'espressione locale di $\omega$ rispetto
+        alla carta \textcolor{violet}{(Oss.~\ref{oss:espressione_locale_k_forma}
+        e \eqref{eq:espressione_locale_k_forma})} è del tipo:
+        \[
+            \omega|_U = \sum_{1 \leq i_1 < i_2 < \dots < i_k \leq n}
+            \omega_{i_1 \dots i_k}\, dx^{i_1} \wedge \dots \wedge dx^{i_k}
+        \]
+        dove la somma è indicizzata su tutti i
+        \textcolor{red}{$k$-multi-indici crescenti $I = (i_1, \dots, i_k)$} e 
+        nel seguito si utilizzerà la seguente notazione abbreviata
+        \begin{equation}
+        \label{eq:espressione_locale_k_forma_multiindici}
+            \color{red} \omega|_U = \sum_I \omega_I\, dx^I
+        \end{equation}
+        dove la somma è estesa a tutti i $k$-multi-indici crescenti $I$ e il
+        simbolo \textcolor{red}{$dx^I$} denota la $k$-forma
+        $\textcolor{red}{dx^{i_1} \wedge \dots \wedge dx^{i_k}}$ su $U$.
+
+        {\color{violet}
+        \textbf{Esempio concreto e collegamento con Analisi ($M = \mathbb{R}^3$):}
+        considerando la carta globale $(\mathbb{R}^3, id_{\mathbb{R}^3})$ di
+        coordinate $(x^1, x^2, x^3) = (x, y, z)$ e confrontando con
+        l'Esempio~\ref{es:forme_dimensione_3}, la notazione
+        \eqref{eq:espressione_locale_k_forma_multiindici} si legge così:
+        \begin{itemize}
+            \item per $k = 1$ i multi-indici crescenti sono $I \in \{(1), (2), (3)\}$
+            e una $1$-forma ha espressione
+            \[
+                \omega = P\, dx + Q\, dy + R\, dz
+                \qquad (P, Q, R \in \mathcal{F}(\mathbb{R}^3))
+            \]
+            che è esattamente una forma differenziale lineare di Analisi:
+            in ogni punto $p \in \mathbb{R}^3$ su un vettore tangente
+            \[
+                \textcolor{celeste}{
+                    v = v^1\left(\frac{\partial}{\partial x}\right)_p
+                    + v^2\left(\frac{\partial}{\partial y}\right)_p
+                    + v^3\left(\frac{\partial}{\partial z}\right)_p
+                } \in T_p\mathbb{R}^3
+            \]
+            essa restituisce
+            \begin{align*}
+                \omega_p(\textcolor{celeste}{v})
+                &= P(p)\, \textcolor{amber!90!black}{%
+                    \underbrace{\textcolor{violet}{%
+                        (dx)_p(\textcolor{celeste}{v})%
+                    }}_{=\, \textcolor{celeste}{v^1}}%
+                }
+                + Q(p)\, \textcolor{amber!90!black}{%
+                    \underbrace{\textcolor{violet}{%
+                        (dy)_p(\textcolor{celeste}{v})%
+                    }}_{=\, \textcolor{celeste}{v^2}}%
+                }
+                + R(p)\, \textcolor{amber!90!black}{%
+                    \underbrace{\textcolor{violet}{%
+                        (dz)_p(\textcolor{celeste}{v})%
+                    }}_{=\, \textcolor{celeste}{v^3}}%
+                } \\
+                &= P(p)\textcolor{celeste}{v^1}
+                + Q(p)\textcolor{celeste}{v^2}
+                + R(p)\textcolor{celeste}{v^3}
+            \end{align*}
+            Infatti per linearità e per la proprietà di base duale
+            $(dx^i)_p\bigl((\frac{\partial}{\partial x^j})_p\bigr) = \delta_{ij}$
+            (Prop.~\ref{prop:base_duale_spazio_cotangente}) si ha
+            \begin{align*}
+                (dx)_p(\textcolor{celeste}{v})
+                &= (dx)_p\!\left(
+                    \textcolor{celeste}{
+                        v^1\left(\tfrac{\partial}{\partial x}\right)_p
+                        + v^2\left(\tfrac{\partial}{\partial y}\right)_p
+                        + v^3\left(\tfrac{\partial}{\partial z}\right)_p
+                    }
+                \right) \\
+                &= \textcolor{celeste}{v^1}\,
+                    \underbrace{(dx)_p\!\left(
+                        \left(\tfrac{\partial}{\partial x}\right)_p
+                    \right)}_{=\, 1}
+                + \textcolor{celeste}{v^2}\,
+                    \underbrace{(dx)_p\!\left(
+                        \left(\tfrac{\partial}{\partial y}\right)_p
+                    \right)}_{=\, 0}
+                + \textcolor{celeste}{v^3}\,
+                    \underbrace{(dx)_p\!\left(
+                        \left(\tfrac{\partial}{\partial z}\right)_p
+                    \right)}_{=\, 0}
+                = \textcolor{celeste}{v^1}
+            \end{align*}
+            e analogamente $(dy)_p(\textcolor{celeste}{v}) = \textcolor{celeste}{v^2}$ e
+            $(dz)_p(\textcolor{celeste}{v}) = \textcolor{celeste}{v^3}$
+            \item per $k = 2$ i multi-indici crescenti sono
+            $I \in \{(1, 2), (1, 3), (2, 3)\}$ e una $2$-forma è
+            \[
+                \omega = \omega_{12}\, dx \wedge dy
+                + \omega_{13}\, dx \wedge dz
+                + \omega_{23}\, dy \wedge dz
+            \]
+            (dove ciascuna funzione componente è
+            $\omega_{ij} = \omega\bigl(\frac{\partial}{\partial x^i},
+            \frac{\partial}{\partial x^j}\bigr) \in \mathcal{F}(\mathbb{R}^3)$);
+
+            \item per $k = 3$ l'unico multi-indice crescente è $I = (1, 2, 3)$
+            e quindi $\omega = f\, dx \wedge dy \wedge dz$ con
+            $f \in \mathcal{F}(\mathbb{R}^3)$.
+        \end{itemize}}
+        \newpage
+        \begin{lemma}[Estensione locale di una $k$-forma]
+        \label{lem:estensione_locale_k_forma}
+        \mbox{}
+
+        Sia $A \subset M$ un aperto della varietà $M$ e sia $\omega \in \Lambda^k(A)$. 
+        
+        Allora per ogni punto $p \in A$ esistono
+        un intorno aperto $\textcolor{red}{V}$ di $p$ contenuto in $A$ e una
+        $k$-forma $\textcolor{red}{\widetilde{\omega} \in \Lambda^k(M)}$ tali
+        che
+        \begin{equation}
+        \label{eq:estensione_locale_k_forma}
+            \color{red} \widetilde{\omega}|_V = \omega|_V
+        \end{equation}
+        \textcolor{violet}{(Se $k = 0$ si ha $\Lambda^0(A) = \mathcal{F}(A)$
+        e la tesi coincide direttamente con il
+        \textcolor{hotpink}{Corollario~\ref{cor:estensione_locale_funzione_aperto}};
+        consideriamo dunque $k \geq 1$.)}
+        \end{lemma}
+        \begin{proof}
+        \mbox{}
+
+        Fissato il punto $p \in A$ scegliamo una carta locale $(U, \varphi)$
+        passante per $p$ e contenuta in $A$
+        \textcolor{violet}{(esiste perché i domini delle carte dell'atlante
+        massimale formano un sistema fondamentale di intorni di $p$ per la
+        Prop.~\ref{prop:atlante_differenziabile_massimale_domini_delle_carte_ammettono_un_sistema_fondamentale_di_intorni})}
+        e consideriamo la rappresentazione locale
+        \eqref{eq:espressione_locale_k_forma_multiindici} della restrizione di
+        $\omega$ ad $U$:
+        \[
+            \omega|_U = \sum_I \omega_I\, dx^I
+            \qquad \textcolor{violet}{(\omega_I \in \mathcal{F}(U)
+            \text{ e } x^i \in \mathcal{F}(U) )}
+        \]
+        Per il teorema di estensione
+        \textcolor{violet}{(\textcolor{hotpink}{Corollario~\ref{cor:estensione_locale_funzione_aperto}})}
+        esistono un intorno aperto $V$ di $p$ con $V \subset U$ e funzioni
+        differenziabili $a_I, f_i \in \mathcal{F}(M)$ definite su tutta la
+        varietà $M$ tali che
+        \[
+            a_I|_V = \omega_I|_V \qquad f_i|_V = x^i|_V \qquad i = 1, \dots, n
+        \]
+        {\color{violet}
+        (Più esplicitamente: applicando il
+        \textcolor{hotpink}{Corollario~\ref{cor:estensione_locale_funzione_aperto}}
+        a ciascuna delle $\binom{n}{k}$ funzioni $\omega_I \in \mathcal{F}(U)$ e
+        a ciascuna delle $n$ coordinate $x^i \in \mathcal{F}(U)$, si ottengono
+        rispettivi intorni aperti $V_I \subset U$ e $W_i \subset U$ di $p$;
+        poiché sono in numero finito, la loro intersezione
+        $V := \bigl(\bigcap_I V_I\bigr) \cap \bigl(\bigcap_{i=1}^n W_i\bigr)$
+        è ancora un intorno aperto di $p$ contenuto in $U \subset A$ su cui
+        tutte le uguaglianze valgono simultaneamente.)}
+
+        Posto per ogni multi-indice crescente $I = (i_1, \dots, i_k)$
+        \[
+            \eta_I := df_{i_1} \wedge \dots \wedge df_{i_k}
+        \]
+        la $k$-forma
+        \[
+            \widetilde{\omega} := \sum_I a_I \eta_I
+        \]
+        soddisfa la condizione richiesta.
+
+        {\color{violet}
+        Infatti:
+        \begin{itemize}
+            \item $\widetilde{\omega} \in \Lambda^k(M)$ perché ogni
+            $f_i \in \mathcal{F}(M)$ induce una $1$-forma globale
+            $df_i \in \Lambda^1(M)$
+            (Esempio~\ref{es:differenziale_funzione_1_forma_differenziabile}),
+            quindi $\eta_I \in \Lambda^k(M)$
+            perché prodotto wedge di $k$ 1-forme è una $k$-forma e la somma
+            $\sum_I a_I \eta_I$ resta in $\Lambda^k(M)$ essendo questo un
+            $\mathcal{F}(M)$-modulo (Oss.~\ref{oss:struttura_Lambda_k_M});
+            \item $\widetilde{\omega}|_V = \omega|_V$ perché per ogni $q \in V$
+            l'aperto $V$ è intorno aperto di $q$ su cui $f_i|_V = x^i|_V$,
+            dunque per località del differenziale
+            (Prop.~\ref{prop:proprieta_differenziale},
+            \eqref{eq:differenziale_localita}) vale $(df_i)_q = (dx^i)_q$ per
+            ogni $i = 1, \dots, n$; ne segue
+            \[
+                \widetilde{\omega}_q
+                = \sum_I a_I(q)\, (df_{i_1})_q \wedge \dots \wedge (df_{i_k})_q
+                = \sum_I \omega_I(q)\, (dx^{i_1})_q \wedge \dots \wedge (dx^{i_k})_q
+                = \omega_q
+            \]
+        \end{itemize}}
+        \end{proof}
+        \newpage
+        {\color{violet}
+        L'operatore che introdurremo generalizza il concetto di differenziale di
+        una funzione a forme di grado superiore.
+
+        Sia $M$ varietà differenziabile: per ogni $f \in \mathcal{F}(M)$ sappiamo
+        che $df \in \Lambda^1(M)$
+        (Esempio~\ref{es:differenziale_funzione_1_forma_differenziabile}), dunque
+        \[
+            d \colon \Lambda^0(M) = \mathcal{F}(M) \longrightarrow \Lambda^1(M)
+            \qquad f \longmapsto df
+        \]
+        è un operatore $\mathbb{R}$-lineare che associa a ogni funzione
+        differenziabile la sua $1$-forma differenziale cioè il suo differenziale.
+        }
+
+        \begin{definizione}[Differenziale esterno]
+        \label{def:differenziale_esterno}
+        \mbox{}
+
+        Sia $M$ una varietà differenziabile di dimensione $n \geq 1$.
+
+        Si chiama \textcolor{red}{differenziale esterno} (o
+        \textcolor{red}{differenziazione esterna}) su $M$ una famiglia di
+        operatori $\mathbb{R}$-lineari
+        \[
+            \color{red} d_k \colon \Lambda^k(M) \longrightarrow \Lambda^{k+1}(M)
+            \qquad k = 0, \dots, n - 1
+        \]
+        \textcolor{blu}{(dove per ogni $k$-forma $\omega \in \Lambda^k(M)$
+        si conviene di scrivere sempre $d\omega$ in luogo di $d_k(\omega)$)}
+        soddisfacente le seguenti condizioni:
+        \begin{enumerate}
+            \item $\forall \omega \in \Lambda^r(M) \quad
+            \forall \eta \in \Lambda^s(M)$
+            \begin{equation}
+            \label{eq:leibniz_graduata_differenziale_esterno}
+                \color{red} d(\omega \wedge \eta)
+                = d\omega \wedge \eta + (-1)^r \omega \wedge d\eta
+            \end{equation}
+
+            \item $\forall k \quad \forall \omega \in \Lambda^k(M)$
+            \begin{equation}
+            \label{eq:quadrato_nullo_differenziale_esterno}
+                \color{red} d^2(\omega) = d(d\omega) = 0
+            \end{equation}
+
+            \item $\forall f \in \Lambda^0(M) = \mathcal{F}(M)$
+            \textcolor{red}{$df$ coincide con il differenziale di $f$}
+        \end{enumerate}
+        \end{definizione}
+
+        {\color{violet}
+        \textbf{Osservazioni sulla definizione:}
+        \begin{itemize}
+            \item \textbf{Notazione e grado massimo:} si sottintende
+            $d_n \equiv 0$ essendo $\Lambda^{n+1}(M) = \{0\}$
+            (Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili},
+            punto~1).
+            \textit{Detto a voce a lezione:} come $\mathbb{R}$-spazi vettoriali
+            gli spazi $\Lambda^k(M)$ hanno dimensione infinita e si omette il
+            pedice $k$ perché il grado della forma su cui si applica $d$
+            determina già univocamente quale operatore $d_k$ si sta usando.
+
+            \item \textbf{Condizione~\textcolor{red}{\eqref{eq:leibniz_graduata_differenziale_esterno}}:}
+            è la regola di Leibniz graduata (o antiderivazione). Il fattore
+            $(-1)^r$ dipende dal grado $r$ della prima forma ed è obbligato
+            dalla compatibilità con l'anticommutatività graduata
+            $\omega \wedge \eta = (-1)^{rs} \eta \wedge \omega$.
+            Per $r = 0$ ($\omega = f \in \mathcal{F}(M)$) usando
+            \eqref{eq:prodotto_esterno_0_forma} diventa
+            $d(f\eta) = df \wedge \eta + f\, d\eta$ e mostra perché $d$ sia
+            $\mathbb{R}$-lineare ma non $\mathcal{F}(M)$-lineare.
+
+            \item \textbf{Condizione~\textcolor{red}{\eqref{eq:quadrato_nullo_differenziale_esterno}}:}
+            è la generalizzazione intrinseca del teorema di Schwarz
+            (Oss.~\ref{oss:derivate_parziali_seconde_schwarz}).
+            \textit{Detto a voce a lezione (argomento della magistrale):}
+            è la condizione algebrica fondamentale per costruire la coomologia
+            tramite sequenze di operatori il cui quadrato è nullo.
+
+            \item \textbf{Condizione~\textcolor{red}{3}:}
+            fissa l'operatore al grado $0$ sul differenziale ordinario
+            (Esempio~\ref{es:differenziale_funzione_1_forma_differenziabile})
+            ed esclude la soluzione banale $d \equiv 0$.
+        \end{itemize}
+
+        \textbf{Detto a voce a lezione (non scritto alla lavagna):} una
+        $k$-forma $\omega \in \Lambda^k(M)$ si dice \textbf{chiusa} se
+        $d\omega = 0$ ed \textbf{esatta} se $k \geq 1$ ed esiste
+        $\alpha \in \Lambda^{k-1}(M)$ tale che $\omega = d\alpha$. Da
+        \textcolor{red}{\eqref{eq:quadrato_nullo_differenziale_esterno}} segue
+        subito che ogni forma esatta è chiusa ($\omega = d\alpha \Rightarrow
+        d\omega = d(d\alpha) = 0$).
+
+        \textbf{Detto a voce a lezione (argomento della magistrale):} stabilire
+        quando una forma chiusa sia esatta dipende da ostruzioni topologiche di
+        $M$; lo studio completo di questo legame porta al \textbf{complesso di
+        de Rham} e alla \textbf{coomologia di de Rham} da cui si ricavano
+        invarianti topologici per le varietà differenziabili.}
