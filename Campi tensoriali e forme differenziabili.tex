@@ -3070,7 +3070,7 @@
         $d\omega$ a $U$:
         \begin{equation}
         \label{eq:espressione_locale_differenziale_esterno}
-            (d\omega)|_U = \sum_I d\omega_I \wedge dx^I
+            \color{celeste} (d\omega)|_U = \sum_I d\omega_I \wedge dx^I
         \end{equation}
         Essa dipende solo dal differenziale delle funzioni $\omega_I$ e questo
         dimostra che la famiglia degli operatori $d$, se esiste, è univocamente
@@ -3105,9 +3105,11 @@
 
         Per provare l'esistenza cominciamo trattando il caso in cui
         \textcolor{orange}{$M$ ammette una carta $(U, \varphi)$ con $U = M$}.
-        In tal caso stante le considerazioni appena fatte siamo forzati a
-        definire $d$ come segue: per ogni $\omega \in \Lambda^k(M)$ con
-        $\omega = \sum_I \omega_I\, dx^I$
+        In tal caso stante le considerazioni appena fatte
+        \textcolor{violet}{(cioè la formula forzata
+        \textcolor{celeste}{\eqref{eq:espressione_locale_differenziale_esterno}})}
+        siamo forzati a definire $d$ come segue: per ogni
+        $\omega \in \Lambda^k(M)$ con $\omega = \sum_I \omega_I\, dx^I$
         \textcolor{violet}{\eqref{eq:espressione_locale_k_forma_multiindici}}
         poniamo
         \begin{equation}
@@ -3116,9 +3118,14 @@
         \end{equation}
         Se $k = 0$ si intende che $\omega = \omega_I$ e quindi questa formula
         significa che $d\omega$ è il differenziale della stessa funzione
-        \textcolor{violet}{(Es.~\ref{es:differenziale_funzione_1_forma_differenziabile},
-        che garantisce subito la proprietà 3)}. È immediato che in tal modo si
-        definisce per ogni $k$ un operatore $\mathbb{R}$-lineare
+        \textcolor{violet}{(per $k = 0$ il multi-indice $I$ è vuoto quindi non
+        compare alcun fattore $dx^I$ e la formula si riduce al differenziale
+        ordinario $d\omega \in \Lambda^1(M)$
+        dell'Es.~\ref{es:differenziale_funzione_1_forma_differenziabile}, che
+        garantisce subito la proprietà~\textcolor{black}{3})}.
+
+        È immediato che in tal modo si definisce per ogni $k$ un operatore
+        $\mathbb{R}$-lineare
         $d \colon \Lambda^k(M) \longrightarrow \Lambda^{k+1}(M)$
         \textcolor{violet}{(per \eqref{eq:differenziale_linearita} e per la
         Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili},
@@ -3128,45 +3135,77 @@
         richieste cominciamo con l'osservare che per ogni funzione
         differenziabile $f$ e ogni multi-indice $I$, non necessariamente
         crescente, risulta:
-        \begin{equation}
+\begin{equation}
         \label{eq:differenziale_monomio_multiindice_arbitrario}
-            d(f\, dx^I) = df \wedge dx^I
+            \color{green} d(f\, dx^I) = df \wedge dx^I
         \end{equation}
-        Infatti se $I$ contiene qualche indice ripetuto allora ambo i membri di
-        questa uguaglianza sono nulli
-        \textcolor{violet}{(perché $dx^I = 0$ per
-        \eqref{eq:linearmente_dipendenti_wedge})}. Se tutti gli indici di $I$
-        sono distinti basta considerare la permutazione $\sigma$ che trasforma
-        $I$ nel multi-indice crescente $J$ contenente gli stessi indici; si
-        ottiene
-        \textcolor{violet}{(per la
-        Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili},
-        punto 6 e \eqref{eq:quadrato_e_inversa_segno_permutazione})}:
-        \[
-            d(f\, dx^I) = d\bigl(f \varepsilon(\sigma)\, dx^J\bigr)
-            = \varepsilon(\sigma)\, d(f\, dx^J)
-            \overset{\textcolor{violet}{%
-                \eqref{eq:definizione_d_carta_globale}%
-            }}{=}
-            \varepsilon(\sigma)(df \wedge dx^J)
-            = df \wedge dx^I
-        \]
+        \begin{itemize}
+            \item \textbf{Caso 1 ($I$ contiene almeno un indice ripetuto):}
+            allora ambo i membri di
+            \textcolor{green}{\eqref{eq:differenziale_monomio_multiindice_arbitrario}}
+            sono nulli
+            \textcolor{violet}{(poiché $dx^I = 0$ per
+            \eqref{eq:linearmente_dipendenti_wedge})}.
 
-        \textbf{\textcolor{blu}{\underline{Verifica della proprietà 1}}}
+            \item \textbf{Caso 2 (tutti gli indici di $I$ sono distinti):}
+            basta considerare la permutazione $\sigma$ che trasforma $I$ nel
+            multi-indice crescente $J$ contenente gli stessi indici
+            \textcolor{violet}{(sicché $dx^I = \varepsilon(\sigma)\, dx^J$ per
+            la Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili},
+            punto 6 e \eqref{eq:quadrato_e_inversa_segno_permutazione})}; si
+            ottiene:
+            \begin{align*}
+                d(f\, dx^I)
+                &\overset{\textcolor{violet}{\substack{
+                    dx^I =
+                    \varepsilon(\sigma)\, dx^J
+                }}}{=}
+                    d\bigl(f \varepsilon(\sigma)\, dx^J\bigr)
+                \overset{\textcolor{violet}{\substack{
+                    \mathbb{R}\text{-lin.} \\
+                    \text{di } d
+                }}}{=}
+                    \varepsilon(\sigma)\, d(f\, dx^J)
+                \overset{\textcolor{red}{\substack{
+                    \eqref{eq:definizione_d_carta_globale} \\
+                    \textcolor{violet}{(J \text{ cresc.})}
+                }}}{=}
+                    \varepsilon(\sigma)(df \wedge dx^J) \\
+                &\overset{\textcolor{violet}{\substack{
+                    \text{Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}} \\
+                    \text{punto 4}
+                }}}{=}
+                    \textcolor{violet}{df \wedge \bigl(\varepsilon(\sigma)\, dx^J\bigr)
+                \overset{\textcolor{violet}{\substack{
+                    \varepsilon(\sigma)\, dx^J
+                    = dx^I
+                }}}{=}}
+                    df \wedge dx^I
+            \end{align*}
+        \end{itemize}
+
+        \textbf{\textcolor{blu}{\underline{Verifica della proprietà
+        \textcolor{black}{1}}}}
 
         Ciò premesso stante la linearità di $d$
         \textcolor{violet}{(e la distributività di $\wedge$,
         Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}
-        punto 3)} per provare la proprietà 1
+        punto 3)} per provare la proprietà~\textcolor{black}{1}
         \eqref{eq:leibniz_graduata_differenziale_esterno} è sufficiente
         considerare il caso in cui $\omega \in \Lambda^r(M)$ ed
         $\eta \in \Lambda^s(M)$ sono del tipo $\omega = f\, dx^I$ ed
-        $\eta = g\, dx^J$ con $f$ e $g$ funzioni. Si ha quindi:
+        $\eta = g\, dx^J$ con $f$ e $g$ funzioni
+        \textcolor{violet}{(e $I, J$ multi-indici crescenti di lunghezza
+        rispettivamente $r$ e $s$)}. Si ha quindi:
         \begin{align*}
             d(\omega \wedge \eta)
             &= d(f\, dx^I \wedge g\, dx^J)
-            = d(fg\, dx^I \wedge dx^J) \\
-            &\overset{\textcolor{violet}{%
+            \overset{\textcolor{violet}{\substack{
+                \text{Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}} \\
+                \text{punto 4}
+            }}}{=}
+                d(fg\, dx^I \wedge dx^J) \\
+            &\overset{\textcolor{green}{%
                 \eqref{eq:differenziale_monomio_multiindice_arbitrario}%
             }}{=}
                 d(fg) \wedge dx^I \wedge dx^J \\
@@ -3178,53 +3217,110 @@
             }}}{=}
                 (-1)^r f\, dx^I \wedge dg \wedge dx^J
                 + df \wedge dx^I \wedge g\, dx^J \\
-            &= (-1)^r \omega \wedge d\eta + d\omega \wedge \eta
+            &\overset{\textcolor{red}{%
+                \eqref{eq:definizione_d_carta_globale}%
+            }}{=}
+                (-1)^r \omega \wedge d\eta + d\omega \wedge \eta
         \end{align*}
+        \textcolor{violet}{(Si usa
+        \textcolor{green}{\eqref{eq:differenziale_monomio_multiindice_arbitrario}}
+        perché il multi-indice concatenato $(I, J)$ non è in generale crescente;
+        nel quarto uguale $dg \in \Lambda^1(M)$ e $dx^I \in \Lambda^r(M)$
+        scambiandosi per il punto 5 producono $(-1)^{1 \cdot r} = (-1)^r$,
+        mentre nel secondo addendo $g \in \mathcal{F}(M)$ si sposta davanti a
+        $dx^J$ per il punto 4 senza cambiare segno.)}
+        \textbf{\textcolor{blu}{\underline{Verifica della proprietà
+        \textcolor{black}{2}}}}
 
-        \textbf{\textcolor{blu}{\underline{Verifica della proprietà 2}}}
-
-        Per quanto riguarda invece la 2
+        Per quanto riguarda invece la \textcolor{black}{2}
         \eqref{eq:quadrato_nullo_differenziale_esterno} se
-        $\omega = \sum_I \omega_I\, dx^I$ usando la definizione degli operatori
-        $d$ \eqref{eq:definizione_d_carta_globale}, la loro linearità e
-        utilizzando ancora la
-        \eqref{eq:differenziale_monomio_multiindice_arbitrario} si ha
+        $\omega = \sum_I \omega_I\, dx^I$ \textcolor{violet}{(anche qui per linearità di $d^2$ basterebbe il
+        singolo monomio $f\, dx^I$ come nella~\textcolor{black}{1}; si mantiene
+        $\sum_I$ solo perché non appesantisce il conto)} usando la definizione degli operatori
+        $d$ \textcolor{red}{\eqref{eq:definizione_d_carta_globale}}, la loro
+        linearità e utilizzando ancora la
+        \textcolor{green}{\eqref{eq:differenziale_monomio_multiindice_arbitrario}}
+        si ha
         \textcolor{violet}{(esprimendo i differenziali $d\omega_I$ e
         $d\bigl(\frac{\partial \omega_I}{\partial x^i}\bigr)$ tramite
         l'Es.~\ref{es:differenziale_funzione_1_forma_differenziabile} e
         \eqref{eq:espressione_locale_differenziale})}:
         \begin{align*}
             d^2(\omega)
-            &= d\!\left(\sum_I \left(\sum_{i=1}^n
+            &\overset{\textcolor{red}{\substack{
+                \hphantom{\text{Es.~\ref{es:differenziale_funzione_1_forma_differenziabile}}} \\
+                \eqref{eq:definizione_d_carta_globale}
+            }}}{=}
+                \textcolor{violet}{d\!\left(\sum_I d\omega_I \wedge dx^I\right)} \\
+            &\overset{\textcolor{violet}{%
+                \text{Es.~\ref{es:differenziale_funzione_1_forma_differenziabile}}%
+            }}{=}
+                d\!\left(\sum_I \left(\sum_{i=1}^n
                 \frac{\partial \omega_I}{\partial x^i}\, dx^i\right)
                 \wedge dx^I\right) \\
-            &= \sum_I \sum_{i=1}^n
-                d\!\left(\frac{\partial \omega_I}{\partial x^i}\,
-                dx^i \wedge dx^I\right) \\
             &\overset{\textcolor{violet}{\substack{
-                \eqref{eq:differenziale_monomio_multiindice_arbitrario} \\
-                \text{Es.~\ref{es:differenziale_funzione_1_forma_differenziabile}}
+                \hphantom{\text{Es.~\ref{es:differenziale_funzione_1_forma_differenziabile}}} \\
+                \mathbb{R}\text{-lin.}
+            }}}{=}
+                \sum_I \sum_{i=1}^n
+                d\!\left(
+                    \textcolor{violet}{\underbrace{\textcolor{verde}{
+                        \frac{\partial \omega_I}{\partial x^i}
+                    }}_{f \in \mathcal{F}(M)}}
+                    \,
+                    \textcolor{violet}{\underbrace{\textcolor{verde}{
+                        dx^i \wedge dx^I
+                    }}_{\substack{
+                        dx^K \text{ (non} \\ \text{nec. cresc.)}
+                    }}}
+                \right) \\
+            &\overset{\textcolor{green}{\substack{
+                \hphantom{\text{Es.~\ref{es:differenziale_funzione_1_forma_differenziabile}}} \\
+                \eqref{eq:differenziale_monomio_multiindice_arbitrario}
+            }}}{=}
+                \textcolor{violet}{\sum_I \sum_{i=1}^n
+                \underbrace{
+                    d\!\left(\frac{\partial \omega_I}{\partial x^i}\right)
+                }_{\substack{
+                    =\, \sum_{j=1}^n
+                    \frac{\partial^2 \omega_I}{\partial x^j \partial x^i}\, dx^j \\
+                    \text{(Es.~\ref{es:differenziale_funzione_1_forma_differenziabile}
+                    e Oss.~\ref{oss:derivate_parziali_seconde_schwarz})}
+                }}
+                \wedge dx^i \wedge dx^I} \\
+            &\overset{\textcolor{violet}{\substack{
+                \hphantom{\text{Es.~\ref{es:differenziale_funzione_1_forma_differenziabile}}} \\
+                \text{distr. di } \wedge
             }}}{=}
                 \sum_I \sum_{i=1}^n \sum_{j=1}^n
                 \frac{\partial^2 \omega_I}{\partial x^j \partial x^i}\,
-                dx^j \wedge dx^i \wedge dx^I
+                dx^j \wedge dx^i \wedge dx^I =0
         \end{align*}
+        \textcolor{violet}{(Anche qui serve
+        \textcolor{green}{\eqref{eq:differenziale_monomio_multiindice_arbitrario}}
+        perché il multi-indice $(i, I)$ non è in generale crescente e può avere
+        ripetizioni.)}
+
         e il risultato complessivo è nullo in virtù del fatto che
         $\dfrac{\partial^2 \omega_I}{\partial x^j \partial x^i}
         = \dfrac{\partial^2 \omega_I}{\partial x^i \partial x^j}$
         \textcolor{violet}{(Teorema di Schwarz su varietà,
         Oss.~\ref{oss:derivate_parziali_seconde_schwarz})} mentre
         $dx^j \wedge dx^i = -dx^i \wedge dx^j$
-        \textcolor{violet}{(Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili},
-        punto 5; in particolare per $i = j$ si ha $dx^i \wedge dx^i = 0$ e per
-        $i \neq j$ gli addendi simmetrici si elidono a coppie)}.
+
+        \textcolor{violet}{Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili},
+        punto 5: per $i = j$ si ha $dx^i \wedge dx^i = 0$, mentre per $i < j$
+        gli addendi $(i, j)$ e $(j, i)$ si elidono a coppie dando}
+        \textcolor{violet}{$\bigl(\frac{\partial^2 \omega_I}{\partial x^j \partial x^i}
+        - \frac{\partial^2 \omega_I}{\partial x^i \partial x^j}\bigr)
+        dx^j \wedge dx^i \wedge dx^I = 0$)}.
 
         In conclusione il teorema è provato nel caso particolare in cui $M$
         ammette una carta definita globalmente.
 
         \textbf{\textcolor{red}{III. Esistenza nel caso generale}}
 
-        Consideriamo infine il caso generale. Quanto appena provato garantisce
+        Consideriamo infine il caso generale, quanto appena provato garantisce
         che su ogni carta locale $(U, \varphi)$
         \textcolor{violet}{(riguardata come sottovarietà aperta di $M$ con
         carta globale $(U, \varphi)$)} esiste il differenziale esterno $d^U$
@@ -3237,7 +3333,9 @@
         di operatori coincidente con il differenziale esterno $d^{U \cap V}$
         della varietà $U \cap V$
         \textcolor{violet}{(per unicità della Parte~\textcolor{red}{I} applicata
-        alla sottovarietà aperta $U \cap V$)}. In simboli:
+        alla sottovarietà aperta $U \cap V$)}. 
+        
+        In simboli:
         \[
             d^U|_{U \cap V} = d^{U \cap V} = d^V|_{U \cap V}
         \]
