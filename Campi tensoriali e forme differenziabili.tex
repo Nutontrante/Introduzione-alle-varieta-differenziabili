@@ -2919,3 +2919,353 @@
         Stante l'arbitrarietà di $p \in A$ resta verificato che $(d\omega)|_A = 0$.
         \end{proof}
         %studiato fino qua
+        \newpage
+        \begin{teorema}[Esistenza e unicità del differenziale esterno]
+        \label{th:esistenza_unicita_differenziale_esterno}
+        \mbox{}
+
+        Sia $M$ una varietà differenziabile di dimensione $n \geq 1$.
+
+        Esiste un'\textcolor{red}{unica famiglia di operatori $\mathbb{R}$-lineari}
+        \[
+            \color{red} d_k \colon \Lambda^k(M) \longrightarrow \Lambda^{k+1}(M)
+            \qquad k = 0, \dots, n - 1
+        \]
+        soddisfacente le seguenti condizioni
+        \textcolor{blu}{(dove per ogni $k$-forma $\omega$ conveniamo di scrivere
+        sempre $d\omega$ in luogo di $d_k(\omega)$)}:
+        \begin{enumerate}
+            \item $\forall \omega \in \Lambda^r(M) \quad
+            \forall \eta \in \Lambda^s(M)$ si ha
+            $\textcolor{red}{d(\omega \wedge \eta)
+            = d\omega \wedge \eta + (-1)^r \omega \wedge d\eta}$
+            \textcolor{violet}{\eqref{eq:leibniz_graduata_differenziale_esterno}}
+
+            \item $\forall k \quad \forall \omega \in \Lambda^k(M)$ si ha
+            $\textcolor{red}{d^2(\omega) = d(d(\omega)) = 0}$
+            \textcolor{violet}{\eqref{eq:quadrato_nullo_differenziale_esterno}}
+
+            \item $\forall f \in \Lambda^0(M)$
+            \textcolor{red}{$df$ coincide con il differenziale di $f$}
+        \end{enumerate}
+        La famiglia degli operatori $d$ prende il nome di
+        \textcolor{red}{differenziale esterno} (o
+        \textcolor{red}{differenziazione esterna}) su $M$
+        \textcolor{violet}{(Def.~\ref{def:differenziale_esterno})}.
+        \end{teorema}
+        \begin{proof}
+        \mbox{}
+
+        \textbf{\textcolor{red}{I. Unicità della famiglia $d$}}
+
+        Stabiliamo dapprima l'unicità della famiglia $d$.
+
+        \textcolor{violet}{Fissiamo $\omega \in \Lambda^k(M)$ (con $k \geq 1$,
+        poiché per $k = 0$ l'operatore è già univocamente fissato dalla
+        proprietà~\textcolor{black}{3}).}
+
+        Considerata una carta locale $(U, \varphi)$ assegnata la
+        rappresentazione locale
+        \textcolor{violet}{\eqref{eq:espressione_locale_k_forma_multiindici}}
+        \[
+            \omega|_U = \sum_I \omega_I\, dx^I
+        \]
+        vogliamo determinare la rappresentazione locale di $d\omega$ rispetto
+        alla stessa carta.
+
+        A tal scopo applicando la
+        \textcolor{red}{\eqref{eq:restrizione_differenziale_esterno_aperto}}
+        si ha utilizzando la proprietà \textcolor{black}{1} e
+        \textcolor{black}{3} di $d|_U$
+        \textcolor{violet}{(Def.~\ref{def:differenziale_esterno} e
+        \eqref{eq:prodotto_esterno_0_forma})}:
+
+        \textcolor{violet}{(Non possiamo applicare direttamente l'operatore
+        globale $d$ alla somma $\sum_I \omega_I\, dx^I$ poiché $\omega|_U$,
+        $\omega_I \in \mathcal{F}(U)$ e $dx^I \in \Lambda^k(U)$ vivono solo
+        sull'aperto $U$ e non in $\Lambda^k(M)$; il
+        Lemma~\ref{lem:localizzabilita_differenziale_esterno} ci permette sia
+        di passare a $d|_U(\omega|_U)$ tramite
+        \eqref{eq:restrizione_differenziale_esterno_aperto} sia di usare su
+        $d|_U$ la $\mathbb{R}$-linearità e le proprietà \textcolor{black}{1},
+        \textcolor{black}{2} e \textcolor{black}{3}.)}
+
+        \begin{align*}
+            (d\omega)|_U
+            &\overset{\textcolor{red}{%
+                \eqref{eq:restrizione_differenziale_esterno_aperto}%
+            }}{=}
+                d|_U(\omega|_U)
+            = d|_U\!\left(\sum_I \omega_I\, dx^I\right)
+            \overset{\textcolor{violet}{%
+                \mathbb{R}\text{-lin.}%
+            }}{=}
+                \sum_I d|_U(\omega_I\, dx^I) \\
+            &\overset{\textcolor{violet}{\substack{
+                \eqref{eq:leibniz_graduata_differenziale_esterno} \\
+                \text{con } r = 0
+            }}}{=}
+                \sum_I d\omega_I \wedge dx^I
+                + (-1)^0 \sum_I \omega_I \wedge
+                \textcolor{amber!90!black}{d|_U(dx^I)}
+        \end{align*}
+        dove $d\omega_I$ è il differenziale della funzione $\omega_I$
+        \textcolor{violet}{(l'esponente è $0$ perché
+        $\omega_I \in \Lambda^0(U) = \mathcal{F}(U)$ è una $0$-forma; nelle
+        note del corso compare il refuso $(-1)^k$ che non altera la conclusione
+        perché il secondo addendo si annulla)}.
+
+        \textbf{\textcolor{amber!90!black}{\underline{Verifica che
+        $d|_U(dx^I) = 0$}}}
+
+        Ora possiamo provare agevolmente per induzione su $k$ che per ogni
+        multi-indice crescente $I$ si ha:
+        \[
+            \color{amber!90!black} d|_U(dx^I) = 0
+        \]
+        Infatti ciò è chiaro se $k = 1$ in quanto per le proprietà
+        \textcolor{black}{2} e \textcolor{black}{3}
+        \textcolor{violet}{(poiché la funzione coordinata
+        $x^i \in \Lambda^0(U) = \mathcal{F}(U)$ per
+        l'Es.~\ref{es:funzioni_coordinate_locali_differenziabili}, la
+        proprietà~\textcolor{black}{3} ereditata da $d|_U$ permette di
+        identificare la $1$-forma coordinata $dx^i$ con $d|_U(x^i)$)} abbiamo
+        \[
+            d|_U(dx^i)
+            \overset{\textcolor{violet}{\substack{
+                \text{prop.~\textcolor{black}{3}} \\
+                dx^i = d|_U(x^i)
+            }}}{=}
+            d|_U\bigl(d|_U(x^i)\bigr)
+            \overset{\textcolor{violet}{\substack{
+                \text{prop.~\textcolor{black}{2}} \\
+                \eqref{eq:quadrato_nullo_differenziale_esterno}
+            }}}{=}
+            0
+        \]
+        Se $k > 1$ allora utilizzando la proprietà \textcolor{black}{1}
+        \textcolor{violet}{(\eqref{eq:leibniz_graduata_differenziale_esterno}
+        con $r = 1$ poiché $dx^{i_1} \in \Lambda^1(U)$)}:
+        \begin{align*}
+            \textcolor{amber!90!black}{d|_U(dx^I)}
+            &= d|_U(dx^{i_1} \wedge \dots \wedge dx^{i_k}) \\
+            &= \textcolor{violet}{\underbrace{\textcolor{verde}{
+                d|_U(dx^{i_1})
+            }}_{\substack{
+                = \, 0 \\ \text{per il caso} \\ k = 1
+            }}}
+            \wedge (dx^{i_2} \wedge \dots \wedge dx^{i_k})
+            - dx^{i_1} \wedge
+            \textcolor{violet}{\underbrace{\textcolor{verde}{
+                d|_U(dx^{i_2} \wedge \dots \wedge dx^{i_k})
+            }}_{\substack{
+                = \, 0 \\ \text{per ip. induttiva}
+            }}}
+        \end{align*}
+        per cui applicando l'ipotesi induttiva
+        \textcolor{violet}{(insieme al caso base $d|_U(dx^{i_1}) = 0$)} si
+        ottiene ancora $\textcolor{amber!90!black}{d|_U(dx^I) = 0}$.
+
+        In conclusione ricaviamo la seguente espressione per la restrizione di
+        $d\omega$ a $U$:
+        \begin{equation}
+        \label{eq:espressione_locale_differenziale_esterno}
+            (d\omega)|_U = \sum_I d\omega_I \wedge dx^I
+        \end{equation}
+        Essa dipende solo dal differenziale delle funzioni $\omega_I$ e questo
+        dimostra che la famiglia degli operatori $d$, se esiste, è univocamente
+        determinata.
+
+        {\color{violet}
+        \textbf{Dal locale al globale:} siano $d$ e $d'$ due famiglie di
+        operatori soddisfacenti le condizioni \textcolor{black}{1},
+        \textcolor{black}{2} e \textcolor{black}{3}.
+        \begin{itemize}
+            \item Per $k = 0$: $\forall f \in \Lambda^0(M) = \mathcal{F}(M)$ si
+            ha $df = d'f$ direttamente dalla proprietà~\textcolor{black}{3}.
+            \item Per $k \geq 1$: fissati $\omega \in \Lambda^k(M)$ e $p \in M$
+            poiché i domini delle carte ricoprono $M$ esiste una carta locale
+            $(U, \varphi)$ con $p \in U$; applicando
+            \eqref{eq:espressione_locale_differenziale_esterno} sia a $d$ sia a
+            $d'$ si ottiene
+            \[
+                (d\omega)|_U = \sum_I d\omega_I \wedge dx^I = (d'\omega)|_U
+            \]
+            da cui valutando in $p \in U$ segue $(d\omega)_p = (d'\omega)_p$.
+            Per l'arbitrarietà di $p \in M$ e $\omega \in \Lambda^k(M)$ si
+            conclude $d = d'$.
+        \end{itemize}}
+
+        \textcolor{violet}{(Senza la proprietà~\textcolor{black}{3} l'unicità
+        cade: per ogni $\lambda \in \mathbb{R}$ anche $\lambda d$, e in
+        particolare l'operatore nullo per $\lambda = 0$, soddisfa
+        $\mathbb{R}$-linearità, \textcolor{black}{1} e \textcolor{black}{2}.)}
+        \newpage
+        \textbf{\textcolor{red}{II. Esistenza nel caso di una carta globale}}
+
+        Per provare l'esistenza cominciamo trattando il caso in cui
+        \textcolor{orange}{$M$ ammette una carta $(U, \varphi)$ con $U = M$}.
+        In tal caso stante le considerazioni appena fatte siamo forzati a
+        definire $d$ come segue: per ogni $\omega \in \Lambda^k(M)$ con
+        $\omega = \sum_I \omega_I\, dx^I$
+        \textcolor{violet}{\eqref{eq:espressione_locale_k_forma_multiindici}}
+        poniamo
+        \begin{equation}
+        \label{eq:definizione_d_carta_globale}
+            \color{red} d\omega := \sum_I d\omega_I \wedge dx^I
+        \end{equation}
+        Se $k = 0$ si intende che $\omega = \omega_I$ e quindi questa formula
+        significa che $d\omega$ è il differenziale della stessa funzione
+        \textcolor{violet}{(Es.~\ref{es:differenziale_funzione_1_forma_differenziabile},
+        che garantisce subito la proprietà 3)}. È immediato che in tal modo si
+        definisce per ogni $k$ un operatore $\mathbb{R}$-lineare
+        $d \colon \Lambda^k(M) \longrightarrow \Lambda^{k+1}(M)$
+        \textcolor{violet}{(per \eqref{eq:differenziale_linearita} e per la
+        Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili},
+        punti 3 e 4)}.
+
+        Al fine di provare che esso soddisfa effettivamente le condizioni
+        richieste cominciamo con l'osservare che per ogni funzione
+        differenziabile $f$ e ogni multi-indice $I$, non necessariamente
+        crescente, risulta:
+        \begin{equation}
+        \label{eq:differenziale_monomio_multiindice_arbitrario}
+            d(f\, dx^I) = df \wedge dx^I
+        \end{equation}
+        Infatti se $I$ contiene qualche indice ripetuto allora ambo i membri di
+        questa uguaglianza sono nulli
+        \textcolor{violet}{(perché $dx^I = 0$ per
+        \eqref{eq:linearmente_dipendenti_wedge})}. Se tutti gli indici di $I$
+        sono distinti basta considerare la permutazione $\sigma$ che trasforma
+        $I$ nel multi-indice crescente $J$ contenente gli stessi indici; si
+        ottiene
+        \textcolor{violet}{(per la
+        Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili},
+        punto 6 e \eqref{eq:quadrato_e_inversa_segno_permutazione})}:
+        \[
+            d(f\, dx^I) = d\bigl(f \varepsilon(\sigma)\, dx^J\bigr)
+            = \varepsilon(\sigma)\, d(f\, dx^J)
+            \overset{\textcolor{violet}{%
+                \eqref{eq:definizione_d_carta_globale}%
+            }}{=}
+            \varepsilon(\sigma)(df \wedge dx^J)
+            = df \wedge dx^I
+        \]
+
+        \textbf{\textcolor{blu}{\underline{Verifica della proprietà 1}}}
+
+        Ciò premesso stante la linearità di $d$
+        \textcolor{violet}{(e la distributività di $\wedge$,
+        Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}
+        punto 3)} per provare la proprietà 1
+        \eqref{eq:leibniz_graduata_differenziale_esterno} è sufficiente
+        considerare il caso in cui $\omega \in \Lambda^r(M)$ ed
+        $\eta \in \Lambda^s(M)$ sono del tipo $\omega = f\, dx^I$ ed
+        $\eta = g\, dx^J$ con $f$ e $g$ funzioni. Si ha quindi:
+        \begin{align*}
+            d(\omega \wedge \eta)
+            &= d(f\, dx^I \wedge g\, dx^J)
+            = d(fg\, dx^I \wedge dx^J) \\
+            &\overset{\textcolor{violet}{%
+                \eqref{eq:differenziale_monomio_multiindice_arbitrario}%
+            }}{=}
+                d(fg) \wedge dx^I \wedge dx^J \\
+            &\overset{\textcolor{violet}{\eqref{eq:differenziale_leibniz}}}{=}
+                f(dg) \wedge dx^I \wedge dx^J + g(df) \wedge dx^I \wedge dx^J \\
+            &\overset{\textcolor{violet}{\substack{
+                \text{Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}} \\
+                \text{punti 4 e 5}
+            }}}{=}
+                (-1)^r f\, dx^I \wedge dg \wedge dx^J
+                + df \wedge dx^I \wedge g\, dx^J \\
+            &= (-1)^r \omega \wedge d\eta + d\omega \wedge \eta
+        \end{align*}
+
+        \textbf{\textcolor{blu}{\underline{Verifica della proprietà 2}}}
+
+        Per quanto riguarda invece la 2
+        \eqref{eq:quadrato_nullo_differenziale_esterno} se
+        $\omega = \sum_I \omega_I\, dx^I$ usando la definizione degli operatori
+        $d$ \eqref{eq:definizione_d_carta_globale}, la loro linearità e
+        utilizzando ancora la
+        \eqref{eq:differenziale_monomio_multiindice_arbitrario} si ha
+        \textcolor{violet}{(esprimendo i differenziali $d\omega_I$ e
+        $d\bigl(\frac{\partial \omega_I}{\partial x^i}\bigr)$ tramite
+        l'Es.~\ref{es:differenziale_funzione_1_forma_differenziabile} e
+        \eqref{eq:espressione_locale_differenziale})}:
+        \begin{align*}
+            d^2(\omega)
+            &= d\!\left(\sum_I \left(\sum_{i=1}^n
+                \frac{\partial \omega_I}{\partial x^i}\, dx^i\right)
+                \wedge dx^I\right) \\
+            &= \sum_I \sum_{i=1}^n
+                d\!\left(\frac{\partial \omega_I}{\partial x^i}\,
+                dx^i \wedge dx^I\right) \\
+            &\overset{\textcolor{violet}{\substack{
+                \eqref{eq:differenziale_monomio_multiindice_arbitrario} \\
+                \text{Es.~\ref{es:differenziale_funzione_1_forma_differenziabile}}
+            }}}{=}
+                \sum_I \sum_{i=1}^n \sum_{j=1}^n
+                \frac{\partial^2 \omega_I}{\partial x^j \partial x^i}\,
+                dx^j \wedge dx^i \wedge dx^I
+        \end{align*}
+        e il risultato complessivo è nullo in virtù del fatto che
+        $\dfrac{\partial^2 \omega_I}{\partial x^j \partial x^i}
+        = \dfrac{\partial^2 \omega_I}{\partial x^i \partial x^j}$
+        \textcolor{violet}{(Teorema di Schwarz su varietà,
+        Oss.~\ref{oss:derivate_parziali_seconde_schwarz})} mentre
+        $dx^j \wedge dx^i = -dx^i \wedge dx^j$
+        \textcolor{violet}{(Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili},
+        punto 5; in particolare per $i = j$ si ha $dx^i \wedge dx^i = 0$ e per
+        $i \neq j$ gli addendi simmetrici si elidono a coppie)}.
+
+        In conclusione il teorema è provato nel caso particolare in cui $M$
+        ammette una carta definita globalmente.
+
+        \textbf{\textcolor{red}{III. Esistenza nel caso generale}}
+
+        Consideriamo infine il caso generale. Quanto appena provato garantisce
+        che su ogni carta locale $(U, \varphi)$
+        \textcolor{violet}{(riguardata come sottovarietà aperta di $M$ con
+        carta globale $(U, \varphi)$)} esiste il differenziale esterno $d^U$
+        sulla varietà $U$ univocamente determinato.
+
+        Notiamo che se $(U, \varphi)$ e $(V, \psi)$ sono due carte
+        \textcolor{violet}{(con $U \cap V \neq \emptyset$)} allora $d^U$ e $d^V$
+        devono necessariamente indurre sull'aperto $U \cap V$ in accordo con il
+        Lemma~\ref{lem:localizzabilita_differenziale_esterno} la stessa famiglia
+        di operatori coincidente con il differenziale esterno $d^{U \cap V}$
+        della varietà $U \cap V$
+        \textcolor{violet}{(per unicità della Parte~\textcolor{red}{I} applicata
+        alla sottovarietà aperta $U \cap V$)}. In simboli:
+        \[
+            d^U|_{U \cap V} = d^{U \cap V} = d^V|_{U \cap V}
+        \]
+        Per definire quindi $d$ su $M$ data una $k$-forma $\omega$ poniamo
+        \[
+            \color{red} (d\omega)_p := \bigl(d^U(\omega|_U)\bigr)_p
+        \]
+        essendo $(U, \varphi)$ una carta locale qualsiasi passante per $p$.
+
+        La definizione non dipende dalla particolare carta perché se $(V, \psi)$
+        è un'altra scelta \textcolor{violet}{(con $p \in U \cap V$)} allora per
+        quanto osservato
+        \textcolor{violet}{(e per
+        \eqref{eq:restrizione_differenziale_esterno_aperto} applicata a $d^U$ e
+        $d^V$ sull'aperto $U \cap V$)}:
+        \begin{align*}
+            \bigl(d^U(\omega|_U)\bigr)_p
+            &= \bigl(d^U|_{U \cap V}(\omega|_{U \cap V})\bigr)_p
+            = \bigl(d^{U \cap V}(\omega|_{U \cap V})\bigr)_p \\
+            &= \bigl(d^V|_{U \cap V}(\omega|_{U \cap V})\bigr)_p
+            = \bigl(d^V(\omega|_V)\bigr)_p
+        \end{align*}
+        Risulta automatico che $d\omega$ è una forma differenziale
+        \textcolor{violet}{(Def.~\ref{def:campo_tensoriale_differenziabile})}
+        perché per ogni carta $(U, \varphi)$ la sua restrizione a $U$ è
+        $d^U(\omega|_U)$ \textcolor{violet}{$\in \Lambda^{k+1}(U)$}.
+
+        La famiglia di operatori così costruita soddisfa evidentemente tutte le
+        proprietà richieste perché ciascuna famiglia $d^U$ ha queste proprietà.
+        Ciò completa la dimostrazione.
+        \end{proof}
