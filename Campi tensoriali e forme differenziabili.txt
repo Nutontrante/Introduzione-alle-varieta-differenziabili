@@ -1,0 +1,3371 @@
+\chapter{Campi tensoriali e forme differenziabili}
+    \section{Elementi di algebra tensoriale su uno spazio vettoriale reale}
+        \label{sec:elementi_algebra_tensoriale_spazio_vettoriale}
+
+        \begin{definizione}[Tensori di tipo $(r, s)$ su uno spazio vettoriale]
+        \label{def:spazio_tensori_tipo_rs}
+        \mbox{}
+
+        Sia $\textcolor{verde}{V}$ spazio vettoriale reale $\dim_{\mathbb{R}} V = n \geq 1$
+        e sia $\textcolor{hotpink}{V^*}$ lo spazio vettoriale duale di $V$.
+
+        \textcolor{violet}{(alla fine quello che diremo lo trasferiremo su $T_p M$ e $T_p^* M$)}
+
+        Siano $\textcolor{hotpink}{r}, \textcolor{verde}{s} \in \mathbb{N}$ tali che
+        $(\textcolor{hotpink}{r}, \textcolor{verde}{s}) \neq (0, 0)$
+        \textcolor{blu}{(equivalentemente $\textcolor{hotpink}{r} + \textcolor{verde}{s} > 0$)}.
+
+        Poniamo
+        \[
+            \textcolor{celeste}{W^{\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}}
+            = \textcolor{violet}{\underbrace{
+                \textcolor{hotpink}{V^* \times \dots \times V^*}
+            }_{\textcolor{hotpink}{r} \text{ volte}}}
+            \times
+            \textcolor{violet}{\underbrace{
+                \textcolor{verde}{V \times \dots \times V}
+            }_{\textcolor{verde}{s} \text{ volte}}}
+        \]
+        \textcolor{violet}{$\textcolor{celeste}{W^{\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}}$ ha struttura di spazio vettoriale reale}
+
+        Si definisce \textcolor{red}{spazio dei tensori \textcolor{blu}{(o spazio tensoriale)} di tipo
+        $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$} su $V$ lo spazio
+        \begin{equation}
+        \label{eq:spazio_tensori_tipo_rs}
+            \color{red} T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)
+            = \bigl\{ t \colon
+            \textcolor{celeste}{W^{\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}}
+            \longrightarrow \mathbb{R}
+            \;\big|\; t \text{ è multilineare} \bigr\}
+        \end{equation}
+        {\color{violet}
+        (cioè fissati tutti gli argomenti tranne uno l'applicazione risultante
+        è $\mathbb{R}$-lineare in quell'argomento: $\forall \alpha, \beta \in \mathbb{R}$
+        \begin{align*}
+            t\bigl(\dots, \textcolor{hotpink}{\alpha v^i + \beta \widetilde{v}^i}, \dots\bigr)
+                &= \alpha\, t\bigl(\dots, \textcolor{hotpink}{v^i}, \dots\bigr)
+                + \beta\, t\bigl(\dots, \textcolor{hotpink}{\widetilde{v}^i}, \dots\bigr)
+                \qquad (\textcolor{hotpink}{v^i, \widetilde{v}^i \in V^*}) \\
+            t\bigl(\dots, \textcolor{verde}{\alpha u_j + \beta \widetilde{u}_j}, \dots\bigr)
+                &= \alpha\, t\bigl(\dots, \textcolor{verde}{u_j}, \dots\bigr)
+                + \beta\, t\bigl(\dots, \textcolor{verde}{\widetilde{u}_j}, \dots\bigr)
+                \qquad (\textcolor{verde}{u_j, \widetilde{u}_j \in V})
+        \end{align*}
+        Attenzione: multilineare non significa lineare sul prodotto diretto
+        $\textcolor{celeste}{W^{\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}}$,
+        poiché riscalando tutti gli argomenti di $\lambda \in \mathbb{R}$ esce
+        $\lambda^{\textcolor{hotpink}{r} + \textcolor{verde}{s}}$ e non $\lambda$.) }
+        \newpage
+        Un elemento $\textcolor{red}{t \in
+        T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)}$ è detto
+        \textcolor{red}{tensore di tipo $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$}:
+        \begin{itemize}
+            \item $\textcolor{hotpink}{r}$ è detto
+            \textcolor{hotpink}{indice di controvarianza}
+            \textcolor{violet}{(numero di argomenti in $\textcolor{hotpink}{V^*}$)};
+            \item $\textcolor{verde}{s}$ è detto
+            \textcolor{verde}{indice di covarianza}
+            \textcolor{violet}{(numero di argomenti in $\textcolor{verde}{V}$)}.
+        \end{itemize}
+
+        In particolare $t \in T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)$
+        si dice:
+        \begin{itemize}
+            \item \textcolor{hotpink}{controvariante} se $\textcolor{verde}{s = 0}$
+            \textcolor{violet}{(agisce solo su $\textcolor{hotpink}{V^*}$)};
+            \item \textcolor{verde}{covariante} se $\textcolor{hotpink}{r = 0}$
+            \textcolor{violet}{(agisce solo su $\textcolor{verde}{V}$)};
+            \item \textcolor{red}{misto} se $\textcolor{hotpink}{r \neq 0}$ e
+            $\textcolor{verde}{s \neq 0}$.
+        \end{itemize}
+        \textcolor{violet}{Le forme bilineari sono esattamente i tensori di tipo
+        $(\textcolor{hotpink}{0}, \textcolor{verde}{2})$}
+
+        {\color{blu}Si pone per convenzione
+        \[
+             T^{\,0}_0(V) = \mathbb{R}
+        \]}
+        \end{definizione}
+
+        \begin{osservazione}[Casi particolari]
+        \label{oss:casi_particolari_di_spazi_tensoriali}
+        \mbox{}
+
+        Si osservi che
+        \begin{align*}
+            \textcolor{red}{T^{\,\textcolor{hotpink}{1}}_{\textcolor{verde}{0}}(V)}
+                &= \bigl\{ t \colon \textcolor{hotpink}{V^*} \longrightarrow \mathbb{R}
+                \;\big|\; t \text{ è lineare} \bigr\}
+                = (\textcolor{hotpink}{V^*})^* = \textcolor{red}{V} \\
+            \textcolor{red}{T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{1}}(V)}
+                &= \bigl\{ t \colon \textcolor{verde}{V} \longrightarrow \mathbb{R}
+                \;\big|\; t \text{ è lineare} \bigr\}
+                = \textcolor{red}{V^*} \\
+            \textcolor{red}{T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{2}}(V)}
+                &= \bigl\{ t \colon \textcolor{verde}{V} \times \textcolor{verde}{V} \longrightarrow \mathbb{R}
+                \;\big|\; t \text{ è bilineare} \bigr\}
+        \end{align*}
+        \textcolor{violet}{(dove $(V^*)^* = V$ tramite l'isomorfismo canonico tra uno
+        spazio vettoriale di dimensione finita e il suo biduale: i vettori di $V$ sono
+        quindi tensori $(1, 0)$ controvarianti mentre i covettori di $V^*$ sono
+        tensori $(0, 1)$ covarianti)}.
+        \end{osservazione}
+        \begin{osservazione}[Lo spazio tensoriale è uno spazio vettoriale]
+        \label{oss:lo_spazio_tensoriale_ha_struttura_di_spazio_vettoriale_reale}
+        \mbox{}
+
+        $T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)$ ha struttura
+        di \textcolor{red}{spazio vettoriale reale} 
+        
+        (in quanto sottospazio vettoriale
+        di $\{ t \colon
+        \textcolor{celeste}{W^{\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}}
+        \longrightarrow \mathbb{R} \}$).
+
+        Il \textcolor{red}{tensore nullo}
+        $t_0 \colon \textcolor{celeste}{W^{\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}}
+        \longrightarrow \mathbb{R}$ è l'applicazione costante di costante valore $0$.
+        \end{osservazione}
+        \newpage
+        \begin{definizione}[Prodotto tensoriale]
+        \label{def:prodotto_tensoriale}
+        \mbox{}
+
+        Siano $\textcolor{red}{t \in
+        T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)}$ e
+        $\textcolor{red}{t' \in
+        T^{\,\textcolor{hotpink}{r'}}_{\textcolor{verde}{s'}}(V)}$.
+
+        Si definisce \textcolor{red}{prodotto tensoriale} di $t$ e $t'$ e si denota
+        con $\textcolor{red}{t \otimes t'}$ il tensore di tipo
+        $(\textcolor{hotpink}{r + r'}, \textcolor{verde}{s + s'})$ definito come segue:
+        \begin{equation}
+        \label{eq:prodotto_tensoriale_dominio}
+            \textcolor{red}{t \otimes t'} \colon
+            \textcolor{celeste}{W^{\textcolor{hotpink}{r+r'}}_{\textcolor{verde}{s+s'}}}
+            \longrightarrow \mathbb{R}
+        \end{equation}
+        tale che
+        \begin{equation}
+        \label{eq:prodotto_tensoriale_formula}
+        \begin{aligned}
+            &(\textcolor{red}{t \otimes t'})\Bigl(
+                \textcolor{violet}{\underbrace{
+                    \textcolor{hotpink}{v^1, \dots, v^{r+r'}}
+                }_{\in \textcolor{hotpink}{V^*}}}, \;
+                \textcolor{violet}{\underbrace{
+                    \textcolor{verde}{u_1, \dots, u_{s+s'}}
+                }_{\in \textcolor{verde}{V}}}
+            \Bigr) \\
+            &\qquad = \textcolor{violet}{\underbrace{
+                \textcolor{black}{t\bigl(
+                    \textcolor{hotpink}{v^1, \dots, v^r}, \;
+                    \textcolor{verde}{u_1, \dots, u_s}
+                \bigr)}
+            }_{\in \mathbb{R}}}
+            \;\textcolor{red}{\cdot}\;
+            \textcolor{violet}{\underbrace{
+                \textcolor{black}{t'\bigl(
+                    \textcolor{hotpink}{v^{r+1}, \dots, v^{r+r'}}, \;
+                    \textcolor{verde}{u_{s+1}, \dots, u_{s+s'}}
+                \bigr)}
+            }_{\in \mathbb{R}}}
+        \end{aligned}
+        \end{equation}
+        \textcolor{violet}{(il punto $\textcolor{red}{\cdot}$ al secondo membro indica
+        il prodotto usuale tra numeri reali)}.
+
+        Si verifica facilmente che $t \otimes t'$ è multilineare
+        \textcolor{violet}{(pertanto $t \otimes t' \in
+        T^{\,\textcolor{hotpink}{r+r'}}_{\textcolor{verde}{s+s'}}(V)$)}.
+        \end{definizione}
+
+        \begin{osservazione}[Prodotto tensoriale con scalari]
+        \label{oss:prodotto_tensoriale_scalari}
+        \mbox{}
+
+        Per $\alpha \in \mathbb{R} = T^{\,0}_0(V)$ e
+        $t \in T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)$ si pone
+        \[
+            \color{red} \alpha \otimes t = \alpha \cdot t = t \otimes \alpha
+        \]
+        \end{osservazione}
+
+        \begin{proposizione}[Proprietà algebriche del prodotto tensoriale]
+        \label{prop:proprieta_prodotto_tensoriale}
+        \mbox{}
+
+        Il \textcolor{red}{prodotto tensoriale} su $V$ soddisfa le seguenti
+        proprietà \textcolor{violet}{(bilinearità e associatività, per tensori
+        di tipo opportuno affinché le somme siano definite)}:
+
+        \textcolor{violet}{(distributività a sinistra)}
+        \begin{equation}
+        \label{eq:prodotto_tensoriale_distributivita_sinistra}
+            t \otimes (t' + t'') = t \otimes t' + t \otimes t''
+        \end{equation}
+        \textcolor{violet}{(distributività a destra)}
+        \begin{equation}
+        \label{eq:prodotto_tensoriale_distributivita_destra}
+            (t + t') \otimes t'' = t \otimes t'' + t' \otimes t''
+        \end{equation}
+        \textcolor{violet}{(omogeneità rispetto agli scalari $\alpha \in \mathbb{R}$)}
+        \begin{equation}
+        \label{eq:prodotto_tensoriale_omogeneita}
+            (\alpha t) \otimes t' = \alpha (t \otimes t') = t \otimes (\alpha t')
+            \qquad \forall \alpha \in \mathbb{R}
+        \end{equation}
+        \textcolor{violet}{(associatività)}
+        \begin{equation}
+        \label{eq:prodotto_tensoriale_associativita}
+            (t \otimes t') \otimes t'' = t \otimes (t' \otimes t'')
+        \end{equation}
+        \end{proposizione}
+
+        \begin{osservazione}[Non commutatività del prodotto tensoriale]
+        \label{oss:non_commutativita_prodotto_tensoriale}
+        \mbox{}
+
+        In generale $t \otimes t' \neq t' \otimes t$
+        \textcolor{violet}{(ad esempio per
+        $\alpha, \beta \in \textcolor{hotpink}{V^*}
+        = T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{1}}(V)$
+        si ha $(\alpha \otimes \beta)(u_1, u_2) = \alpha(u_1)\beta(u_2)$, mentre
+        $(\beta \otimes \alpha)(u_1, u_2) = \beta(u_1)\alpha(u_2)$)}.
+        \end{osservazione}
+        \textcolor{violet}{Dobbiamo individuare una base dello spazio tensoriale
+        $T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)$ e poi lavoreremo
+        soltanto con i tensori in $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$
+        (di tipo $(\textcolor{hotpink}{0}, \textcolor{verde}{s})$), cioè quelli covarianti.}
+    \section{Basi degli spazi tensoriali di tipo \texorpdfstring{$(r, s)$}{(r, s)}}
+        \label{sec:basi_spazi_tensoriali_tipo_rs}
+        \begin{richiamo}[Spazio duale, biduale e basi duali]
+        \label{ric:spazio_duale_biduale_basi_duali}
+        \mbox{}
+
+        Sia $V$ uno spazio vettoriale reale $\dim_{\mathbb{R}} V = n \geq 1$ e sia
+        $V^* = \{ \omega \colon V \longrightarrow \mathbb{R} \mid \omega \text{ è } \mathbb{R}\text{-lineare} \}$
+        lo spazio vettoriale duale di $V$.
+
+        Lo spazio biduale di $V$ è il duale dello spazio duale:
+        \[
+            V^{**} = (V^*)^* = \{ F \colon V^* \longrightarrow \mathbb{R} \mid F \text{ è } \mathbb{R}\text{-lineare} \}
+        \]
+        Esso è canonicamente isomorfo a $V$ mediante l'applicazione lineare
+        \[
+            \Phi \colon V \longrightarrow V^{**}
+        \]
+        tale che $\forall v \in V$ il funzionale lineare $\Phi(v) \colon V^* \longrightarrow \mathbb{R}$
+        è definito da
+        \[
+            \forall \omega \in V^* \qquad \Phi(v)(\omega) = \omega(v)
+        \]
+        Identificando ogni $v \in V$ con $\Phi(v) \in V^{**}$ risulta quindi
+        \[
+            \forall v \in V \quad \forall \omega \in V^* \qquad v(\omega) = \omega(v)
+        \]
+        Sia $(e_i)_{1 \leq i \leq n}$ una base di $V$ e sia $(e^j)_{1 \leq j \leq n}$ la
+        base duale di $V^*$ (Richiamo~\ref{ric:base_duale_spazio_vettoriale}) definita da
+        \[
+            \forall i, j = 1, \dots, n \qquad e^j(e_i) = \delta_{ij}
+        \]
+        (in particolare $e_i \in T^{\,1}_0(V) = V$ e $e^j \in T^{\,0}_1(V) = V^*$ per
+        l'Oss.~\ref{oss:casi_particolari_di_spazi_tensoriali}).
+
+        Ogni vettore $v \in V$ e ogni covettore $\omega \in V^*$ si scrivono in modo unico
+        come
+        \begin{align*}
+            v &= \sum_{i=1}^n v^i e_i & \text{dove } v^i &= e^i(v) = v(e^i) \\
+            \omega &= \sum_{i=1}^n \omega_i e^i & \text{dove } \omega_i &= \omega(e_i) = e_i(\omega)
+        \end{align*}
+        \end{richiamo}
+        \newpage
+        \begin{proposizione}[Base dello spazio tensoriale $T^{\,r}_s(V)$]
+        \label{prop:base_spazio_tensoriale_tipo_rs}
+        \mbox{}
+
+        Sia $\textcolor{verde}{V}$ uno spazio vettoriale reale $\dim_{\mathbb{R}} V = n \geq 1$.
+
+        Sia $(e_i)_{1 \leq i \leq n}$ una base di $\textcolor{verde}{V}$ e sia
+        $(e^j)_{1 \leq j \leq n}$ la base di $\textcolor{hotpink}{V^*}$ duale di
+        $(e_i)_{1 \leq i \leq n}$.
+
+        Poniamo $I = \{1, \dots, n\}$ e siano $\textcolor{hotpink}{r}, \textcolor{verde}{s} \in \mathbb{N}$
+        tali che $(\textcolor{hotpink}{r}, \textcolor{verde}{s}) \neq (0, 0)$. 
+
+        Allora la seguente famiglia è una \textcolor{red}{base di $T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)$}.
+        \begin{equation}
+        \label{eq:base_spazio_tensoriale_tipo_rs}
+            \color{red} \bigl( e_{i_1} \otimes \dots \otimes e_{i_r} \otimes e^{j_1} \otimes \dots \otimes e^{j_s} \bigr)_{(i_1, \dots, i_r, j_1, \dots, j_s) \in I^{r+s}} 
+        \end{equation}
+        { \color{violet} Dove $I^{r+s} = I \times \dots \times I$ è il
+        prodotto cartesiano di $I$ con sé stesso $r + s$ volte; ogni
+        $e_{i_k} \in V \cong T^{\,1}_0(V)$ e ogni
+        $e^{j_l} \in V^* = T^{\,0}_1(V)$ quindi il loro prodotto tensoriale
+        appartiene a $T^{\,r}_s(V)$.
+        
+        Sostanzialmente in \eqref{eq:base_spazio_tensoriale_tipo_rs} si prendono tutti i possibili
+        prodotti tensoriali di $r$ elementi della base di $\textcolor{verde}{V}$
+        e $s$ elementi della base duale di $\textcolor{hotpink}{V^*}$ con ogni
+        possibile scelta ordinata di indici anche ripetuti (ad esempio tutti
+        uguali a $1$: $i_1 = \dots = i_r = j_1 = \dots = j_s = 1$).}
+
+        In particolare $\forall t \in T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(V)$
+        \textcolor{violet}{(sottintendendo la somma sugli indici $i_1, \dots, i_r, j_1, \dots, j_s = 1, \dots, n$)}
+        \begin{equation}
+        \label{eq:sviluppo_tensore_base_tensoriale}
+            \color{red} t = t^{\,i_1 \dots i_r}_{j_1 \dots j_s} \, e_{i_1} \otimes \dots \otimes e_{i_r} \otimes e^{j_1} \otimes \dots \otimes e^{j_s}
+        \end{equation}
+        dove i coefficienti sono dati da
+        \begin{equation}
+        \label{eq:componenti_tensore_base_tensoriale}
+            \color{red} t^{\,i_1 \dots i_r}_{j_1 \dots j_s} = t\bigl(
+                \textcolor{violet}{\underbrace{\textcolor{hotpink}{e^{i_1}, \dots, e^{i_r}}}_{\in \textcolor{hotpink}{V^*}}}, \;
+                \textcolor{violet}{\underbrace{\textcolor{verde}{e_{j_1}, \dots, e_{j_s}}}_{\in \textcolor{verde}{V}}}
+            \bigr)
+        \end{equation}
+        \textcolor{blu}{(Pertanto $\dim_{\mathbb{R}} T^{\,r}_s(V) = n^{r+s}$
+        \textcolor{violet}{poiché $\card(I^{r+s}) = n^{r+s}$}.)}
+        \end{proposizione}
+
+        \begin{proof}[Dimostrazione (verifica nei casi particolari)]
+        \mbox{}
+
+        Verifichiamo l'enunciato nei casi più semplici e nel caso $(r, s) = (1, 1)$.
+
+        \begin{itemize}
+            \item \textbf{Caso $(r, s) = (1, 0)$:} $T^{\,1}_0(V) = V$. 
+            
+            Una base di
+            $T^{\,1}_0(V)$ è $(e_i)_{1 \leq i \leq n}$ e per ogni $t = v \in T^{\,1}_0(V)$
+
+            si ha $v = v^i e_i$ con $v^i = e^i(v) \overset{ \textcolor{violet}{ \substack{\text{isomorfismo canonico} \\ \text{con il biduale} }} }{=} v(e^i)$.
+
+            \item \textbf{Caso $(r, s) = (0, 1)$:} $T^{\,0}_1(V) = V^*$.
+            
+            Una base di
+            $T^{\,0}_1(V)$ è $(e^j)_{1 \leq j \leq n}$ e per ogni $t = \omega \in T^{\,0}_1(V)$
+            si ha $\omega = \omega_j e^j$ con $\omega_j = \omega(e_j)$.
+
+            \item \textbf{Caso $(r, s) = (1, 1)$:} Proviamo che la famiglia
+            $(e_i \otimes e^j)_{(i, j) \in I^2}$ è base di $T^{\,1}_1(V)$ e che per ogni
+            $t \in T^{\,1}_1(V)$ risulta $t = t^i_j \, e_i \otimes e^j$ con
+            $t^i_j = t(e^i, e_j)$ \textcolor{violet}{(si legge $t$ calcolato in $(e^i, e_j)$)}.
+
+            \textbf{\textcolor{blu}{\underline{Lineare indipendenza}}}
+
+            Consideriamo $n^2$ coefficienti reali $(\lambda^i_j)_{(i, j) \in I^2}$ tali che
+            \textcolor{violet}{(sottintendendo la somma su $i, j$)}
+            \[
+                \textcolor{orange}{\lambda^i_j \, e_i \otimes e^j = 0}
+            \]
+            Valutando entrambi i membri sulla coppia $(e^h, e_k) \in V^* \times V$ con
+            $h, k \in \{1, \dots, n\}$ si ottiene
+            \[
+                \lambda^i_j (e_i \otimes e^j)(e^h, e_k) = 0
+                \;\overset{\textcolor{violet}{\text{Def.~\ref{def:prodotto_tensoriale}}}}{\Rightarrow}\;
+                \lambda^i_j \, e_i(e^h) \, e^j(e_k) = 0
+                \;\Rightarrow\;
+                \sum_{i, j = 1}^n \lambda^i_j \, \delta_{ih} \delta_{jk} = 0
+                \;\Rightarrow\;
+                \lambda^h_k = 0
+            \]
+            per ogni $h, k = 1, \dots, n$.
+
+            \textbf{\textcolor{blu}{\underline{Sistema di generatori}}}
+
+            Siano $t \in T^{\,1}_1(V)$ \textcolor{violet}{(quindi $t \colon V^* \times V \longrightarrow \mathbb{R}$ bilineare)},
+            $\omega \in V^*$ e $v \in V$. Scriviamo
+            \[
+                \omega = \omega_i e^i \quad \textcolor{blu}{\bigl(\omega_i = \omega(e_i) = e_i(\omega)\bigr)}
+                \qquad
+                v = v^j e_j \quad \textcolor{blu}{\bigl(v^j = e^j(v)\bigr)}
+            \]
+            Applicando $t$ alla coppia $(\omega, v)$ si ha
+            \begin{align*}
+                t(\omega, v) &= t(\omega_i e^i, v^j e_j)
+                \overset{\textcolor{violet}{\text{bilinearità}}}{=}
+                \omega_i v^j \, \textcolor{celeste}{\underbrace{\textcolor{verde}{t(e^i, e_j)}}_{=:\, t^i_j}} \\
+                &= \sum_{i, j = 1}^n \textcolor{celeste}{t^i_j} \, e_i(\omega) \cdot e^j(v)
+                = \sum_{i, j = 1}^n \textcolor{celeste}{t^i_j} (e_i \otimes e^j)(\omega, v)
+            \end{align*}
+            Per l'arbitrarietà di $(\omega, v) \in V^* \times V$ segue
+            \[
+                t = \sum_{i, j = 1}^n \textcolor{celeste}{t^i_j} \, e_i \otimes e^j
+                \qquad \text{con } \textcolor{celeste}{t^i_j = t(e^i, e_j)}
+            \]
+        \end{itemize}
+        \end{proof}
+
+    \section{Tensori simmetrici e tensori alternanti}
+        \label{sec:tensori_simmetrici_e_alternanti}
+        \begin{richiamo}[Proprietà del gruppo delle permutazioni $G_s$]
+        \label{ric:gruppo_permutazioni_proprieta}
+        \mbox{}
+
+        Fissato un intero $s \geq 2$ una \textbf{permutazione} di $\{1, \dots, s\}$
+        è una qualunque applicazione bigettiva
+        $\sigma \colon \{1, \dots, s\} \longrightarrow \{1, \dots, s\}$.
+        L'insieme $G_s$ di tutte le permutazioni (noto in algebra come gruppo
+        simmetrico $S_s$) è un gruppo rispetto alla composizione $\circ$ (con
+        elemento neutro $id$) e la sua cardinalità è
+        \begin{equation}
+        \label{eq:cardinalita_gruppo_permutazioni}
+            \card(G_s) = s!
+        \end{equation}
+        Una \textbf{trasposizione} (o scambio) è una permutazione
+        $(i\, j) \in G_s$ ($i \neq j$) che scambia $i$ con $j$ e lascia fissi tutti
+        gli altri indici. Ogni permutazione $\sigma \in G_s$ si scrive come
+        composizione finita di trasposizioni; tale scomposizione non è unica ma la
+        parità del numero di trasposizioni impiegate è univocamente determinata da
+        $\sigma$ (classe pari o classe dispari).
+
+        \textbf{Esempio in $G_3$ ($\card(G_3) = 3! = 6$):} consideriamo la
+        permutazione $\sigma \in G_3$ definita da $\sigma(1) = 2$, $\sigma(2) = 3$,
+        $\sigma(3) = 1$ e la trasposizione $\sigma' = (1\, 2)$ (che scambia $1$ e
+        $2$ fissando $3$).
+        \begin{itemize}
+            \item $\sigma$ si scompone in $2$ trasposizioni come
+            $\sigma = (1\, 2) \circ (2\, 3)$ (infatti $1 \mapsto 1 \mapsto 2$,
+            $2 \mapsto 3 \mapsto 3$, $3 \mapsto 2 \mapsto 1$) quindi è di classe
+            pari.
+            \item La composizione $\sigma' \circ \sigma$ manda
+            $1 \mapsto 2 \mapsto 1$, $2 \mapsto 3 \mapsto 3$,
+            $3 \mapsto 1 \mapsto 2$ dunque $\sigma' \circ \sigma = (2\, 3)$
+            (una sola trasposizione, classe dispari).
+        \end{itemize}
+
+        \textbf{1. Proprietà del segno $\varepsilon(\sigma)$}
+
+        Per l'identità ($0$ scambi) e per ogni trasposizione $(i\, j)$ ($1$ scambio)
+        vale
+        \begin{equation}
+        \label{eq:segno_identita_e_trasposizione}
+            \varepsilon(id) = 1 \qquad \varepsilon((i\, j)) = -1
+        \end{equation}
+        Inoltre il segno è moltiplicativo rispetto alla composizione (componendo due
+        permutazioni i numeri di trasposizioni si sommano):
+        \begin{equation}
+        \label{eq:moltiplicativita_segno_permutazione}
+            \forall \sigma, \sigma' \in G_s \qquad
+            \varepsilon(\sigma' \circ \sigma) = \varepsilon(\sigma') \cdot \varepsilon(\sigma)
+        \end{equation}
+        Poiché $\varepsilon(\sigma) \in \{1, -1\}$ seguono immediatamente
+        \begin{equation}
+        \label{eq:quadrato_e_inversa_segno_permutazione}
+            \forall \sigma \in G_s \qquad
+            \varepsilon(\sigma)^2 = 1 \qquad \varepsilon(\sigma^{-1}) = \varepsilon(\sigma)
+        \end{equation}
+
+        \textbf{Esempio:} riprendendo $\sigma = (1\, 2) \circ (2\, 3)$ e
+        $\sigma' = (1\, 2)$ in $G_3$ si ha $\varepsilon(\sigma) = (-1)(-1) = 1$,
+        $\varepsilon(\sigma') = -1$ e
+        $\varepsilon(\sigma' \circ \sigma) = \varepsilon((2\, 3)) = -1
+        = \varepsilon(\sigma') \cdot \varepsilon(\sigma)$.
+
+        \textbf{2. Cambio di variabile nelle somme su $G_s$}
+
+        Fissata $\sigma' \in G_s$ la traslazione
+        $\sigma \longmapsto \sigma' \circ \sigma$ è una bigiezione di $G_s$ in sé
+        (con inversa $\tau \longmapsto (\sigma')^{-1} \circ \tau$). Di conseguenza
+        per qualsiasi funzione $F$ definita su $G_s$ a valori in uno spazio
+        vettoriale vale
+        \begin{equation}
+        \label{eq:cambio_variabile_somma_permutazioni}
+            \sum_{\sigma \in G_s} F(\sigma' \circ \sigma)
+            = \sum_{\tau \in G_s} F(\tau)
+        \end{equation}
+        (e analogamente per la traslazione a destra
+        $\sigma \longmapsto \sigma \circ \sigma'$).
+
+        \textbf{Esempio:} in $G_2 = \{id, (1\, 2)\}$, fissato $\sigma' = (1\, 2)$,
+        al variare di $\sigma \in G_2$ si ottiene $\sigma' \circ id = (1\, 2)$ e
+        $\sigma' \circ (1\, 2) = id$: gli addendi di
+        $\sum_{\sigma \in G_2} F(\sigma' \circ \sigma) = F((1\, 2)) + F(id)$ sono
+        esattamente gli stessi di $\sum_{\tau \in G_2} F(\tau)$ solo in ordine
+        diverso.
+
+        \textbf{3. Composizione degli isomorfismi $\widetilde{\sigma}$ (inversione d'ordine)}
+
+        Considerato l'isomorfismo
+        $\widetilde{\sigma}(u_1, \dots, u_s) = (u_{\sigma(1)}, \dots, u_{\sigma(s)})$
+        per ogni $\sigma, \sigma' \in G_s$ vale
+        \begin{equation}
+        \label{eq:composizione_isomorfismi_permutazione}
+            \widetilde{\sigma} \circ \widetilde{\sigma}' = \widetilde{\sigma' \circ \sigma}
+        \end{equation}
+        Infatti interpretando ogni $s$-upla $u = (u_1, \dots, u_s) \in V^s$ come la
+        funzione $u \colon \{1, \dots, s\} \longrightarrow V$ tale che $u(k) = u_k$
+        l'azione di $\widetilde{\sigma}$ coincide con la composizione a destra
+        $\widetilde{\sigma}(u) = u \circ \sigma$. Per associatività della
+        composizione si ottiene quindi
+        \[
+            (\widetilde{\sigma} \circ \widetilde{\sigma}')(u)
+            = \widetilde{\sigma}\bigl(\widetilde{\sigma}'(u)\bigr)
+            = \widetilde{\sigma}(u \circ \sigma')
+            = (u \circ \sigma') \circ \sigma
+            = u \circ (\sigma' \circ \sigma)
+            = \widetilde{\sigma' \circ \sigma}(u)
+        \]
+
+        \textbf{Esempio:} con $\sigma(1) = 2$, $\sigma(2) = 3$, $\sigma(3) = 1$
+        (quindi $\widetilde{\sigma}$ dispone gli elementi ricevuti nell'ordine
+        $2^\circ$, $3^\circ$, $1^\circ$ posto) e $\sigma' = (1\, 2)$ su una terna
+        $(u_1, u_2, u_3) \in V^3$ si calcola
+        \[
+            (\widetilde{\sigma} \circ \widetilde{\sigma}')(u_1, u_2, u_3)
+            = \widetilde{\sigma}(u_2, u_1, u_3)
+            = (u_1, u_3, u_2)
+        \]
+        Ricordando che nell'esempio iniziale abbiamo calcolato
+        $\sigma' \circ \sigma = (2\, 3)$ tale risultato coincide esattamente con
+        $\widetilde{\sigma' \circ \sigma}(u_1, u_2, u_3)
+        = \widetilde{(2\, 3)}(u_1, u_2, u_3) = (u_1, u_3, u_2)$
+        (mentre $\sigma \circ \sigma' = (1\, 3)$ darebbe
+        $(u_3, u_2, u_1) \neq (u_1, u_3, u_2)$).
+        \end{richiamo}
+        \newpage
+        \begin{definizione}[Azione del gruppo delle permutazioni su $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$]
+        \label{def:azione_gruppo_permutazioni_su_tensori_covarianti}
+        \mbox{}
+
+        Sia $\textcolor{verde}{s} \in \mathbb{N}$ con $\textcolor{verde}{s} \geq 2$.
+
+        Denotiamo con $\textcolor{red}{G_s}$ il
+        \textcolor{red}{gruppo delle permutazioni} di $\{1, \dots, \textcolor{verde}{s}\}$.
+
+        Per ogni $\sigma \in G_s$ denotiamo con $\textcolor{red}{\varepsilon(\sigma)}$
+        il \textcolor{red}{segno} di $\sigma$:
+        \begin{equation}
+        \label{eq:segno_permutazione}
+            \color{red} \varepsilon(\sigma) =
+            \begin{cases}
+                1 & \text{se } \sigma \text{ è di classe pari} \\
+                -1 & \text{se } \sigma \text{ è di classe dispari}
+            \end{cases}
+        \end{equation}
+
+        Siano $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$ e
+        $\sigma \in G_s$, si definisce il tensore di tipo
+        $(\textcolor{hotpink}{0}, \textcolor{verde}{s})$
+        \begin{equation}
+        \label{eq:tensore_permutato}
+            \color{red} t_\sigma \colon
+            \textcolor{violet}{\underbrace{
+                \textcolor{verde}{V \times \dots \times V}
+            }_{\textcolor{verde}{s} \text{ volte}}}
+            \longrightarrow \mathbb{R}
+            \qquad
+            t_\sigma(\textcolor{verde}{u_1, \dots, u_s})
+            = t(\textcolor{verde}{u_{\sigma(1)}, \dots, u_{\sigma(s)}})
+        \end{equation}
+        \textcolor{violet}{Prendo $t$ e lo applico ai vettori $u_1, \dots, u_s$ permutati secondo $\sigma$ e c'è un modo equivalente
+        per esprimere $t_\sigma$}
+
+        Equivalentemente introdotto l'isomorfismo
+        \[
+            \widetilde{\sigma} \colon
+            \textcolor{verde}{V \times \dots \times V}
+            \longrightarrow
+            \textcolor{verde}{V \times \dots \times V}
+            \qquad
+            (\textcolor{verde}{u_1, \dots, u_s})
+            \longmapsto
+            (\textcolor{verde}{u_{\sigma(1)}, \dots, u_{\sigma(s)}})
+        \]
+        si ha $\textcolor{red}{t_\sigma = t \circ \widetilde{\sigma}}$.
+        \end{definizione}
+
+        \begin{esempio}[Azione di $G_2$ su $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{2}}(V)$]
+        \label{es:azione_G2_su_T02}
+        \mbox{}
+
+        Sia $t \colon \textcolor{verde}{V \times V} \longrightarrow \mathbb{R}$
+        con $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{2}}(V)$.
+
+        Poiché $G_2 = \{id, (1\, 2)\}$ ponendo $\sigma = (1\, 2)$ si ha
+        $\varepsilon(\sigma) = -1$ e
+        \[
+            t_\sigma \colon \textcolor{verde}{V \times V} \longrightarrow \mathbb{R}
+            \qquad
+            t_\sigma(\textcolor{verde}{u_1, u_2}) = t(\textcolor{verde}{u_2, u_1})
+        \]
+        \end{esempio}
+
+        \begin{definizione}[Tensore simmetrico e tensore alternante]
+        \label{def:tensore_simmetrico_e_alternante}
+        \mbox{}
+
+        Sia $\textcolor{red}{t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)}$
+        ($\textcolor{verde}{s} \geq 2$). Si dice che $t$ è:
+        \begin{enumerate}
+            \item \textcolor{red}{simmetrico} se
+            $\textcolor{red}{\forall \sigma \in G_s \quad t_\sigma = t}$
+            \item \textcolor{red}{alternante} se
+            $\textcolor{red}{\forall \sigma \in G_s \quad t_\sigma = \varepsilon(\sigma)\, t}$
+            \textcolor{blu}{(equivalentemente $t = \varepsilon(\sigma)\, t_\sigma$
+            \textcolor{violet}{poiché $\varepsilon(\sigma)^2 = 1$})}
+        \end{enumerate}
+        \end{definizione}
+
+        \begin{esempio}[Tensori simmetrici e alternanti in $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{2}}(V)$]
+        \label{es:tensori_simmetrici_e_alternanti_T02}
+        \mbox{}
+
+        Sia $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{2}}(V)$:
+        \begin{itemize}
+            \item $t$ è simmetrico $\iff \forall \textcolor{verde}{u_1, u_2 \in V}
+            \quad t(\textcolor{verde}{u_1, u_2}) = t(\textcolor{verde}{u_2, u_1})$
+            (forma bilineare simmetrica)
+            \item $t$ è alternante $\iff \forall \textcolor{verde}{u_1, u_2 \in V}
+            \quad t(\textcolor{verde}{u_1, u_2}) = -t(\textcolor{verde}{u_2, u_1})$
+            (forma bilineare antisimmetrica)
+        \end{itemize}
+        \textcolor{violet}{(l'identità non è stata controllata perché banale comunque sia vanno controllate tutte le permutazioni di $G_s$)}
+        \end{esempio}
+        \textcolor{violet}{Ci concentreremo sui tensori alternanti}
+        \begin{osservazione}[Tensore contemporaneamente simmetrico e alternante]
+        \label{oss:tensore_simmetrico_e_alternante_nullo}
+        \mbox{}
+
+        Se $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$
+        ($\textcolor{verde}{s} \geq 2$) è sia simmetrico sia alternante allora $t = 0$.
+
+        Infatti scelta una permutazione $\sigma \in G_s$ di classe dispari
+        ($\varepsilon(\sigma) = -1$) si ha
+        \[
+            t_\sigma = t = -t \;\Rightarrow\; t = 0
+        \]
+        \end{osservazione}
+
+        \begin{osservazione}[Annullamento tensore alternante su argomenti ripetuti]
+        \label{oss:annullamento_tensore_alternante_argomenti_ripetuti}
+        \mbox{}
+
+        Sia $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$
+        alternante e siano $\textcolor{verde}{u_1, \dots, u_s \in V}$.
+
+        Se $\exists i, j \in \{1, \dots, \textcolor{verde}{s}\}$ con $i \neq j$
+        tali che $\textcolor{verde}{u_i = u_j}$ allora
+        $t(\textcolor{verde}{u_1, \dots, u_s}) = 0$.
+
+        Infatti considerata la trasposizione $\sigma = (i\, j)$
+        ($\varepsilon(\sigma) = -1$) risulta
+        \[
+            t(\textcolor{verde}{u_1, \dots, u_i, \dots, u_j, \dots, u_s})
+            = \varepsilon(\sigma)\, t_\sigma(\textcolor{verde}{u_1, \dots, u_i, \dots, u_j, \dots, u_s})
+            = -t(\textcolor{verde}{u_1, \dots, u_j, \dots, u_i, \dots, u_s})
+        \]
+        e poiché $\textcolor{verde}{u_i = u_j}$ \textcolor{violet}{(ho un numero reale uguale al suo opposto)} segue
+        $t(\textcolor{verde}{u_1, \dots, u_s}) = 0$.
+        \end{osservazione}
+
+        \begin{osservazione}[Annullamento dei tensori alternanti per $\textcolor{verde}{s} > \dim_{\mathbb{R}} \textcolor{verde}{V}$]
+        \label{oss:annullamento_tensore_alternante_s_maggiore_n}
+        \mbox{}
+
+        Sia $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$ alternante.
+        Se $\textcolor{verde}{s} > n = \dim_{\mathbb{R}} \textcolor{verde}{V}$ allora $t = 0$.
+
+        Infatti fissata una base $(\textcolor{verde}{e_i})_{1 \leq i \leq n}$ di
+        $\textcolor{verde}{V}$ per ogni
+        $(i_1, \dots, i_s) \in \{1, \dots, n\}^{\textcolor{verde}{s}}$ tra i vettori
+        $\textcolor{verde}{e_{i_1}, \dots, e_{i_s}}$ ve ne sono almeno due uguali
+        (essendo $\textcolor{verde}{s} > n$); per
+        l'Oss.~\ref{oss:annullamento_tensore_alternante_argomenti_ripetuti} si ha
+        quindi $t(\textcolor{verde}{e_{i_1}, \dots, e_{i_s}}) = 0$
+        \textcolor{violet}{(poiché tali valori sono tutte le componenti di $t$ nella
+        base tensoriale
+        $\bigl(e^{i_1} \otimes \dots \otimes e^{i_s}\bigr)_{(i_1, \dots, i_s) \in I^s}$
+        di $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$ per
+        \eqref{eq:componenti_tensore_base_tensoriale})} $\Rightarrow t = 0$.
+        \end{osservazione}
+        \newpage
+        Poniamo per ogni $\textcolor{verde}{s} \geq 2$
+        \begin{align*}
+            \textcolor{red}{S^{\textcolor{verde}{s}}(V)}
+                &:= \textcolor{red}{\{ t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)
+                \mid t \text{ è simmetrico} \}} \\
+            \textcolor{red}{\Lambda^{\textcolor{verde}{s}}(V)}
+                &:= \textcolor{red}{\{ t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)
+                \mid t \text{ è alternante} \}}
+        \end{align*}
+        {\color{blu} Per convenzione si pone per $\textcolor{verde}{s} = 1$:
+        \[
+            S^{\textcolor{verde}{1}}(V)
+            = \Lambda^{\textcolor{verde}{1}}(V)
+            = T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{1}}(V)
+            = \textcolor{hotpink}{V^*}
+        \]
+        Inoltre se $\textcolor{verde}{s} > n$ si ha
+        $\Lambda^{\textcolor{verde}{s}}(V) = \{0\}$
+        \textcolor{violet}{(per l'Oss.~\ref{oss:annullamento_tensore_alternante_s_maggiore_n})}.}
+
+        \begin{osservazione}[Sottospazi di $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$]
+        \label{oss:sottospazi_tensori_simmetrici_e_alternanti}
+        \mbox{}
+
+        $S^{\textcolor{verde}{s}}(V)$ e $\Lambda^{\textcolor{verde}{s}}(V)$ sono
+        sottospazi vettoriali di
+        $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$.
+        \end{osservazione}
+
+        \begin{definizione}[Operatori di simmetrizzazione e alternazione]
+        \label{def:operatori_simmetrizzazione_e_alternazione}
+        \mbox{}
+
+        Definiamo i seguenti endomorfismi di
+        $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$:
+        \begin{enumerate}
+            \item l'operatore di \textcolor{red}{simmetrizzazione}
+            $\textcolor{red}{S \colon T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)
+            \longrightarrow T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)}$
+            tale che $\forall t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$
+            \begin{equation}
+            \label{eq:operatore_simmetrizzazione}
+                \color{red} S(t) = \frac{1}{\textcolor{verde}{s}!}
+                \sum_{\sigma \in G_s} t_\sigma
+            \end{equation}
+            \textcolor{blu}{($S(t)$ è detto \textcolor{red}{simmetrizzato} di $t$)}
+
+            \item l'operatore di \textcolor{red}{alternazione}
+            $\textcolor{red}{A \colon T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)
+            \longrightarrow T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)}$
+            tale che $\forall t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$
+            \begin{equation}
+            \label{eq:operatore_alternazione}
+                \color{red} A(t) = \frac{1}{\textcolor{verde}{s}!}
+                \sum_{\sigma \in G_s} \varepsilon(\sigma)\, t_\sigma
+            \end{equation}
+            \textcolor{blu}{($A(t)$ è detto \textcolor{red}{alternato} di $t$)}
+        \end{enumerate}
+        \end{definizione}
+
+        \begin{esempio}[Simmetrizzazione e alternazione in $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{2}}(V)$]
+        \label{es:simmetrizzazione_e_alternazione_T02}
+        \mbox{}
+
+        Sia $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{2}}(V)$. Allora
+        $S(t), A(t) \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{2}}(V)$ sono
+        forme bilineari su $\textcolor{verde}{V}$ tali che
+        $\forall \textcolor{verde}{u_1, u_2 \in V}$:
+
+        \textcolor{violet}{$G_2 = \{id, (1\, 2)\}$}
+        \begin{align*}
+            S(t)(\textcolor{verde}{u_1, u_2}) &= \frac{1}{2}\Bigl(
+                \underbrace{t(\textcolor{verde}{u_1, u_2})}_{t_{id}(u_1, u_2)}
+                + \underbrace{t(\textcolor{verde}{u_2, u_1})}_{t_{(1\, 2)}(u_1, u_2)}
+            \Bigr) 
+        \end{align*}
+        \textcolor{violet}{$S(t)$ è simmetrico perché $S(t)(u_1, u_2) = S(t)(u_2, u_1)$}
+        \begin{align*}
+            A(t)(\textcolor{verde}{u_1, u_2})
+                &= \frac{1}{2}\bigl(t(\textcolor{verde}{u_1, u_2})
+                - t(\textcolor{verde}{u_2, u_1})\bigr)
+            \qquad \textcolor{violet}{\bigl(\varepsilon((1\, 2)) = -1\bigr)}
+        \end{align*}
+        \textcolor{violet}{$A(t)$ è alternante perché $A(t)(u_1, u_2) = -A(t)(u_2, u_1)$}
+        \end{esempio}
+        \newpage
+        \begin{proposizione}[Caratterizzazione tramite $S$ e $A$]
+        \label{prop:caratterizzazione_simmetrici_e_alternanti_tramite_S_A}
+        \mbox{}
+
+        Sia $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$. Allora:
+        \begin{enumerate}
+            \item $\textcolor{red}{t \text{ è simmetrico} \iff t = S(t)}$
+            \item $\textcolor{red}{t \text{ è alternante} \iff t = A(t)}$
+        \end{enumerate}
+        \end{proposizione}
+
+        \begin{proof}[Dimostrazione del punto 2]
+        \mbox{}
+
+        \begin{itemize}
+            \item $(\Rightarrow)$ Supponiamo \textcolor{orange}{$t$ alternante}
+            \textcolor{violet}{(quindi $\forall \sigma \in G_s \quad
+            \varepsilon(\sigma)\, t_\sigma = t \iff t_\sigma = \varepsilon(\sigma)\, t$)}:
+            \[
+                A(t) = \frac{1}{s!} \sum_{\sigma \in G_s}
+                \textcolor{violet}{\underbrace{\textcolor{verde}{\varepsilon(\sigma)\, t_\sigma}}_{= \, t}}
+                \overset{\textcolor{violet}{\eqref{eq:cardinalita_gruppo_permutazioni}}}{=}
+                \frac{1}{s!} \cdot s! \, t = t
+            \]
+
+           \item $(\Leftarrow)$ Supponiamo \textcolor{orange}{$A(t) = t$}.
+           
+            Proviamo che $A(t)$ è alternante \textcolor{violet}{(il che prova
+            in realtà $A(t) \in \Lambda^{\textcolor{verde}{s}}(V)$ per ogni
+            $t \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{s}}(V)$
+            senza ancora usare l'ipotesi)} cioè che $\forall \sigma' \in G_s$
+            vale $A(t) \circ \widetilde{\sigma}' = \varepsilon(\sigma') A(t)$.
+
+            Fissata $\sigma' \in G_s$:
+            \begin{align*}
+                A(t) \circ \widetilde{\sigma}'
+                &= \frac{1}{s!} \left( \sum_{\sigma \in G_s}
+                    \varepsilon(\sigma)\, t \circ \widetilde{\sigma} \right)
+                    \circ \widetilde{\sigma}' \\
+                &\overset{\textcolor{violet}{\substack{
+                    \text{distr. di } \circ \\ \text{a destra}
+                }}}{=}
+                \frac{1}{s!} \sum_{\sigma \in G_s}
+                    \varepsilon(\sigma)\,
+                    t \circ \widetilde{\sigma} \circ \widetilde{\sigma}' \\
+                &\overset{\textcolor{violet}{\substack{
+                    \varepsilon(\sigma')^2 = 1 \\
+                    \eqref{eq:quadrato_e_inversa_segno_permutazione}
+                }}}{=}
+                \frac{1}{s!} \, \varepsilon(\sigma') \sum_{\sigma \in G_s}
+                    \varepsilon(\sigma') \varepsilon(\sigma)\,
+                    t \circ \widetilde{\sigma} \circ \widetilde{\sigma}' \\
+                &\overset{\textcolor{violet}{\substack{
+                    \eqref{eq:moltiplicativita_segno_permutazione} \\
+                    \eqref{eq:composizione_isomorfismi_permutazione}
+                }}}{=}
+                \frac{1}{s!} \, \varepsilon(\sigma') \sum_{\sigma \in G_s}
+                    \varepsilon(\sigma' \circ \sigma)\,
+                    t \circ \widetilde{\sigma' \circ \sigma} \\
+                &\overset{\textcolor{violet}{\substack{
+                    \tau = \sigma' \circ \sigma \\
+                    \eqref{eq:cambio_variabile_somma_permutazioni}
+                }}}{=}
+                \varepsilon(\sigma') \, \frac{1}{s!} \sum_{\tau \in G_s}
+                    \varepsilon(\tau)\, t \circ \widetilde{\tau}
+                = \varepsilon(\sigma') A(t)
+            \end{align*}
+            Poiché \textcolor{orange}{$t = A(t)$} segue che $t$ è alternante.
+
+            {\color{violet}
+            Infatti usando l'ipotesi \textcolor{orange}{$t = A(t)$} insieme
+            a quanto appena provato per $A(t)$ si ottiene
+            $\forall \sigma' \in G_s$:
+            \[
+                t_{\sigma'}
+                \overset{\eqref{eq:tensore_permutato}}{=}
+                t \circ \widetilde{\sigma}'
+                \overset{\textcolor{orange}{t = A(t)}}{=}
+                A(t) \circ \widetilde{\sigma}'
+                \overset{\substack{\text{appena} \\ \text{provato}}}{=}
+                \varepsilon(\sigma') A(t)
+                \overset{\textcolor{orange}{t = A(t)}}{=}
+                \varepsilon(\sigma') t
+            \]}
+        \end{itemize}
+        \textcolor{violet}{(La dimostrazione del punto 1 è del tutto analoga.)}
+        \end{proof}
+        \section{Prodotto wedge}
+        \label{sec:prodotto_wedge}
+
+        \begin{definizione}[$\textcolor{verde}{k}$-forme e prodotto esterno o prodotto wedge]
+        \label{def:prodotto_wedge}
+        \mbox{}
+
+        Sia $\textcolor{verde}{V}$ uno spazio vettoriale reale
+        $\dim_{\mathbb{R}} \textcolor{verde}{V} = n \geq 1$.
+
+        Gli elementi di $\Lambda^{\textcolor{verde}{k}}(V)$ si dicono
+        \textcolor{red}{$\textcolor{verde}{k}$-forme}.
+
+        Siano $\textcolor{verde}{h, k} \in \mathbb{N}$ con
+        $1 \leq \textcolor{verde}{h, k} \leq n$ e siano
+        $\textcolor{red}{\omega \in \Lambda^{\textcolor{verde}{h}}(V)}$ ed
+        $\textcolor{red}{\eta \in \Lambda^{\textcolor{verde}{k}}(V)}$.
+
+        Si definisce \textcolor{red}{prodotto esterno} (o
+        \textcolor{red}{prodotto wedge}) di $\omega$ ed $\eta$ e si denota con
+        $\textcolor{red}{\omega \wedge \eta}$ la
+        $(\textcolor{verde}{h + k})$-forma
+        \begin{equation}
+        \label{eq:definizione_prodotto_esterno}
+            \color{red} \omega \wedge \eta
+            := \frac{(\textcolor{verde}{h + k})!}{\textcolor{verde}{h}! \, \textcolor{verde}{k}!}
+            A(\omega \otimes \eta) \in \Lambda^{\textcolor{verde}{h+k}}(V)
+        \end{equation}
+        \textcolor{violet}{$\omega \wedge \eta$ è il prodotto tensoriale
+        $\omega \otimes \eta \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{h+k}}(V)$
+        reso alternante tramite $A$.}
+
+        {\color{blu} dove
+        $\omega \in \Lambda^{\textcolor{verde}{h}}(V)
+        \subset T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{h}}(V)$ ed
+        $\eta \in \Lambda^{\textcolor{verde}{k}}(V)
+        \subset T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(V)$ implicano
+        $\omega \otimes \eta \in T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{h+k}}(V)$,
+        e l'operatore di alternazione
+        $A \colon T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{h+k}}(V)
+        \longrightarrow T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{h+k}}(V)$
+        è dato da
+        \[
+            A(t) = \frac{1}{(\textcolor{verde}{h + k})!}
+            \sum_{\sigma \in G_{h+k}} \varepsilon(\sigma)\, t_\sigma
+        \]}
+        Esplicitando \eqref{eq:definizione_prodotto_esterno} si ottiene quindi
+        \begin{equation}
+        \label{eq:prodotto_esterno_esplicito}
+            \color{red} \omega \wedge \eta
+            = \frac{1}{\textcolor{verde}{h}! \, \textcolor{verde}{k}!}
+            \sum_{\sigma \in G_{h+k}} \varepsilon(\sigma)\,
+            (\omega \otimes \eta) \circ \widetilde{\sigma}
+            \in \Lambda^{\textcolor{verde}{h+k}}(V)
+        \end{equation}
+        \textcolor{violet}{(Se $\textcolor{verde}{h + k} > n$ allora
+        $\Lambda^{\textcolor{verde}{h+k}}(V) = \{0\}$ e dunque
+        $\omega \wedge \eta = 0$.)}
+        \end{definizione}
+
+        \begin{esempio}[Prodotto esterno di due $\textcolor{verde}{1}$-forme]
+        \label{es:prodotto_esterno_due_1_forme}
+        \mbox{}
+
+        Siano $\textcolor{verde}{h = 1}$, $\textcolor{verde}{k = 1}$ e
+        $\omega, \eta \in \Lambda^{\textcolor{verde}{1}}(V)
+        \Rightarrow \omega \wedge \eta \in \Lambda^{\textcolor{verde}{2}}(V)$.
+
+        Per ogni $\textcolor{verde}{x, y \in V}$:
+        \begin{align*}
+            (\omega \wedge \eta)(\textcolor{verde}{x, y})
+            &= \frac{1}{\textcolor{verde}{1}! \, \textcolor{verde}{1}!}
+            \sum_{\sigma \in G_2} \varepsilon(\sigma)\,
+            (\omega \otimes \eta)_\sigma(\textcolor{verde}{x, y}) \\
+            &= (\omega \otimes \eta)(\textcolor{violet}{\underbrace{\textcolor{verde}{x, y}}_{\substack{ \text{perm.} \\ \text{secondo} \\ \sigma = \text{id}}}})
+            - (\omega \otimes \eta)(\textcolor{violet}{\underbrace{\textcolor{verde}{y, x}}_{\substack{ \text{perm.} \\ \text{secondo} \\ \sigma = (1 \,2)}}}) \\
+            &= \omega(\textcolor{verde}{x})\eta(\textcolor{verde}{y})
+            - \omega(\textcolor{verde}{y})\eta(\textcolor{verde}{x})
+        \end{align*}
+        \end{esempio}
+        \newpage
+        \begin{proposizione}[Proprietà del prodotto esterno]
+        \label{prop:proprieta_prodotto_esterno}
+        \mbox{}
+
+        Per ogni $\textcolor{verde}{h, k, l} \in \mathbb{N}^*$ valgono le
+        seguenti proprietà:
+        \begin{enumerate}
+            \item \textcolor{violet}{(Bilinearità)}
+            $\forall \omega, \omega' \in \Lambda^{\textcolor{verde}{h}}(V) \quad
+            \forall \eta, \eta' \in \Lambda^{\textcolor{verde}{k}}(V) \quad
+            \forall \alpha \in \mathbb{R}$:
+            \begin{align*}
+                \omega \wedge (\eta + \eta') &= \omega \wedge \eta + \omega \wedge \eta' \\
+                (\omega + \omega') \wedge \eta &= \omega \wedge \eta + \omega' \wedge \eta \\
+                \alpha(\omega \wedge \eta) &= (\alpha \omega) \wedge \eta = \omega \wedge (\alpha \eta)
+            \end{align*}
+
+            \item \textcolor{violet}{(Associatività)}
+            $\forall \omega \in \Lambda^{\textcolor{verde}{h}}(V) \quad
+            \forall \eta \in \Lambda^{\textcolor{verde}{k}}(V) \quad
+            \forall \theta \in \Lambda^{\textcolor{verde}{l}}(V)$:
+            \begin{equation}
+            \label{eq:associativita_prodotto_esterno}
+                (\omega \wedge \eta) \wedge \theta
+                = \frac{(\textcolor{verde}{h + k + l})!}{\textcolor{verde}{h}! \, \textcolor{verde}{k}! \, \textcolor{verde}{l}!}
+                A(\omega \otimes \eta \otimes \theta)
+                = \omega \wedge (\eta \wedge \theta)
+            \end{equation}
+            \textcolor{violet}{Si potrà considerare il prodotto wedge di $3$ forme (e per induzione di $k$) trascurando le parentesi.}
+        \end{enumerate}
+        \end{proposizione}
+        \begin{osservazione}[Algebra di Grassmann delle forme su $\textcolor{verde}{V}$]
+        \label{oss:algebra_di_grassmann}
+        \mbox{}
+        
+        {\color{violet}
+        Il problema strutturale che nasce subito dopo la definizione di $\wedge$ è semplice: su un singolo spazio
+        $\Lambda^k(V)$ il prodotto esterno non è un'operazione interna.
+        
+        Se prendi due $1$-forme $\omega, \eta \in \Lambda^1(V)$, il loro prodotto $\omega \wedge \eta$ finisce in $\Lambda^2(V)$, cioè fuori
+        da $\Lambda^1(V)$. Ma per definire un'algebra su $\mathbb{R}$ (uno spazio vettoriale dotato di un prodotto bilineare) serve un'operazione
+        interna che, presi due elementi dello spazio, restituisca un elemento dello stesso spazio.
+        
+        La soluzione è raccogliere tutti gli spazi di
+        forme di grado $0, 1, \dots, n$ in un unico spazio vettoriale più grande tramite la somma diretta.}
+        
+        Se $\dim_{\mathbb{R}} \textcolor{verde}{V} = n \geq 1$ poniamo per convenzione
+        $\Lambda^{\textcolor{verde}{0}}(V) = \mathbb{R}$ e
+        $\Lambda^{\textcolor{verde}{1}}(V) = \textcolor{hotpink}{V^*}$.
+
+        Considerando anche
+        $\Lambda^{\textcolor{verde}{2}}(V), \dots, \Lambda^{\textcolor{verde}{n}}(V)$
+        abbiamo $n + 1$ spazi vettoriali reali.
+
+        Poniamo
+        \[
+            \textcolor{red}{\Lambda(V) = \bigoplus_{k=0}^{n} \Lambda^{\textcolor{verde}{k}}(V)}
+        \]
+        ossia $\displaystyle \omega \in \Lambda(V) \iff \omega = \sum_{k=0}^{n} \omega_k$ con
+        $\omega_k \in \Lambda^{\textcolor{verde}{k}}(V)$ in un unico modo.
+
+        Sia ora $\omega' \in \Lambda(V)$ \textcolor{celeste}{($\displaystyle \omega' = \sum_{k=0}^{n} \omega'_k$)} e poniamo:
+        \begin{enumerate}
+            \item $\displaystyle \omega + \omega' = \sum_{k=0}^{n} (\omega_k + \omega'_k)$
+            \textcolor{violet}{(somma in $\Lambda^{\textcolor{verde}{k}}(V)$)}
+            \item $\displaystyle \alpha \omega = \sum_{k=0}^{n} (\alpha \omega_k) \qquad \alpha \in \mathbb{R}$
+        \end{enumerate}
+        $\Rightarrow (\Lambda(V), +, \cdot)$ è spazio vettoriale reale.
+
+        Ponendo inoltre
+        \[
+            \omega \wedge \omega'
+            = \sum_{h, k = 0}^{n} \omega_h \wedge \omega'_k \in \Lambda(V)
+        \]
+        \textcolor{violet}{(dove per $h = 0$ o $k = 0$ il prodotto esterno coincide con
+        il prodotto per scalare in $\mathbb{R}$ e per $h + k > n$ si ha
+        $\omega_h \wedge \omega'_k = 0$)} la struttura
+        $(\Lambda(V), +, \cdot, \wedge)$ è un'algebra associativa detta
+        \textcolor{red}{algebra di Grassmann delle forme su $\textcolor{verde}{V}$} 
+        \textcolor{violet}{(il wedge è bilineare e associativo)}.
+        \end{osservazione}
+        {\color{violet}
+        Dobbiamo ancora determinare la dimensione e una base esplicita di
+        $\Lambda^{\textcolor{verde}{k}}(V)$ per
+        $2 \leq \textcolor{verde}{k} \leq n$ (per $\textcolor{verde}{k} = 0$
+        abbiamo $\Lambda^{\textcolor{verde}{0}}(V) = \mathbb{R}$, per
+        $\textcolor{verde}{k} = 1$ abbiamo
+        $\Lambda^{\textcolor{verde}{1}}(V) = \textcolor{hotpink}{V^*}$ e per
+        $\textcolor{verde}{k} > n$ sappiamo già che
+        $\Lambda^{\textcolor{verde}{k}}(V) = \{0\}$).
+
+        Per lo spazio $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(V)$
+        conosciamo già una base e sappiamo che la sua dimensione è $n^k$.
+
+        Per lo spazio $\Lambda^{\textcolor{verde}{k}}(V)$ sappiamo invece che è
+        un sottospazio di
+        $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(V)$ ma per
+        $2 \leq \textcolor{verde}{k} \leq n$ non conosciamo ancora né la
+        dimensione né una base esplicita.
+        }
+        \newpage
+        \begin{proposizione}[Prodotto esterno di $\textcolor{verde}{1}$-forme]
+        \label{prop:prodotto_esterno_1_forme}
+        \mbox{}
+
+        Sia $\textcolor{verde}{V}$ un $\mathbb{R}$-spazio vettoriale di
+        $\dim_{\mathbb{R}} \textcolor{verde}{V} = n \geq 1$.
+
+        Siano $\vartheta^1, \dots, \vartheta^k \in \Lambda^{\textcolor{verde}{1}}(V)
+        = \textcolor{hotpink}{V^*}$ con $\textcolor{verde}{k} \geq 2$.
+
+        Siano $(\textcolor{verde}{e_i})_{1 \leq i \leq n}$ base di
+        $\textcolor{verde}{V}$ ed $(\textcolor{hotpink}{e^j})_{1 \leq j \leq n}$
+        base duale di $\textcolor{hotpink}{V^*}$.
+
+        Per ogni $i = 1, \dots, \textcolor{verde}{k}$ si ha
+        $\displaystyle \vartheta^i = \sum_{j=1}^{n} \vartheta^i_j e^j
+        = \vartheta^i_j e^j$ con
+        $\displaystyle \vartheta^i_j = \vartheta^i(\textcolor{verde}{e_j})$.
+        \begin{enumerate}
+            \item Poniamo
+            $\omega = \vartheta^1 \wedge \dots \wedge \vartheta^k
+            \in \Lambda^{\textcolor{verde}{k}}(V)
+            \subset T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(V)$.
+            \textcolor{violet}{(non conosciamo ancora una base di
+            $\Lambda^{\textcolor{verde}{k}}(V)$ ma conosciamo quella dello
+            spazio ambiente $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(V)$
+            per la Prop.~\ref{prop:base_spazio_tensoriale_tipo_rs})}
+
+            Considerata la base
+            $(e^{i_1} \otimes \dots \otimes e^{i_k})_{(i_1, \dots, i_k) \in I^{\textcolor{verde}{k}}}$
+            scriviamo
+            $\omega = \omega_{i_1 \dots i_k}\, e^{i_1} \otimes \dots \otimes e^{i_k}$
+            \textcolor{violet}{(omettendo $\sum$)} con
+            $\omega_{i_1 \dots i_k} = \omega(\textcolor{verde}{e_{i_1}, \dots, e_{i_k}})$
+            \textcolor{violet}{(per \eqref{eq:componenti_tensore_base_tensoriale})} allora:
+            \begin{equation}
+            \label{eq:componenti_prodotto_esterno_1_forme_determinante}
+                \color{red} \omega_{i_1 \dots i_k} =
+                \begin{vmatrix}
+                    \vartheta^1_{i_1} & \dots & \vartheta^1_{i_k} \\
+                    \vdots & & \vdots \\
+                    \vartheta^k_{i_1} & \dots & \vartheta^k_{i_k}
+                \end{vmatrix}
+            \end{equation}
+
+            \item
+            \begin{equation}
+            \label{eq:linearmente_dipendenti_wedge}
+                \text{Le $\textcolor{verde}{1}$-forme
+                $\vartheta^1, \dots, \vartheta^k$ sono linearmente dipendenti}
+                \iff \vartheta^1 \wedge \dots \wedge \vartheta^k = 0
+            \end{equation}
+
+            \item
+            \begin{equation}
+            \label{eq:permutazione_prodotto_esterno_1_forme}
+                \forall \sigma \in G_k \qquad
+                \vartheta^{\sigma(1)} \wedge \dots \wedge \vartheta^{\sigma(k)}
+                = \varepsilon(\sigma)\, \vartheta^1 \wedge \dots \wedge \vartheta^k
+            \end{equation}
+        \end{enumerate}
+        \end{proposizione}
+
+        \begin{proof}
+        \mbox{}
+
+        \begin{enumerate}
+            \item Per l'associatività \eqref{eq:associativita_prodotto_esterno}
+            \textcolor{violet}{(estesa per induzione a $k$ fattori di grado $1$)}
+            e \eqref{eq:prodotto_esterno_esplicito} si calcola
+            \begin{align*}
+                \omega_{i_1 \dots i_k}
+                &= \omega(e_{i_1}, \dots, e_{i_k})
+                = (\vartheta^1 \wedge \dots \wedge \vartheta^k)(e_{i_1}, \dots, e_{i_k}) \\
+                &= \frac{1}{ \textcolor{blu}{\underbrace{\textcolor{verde}{1! \, 1! \cdots 1!}}_{k \text{ volte}}}}
+                \sum_{\sigma \in G_k} \varepsilon(\sigma)\,
+                (\vartheta^1 \otimes \dots \otimes \vartheta^k)(e_{i_{\sigma(1)}}, \dots, e_{i_{\sigma(k)}}) \\
+                &\overset{\textcolor{violet}{\substack{\text{def. } \otimes \\ \vartheta^r \in T^{\,0}_1(V)}}}{=} 
+                \sum_{\sigma \in G_k} \varepsilon(\sigma)\,
+                \vartheta^1(e_{i_{\sigma(1)}}) \, \vartheta^2(e_{i_{\sigma(2)}}) \cdots
+                \vartheta^k(e_{i_{\sigma(k)}}) \\
+                &\overset{\textcolor{violet}{\vartheta^r_j = \vartheta^r(e_j)}}{=} \sum_{\sigma \in G_k} \varepsilon(\sigma)\,
+                \vartheta^1_{i_{\sigma(1)}} \cdot \vartheta^2_{i_{\sigma(2)}} \cdots
+                \vartheta^k_{i_{\sigma(k)}}
+                \overset{\textcolor{violet}{\substack{\text{def.} \\ \text{determinante}}}}{=} \begin{vmatrix}
+                    \vartheta^1_{i_1} & \dots & \vartheta^1_{i_k} \\
+                    \vdots & & \vdots \\
+                    \vartheta^k_{i_1} & \dots & \vartheta^k_{i_k}
+                \end{vmatrix}
+            \end{align*}
+            \newpage
+            \item {\color{violet}{(Se $k > n$ le $k$ forme di $V^*$ sono
+            automaticamente linearmente dipendenti essendo 
+            
+            $\dim_{\mathbb{R}} V^* = n < k$
+            e $\vartheta^1 \wedge \dots \wedge \vartheta^k = 0$ poiché
+            $\Lambda^k(V) = \{0\}$ per l'Oss.~\ref{oss:annullamento_tensore_alternante_s_maggiore_n}.
+            Si dovrebbe supporre quindi $k \leq n$.)}}
+
+            Consideriamo la matrice
+            $C = (\vartheta^i_j)_{\substack{1 \leq i \leq k \\ 1 \leq j \leq n}} \textcolor{violet}{\in M_{k \times n}(\mathbb{R})}$
+            sulla cui $i$-esima riga si trovano le componenti di $\vartheta^i$.
+            Pertanto:
+            \begin{align*}
+                \vartheta^1, \dots, \vartheta^k \text{ linearmente dip.}
+                &\iff \text{le righe di } C \text{ sono linearmente dipendenti}
+                \, \textcolor{violet}{(\rg(C) < k )} \\
+                &\textcolor{violet}{\iff \text{tutti i minori di ordine } k<n \text{ sono nulli}}\\
+                &\iff \forall \, 1 \leq i_1 < \dots < i_k \leq n \qquad
+                \begin{vmatrix}
+                    \vartheta^1_{i_1} & \dots & \vartheta^1_{i_k} \\
+                    \vdots & & \vdots \\
+                    \vartheta^k_{i_1} & \dots & \vartheta^k_{i_k}
+                \end{vmatrix} = 0 \\
+               &\overset{\textcolor{violet}{ \substack{(\Leftarrow) \\\text{ovvio}}}}
+                {\underset{\textcolor{violet}{(\Rightarrow)\,*}}
+                {\Longleftrightarrow}}
+                \forall (i_1, \dots, i_k) \in I^k \qquad
+                \begin{vmatrix}
+                    \vartheta^1_{i_1} & \dots & \vartheta^1_{i_k} \\
+                    \vdots & & \vdots \\
+                    \vartheta^k_{i_1} & \dots & \vartheta^k_{i_k}
+                \end{vmatrix} = 0 \\
+                &\overset{\textcolor{red}{\eqref{eq:componenti_prodotto_esterno_1_forme_determinante}}}{\Longleftrightarrow}
+                \forall (i_1, \dots, i_k) \in I^k \quad \omega_{i_1 \dots i_k} = 0 \\
+                &\iff \vartheta^1 \wedge \dots \wedge \vartheta^k = 0
+            \end{align*}
+            \textcolor{violet}{(In $*$ per l'implicazione $(\Rightarrow)$: se due indici
+            coincidono la matrice ha due colonne uguali e il determinante è ovvio che
+            sia $0$; se sono a due a due distinti si permutano le colonne in ordine
+            crescente cambiando solo il segno del determinante che resta comunque $0$.)}
+
+            \item Siano $\sigma \in G_k$ e $(i_1, \dots, i_k) \in I^k$. Si ha
+            \textcolor{violet}{(ricordando che permutare le righe di un
+            determinante tramite $\sigma$ lo moltiplica per
+            $\varepsilon(\sigma)$)}:
+            \begin{align*}
+                (\vartheta^{\sigma(1)} \wedge \dots \wedge \vartheta^{\sigma(k)})
+                (e_{i_1}, \dots, e_{i_k})
+                &\overset{\textcolor{red}{\eqref{eq:componenti_prodotto_esterno_1_forme_determinante}}}{=}
+                \begin{vmatrix}
+                    \vartheta^{\sigma(1)}_{i_1} & \dots & \vartheta^{\sigma(1)}_{i_k} \\
+                    \vdots & & \vdots \\
+                    \vartheta^{\sigma(k)}_{i_1} & \dots & \vartheta^{\sigma(k)}_{i_k}
+                \end{vmatrix}
+                = \varepsilon(\sigma)
+                \begin{vmatrix}
+                    \vartheta^1_{i_1} & \dots & \vartheta^1_{i_k} \\
+                    \vdots & & \vdots \\
+                    \vartheta^k_{i_1} & \dots & \vartheta^k_{i_k}
+                \end{vmatrix} \\
+                &\overset{\textcolor{red}{\eqref{eq:componenti_prodotto_esterno_1_forme_determinante}}}{=}
+                \varepsilon(\sigma)\,
+                (\vartheta^1 \wedge \dots \wedge \vartheta^k)
+                (e_{i_1}, \dots, e_{i_k})
+            \end{align*}
+            Avendo le stesse componenti rispetto alla base di
+            $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(V)$
+            \textcolor{violet}{(per \eqref{eq:componenti_tensore_base_tensoriale})}
+            i due tensori coincidono.
+        \end{enumerate}
+        \end{proof}
+        \newpage
+        \textcolor{violet}{Per ora sappiamo che
+        $\Lambda^{\textcolor{verde}{k}}(V)$ è un sottospazio di
+        $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(V)$
+        (che ha dimensione $n^k$); ora troveremo una base e la sua
+        dimensione.}
+        \begin{proposizione}[Base e dimensione di $\Lambda^{\textcolor{verde}{k}}(V)$]
+        \label{prop:base_e_dimensione_Lambda_k}
+        \mbox{}
+
+        Per ogni $\textcolor{verde}{k}$ tale che $2 \leq \textcolor{verde}{k} \leq n$
+        una \textcolor{red}{base di $\Lambda^{\textcolor{verde}{k}}(V)$} è
+        \[
+            \color{red} \bigl(e^{i_1} \wedge \dots \wedge e^{i_k}\bigr)_{1 \leq i_1 < \dots < i_k \leq n}
+        \]
+        In particolare $\forall \omega \in \Lambda^{\textcolor{verde}{k}}(V)
+        \subset T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(V)$ se
+        $\displaystyle \omega = \sum_{j_1, \dots, j_k = 1}^{n} \omega_{j_1 \dots j_k}\,
+        e^{j_1} \otimes \dots \otimes e^{j_k}$ allora
+        \begin{equation}
+        \label{eq:sviluppo_k_forma_base_wedge}
+            \color{red} \omega = \sum_{1 \leq i_1 < \dots < i_k \leq n}
+            \omega_{i_1 \dots i_k}\, e^{i_1} \wedge \dots \wedge e^{i_k}
+        \end{equation}
+        \textcolor{violet}{(con meno termini nella somma rispetto allo sviluppo
+        in $T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(V)$, cioè
+        $\binom{n}{k}$ invece di $n^k$, perché il vincolo
+        $1 \leq i_1 < \dots < i_k \leq n$ esclude sia le $k$-uple con indici
+        ripetuti, \textcolor{celeste}{per esempio $j_1 = j_2 = 1$ }, sia quelle con indici distinti non
+        ordinati in senso crescente, \textcolor{celeste}{per esempio $j_1 = 2,\, j_2 = 1$})}.
+
+        Inoltre
+        \begin{equation}
+        \label{eq:dimensione_Lambda_k}
+            \color{red} \dim_{\mathbb{R}} \Lambda^{\textcolor{verde}{k}}(V)
+            = \binom{n}{\textcolor{verde}{k}}
+            = \frac{n!}{\textcolor{verde}{k}! \, (n - \textcolor{verde}{k})!}
+        \end{equation}
+        \end{proposizione}
+      \begin{proof}
+        \mbox{}
+
+        Si osservi preliminarmente che per ogni
+        $1 \leq i_1 < \dots < i_k \leq n$ e
+        $1 \leq j_1 < \dots < j_k \leq n$ si ha
+        \[
+            (e^{i_1} \wedge \dots \wedge e^{i_k})(e_{j_1}, \dots, e_{j_k})
+            = \delta^{i_1}_{j_1} \cdots \delta^{i_k}_{j_k}
+        \]
+        Infatti \textcolor{violet}{(poiché la $r$-esima riga contiene le
+        componenti $j_1, \dots, j_k$ di $e^{i_r}$ nella base duale
+        $(e^j)_{1 \leq j \leq n}$)}:
+        \begin{align*}
+            (e^{i_1} \wedge \dots \wedge e^{i_k})(e_{j_1}, \dots, e_{j_k})
+            &\overset{\textcolor{red}{\eqref{eq:componenti_prodotto_esterno_1_forme_determinante}}}{=}
+            \begin{vmatrix}
+                e^{i_1}(e_{j_1}) & \dots & e^{i_1}(e_{j_k}) \\
+                \vdots & & \vdots \\
+                e^{i_k}(e_{j_1}) & \dots & e^{i_k}(e_{j_k})
+            \end{vmatrix} \\
+            &\overset{\textcolor{violet}{\substack{
+                \text{base} \\ \text{duale}
+            }}}{=}
+            \begin{vmatrix}
+                \delta^{i_1}_{j_1} & \dots & \delta^{i_1}_{j_k} \\
+                \vdots & & \vdots \\
+                \delta^{i_k}_{j_1} & \dots & \delta^{i_k}_{j_k}
+            \end{vmatrix} \\
+            &\, \, \, = \begin{cases}
+                1 & \text{se } (i_1, \dots, i_k) = (j_1, \dots, j_k) \\
+                0 & \text{se } (i_1, \dots, i_k) \neq (j_1, \dots, j_k)
+            \end{cases}
+        \end{align*}
+        \textcolor{violet}{(La matrice è $k \times k$: ha $k$ righe, una per
+        ciascuna $1$-forma $e^{i_r}$, e $k$ colonne, una per ciascun vettore
+        $e_{j_s}$. Nel primo caso essendo $i_1 < \dots < i_k$ a due a due
+        distinti si ha $\delta^{i_r}_{i_s} = \delta_{r, s}$ e si ottiene la
+        matrice identica $I_k$ da cui $\det(I_k) = 1$.)}
+
+        Nel secondo caso esiste $s \in \{1, \dots, k\}$ tale che
+        $i_s \notin \{j_1, \dots, j_k\}$: se fosse per assurdo
+        $i_s \in \{j_1, \dots, j_k\}$ per ogni $s = 1, \dots, k$
+        \textcolor{violet}{(avendo i due insiemi di indici la stessa
+        cardinalità $k$ ed essendo entrambe le $k$-uple strettamente
+        crescenti)} si avrebbe $(i_1, \dots, i_k) = (j_1, \dots, j_k)$.
+
+        Pertanto $\delta^{i_s}_{j_1} = \delta^{i_s}_{j_2} = \dots
+        = \delta^{i_s}_{j_k} = 0$, cioè la $s$-esima riga è nulla e il
+        determinante vale $0$.
+
+        \begin{itemize}
+            \item \textbf{Lineare indipendenza:} siano
+            $\lambda_{i_1 \dots i_k} \in \mathbb{R}$ tali che
+            \[
+                \sum_{1 \leq i_1 < \dots < i_k \leq n}
+                \lambda_{i_1 \dots i_k}\, e^{i_1} \wedge \dots \wedge e^{i_k} = 0
+            \]
+            Fissata una generica $k$-upla $1 \leq j_1 < \dots < j_k \leq n$
+            e valutando entrambi i membri su $(e_{j_1}, \dots, e_{j_k})$ si
+            ottiene
+            \begin{align*}
+                0 &= \sum_{1 \leq i_1 < \dots < i_k \leq n}
+                \lambda_{i_1 \dots i_k}\,
+                (e^{i_1} \wedge \dots \wedge e^{i_k})(e_{j_1}, \dots, e_{j_k}) \\
+                &= \sum_{1 \leq i_1 < \dots < i_k \leq n}
+                \lambda_{i_1 \dots i_k}\,
+                \delta^{i_1}_{j_1} \cdots \delta^{i_k}_{j_k}
+                = \lambda_{j_1 \dots j_k}
+            \end{align*}
+            Dall'arbitrarietà di $(j_1, \dots, j_k)$ segue che tutti i
+            coefficienti sono nulli.
+
+            \item \textbf{Sistema di generatori e formula
+            \eqref{eq:sviluppo_k_forma_base_wedge}:} 
+            
+            Sia \textcolor{orange}{$\omega \in \Lambda^k(V)$} con
+            $\displaystyle \omega = \sum_{i_1, \dots, i_k = 1}^{n}
+            \omega_{i_1 \dots i_k}\, e^{i_1} \otimes \dots \otimes e^{i_k}$.
+
+            Poiché \textcolor{orange}{$\omega$ è un tensore alternante}
+            \textcolor{violet}{(per la
+            Prop.~\ref{prop:caratterizzazione_simmetrici_e_alternanti_tramite_S_A})}
+            si ha $\omega = A(\omega)$ quindi per linearità di $A$:
+            \begin{align*}
+                \omega = A(\omega)
+                &= \sum_{i_1, \dots, i_k = 1}^{n} \omega_{i_1 \dots i_k}\,
+                A(e^{i_1} \otimes \dots \otimes e^{i_k}) \\
+                &\overset{\textcolor{violet}{\text{def. di } \wedge}}{=}
+                \sum_{i_1, \dots, i_k = 1}^{n} \omega_{i_1 \dots i_k}\,
+                \frac{1}{k!}\, e^{i_1} \wedge \dots \wedge e^{i_k} \\
+                &\overset{\textcolor{violet}{\substack{
+                    \eqref{eq:linearmente_dipendenti_wedge} \\
+                    \text{Oss.~\ref{oss:annullamento_tensore_alternante_argomenti_ripetuti}}
+                }}}{=}
+                \frac{1}{k!}
+                \sum_{\substack{
+                    i_1, \dots, i_k = 1 \\
+                    \text{con indici a due a due distinti}
+                }}^{n}
+                \omega_{i_1 \dots i_k}\, e^{i_1} \wedge \dots \wedge e^{i_k} \\
+                &\overset{\textcolor{violet}{\substack{
+                    \text{riordino} \\
+                    \text{e permuto}
+                }}}{=}
+                \frac{1}{k!} \sum_{1 \leq i_1 < \dots < i_k \leq n} \quad
+                \Biggl( \sum_{\sigma \in G_k}
+                \omega_{i_{\sigma(1)} \dots i_{\sigma(k)}}\,
+                e^{i_{\sigma(1)}} \wedge \dots \wedge e^{i_{\sigma(k)}} \Biggr) \\
+                &\overset{\textcolor{violet}{\substack{
+                    \eqref{eq:permutazione_prodotto_esterno_1_forme} \\
+                    \omega \text{ alternante}
+                }}}{=}
+                \frac{1}{k!} \sum_{1 \leq i_1 < \dots < i_k \leq n} \quad
+                \Biggl( \sum_{\sigma \in G_k}
+                \varepsilon(\sigma)\, \omega_{i_1 \dots i_k}\,
+                \varepsilon(\sigma)\, e^{i_1} \wedge \dots \wedge e^{i_k} \Biggr) \\
+                &\overset{\textcolor{violet}{\substack{
+                    \varepsilon(\sigma)^2 = 1 \\
+                    \card(G_k) = k!
+                }}}{=}
+                \frac{1}{k!} \sum_{1 \leq i_1 < \dots < i_k \leq n}
+                k! \, \omega_{i_1 \dots i_k}\, e^{i_1} \wedge \dots \wedge e^{i_k} \\
+                &= \sum_{1 \leq i_1 < \dots < i_k \leq n}
+                \omega_{i_1 \dots i_k}\, e^{i_1} \wedge \dots \wedge e^{i_k}
+            \end{align*}
+            (dove nel terzo uguale i termini con indici ripetuti si annullano
+            poiché $e^{i_1} \wedge \dots \wedge e^{i_k} = 0$
+            \textcolor{violet}{per \eqref{eq:linearmente_dipendenti_wedge} e,
+            come ulteriore motivo, anche $\omega_{i_1 \dots i_k} = 0$ per
+            l'Oss.~\ref{oss:annullamento_tensore_alternante_argomenti_ripetuti};
+            nel quarto uguale ogni $k$-upla di indici distinti si ottiene in
+            modo unico permutando tramite $\sigma \in G_k$ una $k$-upla
+            strettamente crescente}; nel quinto si è usato che essendo $\omega$
+            alternante $\omega_{i_{\sigma(1)} \dots i_{\sigma(k)}}
+            = \omega(e_{i_{\sigma(1)}}, \dots, e_{i_{\sigma(k)}})
+            = \varepsilon(\sigma)\, \omega(e_{i_1}, \dots, e_{i_k})
+            = \varepsilon(\sigma)\, \omega_{i_1 \dots i_k}$).
+        \end{itemize}
+
+        Conseguentemente la dimensione di $\Lambda^k(V)$ coincide con il
+        numero delle combinazioni di $k$ elementi su $n$ \textcolor{violet}{(cioè il numero di sottoinsiemi di $k$ elementi
+        scelti tra $e^1, \dots, e^n$: senza ripetizioni perché il wedge si
+        annulla e senza ordine perché permutare cambia solo il segno)} ovvero
+        \[
+            \dim_{\mathbb{R}} \Lambda^k(V)
+            = \binom{n}{k}
+            = \frac{n!}{k! \, (n - k)!}
+        \]
+        \end{proof}
+
+        \begin{osservazione}[Spazio delle $\textcolor{verde}{n}$-forme $\Lambda^{\textcolor{verde}{n}}(V)$]
+        \label{oss:spazio_n_forme}
+        \mbox{}
+
+        Se $\dim_{\mathbb{R}} \textcolor{verde}{V} = n \geq 1$ e $\textcolor{verde}{k} = n$
+        allora $\dim_{\mathbb{R}} \Lambda^{\textcolor{verde}{n}}(V) = \binom{n}{n} = 1$.
+
+        Una base di $\Lambda^{\textcolor{verde}{n}}(V)$ è $(e^1 \wedge \dots \wedge e^n)$
+        quindi
+        \[
+            \omega \in \Lambda^{\textcolor{verde}{n}}(V)
+            \;\Rightarrow\;
+            \omega = \alpha\, e^1 \wedge \dots \wedge e^n
+            \qquad \text{con } \alpha = \omega(\textcolor{verde}{e_1, \dots, e_n})
+        \]
+        \end{osservazione}
+
+        \begin{esempio}[Forme su uno spazio di dimensione $3$]
+        \label{es:forme_dimensione_3}
+        \mbox{}
+
+        Sia $\dim_{\mathbb{R}} \textcolor{verde}{V} = 3$:
+        \begin{itemize}
+            \item $\dim_{\mathbb{R}} \Lambda^{\textcolor{verde}{1}}(V) = 3$
+            \textcolor{violet}{($\Lambda^1(V) = V^*$)} con base $(e^1, e^2, e^3)$
+            \item $\dim_{\mathbb{R}} \Lambda^{\textcolor{verde}{2}}(V)
+            = \binom{3}{2} = \frac{3!}{2!(3-2)!} = 3$ con base
+            $(e^1 \wedge e^2, e^1 \wedge e^3, e^2 \wedge e^3)$ \textcolor{violet}{(gli indici sono in ordine crescente)}.
+
+            Se $\omega \in \Lambda^{\textcolor{verde}{2}}(V)$ allora
+            \[
+                \omega = \omega_{12}\, e^1 \wedge e^2
+                + \omega_{13}\, e^1 \wedge e^3
+                + \omega_{23}\, e^2 \wedge e^3
+            \]
+            dove $\omega_{12} = \omega(\textcolor{verde}{e_1, e_2})$,
+            $\omega_{13} = \omega(\textcolor{verde}{e_1, e_3})$,
+            $\omega_{23} = \omega(\textcolor{verde}{e_2, e_3})$
+            \item $\dim_{\mathbb{R}} \Lambda^{\textcolor{verde}{3}}(V) = 1$
+            con base $(e^1 \wedge e^2 \wedge e^3)$
+        \end{itemize}
+        \end{esempio}
+
+        \begin{proposizione}[Anticommutatività graduata del prodotto esterno]
+        \label{prop:anticommutativita_graduata_prodotto_esterno}
+        \mbox{}
+
+        Se $\omega \in \Lambda^{\textcolor{verde}{h}}(V)$ ed
+        $\eta \in \Lambda^{\textcolor{verde}{k}}(V)$ allora
+        \begin{equation}
+        \label{eq:anticommutativita_graduata_prodotto_esterno}
+            \color{red} \omega \wedge \eta = (-1)^{\textcolor{verde}{h \cdot k}}\, \eta \wedge \omega
+        \end{equation}
+        In particolare in generale il prodotto esterno $\wedge$ \textcolor{red}{non} è commutativo.
+        \end{proposizione}
+        {\color{violet}
+        Se almeno uno tra $h$ e $k$ è pari, allora $(-1)^{h \cdot k} = 1$ e le due forme commutano
+        (una $2$-forma commuta con qualsiasi forma). 
+        
+        Se $h$ e $k$ sono entrambi dispari, allora
+        $\omega \wedge \eta = -\eta \wedge \omega$; in particolare, per ogni forma $\omega$ di grado dispari
+        vale sempre $\omega \wedge \omega = 0$ (mentre per una $2$-forma $\omega \wedge \omega$ può essere non nulla).
+        }
+\section{Campi tensoriali su una varietà differenziabile}
+        \textcolor{violet}{Finora abbiamo costruito l'algebra tensoriale su un
+        singolo spazio vettoriale reale $V$. In questa sezione trasportiamo
+        tutta la teoria su una varietà differenziabile $M$ scegliendo
+        $V = T_p M$ al variare di $p \in M$: oltre a definire i campi punto
+        per punto, introdurremo la condizione di differenziabilità (tramite le
+        carte locali) e passeremo dalla struttura di $\mathbb{R}$-spazio
+        vettoriale a quella di $\mathcal{F}(M)$-modulo.}
+
+        \begin{definizione}[Spazio tensoriale di tipo $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$ in un punto]
+        \label{def:spazio_tensoriale_punto}
+        \mbox{}
+
+        Sia $M$ una varietà differenziabile di dimensione $n \geq 1$.
+        Siano $p \in M$ e $\textcolor{hotpink}{r}, \textcolor{verde}{s} \in \mathbb{N}$.
+
+        Denotiamo con $\textcolor{red}{T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(p)}$
+        lo \textcolor{red}{spazio tensoriale di tipo
+        $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$} associato allo spazio
+        vettoriale $V = T_p M$:
+        \[
+            \color{red}
+            T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(p)
+            = \bigl\{ t \colon
+            \underbrace{T_p^* M \times \dots \times T_p^* M}_{\textcolor{hotpink}{r}\text{-volte}}
+            \times
+            \underbrace{T_p M \times \dots \times T_p M}_{\textcolor{verde}{s}\text{-volte}}
+            \longrightarrow \mathbb{R}
+            \mid t \text{ multilineare} \bigr\}
+        \]
+        In particolare:
+        \[
+            T^{\,\textcolor{hotpink}{1}}_{\textcolor{verde}{0}}(p) = T_p M
+            \qquad
+            T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{1}}(p) = T_p^* M
+            \qquad
+            T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{0}}(p) = \mathbb{R}
+        \]
+        \end{definizione}
+
+        \begin{definizione}[Campo tensoriale di tipo $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$ su $M$]
+        \label{def:campo_tensoriale_su_M}
+        \mbox{}
+
+        Si definisce \textcolor{red}{campo tensoriale di tipo
+        $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$ su $M$} una famiglia
+
+        $\textcolor{red}{t = (t_p)_{p \in M}}$ tale che
+        $\textcolor{red}{\forall p \in M \quad t_p \in T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(p)}$.
+        \end{definizione}
+
+        \begin{esempio}[Campi tensoriali fondamentali]
+        \label{es:campi_tensoriali_fondamentali}
+        \mbox{}
+
+        \begin{enumerate}
+            \item $X = (X_p)_{p \in M}$ campo vettoriale su $M$:
+            $\forall p \in M \quad X_p \in T_p M = T^{\,\textcolor{hotpink}{1}}_{\textcolor{verde}{0}}(p)$
+            quindi $X$ è un campo tensoriale di tipo $(\textcolor{hotpink}{1}, \textcolor{verde}{0})$
+            \item $\omega = (\omega_p)_{p \in M}$ $1$-forma su $M$:
+            $\forall p \in M \quad \omega_p \in T_p^* M = T^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{1}}(p)$
+            quindi $\omega$ è un campo tensoriale di tipo $(\textcolor{hotpink}{0}, \textcolor{verde}{1})$
+            \item $f = (f(p))_{p \in M}$ funzione $f \colon M \longrightarrow \mathbb{R}$:
+            è un campo tensoriale di tipo $(\textcolor{hotpink}{0}, \textcolor{verde}{0})$
+        \end{enumerate}
+        \textcolor{violet}{(Il concetto di campo tensoriale unifica quindi
+        funzioni, campi vettoriali e $1$-forme in un'unica famiglia.)}
+        \end{esempio}
+        \newpage
+        \begin{definizione}[Funzioni componenti di un campo tensoriale]
+        \label{def:funzioni_componenti_campo_tensoriale}
+        \mbox{}
+
+        Sia $(U, \varphi)$ una carta di coordinate $x^1, \dots, x^n$.
+        
+        Per ogni $p \in U$ sappiamo che
+        $\bigl\{\bigl(\frac{\partial}{\partial x^i}\bigr)_p\bigr\}_{1 \leq i \leq n}$
+        è base di $T_p M$ e $\bigl\{(dx^i)_p\bigr\}_{1 \leq i \leq n}$ è la base duale
+        di $T_p^* M$, quindi
+        \textcolor{violet}{(per la Prop.~\ref{prop:base_spazio_tensoriale_tipo_rs}
+        applicata a $V = T_p M$)}
+        \[
+            \left(
+                \left(\frac{\partial}{\partial x^{i_1}}\right)_p \otimes \dots \otimes
+                \left(\frac{\partial}{\partial x^{i_r}}\right)_p \otimes
+                (dx^{j_1})_p \otimes \dots \otimes (dx^{j_s})_p
+            \right)_{(i_1, \dots, i_r, j_1, \dots, j_s) \in I^{r+s}}
+        \]
+        è base di $T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(p)$.
+
+        Sia $t = (t_p)_{p \in M}$ un campo tensoriale di tipo
+        $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$ su $M$. Per ogni $p \in U$
+        \textcolor{violet}{(per \eqref{eq:sviluppo_tensore_base_tensoriale})}:
+        \[
+            t_p = \sum_{\substack{i_1, \dots, i_r = 1 \\ j_1, \dots, j_s = 1}}^{n}
+            t^{\,i_1 \dots i_r}_{j_1 \dots j_s}(p)\,
+            \left(\frac{\partial}{\partial x^{i_1}}\right)_p \otimes \dots \otimes
+            \left(\frac{\partial}{\partial x^{i_r}}\right)_p \otimes
+            (dx^{j_1})_p \otimes \dots \otimes (dx^{j_s})_p
+        \]
+        Restano definite le funzioni
+        \textcolor{violet}{(per \eqref{eq:componenti_tensore_base_tensoriale})}
+        \[
+            \color{red}
+            t^{\,i_1 \dots i_r}_{j_1 \dots j_s} \colon U \longrightarrow \mathbb{R}
+            \qquad
+            p \longmapsto t^{\,i_1 \dots i_r}_{j_1 \dots j_s}(p)
+            = t_p\!\left(
+                (dx^{i_1})_p, \dots, (dx^{i_r})_p,
+                \left(\frac{\partial}{\partial x^{j_1}}\right)_p, \dots,
+                \left(\frac{\partial}{\partial x^{j_s}}\right)_p
+            \right)
+        \]
+        dette \textcolor{red}{funzioni componenti} di $t$ in $(U, \varphi)$.
+        \end{definizione}
+
+        \begin{definizione}[Campo tensoriale differenziabile]
+        \label{def:campo_tensoriale_differenziabile}
+        \mbox{}
+
+        Si dice che $\textcolor{red}{t}$ è un \textcolor{red}{campo tensoriale
+        differenziabile} se \textcolor{red}{le sue funzioni componenti rispetto a
+        una qualsiasi carta sono differenziabili}.
+
+        \textcolor{violet}{(Il campo $t = (t_p)_{p \in M}$ è quindi un oggetto
+        definito globalmente su $M$, ma la sua regolarità si verifica
+        localmente controllando la differenziabilità delle $n^{r+s}$ funzioni
+        reali $t^{\,i_1 \dots i_r}_{j_1 \dots j_s}$ su ogni carta.)}
+        \end{definizione}
+
+        \begin{definizione}[Campo tensoriale su un aperto $A \subset M$]
+        \label{def:campo_tensoriale_su_aperto}
+        \mbox{}
+
+        Se $A \subset M$ è aperto un \textcolor{red}{campo tensoriale di tipo
+        $(\textcolor{hotpink}{r}, \textcolor{verde}{s})$ su $A$} è una famiglia
+        $\textcolor{red}{t = (t_p)_{p \in A}}$ tale che
+        $\textcolor{red}{\forall p \in A \quad t_p \in T^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(p)}$.
+
+        Si dice che $\textcolor{red}{t}$ è \textcolor{red}{differenziabile} se
+        \textcolor{red}{per ogni carta locale $(U, \varphi)$ tale che
+        $U \cap A \neq \emptyset$ le funzioni componenti di $t$ su $U \cap A$ sono
+        differenziabili}.
+        \end{definizione}
+
+        \textbf{Notazione:} poniamo
+        \[
+            \color{red}
+            \mathcal{T}^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(M)
+            := \bigl\{ t = (t_p)_{p \in M} \mid t \text{ è campo tensoriale
+            differenziabile di tipo } (\textcolor{hotpink}{r}, \textcolor{verde}{s}) \bigr\}
+        \]
+
+        \begin{esempio}[Spazi di campi tensoriali differenziabili]
+        \label{es:spazi_campi_tensoriali_differenziabili}
+        \mbox{}
+
+        \begin{enumerate}
+            \item $\mathcal{T}^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{0}}(M) = \mathcal{F}(M)$
+            \item $\mathcal{T}^{\,\textcolor{hotpink}{1}}_{\textcolor{verde}{0}}(M) = \mathcal{X}(M)$
+            \item $\mathcal{T}^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{1}}(M) = \Lambda^{\textcolor{verde}{1}}(M)$
+        \end{enumerate}
+        \end{esempio}
+
+        \begin{osservazione}[Struttura di $\mathcal{F}(M)$-modulo e prodotto tensoriale]
+        \label{oss:struttura_modulo_e_prodotto_tensoriale_campi}
+        \mbox{}
+
+        $\mathcal{T}^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(M)$ ha struttura
+        di $\mathcal{F}(M)$-modulo (oltre che di $\mathbb{R}$-spazio vettoriale) dove
+        per $t = (t_p)_{p \in M}$, $t' = (t'_p)_{p \in M} \in
+        \mathcal{T}^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(M)$,
+        $\alpha \in \mathbb{R}$ ed $f \in \mathcal{F}(M)$:
+        \[
+            t + t' = (t_p + t'_p)_{p \in M}
+            \qquad
+            \alpha t = (\alpha t_p)_{p \in M}
+            \qquad
+            f t = (f(p) t_p)_{p \in M}
+        \]
+        Inoltre se $t = (t_p)_{p \in M} \in
+        \mathcal{T}^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(M)$ e
+        $t' = (t'_p)_{p \in M} \in
+        \mathcal{T}^{\,\textcolor{hotpink}{r'}}_{\textcolor{verde}{s'}}(M)$ si definisce
+        il prodotto tensoriale
+        \[
+            t \otimes t' = (t_p \otimes t'_p)_{p \in M}
+            \in \mathcal{T}^{\,\textcolor{hotpink}{r+r'}}_{\textcolor{verde}{s+s'}}(M)
+        \]
+        \textcolor{violet}{(Attenzione alla differenza: $\alpha t$ e $ft$ sono
+        le leggi esterne dello spazio vettoriale e del modulo e lasciano
+        invariato il tipo $(r, s)$; il prodotto tensoriale $\otimes$ combina
+        invece due campi cambiando il tipo in $(r + r', s + s')$, quindi non è
+        un'operazione interna a un singolo
+        $\mathcal{T}^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(M)$.)}
+        \end{osservazione}
+
+        \begin{osservazione}[Espressione locale di un campo tensoriale]
+        \label{oss:espressione_locale_campo_tensoriale}
+        \mbox{}
+
+        Se $(U, \varphi)$ è una carta locale e $t = (t_p)_{p \in M} \in
+        \mathcal{T}^{\,\textcolor{hotpink}{r}}_{\textcolor{verde}{s}}(M)$ allora
+        localmente:
+        \[
+            t|_U = \sum_{\substack{i_1, \dots, i_r = 1 \\ j_1, \dots, j_s = 1}}^{n}
+            t^{\,i_1 \dots i_r}_{j_1 \dots j_s}\,
+            \frac{\partial}{\partial x^{i_1}} \otimes \dots \otimes
+            \frac{\partial}{\partial x^{i_r}} \otimes
+            dx^{j_1} \otimes \dots \otimes dx^{j_s}
+        \]
+        \textcolor{violet}{(Passiamo dalla scrittura puntuale di $t_p$ a
+        un'identità tra campi su $U$: qui $\frac{\partial}{\partial x^{i_h}}$
+        sono campi vettoriali locali su $U$, $dx^{j_l}$ sono $1$-forme locali
+        su $U$ e i coefficienti $t^{\,i_1 \dots i_r}_{j_1 \dots j_s} \in
+        \mathcal{F}(U)$ moltiplicano ciascun prodotto tensoriale nel senso
+        dell'$\mathcal{F}(U)$-modulo.)}
+        \end{osservazione}
+    \section{Forme differenziali e algebra di Grassmann}
+        \textcolor{violet}{Ripetiamo il passaggio da $V$ a $T_p M$ per i
+        tensori alternanti e il prodotto wedge: isoliamo le $k$-forme
+        differenziabili in $\mathcal{T}^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(M)$,
+        ne scriviamo l'espressione locale su carta e infine raccogliamo tutti i
+        gradi nella somma diretta $\Lambda(M)$ per rendere $\wedge$
+        un'operazione interna.}
+
+        \begin{definizione}[Campi tensoriali simmetrici e alternanti]
+        \label{def:campo_tensoriale_simmetrico_alternante}
+        \mbox{}
+
+        Sia $t = (t_p)_{p \in M} \in
+        \mathcal{T}^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(M)$.
+        $\textcolor{red}{t}$ si dice:
+        \begin{enumerate}
+            \item \textcolor{red}{simmetrico} se
+            \textcolor{red}{$\forall p \in M \quad t_p$ è simmetrico}
+            \item \textcolor{red}{alternante} se
+            \textcolor{red}{$\forall p \in M \quad t_p$ è alternante}
+        \end{enumerate}
+        \end{definizione}
+
+        \textbf{Notazione:} poniamo $\forall \textcolor{verde}{k} \geq 2$
+        \[
+            \Lambda^{\textcolor{verde}{k}}(M)
+            := \bigl\{ \omega \in
+            \mathcal{T}^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(M)
+            \mid \omega \text{ è alternante} \bigr\}
+        \]
+        \textcolor{violet}{(Per completare tutti i gradi si usano poi
+        $\Lambda^0(M) = \mathcal{F}(M)$ e $\Lambda^1(M) =
+        \mathcal{T}^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{1}}(M)$.)}
+
+        \begin{osservazione}[Struttura algebrica di $\Lambda^{\textcolor{verde}{k}}(M)$]
+        \label{oss:struttura_Lambda_k_M}
+        \mbox{}
+
+        $\Lambda^{\textcolor{verde}{k}}(M)$ è un $\mathbb{R}$-spazio vettoriale
+        ed un $\mathcal{F}(M)$-modulo
+        \textcolor{violet}{(come sottospazio e sottomodulo di
+        $\mathcal{T}^{\,\textcolor{hotpink}{0}}_{\textcolor{verde}{k}}(M)$,
+        poiché somma e prodotto per scalare o funzione preservano l'alternanza
+        in ogni punto $p$)}.
+        \end{osservazione}
+
+        \begin{definizione}[$\textcolor{verde}{k}$-forma differenziabile su $M$]
+        \label{def:k_forma_differenziabile}
+        \mbox{}
+
+        Ogni elemento di $\textcolor{red}{\Lambda^{\textcolor{verde}{k}}(M)}$
+        è detto \textcolor{red}{$\textcolor{verde}{k}$-forma differenziabile} su $M$.
+        \end{definizione}
+
+        \begin{osservazione}[$\textcolor{verde}{k}$-forme come applicazioni $\mathcal{F}(M)$-multilineari]
+        \label{oss:k_forma_applicazione_multilineare}
+        \mbox{}
+
+        Ogni $\textcolor{verde}{k}$-forma differenziabile
+        $\omega \in \Lambda^{\textcolor{verde}{k}}(M)$ si può riguardare come
+        applicazione $\mathcal{F}(M)$-multilineare
+        \[
+            \omega \colon
+            \underbrace{\mathcal{X}(M) \times \dots \times \mathcal{X}(M)}_{\textcolor{verde}{k}\text{-volte}}
+            \longrightarrow \mathcal{F}(M)
+        \]
+        dove per ogni $X_1, \dots, X_k \in \mathcal{X}(M)$ la funzione
+        $\omega(X_1, \dots, X_k) \colon M \longrightarrow \mathbb{R}$ è definita da
+        \[
+            \forall p \in M \qquad
+            \omega(X_1, \dots, X_k)(p) = \omega_p(X_{1p}, \dots, X_{kp})
+        \]
+        con $\omega_p \colon T_p M \times \dots \times T_p M \longrightarrow \mathbb{R}$.
+
+        \textcolor{violet}{(È la doppia lettura di $\omega$: famiglia puntuale
+        $(\omega_p)_{p \in M}$ oppure mappa globale alternante che a $k$ campi
+        vettoriali associa una funzione differenziabile; la
+        $\mathcal{F}(M)$-multilinearità segue dal fatto che la definizione è
+        puntuale.)}
+        \end{osservazione}
+
+        \begin{definizione}[Prodotto esterno di forme differenziabili]
+        \label{def:prodotto_wedge_forme_differenziabili}
+        \mbox{}
+
+        Se $\omega = (\omega_p)_{p \in M} \in \Lambda^{\textcolor{verde}{k}}(M)$
+        ed $\eta = (\eta_p)_{p \in M} \in \Lambda^{\textcolor{verde}{h}}(M)$
+        definiamo il \textcolor{red}{prodotto wedge} (o esterno)
+        \[
+            \color{red}
+            \omega \wedge \eta := (\omega_p \wedge \eta_p)_{p \in M}
+            \in \Lambda^{\textcolor{verde}{k+h}}(M)
+        \]
+        \textcolor{violet}{(Definito punto per punto, preserva la
+        differenziabilità e somma i gradi; proprio perché cambia il grado da
+        $k, h$ a $k+h$ non è ancora un'operazione interna a un singolo
+        $\Lambda^k(M)$.)}
+        \end{definizione}
+
+        \begin{osservazione}[Espressione locale di una $\textcolor{verde}{k}$-forma differenziabile]
+        \label{oss:espressione_locale_k_forma}
+        \mbox{}
+
+        Se $\omega \in \Lambda^{\textcolor{verde}{k}}(M)$ e $(U, \varphi)$ è una
+        carta locale allora per ogni $p \in U$
+        \textcolor{violet}{(per la Prop.~\ref{prop:base_e_dimensione_Lambda_k}
+        e \eqref{eq:sviluppo_k_forma_base_wedge} applicate a $V = T_p M$)}:
+        \[
+            \omega_p = \sum_{1 \leq i_1 < \dots < i_k \leq n}
+            \omega_{i_1 \dots i_k}(p)\,
+            \underbrace{(dx^{i_1})_p \wedge \dots \wedge (dx^{i_k})_p}_{\text{base di } \Lambda^k(T_p M)}
+        \]
+        con
+        \[
+            \omega_{i_1 \dots i_k}(p)
+            = \omega_p\!\left(
+                \left(\frac{\partial}{\partial x^{i_1}}\right)_p, \dots,
+                \left(\frac{\partial}{\partial x^{i_k}}\right)_p
+            \right)
+        \]
+        Pertanto localmente:
+        \begin{equation}
+        \label{eq:espressione_locale_k_forma}
+            \omega|_U = \sum_{1 \leq i_1 < \dots < i_k \leq n}
+            \omega_{i_1 \dots i_k}\, dx^{i_1} \wedge \dots \wedge dx^{i_k}
+        \end{equation}
+        Se $\textcolor{verde}{k} = n$ si ha $\dim_{\mathbb{R}} \Lambda^{\textcolor{verde}{n}}(T_p M) = 1$
+        \textcolor{violet}{(per l'Oss.~\ref{oss:spazio_n_forme}, quindi
+        localmente $\omega|_U = \omega_{1 \dots n}\, dx^1 \wedge \dots \wedge dx^n$;
+        attenzione: come $\mathbb{R}$-spazio vettoriale $\Lambda^n(M)$ non ha
+        dimensione $1$, ma è $\Lambda^n(T_p M)$ ad avere dimensione $1$ in ogni
+        punto $p$)}.
+        \end{osservazione}
+
+        \begin{proposizione}[Proprietà del prodotto esterno di forme differenziabili]
+        \label{prop:proprieta_prodotto_esterno_forme_differenziabili}
+        \mbox{}
+
+        \begin{enumerate}
+            \item $\forall \textcolor{verde}{k} > n \qquad
+            \Lambda^{\textcolor{verde}{k}}(M) = \{0\}$
+            \item $\forall \omega \in \Lambda^{\textcolor{verde}{h}}(M) \quad
+            \forall \eta \in \Lambda^{\textcolor{verde}{k}}(M) \quad
+            \forall \vartheta \in \Lambda^{\textcolor{verde}{l}}(M)$:
+            \[
+                \omega \wedge (\eta \wedge \vartheta) = (\omega \wedge \eta) \wedge \vartheta
+            \]
+            \item $\forall \omega, \omega' \in \Lambda^{\textcolor{verde}{h}}(M) \quad
+            \forall \eta, \eta' \in \Lambda^{\textcolor{verde}{k}}(M)$:
+            \begin{align*}
+                (\omega + \omega') \wedge \eta &= \omega \wedge \eta + \omega' \wedge \eta \\
+                \omega \wedge (\eta + \eta') &= \omega \wedge \eta + \omega \wedge \eta'
+            \end{align*}
+            \item $\forall \omega \in \Lambda^{\textcolor{verde}{h}}(M) \quad
+            \forall \eta \in \Lambda^{\textcolor{verde}{k}}(M) \quad
+            \forall f \in \mathcal{F}(M) \quad
+            \forall \alpha \in \mathbb{R}$:
+            \begin{align*}
+                \alpha (\omega \wedge \eta) &= (\alpha \omega) \wedge \eta = \omega \wedge (\alpha \eta) \\
+                f (\omega \wedge \eta) &= (f \omega) \wedge \eta = \omega \wedge (f \eta)
+            \end{align*}
+            \item $\forall \omega \in \Lambda^{\textcolor{verde}{h}}(M) \quad
+            \forall \eta \in \Lambda^{\textcolor{verde}{k}}(M)$:
+            \[
+                \omega \wedge \eta = (-1)^{\textcolor{verde}{h \cdot k}}\, \eta \wedge \omega
+            \]
+            \item $\forall \omega_1, \dots, \omega_k \in \Lambda^{\textcolor{verde}{1}}(M) \quad
+            \forall \sigma \in G_k$:
+            \[
+                \omega_{\sigma(1)} \wedge \dots \wedge \omega_{\sigma(k)}
+                = \varepsilon(\sigma)\, \omega_1 \wedge \dots \wedge \omega_k
+            \]
+        \end{enumerate}
+        \textcolor{violet}{(Tutte le proprietà seguono punto per punto dalle
+        corrispondenti proprietà algebriche su $V = T_p M$, in particolare la 5
+        dalla Prop.~\ref{prop:anticommutativita_graduata_prodotto_esterno} e la
+        6 dalla Prop.~\ref{prop:prodotto_esterno_1_forme}.)}
+        \end{proposizione}
+
+        \begin{definizione}[Algebra di Grassmann di $M$]
+        \label{def:algebra_di_grassmann}
+        \mbox{}
+
+        Si consideri lo spazio vettoriale reale
+        \[
+            \color{red}
+            \Lambda(M) := \bigoplus_{k=0}^{n} \Lambda^{\textcolor{verde}{k}}(M)
+        \]
+        \textcolor{violet}{(con $\Lambda^0(M) = \mathcal{F}(M)$; la somma
+        diretta si ferma a $n$ perché $\Lambda^k(M) = \{0\}$ per ogni $k > n$)}.
+        $\Lambda(M)$ si munisce della legge di composizione interna
+        \[
+            \wedge \colon \Lambda(M) \times \Lambda(M) \longrightarrow \Lambda(M)
+        \]
+        tale che per ogni $\omega = \sum_{k=0}^{n} \omega^k$ ed
+        $\omega' = \sum_{k=0}^{n} \omega'^k \in \Lambda(M)$:
+        \[
+            \color{red}
+            \omega \wedge \omega' := \sum_{h, k = 0}^{n} \omega^h \wedge \omega'^k
+        \]
+        $\textcolor{red}{(\Lambda(M), +, \cdot, \wedge)}$ è un'algebra associativa
+        detta \textcolor{red}{algebra di Grassmann} di $M$.
+
+        {\color{violet}
+        Scopo della somma diretta: raccogliendo tutte le $k$-forme in un unico
+        spazio il prodotto $\wedge$ diventa finalmente un'operazione interna,
+        con $\omega^h \wedge \omega'^k = 0$ appena $h + k > n$ (per la
+        Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili},
+        punto~1). In particolare per le $0$-forme il prodotto esterno coincide
+        con il prodotto dell'$\mathcal{F}(M)$-modulo:
+        \begin{equation}
+        \label{eq:prodotto_esterno_0_forma}
+            \forall f \in \Lambda^0(M) = \mathcal{F}(M) \quad
+            \forall \omega \in \Lambda(M) \qquad
+            f \wedge \omega = f \omega = \omega \wedge f
+        \end{equation}
+        }
+        \end{definizione}
+    \section{Varietà orientabili}
+        \label{sec:varieta_orientabili}
+        \begin{definizione}[Varietà orientabile e atlante orientato]
+        \label{def:varieta_orientabile_atlante_orientato}
+        \mbox{}
+
+        Una varietà differenziabile $\textcolor{red}{M}$ si dice
+        \textcolor{red}{orientabile} se esiste un atlante differenziabile
+        $\mathcal{A} = \{(U_\alpha, \varphi_\alpha)\}_\alpha$ tale che per ogni
+        coppia di carte $(U_\alpha, \varphi_\alpha)$ e $(U_\beta, \varphi_\beta)$
+        di $\mathcal{A}$ con $U_\alpha \cap U_\beta \neq \emptyset$ si abbia
+        \begin{gather*}
+         \color{red}
+         \det\bigl(J(\varphi_\beta \circ \varphi_\alpha^{-1})_{\varphi_\alpha(p)}\bigr) > 0
+         \qquad \forall p \in U_\alpha \cap U_\beta \\
+         \color{violet}
+         \iff \det\bigl(J(\varphi_\alpha \circ \varphi_\beta^{-1})_{\varphi_\beta(p)}\bigr) > 0
+         \qquad \forall p \in U_\alpha \cap U_\beta
+        \end{gather*}
+        Un tale atlante si dice \textcolor{red}{atlante orientato}.
+        \end{definizione}
+
+        \begin{esempio}[Basi coordinate concordi sulle varietà orientabili]
+        \label{es:basi_coordinate_concordi_varieta_orientabili}
+        \mbox{}
+
+        È un esercizio controllare che per ogni punto $p$ tutte le basi
+        coordinate dello spazio tangente $T_p M$ associate alle carte di un
+        fissato atlante orientato passanti per questo punto sono basi concordi
+        tra loro \textcolor{blu}{(si ricordi che la matrice di passaggio da una
+        base coordinata ad un'altra è la matrice Jacobiana della funzione di
+        transizione
+        \textcolor{violet}{\eqref{eq:cambio_di_base_tra_basi_coordinate}})}.
+
+        { \color{violet}
+        Ciò significa che per ogni coppia di carte $(U_\alpha, \varphi_\alpha)$
+        e $(U_\beta, \varphi_\beta)$ dell'atlante orientato con
+        $U_\alpha \cap U_\beta \neq \emptyset$ e $\forall p \in U_\alpha \cap U_\beta$
+        le basi coordinate ordinate
+        $\mathcal{B}_\alpha = \bigl(\bigl(\frac{\partial}{\partial x^i_\alpha}\bigr)_p\bigr)_{1 \leq i \leq n}$
+        e
+        $\mathcal{B}_\beta = \bigl(\bigl(\frac{\partial}{\partial x^i_\beta}\bigr)_p\bigr)_{1 \leq i \leq n}$
+        sono concordi tra loro
+        (poiché per \eqref{eq:cambio_di_base_tra_basi_coordinate}
+        si ha $\det(M_{\mathcal{B}_\beta \mathcal{B}_\alpha})
+        = \det\bigl(J(\varphi_\beta \circ \varphi_\alpha^{-1})_{\varphi_\alpha(p)}\bigr) > 0$).}
+
+        Pertanto su una varietà orientabile è possibile assegnare in modo
+        coerente un'orientazione a tutti gli spazi tangenti.
+        \end{esempio}
+
+        \textcolor{violet}{Non tutte le varietà sono orientabili: ad esempio la
+        bottiglia di Klein e il nastro di Möbius non lo sono. Esistono vari
+        criteri, per esempio per le superfici in $\mathbb{R}^3$ dire che la
+        superficie è orientabile equivale a dire che ammette un campo vettoriale
+        normale differenziabile e mai nullo (o unitario) globalmente definito;
+        non li analizzeremo qui.}
+        \begin{definizione}[Orientazioni di una varietà orientabile]
+        \label{def:orientazione_varieta_orientabile}
+        \mbox{}
+
+        Se $\textcolor{red}{M}$ è una varietà differenziabile
+        \textcolor{red}{orientabile} \textcolor{violet}{(connessa)} si
+        considera l'insieme $\textcolor{red}{\mathcal{O}}$ di tutti gli atlanti
+        differenziabili orientati su $M$ e si definisce su $\mathcal{O}$ la
+        relazione di equivalenza
+        \[
+            \color{red}
+            \mathcal{A} \sim \mathcal{A}' \iff \mathcal{A} \cup \mathcal{A}' \in \mathcal{O}
+        \]
+        Vi sono esattamente \textcolor{red}{due classi di equivalenza} dette
+        \textcolor{red}{orientazioni di $M$}.
+
+        {\color{violet}
+        (Perché esattamente $2$ classi se $M$ è connessa: ogni funzione di
+        transizione tra carte di $\mathcal{A}$ e $\mathcal{A}'$ è un
+        diffeomorfismo, quindi il determinante Jacobiano è continuo e mai nullo
+        in quanto il differenziale è un isomorfismo per
+        \eqref{eq:differenziale_tra_varieta_diffeomorfismo}. Poiché $M$ è
+        connessa il segno del determinante è costante su tutta $M$: o è sempre
+        $> 0$ ($\mathcal{A} \sim \mathcal{A}'$) oppure è sempre $< 0$; inoltre
+        due atlanti $\mathcal{A}'$ e $\mathcal{A}''$ entrambi con segno $< 0$
+        rispetto ad $\mathcal{A}$ hanno prodotto dei determinanti $> 0$ tra
+        loro e ricadono nella stessa seconda classe. In generale se $M$ ha $k$
+        componenti connesse le orientazioni sono $2^k$.)}
+        \end{definizione}
+
+        \begin{esempio}[Orientabilità di $\mathbb{R}^n$ e degli spazi vettoriali reali]
+        \label{es:orientabilita_Rn_spazi_vettoriali}
+        \mbox{}
+
+        È evidente che $\mathbb{R}^n$ è una varietà orientabile in quanto
+        l'atlante costituito dalla sola carta banale
+        $(\mathbb{R}^n, id_{\mathbb{R}^n})$ è un atlante orientato.
+
+        Ciò vale più in generale per ogni varietà che ammetta una carta
+        definita globalmente ad esempio per ogni spazio vettoriale reale $V$
+        di dimensione finita.
+        \end{esempio}
+        \begin{esempio}[Orientabilità delle sfere $S^n$ con $n \geq 2$]
+        \label{es:orientabilita_sfere}
+        \mbox{}
+
+        Le sfere $S^n$ ($n \geq 2$) sono tutte orientabili: consideriamo
+        l'atlante costituito dalle due carte $(A, \varphi)$ e $(B, \psi)$ date
+        dalle proiezioni stereografiche
+        \[
+            \varphi \colon S^n \setminus \{N\} \longrightarrow \mathbb{R}^n
+            \qquad
+            \psi \colon S^n \setminus \{S\} \longrightarrow \mathbb{R}^n
+        \]
+        dove $N \neq S$ sono due punti fissati di $S^n$ e notiamo che
+        l'intersezione dei domini $A = S^n \setminus \{N\}$ e
+        $B = S^n \setminus \{S\}$ di queste carte è omeomorfa allo spazio che
+        si ottiene privando $\mathbb{R}^n$ di un punto.
+
+        Quindi $A \cap B \overset{\text{omeomorfo}}{\simeq}
+        \mathbb{R}^n \setminus \{x_0\}$ è connesso (per archi), la funzione 
+        \[
+        \begin{aligned}
+            \det\bigl(J(\psi \circ \varphi^{-1})\bigr) \colon{}
+                & A \cap B \longrightarrow \mathbb{R} \\
+                & p \longmapsto \det\bigl(J(\psi \circ \varphi^{-1})_{\varphi(p)}\bigr)
+        \end{aligned}
+        \]
+        è continua su $A \cap B$ e assume valori sempre non nulli
+        \textcolor{violet}{(poiché $\psi \circ \varphi^{-1}$ è un
+        diffeomorfismo)}. 
+        
+        Per il \textcolor{hotpink}{Teorema degli zeri} si ha
+        sempre
+        \[
+            \textcolor{verde}{\det\bigl(J(\psi \circ \varphi^{-1})\bigr) > 0}
+            \qquad \text{oppure} \qquad
+            \textcolor{amber!90!black}{\det\bigl(J(\psi \circ \varphi^{-1})\bigr) < 0}
+        \]
+
+        \textcolor{verde}{Nel primo caso l'atlante considerato risulta
+        orientato.}
+
+        {\color{amber!90!black}
+        Nel secondo caso è sufficiente considerare l'atlante
+        $\{(A, \varphi), (B, \overline{\psi})\}$ dove $(B, \overline{\psi})$ è
+        la carta ottenuta modificando $(B, \psi)$ sostituendo $\psi$ con il
+        diffeomorfismo $\overline{\psi} \colon B \longrightarrow \mathbb{R}^n$:
+        \[
+            \overline{\psi} := L \circ \psi
+        \]
+        dove $L \colon \mathbb{R}^n \longrightarrow \mathbb{R}^n$ è
+        l'isomorfismo lineare
+        \begin{equation}
+        \label{eq:isomorfismo_inversione_orientazione}  
+        L(x_1, \dots, x_n) := (-x_1, x_2, \dots, x_n)
+        \end{equation}
+        Questo nuovo atlante è orientato poiché
+        \begin{align*}
+            \det\bigl(J(\overline{\psi} \circ \varphi^{-1})\bigr)
+            &= \det\bigl(J(L \circ \psi \circ \varphi^{-1})\bigr) \\
+            &= \det\bigl(J(L)\bigr) \cdot \det\bigl(J(\psi \circ \varphi^{-1})\bigr) \\
+            &= -\det\bigl(J(\psi \circ \varphi^{-1})\bigr) > 0
+        \end{align*}
+        \textcolor{violet}{(in quanto $\det(J(L)) = -1$ inverte il segno del
+        determinante Jacobiano di
+        $\overline{\psi} \circ \varphi^{-1} = L \circ \psi \circ \varphi^{-1}$)}.}
+        \end{esempio}
+
+        \begin{esempio}[Orientabilità di $TM$: è sempre orientabile anche se $M$ non lo è]
+        \label{es:orientabilita_fibrato_tangente}
+        \mbox{}
+
+        Il fibrato tangente $TM$ di qualsiasi varietà è sempre orientabile.
+
+        Infatti l'atlante $\{(\pi^{-1}(U_\alpha), \Phi_\alpha)\}$ standard su
+        $TM$ costruito nella
+        Sez.~\ref{sec:fibrato_tangente_varieta_differenziabile} a partire da un
+        fissato atlante $\mathcal{A} = \{(U_\alpha, \varphi_\alpha)\}$ di $M$ è
+        sempre orientato (anche se non lo è $\mathcal{A}$): sappiamo infatti che
+        si ha $\det\bigl(J(\Phi_\beta \circ \Phi_\alpha^{-1})_{(x, \xi)}\bigr) > 0$
+        per ogni $(x, \xi) \in \varphi_\alpha(U_\alpha \cap U_\beta) \times \mathbb{R}^n$
+        in virtù del
+        Lemma~\ref{lem:diffeomorfismo_indotto_su_prodotto_aperto_Rn} e della
+        \eqref{eq:funzione_transizione_carte_subordinate_TM}.
+        \end{esempio}
+        \newpage
+        \begin{osservazione}[Legge di trasformazione delle $n$-forme coordinate]
+        \label{oss:n_forme_coordinate_cambio_carta}
+        \mbox{}
+
+        \textcolor{violet}{Sappiamo che se abbiamo uno spazio vettoriale $V$ di dimensione $n$ lo spazio delle $n$-forme 
+        $\Lambda^n(V)$ su di esso è
+        uno spazio vettoriale di dimensione $1$, generato dal prodotto wedge di una base del duale.}
+
+        Nel seguito per ogni carta locale $(U_\alpha, \varphi_\alpha)$
+        \textcolor{violet}{(di coordinate locali
+        $x_\alpha^1, \dots, x_\alpha^n$)} di un fissato atlante differenziabile
+        denoteremo con $\Omega_\alpha$ la $n$-forma mai nulla su $U_\alpha$
+        \textcolor{violet}{(Oss.~\ref{oss:spazio_n_forme})} definita da
+        \begin{equation}
+        \label{eq:n_forma_coordinata_carta}
+            \Omega_\alpha := dx_\alpha^1 \wedge \dots \wedge dx_\alpha^n \in \Lambda^n(U_\alpha)
+        \end{equation}
+        Date due carte locali $(U_\alpha, \varphi_\alpha)$ e
+        $(U_\beta, \varphi_\beta)$ con $U_\alpha \cap U_\beta \neq \emptyset$
+        le corrispondenti $n$-forme $\Omega_\alpha$ e $\Omega_\beta$ sono tra
+        loro correlate come segue:
+        \begin{equation}
+        \label{eq:relazione_n_forme_coordinate_cambio_carta}
+            \Omega_\alpha = \det\bigl(J(\varphi_\alpha \circ \varphi_\beta^{-1})\bigr)\, \Omega_\beta
+            \qquad \text{su } U_\alpha \cap U_\beta
+        \end{equation}
+        Qui $\det\bigl(J(\varphi_\alpha \circ \varphi_\beta^{-1})\bigr)$ denota
+        la funzione che a ogni punto $p$ associa il determinante Jacobiano di
+        $\varphi_\alpha \circ \varphi_\beta^{-1}$ calcolato in $\varphi_\beta(p)$.
+
+        {\color{verde}
+        Ciò si ottiene direttamente applicando puntualmente le proprietà
+        algebriche del prodotto wedge di $1$-forme
+        \textcolor{violet}{(Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}
+        e Prop.~\ref{prop:prodotto_esterno_1_forme})} tenendo conto del fatto
+        che sull'intersezione dei due domini abbiamo
+        \textcolor{violet}{(Oss.~\ref{oss:cambio_coordinate_base_duale})}
+        \[
+            dx_\alpha^i = \sum_{j=1}^{n} \frac{\partial x_\alpha^i}{\partial x_\beta^j}\, dx_\beta^j
+        \]
+        ed inoltre per ogni $p \in U_\alpha \cap U_\beta$ il determinante
+        $\det\!\left(\dfrac{\partial x_\alpha^i}{\partial x_\beta^j}(p)\right)$
+        coincide com'è noto con il determinante Jacobiano
+        $\det\bigl(J(\varphi_\alpha \circ \varphi_\beta^{-1})_{\varphi_\beta(p)}\bigr)$.}
+
+        {\color{violet}
+        Esplicitando la sostituzione su $U_\alpha \cap U_\beta$:
+        \begin{align*}
+            \Omega_\alpha
+            &\overset{\substack{
+                \hphantom{\text{Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}}} \\
+                \eqref{eq:n_forma_coordinata_carta}
+            }}{=}
+                dx_\alpha^1 \wedge \dots \wedge dx_\alpha^n 
+            \overset{\substack{
+                \hphantom{\text{Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}}} \\
+                \text{Oss.~\ref{oss:cambio_coordinate_base_duale}}
+            }}{=}
+                \left(\sum_{j_1=1}^{n} \frac{\partial x_\alpha^1}{\partial x_\beta^{j_1}}\, dx_\beta^{j_1}\right)
+                \wedge \dots \wedge
+                \left(\sum_{j_n=1}^{n} \frac{\partial x_\alpha^n}{\partial x_\beta^{j_n}}\, dx_\beta^{j_n}\right) \\
+            &\overset{\substack{
+                \text{Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}} \\
+                \text{punti 3 e 4}
+            }}{=}
+                \sum_{j_1, \dots, j_n = 1}^{n}
+                \frac{\partial x_\alpha^1}{\partial x_\beta^{j_1}} \cdots
+                \frac{\partial x_\alpha^n}{\partial x_\beta^{j_n}}\,
+                \bigl(dx_\beta^{j_1} \wedge \dots \wedge dx_\beta^{j_n}\bigr) \\
+            &\overset{\substack{
+                \eqref{eq:linearmente_dipendenti_wedge} \\
+                \text{Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}} \\
+                \text{punto 6}
+            }}{=}
+                \sum_{\sigma \in G_n}
+                \varepsilon(\sigma)\,
+                \frac{\partial x_\alpha^1}{\partial x_\beta^{\sigma(1)}} \cdots
+                \frac{\partial x_\alpha^n}{\partial x_\beta^{\sigma(n)}}\,
+                \underbrace{\bigl(dx_\beta^1 \wedge \dots \wedge dx_\beta^n\bigr)}_{=\, \Omega_\beta} \\
+            &\overset{\substack{
+                \hphantom{\text{Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}}} \\
+                \text{def. di } \det
+            }}{=}
+                \det\!\left(\frac{\partial x_\alpha^i}{\partial x_\beta^j}\right) \Omega_\beta
+                = \det\bigl(J(\varphi_\alpha \circ \varphi_\beta^{-1})\bigr)\, \Omega_\beta
+        \end{align*}
+        (Nel quarto uguale si annullano tutti i termini con indici ripetuti per
+        \eqref{eq:linearmente_dipendenti_wedge}, quindi restano solo le
+        permutazioni $\sigma \in G_n$ e riordinando i fattori del wedge esce
+        $\varepsilon(\sigma)$ per il punto 6 della
+        Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}.)}
+        \end{osservazione}
+        \newpage
+        Sussiste la seguente rilevante caratterizzazione delle varietà orientabili:
+
+        \begin{teorema}[Caratterizzazione delle varietà orientabili tramite $n$-forme]
+        \label{th:caratterizzazione_varieta_orientabili_n_forma}
+        \mbox{}
+
+        Sia $M$ una varietà differenziabile $\dim M = n \geq 1$.
+
+        $\textcolor{red}{M}$ è \textcolor{red}{orientabile} se e solo se
+        \textcolor{red}{ammette una $n$-forma differenziabile
+        $\Omega \in \Lambda^n(M)$ mai nulla}
+
+        \textcolor{blu}{($\Omega_p \neq 0 \quad \forall p \in M$)}.
+        \end{teorema}
+
+        \begin{proof}
+        \mbox{}
+
+        \textbf{$(\Rightarrow)$}
+        Supponiamo \textcolor{orange}{$M$ orientabile} e sia
+        \textcolor{orange}{$\mathcal{A} = \{(U_\alpha, \varphi_\alpha)\}$ un
+        atlante orientato}.
+
+        Per ogni $\alpha$ consideriamo la $n$-forma coordinata
+        $\Omega_\alpha = dx_\alpha^1 \wedge \dots \wedge dx_\alpha^n
+        \in \Lambda^n(U_\alpha)$
+        \textcolor{violet}{\eqref{eq:n_forma_coordinata_carta}} e fissiamo una
+        partizione dell'unità $\{f_\alpha\}$ subordinata al ricoprimento
+        $\{U_\alpha\}$
+        \textcolor{blu}{($\supp(f_\alpha) \subset U_\alpha$)}
+        \textcolor{violet}{(\textcolor{hotpink}{Teorema~\ref{th:esistenza_partizioni_unita}})}.
+
+        Poniamo
+        \begin{equation}
+        \label{eq:costruzione_n_forma_globale_partizione_unita}
+            \color{red} \Omega := \sum_\alpha f_\alpha \Omega_\alpha
+        \end{equation}
+        dove $f_\alpha \Omega_\alpha$ si intende estesa come $n$-forma su $M$
+        ponendo $(f_\alpha \Omega_\alpha)_p := 0$ per $p \notin U_\alpha$.
+
+        $\Omega$ è ben definita e $\Omega \in \Lambda^n(M)$
+        \textcolor{violet}{(poiché $\supp(f_\alpha) \subset U_\alpha$
+        l'estensione banale di $f_\alpha \Omega_\alpha$ è differenziabile come
+        nel \textcolor{hotpink}{Teorema~\ref{th:estensione_funzioni_differenziabili_chiuso}};
+        per la locale finitezza dei supporti Def.~\ref{def:partizione_unita}
+        ogni punto $p \in M$ ammette un intorno aperto $W$ che interseca al più
+        un numero finito di supporti
+        $\supp(f_{\alpha_1}), \dots, \supp(f_{\alpha_k})$, mentre per ogni
+        altro indice $\alpha$ si ha $W \cap \supp(f_\alpha) = \emptyset$,
+        dunque $f_\alpha|_W = 0$ e $(f_\alpha \Omega_\alpha)|_W = 0$; pertanto
+        $\Omega|_W = \sum_{i=1}^k (f_{\alpha_i} \Omega_{\alpha_i})|_W$ è una
+        somma finita di $n$-forme differenziabili su $W$, senza problemi di
+        convergenza, e dunque $\Omega$ è differenziabile su $M$ poiché la
+        differenziabilità è una proprietà locale)}.
+
+        Proviamo che $\Omega$ è mai nulla, sia $p \in M$ e fissiamo una carta
+        $(U_\beta, \varphi_\beta)$ di $\mathcal{A}$ tale che $p \in U_\beta$.
+
+        Per ogni altra carta $(U_\alpha, \varphi_\alpha)$ di $\mathcal{A}$
+        passante per $p$ \textcolor{violet}{(poiché \textcolor{orange}{$\mathcal{A}$
+        è orientato} e per \eqref{eq:relazione_n_forme_coordinate_cambio_carta})}
+        si ha
+        \[
+            (\Omega_\alpha)_p = h_\alpha(p)\, (\Omega_\beta)_p
+            \qquad \text{con }
+            h_\alpha(p) = \textcolor{orange}{%
+                \det\bigl(J(\varphi_\alpha \circ
+                \varphi_\beta^{-1})_{\varphi_\beta(p)}\bigr) > 0
+            }
+        \]
+        Pertanto \textcolor{violet}{(nella somma contribuiscono solo gli indici
+        $\alpha$ con $f_\alpha(p) > 0$ per i quali $p \in \supp(f_\alpha) \subset U_\alpha$)}
+        \[
+            \Omega_p
+            = \sum_\alpha f_\alpha(p)\, (\Omega_\alpha)_p
+            = \sum_\alpha f_\alpha(p) h_\alpha(p)\, (\Omega_\beta)_p
+            = \Biggl(\underbrace{\sum_\alpha f_\alpha(p) h_\alpha(p)}_{> 0}\Biggr) (\Omega_\beta)_p
+            \neq 0
+        \]
+        poiché $f_\alpha(p) \geq 0$ e almeno uno degli $f_\alpha(p)$ è diverso
+        da $0$ \textcolor{violet}{(essendo $\sum_\alpha f_\alpha(p) = 1$
+        mentre $(\Omega_\beta)_p \neq 0$ perché è base di $\Lambda^n(T_p M)$,
+        Oss.~\ref{oss:spazio_n_forme})}.
+
+        \textcolor{violet}{(Se l'atlante non fosse orientato sapremmo solo
+        che $h_\alpha(p) \neq 0$ e non $h_\alpha(p) > 0$: nella somma potrebbero
+        comparire termini $f_\alpha(p) h_\alpha(p)$ di segno opposto e
+        annullarsi a vicenda, dando $\Omega_p = 0$.)}
+
+        \textbf{$(\Leftarrow)$}
+        Viceversa supponiamo che $M$ ammetta una
+        \textcolor{orange}{$n$-forma $\Omega \in \Lambda^n(M)$ mai nulla}.
+
+        Definiamo l'insieme $\mathcal{A}$ di tutte le carte differenziabili
+        $(U_\alpha, \varphi_\alpha)$ su $M$ \textcolor{violet}{(estratte
+        dall'atlante massimale di $M$)} tali che
+        \begin{enumerate}
+            \item $U_\alpha$ è connesso
+            \item $\Omega|_{U_\alpha} = g_\alpha\, \Omega_\alpha$ con $g_\alpha \in \mathcal{F}(U_\alpha)$ e $g_\alpha > 0$
+        \end{enumerate}
+        \textcolor{violet}{(la scrittura $\Omega|_{U_\alpha} = g_\alpha \Omega_\alpha$
+        vale automaticamente per ogni carta con un'unica
+        $g_\alpha \in \mathcal{F}(U_\alpha)$, data da
+        $g_\alpha(q) = \Omega_q\bigl((\frac{\partial}{\partial x_\alpha^1})_q,
+        \dots, (\frac{\partial}{\partial x_\alpha^n})_q\bigr)$ per
+        l'Oss.~\ref{oss:espressione_locale_k_forma} e
+        l'Oss.~\ref{oss:spazio_n_forme}; la vera condizione di selezione su
+        $(U_\alpha, \varphi_\alpha)$ è $g_\alpha(q) > 0\ \forall q \in U_\alpha$,
+        cioè che la carta sia concorde con il segno fissato da $\Omega$.)}
+
+        Mostriamo che $\mathcal{A}$ è un atlante orientato su $M$.
+
+        \textbf{\textcolor{blu}{\underline{$\mathcal{A}$ è un atlante differenziabile}}}
+
+        \textcolor{violet}{(Le carte di $\mathcal{A}$ sono già a due a due
+        compatibili perché estratte dall'atlante massimale di $M$: resta da
+        verificare che i loro domini ricoprono $M$, ossia
+        $\bigcup_{(U, \varphi) \in \mathcal{A}} U = M$, cioè
+        $\forall p \in M \; \exists\, (U, \varphi) \in \mathcal{A}$ tale che
+        $p \in U$)}
+
+        Sia $p \in M$ e sia $(U_\alpha, \varphi_\alpha)$ una carta con dominio
+        connesso tale che $p \in U_\alpha$.
+        \textcolor{violet}{(sono sicuro che $U_\alpha$ esiste perché dalla
+        \eqref{eq:M_varieta_topologica_localmente_connessa} $M$ è localmente connessa)}
+
+        Allora \textcolor{violet}{(per \eqref{eq:espressione_locale_k_forma}
+        con $k = n$)} si ha
+        \[
+            \Omega|_{U_\alpha} = g_\alpha\, \Omega_\alpha
+            \qquad \textcolor{orange}{\text{dove } g_\alpha(q) \neq 0 \quad \forall q \in U_\alpha}
+        \]
+        essendo \textcolor{orange}{$\Omega$ mai nulla}. 
+        
+        Per il
+        \textcolor{hotpink}{Teorema degli zeri} \textcolor{violet}{(poiché
+        $U_\alpha$ è connesso e $g_\alpha$ è continua; se $U_\alpha$ fosse
+        sconnesso $g_\alpha$ potrebbe cambiare segno tra una componente e
+        l'altra)} si ha
+        \[
+            \underline{g_\alpha > 0}
+            \qquad \text{oppure} \qquad
+            \textcolor{amber!90!black}{\underline{g_\alpha < 0}}
+        \]
+        \begin{enumerate}
+            \item Se $g_\alpha > 0$ allora $(U_\alpha, \varphi_\alpha) \in \mathcal{A}$.
+
+            \item {\color{amber!90!black}
+            Se $g_\alpha < 0$ consideriamo la carta $(U_\alpha, \overline{\varphi}_\alpha)$
+            ottenuta componendo
+            \[
+                U_\alpha \xrightarrow{\;\varphi_\alpha\;}
+                \varphi_\alpha(U_\alpha) \xrightarrow{\;L\;}
+                L\bigl(\varphi_\alpha(U_\alpha)\bigr)
+            \]
+            dove $L(x_1, \dots, x_n) = (-x_1, x_2, \dots, x_n)$ è l'isomorfismo
+            \eqref{eq:isomorfismo_inversione_orientazione}.
+
+            Le coordinate locali di $\overline{\varphi}_\alpha = L \circ \varphi_\alpha$
+            sono $(-x_\alpha^1, x_\alpha^2, \dots, x_\alpha^n)$ e quindi
+            \[
+                \Omega|_{U_\alpha}
+                = (-g_\alpha)\,
+                  \underbrace{\bigl(-dx_\alpha^1 \wedge dx_\alpha^2 \wedge \dots \wedge dx_\alpha^n\bigr)}_{=\, \overline{\Omega}_\alpha}
+            \]
+            con $-g_\alpha > 0$, pertanto $(U_\alpha, \overline{\varphi}_\alpha) \in \mathcal{A}$.}
+            \textcolor{violet}{(carta ancora nell'atlante massimale poiché $L$ è un diffeomorfismo di $\mathbb{R}^n$)}
+        \end{enumerate}
+        \textcolor{violet}{(Questo discorso vale $\forall p \in M$, quindi i
+        domini delle carte di $\mathcal{A}$ ricoprono $M$.)}
+
+        \textbf{\textcolor{blu}{\underline{$\mathcal{A}$ è orientato}}}
+
+        Siano $(U_\alpha, \varphi_\alpha)$ e $(U_\beta, \varphi_\beta)$ due
+        carte di $\mathcal{A}$ con $U_\alpha \cap U_\beta \neq \emptyset$.
+
+        Posto $U := U_\alpha \cap U_\beta$ si ha
+        \[
+            g_\alpha\, \Omega_\alpha|_U = \Omega|_U = g_\beta\, \Omega_\beta|_U
+        \]
+        con $g_\alpha > 0$ e $g_\beta > 0$, da cui
+        \[
+            \Omega_\alpha|_U = \left(\frac{g_\beta}{g_\alpha}\right) \Omega_\beta|_U
+        \]
+        Confrontando con
+        la \eqref{eq:relazione_n_forme_coordinate_cambio_carta}
+        \textcolor{violet}{(poiché $(\Omega_\beta)_p \neq 0$ per ogni $p \in U$)}
+        segue
+        \[
+            \det\bigl(J(\varphi_\alpha \circ \varphi_\beta^{-1})\bigr)
+            = \frac{g_\beta}{g_\alpha} > 0
+            \qquad \text{su } U
+        \]
+        Pertanto $\mathcal{A}$ è un atlante orientato e $M$ è orientabile.
+        \end{proof}
+    \section{Il differenziale esterno}
+        \label{sec:differenziale_esterno}
+
+        In questo paragrafo definiamo un operatore differenziale molto
+        importante nello sviluppo della teoria delle varietà differenziabili
+        che agisce sulle forme differenziali di una varietà qualsiasi.
+
+        Con questo operatore si generalizzano ad esempio i concetti di forma
+        differenziale chiusa ed esatta già noti dal calcolo di più variabili
+        in $\mathbb{R}^n$ dandone una formulazione più generale e intrinseca.
+
+        Nel seguito denotiamo con $\Lambda^k(M)$ lo spazio vettoriale
+        (e modulo su $\mathcal{F}(M)$
+        \textcolor{violet}{Oss.~\ref{oss:struttura_Lambda_k_M}})
+        delle $k$-forme differenziabili su una varietà $M$.
+
+        Ricordiamo che data una $k$-forma $\omega \in \Lambda^k(M)$ e una
+        carta locale $(U, \varphi)$ l'espressione locale di $\omega$ rispetto
+        alla carta \textcolor{violet}{(Oss.~\ref{oss:espressione_locale_k_forma}
+        e \eqref{eq:espressione_locale_k_forma})} è del tipo:
+        \[
+            \omega|_U = \sum_{1 \leq i_1 < i_2 < \dots < i_k \leq n}
+            \omega_{i_1 \dots i_k}\, dx^{i_1} \wedge \dots \wedge dx^{i_k}
+        \]
+        dove la somma è indicizzata su tutti i
+        \textcolor{red}{$k$-multi-indici crescenti $I = (i_1, \dots, i_k)$} e 
+        nel seguito si utilizzerà la seguente notazione abbreviata
+        \begin{equation}
+        \label{eq:espressione_locale_k_forma_multiindici}
+            \color{red} \omega|_U = \sum_I \omega_I\, dx^I
+        \end{equation}
+        dove la somma è estesa a tutti i $k$-multi-indici crescenti $I$ e il
+        simbolo \textcolor{red}{$dx^I$} denota la $k$-forma
+        $\textcolor{red}{dx^{i_1} \wedge \dots \wedge dx^{i_k}}$ su $U$.
+
+        {\color{violet}
+        \textbf{Esempio concreto e collegamento con Analisi ($M = \mathbb{R}^3$):}
+        considerando la carta globale $(\mathbb{R}^3, id_{\mathbb{R}^3})$ di
+        coordinate $(x^1, x^2, x^3) = (x, y, z)$ e confrontando con
+        l'Esempio~\ref{es:forme_dimensione_3}, la notazione
+        \eqref{eq:espressione_locale_k_forma_multiindici} si legge così:
+        \begin{itemize}
+            \item per $k = 1$ i multi-indici crescenti sono $I \in \{(1), (2), (3)\}$
+            e una $1$-forma ha espressione
+            \[
+                \omega = P\, dx + Q\, dy + R\, dz
+                \qquad (P, Q, R \in \mathcal{F}(\mathbb{R}^3))
+            \]
+            che è esattamente una forma differenziale lineare di Analisi:
+            in ogni punto $p \in \mathbb{R}^3$ su un vettore tangente
+            \[
+                \textcolor{celeste}{
+                    v = v^1\left(\frac{\partial}{\partial x}\right)_p
+                    + v^2\left(\frac{\partial}{\partial y}\right)_p
+                    + v^3\left(\frac{\partial}{\partial z}\right)_p
+                } \in T_p\mathbb{R}^3
+            \]
+            essa restituisce
+            \begin{align*}
+                \omega_p(\textcolor{celeste}{v})
+                &= P(p)\, \textcolor{amber!90!black}{%
+                    \underbrace{\textcolor{violet}{%
+                        (dx)_p(\textcolor{celeste}{v})%
+                    }}_{=\, \textcolor{celeste}{v^1}}%
+                }
+                + Q(p)\, \textcolor{amber!90!black}{%
+                    \underbrace{\textcolor{violet}{%
+                        (dy)_p(\textcolor{celeste}{v})%
+                    }}_{=\, \textcolor{celeste}{v^2}}%
+                }
+                + R(p)\, \textcolor{amber!90!black}{%
+                    \underbrace{\textcolor{violet}{%
+                        (dz)_p(\textcolor{celeste}{v})%
+                    }}_{=\, \textcolor{celeste}{v^3}}%
+                } \\
+                &= P(p)\textcolor{celeste}{v^1}
+                + Q(p)\textcolor{celeste}{v^2}
+                + R(p)\textcolor{celeste}{v^3}
+            \end{align*}
+            Infatti per linearità e per la proprietà di base duale
+            $(dx^i)_p\bigl((\frac{\partial}{\partial x^j})_p\bigr) = \delta_{ij}$
+            (Prop.~\ref{prop:base_duale_spazio_cotangente}) si ha
+            \begin{align*}
+                (dx)_p(\textcolor{celeste}{v})
+                &= (dx)_p\!\left(
+                    \textcolor{celeste}{
+                        v^1\left(\tfrac{\partial}{\partial x}\right)_p
+                        + v^2\left(\tfrac{\partial}{\partial y}\right)_p
+                        + v^3\left(\tfrac{\partial}{\partial z}\right)_p
+                    }
+                \right) \\
+                &= \textcolor{celeste}{v^1}\,
+                    \underbrace{(dx)_p\!\left(
+                        \left(\tfrac{\partial}{\partial x}\right)_p
+                    \right)}_{=\, 1}
+                + \textcolor{celeste}{v^2}\,
+                    \underbrace{(dx)_p\!\left(
+                        \left(\tfrac{\partial}{\partial y}\right)_p
+                    \right)}_{=\, 0}
+                + \textcolor{celeste}{v^3}\,
+                    \underbrace{(dx)_p\!\left(
+                        \left(\tfrac{\partial}{\partial z}\right)_p
+                    \right)}_{=\, 0}
+                = \textcolor{celeste}{v^1}
+            \end{align*}
+            e analogamente $(dy)_p(\textcolor{celeste}{v}) = \textcolor{celeste}{v^2}$ e
+            $(dz)_p(\textcolor{celeste}{v}) = \textcolor{celeste}{v^3}$
+            \item per $k = 2$ i multi-indici crescenti sono
+            $I \in \{(1, 2), (1, 3), (2, 3)\}$ e una $2$-forma è
+            \[
+                \omega = \omega_{12}\, dx \wedge dy
+                + \omega_{13}\, dx \wedge dz
+                + \omega_{23}\, dy \wedge dz
+            \]
+            (dove ciascuna funzione componente è
+            $\omega_{ij} = \omega\bigl(\frac{\partial}{\partial x^i},
+            \frac{\partial}{\partial x^j}\bigr) \in \mathcal{F}(\mathbb{R}^3)$);
+
+            \item per $k = 3$ l'unico multi-indice crescente è $I = (1, 2, 3)$
+            e quindi $\omega = f\, dx \wedge dy \wedge dz$ con
+            $f \in \mathcal{F}(\mathbb{R}^3)$.
+        \end{itemize}}
+        \newpage
+        \begin{lemma}[Estensione locale di una $k$-forma]
+        \label{lem:estensione_locale_k_forma}
+        \mbox{}
+
+        Sia $A \subset M$ un aperto della varietà $M$ e sia $\omega \in \Lambda^k(A)$. 
+        
+        Allora per ogni punto $p \in A$ esistono
+        un intorno aperto $\textcolor{red}{V}$ di $p$ contenuto in $A$ e una
+        $k$-forma $\textcolor{red}{\widetilde{\omega} \in \Lambda^k(M)}$ tali
+        che
+        \begin{equation}
+        \label{eq:estensione_locale_k_forma}
+            \color{red} \widetilde{\omega}|_V = \omega|_V
+        \end{equation}
+        \textcolor{violet}{(Se $k = 0$ si ha $\Lambda^0(A) = \mathcal{F}(A)$
+        e la tesi coincide direttamente con il
+        \textcolor{hotpink}{Corollario~\ref{cor:estensione_locale_funzione_aperto}};
+        consideriamo dunque $k \geq 1$.)}
+        \end{lemma}
+        \begin{proof}
+        \mbox{}
+
+        Fissato il punto $p \in A$ scegliamo una carta locale $(U, \varphi)$
+        passante per $p$ e contenuta in $A$
+        \textcolor{violet}{(esiste perché i domini delle carte dell'atlante
+        massimale formano un sistema fondamentale di intorni di $p$ per la
+        Prop.~\ref{prop:atlante_differenziabile_massimale_domini_delle_carte_ammettono_un_sistema_fondamentale_di_intorni})}
+        e consideriamo la rappresentazione locale
+        \eqref{eq:espressione_locale_k_forma_multiindici} della restrizione di
+        $\omega$ ad $U$:
+        \[
+            \omega|_U = \sum_I \omega_I\, dx^I
+            \qquad \textcolor{violet}{(\omega_I \in \mathcal{F}(U)
+            \text{ e } x^i \in \mathcal{F}(U) )}
+        \]
+        Per il teorema di estensione
+        \textcolor{violet}{(\textcolor{hotpink}{Corollario~\ref{cor:estensione_locale_funzione_aperto}})}
+        esistono un intorno aperto $V$ di $p$ con $V \subset U$ e $\exists a_I, f_i \in \mathcal{F}(M)$ definite su tutta la
+        varietà $M$ tali che
+        \[
+            a_I|_V = \omega_I|_V \qquad f_i|_V = x^i|_V \qquad i = 1, \dots, n
+        \]
+        {\color{violet}
+        (Più esplicitamente: applicando il
+        \textcolor{hotpink}{Corollario~\ref{cor:estensione_locale_funzione_aperto}}
+        a ciascuna delle $\binom{n}{k}$ funzioni $\omega_I \in \mathcal{F}(U)$ e
+        a ciascuna delle $n$ coordinate $x^i \in \mathcal{F}(U)$, si ottengono
+        rispettivi intorni aperti $V_I \subset U$ e $W_i \subset U$ di $p$;
+        poiché sono in numero finito, la loro intersezione
+        $V := \bigl(\bigcap_I V_I\bigr) \cap \bigl(\bigcap_{i=1}^n W_i\bigr)$
+        è ancora un intorno aperto di $p$ contenuto in $U \subset A$ su cui
+        tutte le uguaglianze valgono simultaneamente.)}
+
+        Posto per ogni multi-indice crescente $I = (i_1, \dots, i_k)$
+        \[
+            \color{blu} \eta_I := df_{i_1} \wedge \dots \wedge df_{i_k}
+        \]
+        la $k$-forma
+        \[
+           \color{red} \widetilde{\omega} := \sum_I a_I \textcolor{blu}{\eta_I}
+        \]
+        soddisfa la condizione richiesta.
+
+        {\color{violet}
+        Infatti:
+        \begin{itemize}
+            \item $\widetilde{\omega} \in \Lambda^k(M)$ perché ogni
+            $f_i \in \mathcal{F}(M)$ induce una $1$-forma globale
+            $df_i \in \Lambda^1(M)$
+            (Esempio~\ref{es:differenziale_funzione_1_forma_differenziabile}),
+            quindi $\eta_I \in \Lambda^k(M)$
+            perché prodotto wedge di $k$ 1-forme è una $k$-forma e la somma
+            $\sum_I a_I \eta_I$ resta in $\Lambda^k(M)$ essendo questo un
+            $\mathcal{F}(M)$-modulo (Oss.~\ref{oss:struttura_Lambda_k_M});
+            \item $\widetilde{\omega}|_V = \omega|_V$ perché per ogni $q \in V$
+            l'aperto $V$ è intorno aperto di $q$ su cui $f_i|_V = x^i|_V$,
+            dunque per località del differenziale
+            (Prop.~\ref{prop:proprieta_differenziale},
+            \eqref{eq:differenziale_localita}) vale $(df_i)_q = (dx^i)_q$ per
+            ogni $i = 1, \dots, n$; ne segue
+            \[
+                \widetilde{\omega}_q
+                = \sum_I a_I(q)\, (df_{i_1})_q \wedge \dots \wedge (df_{i_k})_q
+                = \sum_I \omega_I(q)\, (dx^{i_1})_q \wedge \dots \wedge (dx^{i_k})_q
+                = \omega_q
+            \]
+        \end{itemize}}
+        \end{proof}
+        \newpage
+        {\color{violet}
+        L'operatore che introdurremo generalizza il concetto di differenziale di
+        una funzione a forme di grado superiore.
+
+        Sia $M$ varietà differenziabile: per ogni $f \in \mathcal{F}(M)$ sappiamo
+        che $df \in \Lambda^1(M)$
+        (Esempio~\ref{es:differenziale_funzione_1_forma_differenziabile}), dunque
+        \[
+            d \colon \Lambda^0(M) = \mathcal{F}(M) \longrightarrow \Lambda^1(M)
+            \qquad f \longmapsto df
+        \]
+        è un operatore $\mathbb{R}$-lineare che associa a ogni funzione
+        differenziabile la sua $1$-forma differenziale cioè il suo differenziale.
+        }
+
+        \begin{definizione}[Differenziale esterno]
+        \label{def:differenziale_esterno}
+        \mbox{}
+
+        Sia $M$ una varietà differenziabile di dimensione $n \geq 1$.
+
+        Si chiama \textcolor{red}{differenziale esterno} (o
+        \textcolor{red}{differenziazione esterna}) su $M$ una famiglia di
+        operatori $\mathbb{R}$-lineari
+        \[
+            \color{red} d_k \colon \Lambda^k(M) \longrightarrow \Lambda^{k+1}(M)
+            \qquad k = 0, \dots, n - 1
+        \]
+        \textcolor{blu}{(dove per ogni $k$-forma $\omega \in \Lambda^k(M)$
+        si conviene di scrivere sempre $d\omega$ in luogo di $d_k(\omega)$)}
+
+        soddisfacente le seguenti condizioni:
+        \begin{enumerate}
+            \item $\forall \omega \in \Lambda^r(M) \quad
+            \forall \eta \in \Lambda^s(M)$
+            \begin{equation}
+            \label{eq:leibniz_graduata_differenziale_esterno}
+                \color{red} d(\omega \wedge \eta)
+                = d\omega \wedge \eta + (-1)^r \omega \wedge d\eta
+            \end{equation}
+
+            \item $\forall \omega \in \Lambda^k(M)$
+            \begin{equation}
+            \label{eq:quadrato_nullo_differenziale_esterno}
+                \color{red} d^2(\omega) = d(d\omega) = 0
+            \end{equation}
+
+            \item $\forall f \in \Lambda^0(M) = \mathcal{F}(M)$
+            \textcolor{red}{$df$ coincide con il differenziale di $f$}
+        \end{enumerate}
+        \end{definizione}
+
+        {\color{violet}
+        \textbf{Osservazioni sulla definizione:}
+        \begin{itemize}
+            \item \textbf{Notazione e grado massimo:} si sottintende
+            $d_n \equiv 0$ essendo $\Lambda^{n+1}(M) = \{0\}$
+            (Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili},
+            punto~1).
+            \textit{Detto a voce a lezione:} come $\mathbb{R}$-spazi vettoriali
+            gli spazi $\Lambda^k(M)$ hanno dimensione infinita e si omette il
+            pedice $k$ perché il grado della forma su cui si applica $d$
+            determina già univocamente quale operatore $d_k$ si sta usando.
+
+            \item \textbf{Condizione~\textcolor{red}{\eqref{eq:leibniz_graduata_differenziale_esterno}}:}
+            è la regola di Leibniz graduata (o antiderivazione). Il fattore
+            $(-1)^r$ dipende dal grado $r$ della prima forma ed è obbligato
+            dalla compatibilità con l'anticommutatività graduata
+            $\omega \wedge \eta = (-1)^{rs} \eta \wedge \omega$.
+            Per $r = 0$ ($\omega = f \in \mathcal{F}(M)$) usando
+            \eqref{eq:prodotto_esterno_0_forma} diventa
+            $d(f\eta) = df \wedge \eta + f\, d\eta$ e mostra perché $d$ sia
+            $\mathbb{R}$-lineare ma non $\mathcal{F}(M)$-lineare.
+
+            \item \textbf{Condizione~\textcolor{red}{\eqref{eq:quadrato_nullo_differenziale_esterno}}:}
+            è la generalizzazione intrinseca del teorema di Schwarz
+            (Oss.~\ref{oss:derivate_parziali_seconde_schwarz}).
+            \textit{Detto a voce a lezione (argomento della magistrale):}
+            è la condizione algebrica fondamentale per costruire la coomologia
+            tramite sequenze di operatori il cui quadrato è nullo.
+
+            \item \textbf{Condizione~\textcolor{red}{3}:}
+            fissa l'operatore al grado $0$ sul differenziale ordinario
+            (Esempio~\ref{es:differenziale_funzione_1_forma_differenziabile})
+            ed esclude la soluzione banale $d \equiv 0$.
+        \end{itemize}
+
+        \textbf{Detto a voce a lezione (argomento della magistrale):} una
+        $k$-forma $\omega \in \Lambda^k(M)$ si dice \textbf{chiusa} se
+        $d\omega = 0$ ed \textbf{esatta} se $k \geq 1$ ed esiste
+        $\alpha \in \Lambda^{k-1}(M)$ tale che $\omega = d\alpha$. Da
+        \textcolor{red}{\eqref{eq:quadrato_nullo_differenziale_esterno}} segue
+        subito che ogni forma esatta è chiusa ($\omega = d\alpha \Rightarrow
+        d\omega = d(d\alpha) = 0$).
+
+        \textbf{Detto a voce a lezione (argomento della magistrale):} stabilire
+        quando una forma chiusa sia esatta dipende da ostruzioni topologiche di
+        $M$; lo studio completo di questo legame porta al \textbf{complesso di
+        de Rham} e alla \textbf{coomologia di de Rham} da cui si ricavano
+        invarianti topologici per le varietà differenziabili.}
+        \newpage 
+        \begin{lemma}[Localizzabilità del differenziale esterno]
+        \label{lem:localizzabilita_differenziale_esterno}
+        \mbox{}
+
+        Ogni famiglia di operatori $d$ soddisfacente le condizioni della
+        definizione \ref{def:differenziale_esterno} è \textcolor{red}{localizzabile}:
+        ciò significa che per ogni aperto $A \subset M$ l'operatore $d$ induce
+        una famiglia di operatori $\mathbb{R}$-lineari
+        \[
+            \color{red} d|_A \colon \Lambda^k(A) \longrightarrow \Lambda^{k+1}(A)
+        \]
+        avente le stesse proprietà della definizione \ref{def:differenziale_esterno}
+        e tale che
+        \begin{equation}
+        \label{eq:restrizione_differenziale_esterno_aperto}
+            \color{red} \forall \omega \in \Lambda^k(M)  \qquad d|_A(\omega|_A) = (d\omega)|_A
+        \end{equation}
+        \end{lemma}
+        \begin{proof}
+        \mbox{}
+
+        Assumiamo \textcolor{violet}{(e lo dimostreremo in seguito)} che per
+        ogni $\omega \in \Lambda^k(M)$
+        \textcolor{violet}{(e ogni aperto $A \subset M$)} risulti
+        \begin{equation}
+        \label{eq:annullamento_locale_differenziale_esterno}
+            \color{amber!90!black} \omega|_A = 0 \;\Rightarrow\; (d\omega)|_A = 0
+        \end{equation}
+        \textcolor{violet}{(analogo per le $k$-forme del
+        Lemma~\ref{lem:annullamento_derivazione_su_aperto_dove_funzione_e_nulla}
+        sulle derivazioni)}.
+
+        Data $\omega \in \Lambda^k(A)$ e $p \in A$ poniamo
+        \[
+            \bigl(d|_A(\omega)\bigr)_p := (d\widetilde{\omega})_p
+        \]
+        dove $\widetilde{\omega} \in \Lambda^k(M)$ è una $k$-forma che estende
+        $\omega$ in un intorno aperto $V \subset A$ di $p$ in accordo con il
+        Lemma~\ref{lem:estensione_locale_k_forma}
+        \textcolor{violet}{(useremo
+        \textcolor{amber!90!black}{\eqref{eq:annullamento_locale_differenziale_esterno}}
+        proprio per provare che questa definizione è ben posta, cioè
+        indipendente dall'estensione scelta)}.
+
+        \textbf{\textcolor{blu}{\underline{Buona definizione e proprietà di $d|_A$}}}
+
+        La definizione è ben posta: 
+        
+        se $\omega' \in \Lambda^k(M)$ è un'altra
+        estensione che coincide con $\omega$ in un intorno aperto
+        $V' \subset A$ di $p$
+        
+        posto $W := V \cap V'$
+        \textcolor{violet}{(intorno aperto di $p$ contenuto in $A$ su cui
+        $(\widetilde{\omega} - \omega')|_W = 0$)}, da
+        \textcolor{amber!90!black}{\eqref{eq:annullamento_locale_differenziale_esterno}}
+        segue $d(\widetilde{\omega} - \omega')|_W = 0$ e quindi
+        \textcolor{violet}{(valutando in $p \in W$ per $\mathbb{R}$-linearità
+        di $d$)} $(d\widetilde{\omega})_p = (d\omega')_p$.
+
+        Con questa definizione di $d|_A$ è chiaro che vale la
+        \textcolor{red}{\eqref{eq:restrizione_differenziale_esterno_aperto}} ed è semplice
+        controllare che 
+        
+        $d|_A(\omega) \in \Lambda^{k+1}(A)$ e che le proprietà di $d$ si trasferiscono a $d|_A$:
+
+        {\color{violet}
+        \textbf{Fatto chiave su $V$:}
+        fissato $p \in A$ se $\widetilde{\omega} \in \Lambda^k(M)$ estende
+        $\omega \in \Lambda^k(A)$ sull'intorno aperto $V \subset A$ di $p$
+        ($\widetilde{\omega}|_V = \omega|_V$) allora $V$ è intorno aperto di
+        ogni suo punto $q \in V$ e quindi la stessa $\widetilde{\omega}$ è
+        un'estensione valida attorno a ogni $q \in V$; per buona posizione si
+        ottiene
+        \[
+            \bigl(d|_A(\omega)\bigr)_q = (d\widetilde{\omega})_q
+            \quad \forall q \in V
+            \qquad \Longleftrightarrow \qquad
+            \bigl(d|_A(\omega)\bigr)|_V = (d\widetilde{\omega})|_V
+        \]
+
+        \textbf{Differenziabilità su tutto $A$:}
+        poiché $d\widetilde{\omega} \in \Lambda^{k+1}(M)$ dal fatto chiave segue
+
+        $\bigl(d|_A(\omega)\bigr)|_V = (d\widetilde{\omega})|_V \in
+        \Lambda^{k+1}(V)$ dunque $d|_A(\omega)$ è differenziabile sull'intorno
+        aperto $V$ di $p$, al variare di $p \in A \Rightarrow$ la differenziabilità
+        vale attorno a ogni punto di $A$ essendo una proprietà locale 
+        $\Rightarrow d|_A(\omega) \in \Lambda^{k+1}(A)$.
+
+        \fcolorbox{violet}{violet!5}{%
+            \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+                \color{violet}
+                \textbf{Domanda:} perché l'uguaglianza
+                $\bigl(d|_A(\omega)\bigr)|_V = (d\widetilde{\omega})|_V$ vale
+                solo su $V$ e non su tutto $A$? Questo non manda all'aria
+                l'enunciato su tutto $A$?
+
+                \textbf{Risposta:} per una forma locale $\omega \in \Lambda^k(A)$
+                il Lemma~\ref{lem:estensione_locale_k_forma} garantisce
+                $\widetilde{\omega}|_V = \omega|_V$ solo su uno specifico
+                intorno aperto $V \subset A$ di $p$ (fuori da $V$ l'estensione
+                globale $\widetilde{\omega}$ deve modificarsi per estendersi a
+                tutta $M$ \textcolor{celeste}{come accade per $\frac{1}{x}$ su
+                $A = (0, 1) \subset \mathbb{R}$ che non ammette alcuna
+                estensione globale su tutto $(0, 1)$}). L'enunciato resta però
+                valido su tutto $A$: nella compatibilità
+                \textcolor{red}{\eqref{eq:restrizione_differenziale_esterno_aperto}}
+                la forma $\omega \in \Lambda^k(M)$ è già globale quindi si
+                prende $V = A$ e $\widetilde{\omega} = \omega$; per una generica
+                $\omega \in \Lambda^k(A)$ invece sia la differenziabilità sia
+                tutte le proprietà algebriche si verificano punto per punto al
+                variare di $p \in A$ (cambiando $V$ e $\widetilde{\omega}$ per
+                ogni $p$) quindi valgono comunque su tutto $A$.
+            }%
+        }
+
+        \textbf{Compatibilità
+        \textcolor{red}{\eqref{eq:restrizione_differenziale_esterno_aperto}}
+        su tutto $A$:}
+        se $\omega \in \Lambda^k(M)$ è già globale per estendere
+        $\omega|_A \in \Lambda^k(A)$ possiamo scegliere $V := A$ e
+        $\widetilde{\omega} := \omega$; il fatto chiave con $V = A$ dà
+        direttamente $d|_A(\omega|_A) = (d\omega)|_A$ su tutto $A$.
+
+        \fcolorbox{violet}{violet!5}{%
+            \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+                \color{violet}
+                \textbf{Domanda:} ma allora perché definire $d|_A$ su tutto
+                $\Lambda^k(A)$ e non solo sulle forme provenienti da
+                $\Lambda^k(M)$?
+
+                \textbf{Risposta:} perché in generale
+                $\{\alpha|_A : \alpha \in \Lambda^k(M)\} \subsetneq \Lambda^k(A)$
+                e le forme su cui dovremo applicare $d|_U$ nelle carte locali,
+                cioè le coordinate $x^i \in \mathcal{F}(U)$ e le $1$-forme
+                $dx^i \in \Lambda^1(U)$, spesso non si estendono globalmente
+                a $M$ \textcolor{celeste}{(ad esempio su $S^2$ compatta le
+                coordinate stereografiche su $U = S^2 \setminus \{N\}$ sono
+                illimitate e non possono essere restrizioni di funzioni globali
+                continue su $S^2$)}.
+            }%
+        }
+
+        \textbf{Proprietà della Def.~\ref{def:differenziale_esterno} su tutto $A$:}
+        due forme su $A$ coincidono su tutto $A$ se e solo se coincidono in
+        ogni punto $p \in A$. Fissato un generico $p \in A$:
+
+        \textbf{$\mathbb{R}$-linearità e Leibniz graduata
+        \eqref{eq:leibniz_graduata_differenziale_esterno}:}
+        estendendo $\omega \in \Lambda^r(A)$ su $V_1 \subset A$ con
+        $\widetilde{\omega} \in \Lambda^r(M)$ ed $\eta \in \Lambda^s(A)$ su
+        $V_2 \subset A$ con $\widetilde{\eta} \in \Lambda^s(M)$, sull'intorno
+        aperto comune $W := V_1 \cap V_2 \subset A$ di $p$ le forme globali
+        $\lambda\widetilde{\omega} + \mu\widetilde{\eta}$ (per $r = s$) e
+        $\widetilde{\omega} \wedge \widetilde{\eta}$ estendono rispettivamente
+        $\lambda\omega + \mu\eta$ e $\omega \wedge \eta$. Nel punto $p$ si
+        scarica quindi il conto su $d$: per la $\mathbb{R}$-linearità ($r = s$)
+        \[
+            \bigl(d|_A(\lambda\omega + \mu\eta)\bigr)_p
+            = \bigl(d(\lambda\widetilde{\omega} + \mu\widetilde{\eta})\bigr)_p
+            = \lambda(d\widetilde{\omega})_p + \mu(d\widetilde{\eta})_p
+            = \lambda\bigl(d|_A(\omega)\bigr)_p
+            + \mu\bigl(d|_A(\eta)\bigr)_p
+        \]
+        mentre per la regola di Leibniz graduata
+        \begin{align*}
+            \bigl(d|_A(\omega \wedge \eta)\bigr)_p
+            &= \bigl(d(\widetilde{\omega} \wedge \widetilde{\eta})\bigr)_p
+            = (d\widetilde{\omega})_p \wedge \widetilde{\eta}_p
+            + (-1)^r \widetilde{\omega}_p \wedge (d\widetilde{\eta})_p \\
+            &= \bigl(d|_A(\omega)\bigr)_p \wedge \eta_p
+            + (-1)^r \omega_p \wedge \bigl(d|_A(\eta)\bigr)_p
+        \end{align*}
+
+        \textbf{Nilpotenza \eqref{eq:quadrato_nullo_differenziale_esterno}:}
+        per il fatto chiave su $V$ si ha
+        $\bigl(d|_A(\omega)\bigr)|_V = (d\widetilde{\omega})|_V$, quindi la
+        $(k+1)$-forma globale $d\widetilde{\omega} \in \Lambda^{k+1}(M)$ è
+        un'estensione locale su $V$ della $(k+1)$-forma $d|_A(\omega)$.
+        Applicando allora la definizione (cioè il fatto chiave) al $d|_A$
+        esterno, questo passa al $d$ globale applicato a $d\widetilde{\omega}$:
+        \[
+            \Bigl(d|_A\bigl(
+                \underbrace{d|_A(\omega)}_{\substack{
+                    \text{estesa su } V \\
+                    \text{da } d\widetilde{\omega}
+                }}
+            \bigr)\Bigr)_p
+            = \bigl(d(d\widetilde{\omega})\bigr)_p
+            = 0
+        \]
+
+        \textbf{Proprietà~3 ($k = 0$):}
+        se $g \in \Lambda^0(A) = \mathcal{F}(A)$ e
+        $\widetilde{g} \in \mathcal{F}(M)$ soddisfa $\widetilde{g}|_V = g|_V$,
+        per la proprietà~3 di $d$ e per la località del differenziale
+        \eqref{eq:differenziale_localita} risulta
+        $(d|_A g)_p = (d\widetilde{g})_p = (dg)_p$.
+        Per l'arbitrarietà di $p \in A$ tutte le proprietà valgono su tutto $A$.}
+        \newpage
+        \textbf{\textcolor{amber!90!black}{\underline{Dimostrazione della
+        \eqref{eq:annullamento_locale_differenziale_esterno}}}}
+
+        Assunto $\textcolor{orange}{\omega|_A = 0}$
+        \textcolor{violet}{(con $\omega \in \Lambda^k(M)$)}, si fissi $p \in A$
+        e si consideri una funzione bump $f \in \mathcal{F}(M)$ con
+        $\supp(f) \subset A$ e $f(p) = 1$
+        \textcolor{violet}{(\textcolor{hotpink}{Corollario~\ref{cor:esistenza_funzioni_bump}}
+        applicato al chiuso $\{p\} \subset A$, chiuso perché $M$ è $T_2$)}.
+
+        Risulta
+        \[
+            f\omega = 0 \qquad \textcolor{violet}{(\text{su tutta } M)}
+        \]
+        perché per ogni $q \notin A$ si ha $f(q) = 0$
+        \textcolor{violet}{(infatti $\supp(f) \subset A \Rightarrow
+        q \notin \supp(f) \Rightarrow f(q) = 0$, mentre per $q \in A$ si ha
+        $\omega_q = 0$ per $\textcolor{orange}{\omega|_A = 0}$)}.
+
+        Applicando le proprietà degli operatori $d$ segue
+        \begin{align*}
+            0 &\overset{\textcolor{violet}{\mathbb{R}\text{-lin.}}}{=}
+            d(f\omega)
+            \overset{\textcolor{violet}{\eqref{eq:prodotto_esterno_0_forma}}}{=}
+            d(f \wedge \omega) \\
+            &\overset{\textcolor{violet}{\substack{
+                \eqref{eq:leibniz_graduata_differenziale_esterno} \\
+                \text{con } r = 0
+            }}}{=}
+            df \wedge \omega + (-1)^0 f \wedge d\omega
+            \overset{\textcolor{violet}{\eqref{eq:prodotto_esterno_0_forma}}}{=}
+            df \wedge \omega + f\, d\omega
+        \end{align*}
+        Valutando in $p \in A$ si ottiene
+        \[
+            0 = (df)_p \wedge
+            \textcolor{violet}{\underbrace{\textcolor{verde}{\omega_p}}_{%
+                \substack{= \, 0 \\ (\textcolor{orange}{\omega|_A = 0})}%
+            }}
+            + \textcolor{violet}{\underbrace{\textcolor{verde}{f(p)}}_{=\, 1}}
+            (d\omega)_p
+            = (d\omega)_p
+        \]
+        Stante l'arbitrarietà di $p \in A$ resta verificato che $(d\omega)|_A = 0$.
+        \end{proof}
+        %studiato fino qua
+        \newpage
+        \begin{teorema}[Esistenza e unicità del differenziale esterno]
+        \label{th:esistenza_unicita_differenziale_esterno}
+        \mbox{}
+
+        Sia $M$ una varietà differenziabile di dimensione $n \geq 1$.
+
+        Esiste un'\textcolor{red}{unica famiglia di operatori $\mathbb{R}$-lineari}
+        \[
+            \color{red} d_k \colon \Lambda^k(M) \longrightarrow \Lambda^{k+1}(M)
+            \qquad k = 0, \dots, n - 1
+        \]
+        soddisfacente le seguenti condizioni
+        \textcolor{blu}{(dove per ogni $k$-forma $\omega$ conveniamo di scrivere
+        sempre $d\omega$ in luogo di $d_k(\omega)$)}:
+        \begin{enumerate}
+            \item $\forall \omega \in \Lambda^r(M) \quad
+            \forall \eta \in \Lambda^s(M)$ si ha
+            $\textcolor{red}{d(\omega \wedge \eta)
+            = d\omega \wedge \eta + (-1)^r \omega \wedge d\eta}$
+            \textcolor{violet}{\eqref{eq:leibniz_graduata_differenziale_esterno}}
+
+            \item $\forall k \quad \forall \omega \in \Lambda^k(M)$ si ha
+            $\textcolor{red}{d^2(\omega) = d(d(\omega)) = 0}$
+            \textcolor{violet}{\eqref{eq:quadrato_nullo_differenziale_esterno}}
+
+            \item $\forall f \in \Lambda^0(M)$
+            \textcolor{red}{$df$ coincide con il differenziale di $f$}
+        \end{enumerate}
+        La famiglia degli operatori $d$ prende il nome di
+        \textcolor{red}{differenziale esterno} (o
+        \textcolor{red}{differenziazione esterna}) su $M$
+        \textcolor{violet}{(Def.~\ref{def:differenziale_esterno})}.
+        \end{teorema}
+        \begin{proof}
+        \mbox{}
+
+        \textbf{\textcolor{red}{I. Unicità della famiglia $d$}}
+
+        Stabiliamo dapprima l'unicità della famiglia $d$.
+
+        \textcolor{violet}{Fissiamo $\omega \in \Lambda^k(M)$ (con $k \geq 1$,
+        poiché per $k = 0$ l'operatore è già univocamente fissato dalla
+        proprietà~\textcolor{black}{3}).}
+
+        Considerata una carta locale $(U, \varphi)$ assegnata la
+        rappresentazione locale
+        \textcolor{violet}{\eqref{eq:espressione_locale_k_forma_multiindici}}
+        \[
+            \omega|_U = \sum_I \omega_I\, dx^I
+        \]
+        vogliamo determinare la rappresentazione locale di $d\omega$ rispetto
+        alla stessa carta.
+
+        A tal scopo applicando la
+        \textcolor{red}{\eqref{eq:restrizione_differenziale_esterno_aperto}}
+        si ha utilizzando la proprietà \textcolor{black}{1} e
+        \textcolor{black}{3} di $d|_U$
+        \textcolor{violet}{(Def.~\ref{def:differenziale_esterno} e
+        \eqref{eq:prodotto_esterno_0_forma})}:
+
+        \textcolor{violet}{(Non possiamo applicare direttamente l'operatore
+        globale $d$ alla somma $\sum_I \omega_I\, dx^I$ poiché $\omega|_U$,
+        $\omega_I \in \mathcal{F}(U)$ e $dx^I \in \Lambda^k(U)$ vivono solo
+        sull'aperto $U$ e non in $\Lambda^k(M)$; il
+        Lemma~\ref{lem:localizzabilita_differenziale_esterno} ci permette sia
+        di passare a $d|_U(\omega|_U)$ tramite
+        \eqref{eq:restrizione_differenziale_esterno_aperto} sia di usare su
+        $d|_U$ la $\mathbb{R}$-linearità e le proprietà \textcolor{black}{1},
+        \textcolor{black}{2} e \textcolor{black}{3}.)}
+
+        \begin{align*}
+            (d\omega)|_U
+            &\overset{\textcolor{red}{%
+                \eqref{eq:restrizione_differenziale_esterno_aperto}%
+            }}{=}
+                d|_U(\omega|_U)
+            = d|_U\!\left(\sum_I \omega_I\, dx^I\right)
+            \overset{\textcolor{violet}{%
+                \mathbb{R}\text{-lin.}%
+            }}{=}
+                \sum_I d|_U(\omega_I\, dx^I) \\
+            &\overset{\textcolor{violet}{\substack{
+                \eqref{eq:leibniz_graduata_differenziale_esterno} \\
+                \text{con } r = 0
+            }}}{=}
+                \sum_I d\omega_I \wedge dx^I
+                + (-1)^0 \sum_I \omega_I \wedge
+                \textcolor{amber!90!black}{d|_U(dx^I)}
+        \end{align*}
+        dove $d\omega_I$ è il differenziale della funzione $\omega_I$
+        \textcolor{violet}{(l'esponente è $0$ perché
+        $\omega_I \in \Lambda^0(U) = \mathcal{F}(U)$ è una $0$-forma; nelle
+        note del corso compare il refuso $(-1)^k$ che non altera la conclusione
+        perché il secondo addendo si annulla)}.
+
+        \textbf{\textcolor{amber!90!black}{\underline{Verifica che
+        $d|_U(dx^I) = 0$}}}
+
+        Ora possiamo provare agevolmente per induzione su $k$ che per ogni
+        multi-indice crescente $I$ si ha:
+        \[
+            \color{amber!90!black} d|_U(dx^I) = 0
+        \]
+        Infatti ciò è chiaro se $k = 1$ in quanto per le proprietà
+        \textcolor{black}{2} e \textcolor{black}{3}
+        \textcolor{violet}{(poiché la funzione coordinata
+        $x^i \in \Lambda^0(U) = \mathcal{F}(U)$ per
+        l'Es.~\ref{es:funzioni_coordinate_locali_differenziabili}, la
+        proprietà~\textcolor{black}{3} ereditata da $d|_U$ permette di
+        identificare la $1$-forma coordinata $dx^i$ con $d|_U(x^i)$)} abbiamo
+        \[
+            d|_U(dx^i)
+            \overset{\textcolor{violet}{\substack{
+                \text{prop.~\textcolor{black}{3}} \\
+                dx^i = d|_U(x^i)
+            }}}{=}
+            d|_U\bigl(d|_U(x^i)\bigr)
+            \overset{\textcolor{violet}{\substack{
+                \text{prop.~\textcolor{black}{2}} \\
+                \eqref{eq:quadrato_nullo_differenziale_esterno}
+            }}}{=}
+            0
+        \]
+        Se $k > 1$ allora utilizzando la proprietà \textcolor{black}{1}
+        \textcolor{violet}{(\eqref{eq:leibniz_graduata_differenziale_esterno}
+        con $r = 1$ poiché $dx^{i_1} \in \Lambda^1(U)$)}:
+        \begin{align*}
+            \textcolor{amber!90!black}{d|_U(dx^I)}
+            &= d|_U(dx^{i_1} \wedge \dots \wedge dx^{i_k}) \\
+            &= \textcolor{violet}{\underbrace{\textcolor{verde}{
+                d|_U(dx^{i_1})
+            }}_{\substack{
+                = \, 0 \\ \text{per il caso} \\ k = 1
+            }}}
+            \wedge (dx^{i_2} \wedge \dots \wedge dx^{i_k})
+            - dx^{i_1} \wedge
+            \textcolor{violet}{\underbrace{\textcolor{verde}{
+                d|_U(dx^{i_2} \wedge \dots \wedge dx^{i_k})
+            }}_{\substack{
+                = \, 0 \\ \text{per ip. induttiva}
+            }}}
+        \end{align*}
+        per cui applicando l'ipotesi induttiva
+        \textcolor{violet}{(insieme al caso base $d|_U(dx^{i_1}) = 0$)} si
+        ottiene ancora $\textcolor{amber!90!black}{d|_U(dx^I) = 0}$.
+
+        In conclusione ricaviamo la seguente espressione per la restrizione di
+        $d\omega$ a $U$:
+        \begin{equation}
+        \label{eq:espressione_locale_differenziale_esterno}
+            \color{celeste} (d\omega)|_U = \sum_I d\omega_I \wedge dx^I
+        \end{equation}
+        Essa dipende solo dal differenziale delle funzioni $\omega_I$ e questo
+        dimostra che la famiglia degli operatori $d$, se esiste, è univocamente
+        determinata.
+
+        {\color{violet}
+        \textbf{Dal locale al globale:} siano $d$ e $d'$ due famiglie di
+        operatori soddisfacenti le condizioni \textcolor{black}{1},
+        \textcolor{black}{2} e \textcolor{black}{3}.
+        \begin{itemize}
+            \item Per $k = 0$: $\forall f \in \Lambda^0(M) = \mathcal{F}(M)$ si
+            ha $df = d'f$ direttamente dalla proprietà~\textcolor{black}{3}.
+            \item Per $k \geq 1$: fissati $\omega \in \Lambda^k(M)$ e $p \in M$
+            poiché i domini delle carte ricoprono $M$ esiste una carta locale
+            $(U, \varphi)$ con $p \in U$; applicando
+            \eqref{eq:espressione_locale_differenziale_esterno} sia a $d$ sia a
+            $d'$ si ottiene
+            \[
+                (d\omega)|_U = \sum_I d\omega_I \wedge dx^I = (d'\omega)|_U
+            \]
+            da cui valutando in $p \in U$ segue $(d\omega)_p = (d'\omega)_p$.
+            Per l'arbitrarietà di $p \in M$ e $\omega \in \Lambda^k(M)$ si
+            conclude $d = d'$.
+        \end{itemize}}
+
+        \textcolor{violet}{(Senza la proprietà~\textcolor{black}{3} l'unicità
+        cade: per ogni $\lambda \in \mathbb{R}$ anche $\lambda d$, e in
+        particolare l'operatore nullo per $\lambda = 0$, soddisfa
+        $\mathbb{R}$-linearità, \textcolor{black}{1} e \textcolor{black}{2}.)}
+        \newpage
+        \textbf{\textcolor{red}{II. Esistenza nel caso di una carta globale}}
+
+        Per provare l'esistenza cominciamo trattando il caso in cui
+        \textcolor{orange}{$M$ ammette una carta $(U, \varphi)$ con $U = M$}.
+        In tal caso stante le considerazioni appena fatte
+        \textcolor{violet}{(cioè la formula forzata
+        \textcolor{celeste}{\eqref{eq:espressione_locale_differenziale_esterno}})}
+        siamo forzati a definire $d$ come segue: per ogni
+        $\omega \in \Lambda^k(M)$ con $\omega = \sum_I \omega_I\, dx^I$
+        \textcolor{violet}{\eqref{eq:espressione_locale_k_forma_multiindici}}
+        poniamo
+        \begin{equation}
+        \label{eq:definizione_d_carta_globale}
+            \color{red} d\omega := \sum_I d\omega_I \wedge dx^I
+        \end{equation}
+        Se $k = 0$ si intende che $\omega = \omega_I$ e quindi questa formula
+        significa che $d\omega$ è il differenziale della stessa funzione
+        \textcolor{violet}{(per $k = 0$ il multi-indice $I$ è vuoto quindi non
+        compare alcun fattore $dx^I$ e la formula si riduce al differenziale
+        ordinario $d\omega \in \Lambda^1(M)$
+        dell'Es.~\ref{es:differenziale_funzione_1_forma_differenziabile}, che
+        garantisce subito la proprietà~\textcolor{black}{3})}.
+
+        È immediato che in tal modo si definisce per ogni $k$ un operatore
+        $\mathbb{R}$-lineare
+        $d \colon \Lambda^k(M) \longrightarrow \Lambda^{k+1}(M)$
+        \textcolor{violet}{(per \eqref{eq:differenziale_linearita} e per la
+        Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili},
+        punti 3 e 4)}.
+
+        Al fine di provare che esso soddisfa effettivamente le condizioni
+        richieste cominciamo con l'osservare che per ogni funzione
+        differenziabile $f$ e ogni multi-indice $I$, non necessariamente
+        crescente, risulta:
+\begin{equation}
+        \label{eq:differenziale_monomio_multiindice_arbitrario}
+            \color{green} d(f\, dx^I) = df \wedge dx^I
+        \end{equation}
+        \begin{itemize}
+            \item \textbf{Caso 1 ($I$ contiene almeno un indice ripetuto):}
+            allora ambo i membri di
+            \textcolor{green}{\eqref{eq:differenziale_monomio_multiindice_arbitrario}}
+            sono nulli
+            \textcolor{violet}{(poiché $dx^I = 0$ per
+            \eqref{eq:linearmente_dipendenti_wedge})}.
+
+            \item \textbf{Caso 2 (tutti gli indici di $I$ sono distinti):}
+            basta considerare la permutazione $\sigma$ che trasforma $I$ nel
+            multi-indice crescente $J$ contenente gli stessi indici
+            \textcolor{violet}{(sicché $dx^I = \varepsilon(\sigma)\, dx^J$ per
+            la Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili},
+            punto 6 e \eqref{eq:quadrato_e_inversa_segno_permutazione})}; si
+            ottiene:
+            \begin{align*}
+                d(f\, dx^I)
+                &\overset{\textcolor{violet}{\substack{
+                    dx^I =
+                    \varepsilon(\sigma)\, dx^J
+                }}}{=}
+                    d\bigl(f \varepsilon(\sigma)\, dx^J\bigr)
+                \overset{\textcolor{violet}{\substack{
+                    \mathbb{R}\text{-lin.} \\
+                    \text{di } d
+                }}}{=}
+                    \varepsilon(\sigma)\, d(f\, dx^J)
+                \overset{\textcolor{red}{\substack{
+                    \eqref{eq:definizione_d_carta_globale} \\
+                    \textcolor{violet}{(J \text{ cresc.})}
+                }}}{=}
+                    \varepsilon(\sigma)(df \wedge dx^J) \\
+                &\overset{\textcolor{violet}{\substack{
+                    \text{Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}} \\
+                    \text{punto 4}
+                }}}{=}
+                    \textcolor{violet}{df \wedge \bigl(\varepsilon(\sigma)\, dx^J\bigr)
+                \overset{\textcolor{violet}{\substack{
+                    \varepsilon(\sigma)\, dx^J
+                    = dx^I
+                }}}{=}}
+                    df \wedge dx^I
+            \end{align*}
+        \end{itemize}
+
+        \textbf{\textcolor{blu}{\underline{Verifica della proprietà
+        \textcolor{black}{1}}}}
+
+        Ciò premesso stante la linearità di $d$
+        \textcolor{violet}{(e la distributività di $\wedge$,
+        Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}
+        punto 3)} per provare la proprietà~\textcolor{black}{1}
+        \eqref{eq:leibniz_graduata_differenziale_esterno} è sufficiente
+        considerare il caso in cui $\omega \in \Lambda^r(M)$ ed
+        $\eta \in \Lambda^s(M)$ sono del tipo $\omega = f\, dx^I$ ed
+        $\eta = g\, dx^J$ con $f$ e $g$ funzioni
+        \textcolor{violet}{(e $I, J$ multi-indici crescenti di lunghezza
+        rispettivamente $r$ e $s$)}. Si ha quindi:
+        \begin{align*}
+            d(\omega \wedge \eta)
+            &= d(f\, dx^I \wedge g\, dx^J)
+            \overset{\textcolor{violet}{\substack{
+                \text{Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}} \\
+                \text{punto 4}
+            }}}{=}
+                d(fg\, dx^I \wedge dx^J) \\
+            &\overset{\textcolor{green}{%
+                \eqref{eq:differenziale_monomio_multiindice_arbitrario}%
+            }}{=}
+                d(fg) \wedge dx^I \wedge dx^J \\
+            &\overset{\textcolor{violet}{\eqref{eq:differenziale_leibniz}}}{=}
+                f(dg) \wedge dx^I \wedge dx^J + g(df) \wedge dx^I \wedge dx^J \\
+            &\overset{\textcolor{violet}{\substack{
+                \text{Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili}} \\
+                \text{punti 4 e 5}
+            }}}{=}
+                (-1)^r f\, dx^I \wedge dg \wedge dx^J
+                + df \wedge dx^I \wedge g\, dx^J \\
+            &\overset{\textcolor{red}{%
+                \eqref{eq:definizione_d_carta_globale}%
+            }}{=}
+                (-1)^r \omega \wedge d\eta + d\omega \wedge \eta
+        \end{align*}
+        \textcolor{violet}{(Si usa
+        \textcolor{green}{\eqref{eq:differenziale_monomio_multiindice_arbitrario}}
+        perché il multi-indice concatenato $(I, J)$ non è in generale crescente;
+        nel quarto uguale $dg \in \Lambda^1(M)$ e $dx^I \in \Lambda^r(M)$
+        scambiandosi per il punto 5 producono $(-1)^{1 \cdot r} = (-1)^r$,
+        mentre nel secondo addendo $g \in \mathcal{F}(M)$ si sposta davanti a
+        $dx^J$ per il punto 4 senza cambiare segno.)}
+        \textbf{\textcolor{blu}{\underline{Verifica della proprietà
+        \textcolor{black}{2}}}}
+
+        Per quanto riguarda invece la \textcolor{black}{2}
+        \eqref{eq:quadrato_nullo_differenziale_esterno} se
+        $\omega = \sum_I \omega_I\, dx^I$ \textcolor{violet}{(anche qui per linearità di $d^2$ basterebbe il
+        singolo monomio $f\, dx^I$ come nella~\textcolor{black}{1}; si mantiene
+        $\sum_I$ solo perché non appesantisce il conto)} usando la definizione degli operatori
+        $d$ \textcolor{red}{\eqref{eq:definizione_d_carta_globale}}, la loro
+        linearità e utilizzando ancora la
+        \textcolor{green}{\eqref{eq:differenziale_monomio_multiindice_arbitrario}}
+        si ha
+        \textcolor{violet}{(esprimendo i differenziali $d\omega_I$ e
+        $d\bigl(\frac{\partial \omega_I}{\partial x^i}\bigr)$ tramite
+        l'Es.~\ref{es:differenziale_funzione_1_forma_differenziabile} e
+        \eqref{eq:espressione_locale_differenziale})}:
+        \begin{align*}
+            d^2(\omega)
+            &\overset{\textcolor{red}{\substack{
+                \hphantom{\text{Es.~\ref{es:differenziale_funzione_1_forma_differenziabile}}} \\
+                \eqref{eq:definizione_d_carta_globale}
+            }}}{=}
+                \textcolor{violet}{d\!\left(\sum_I d\omega_I \wedge dx^I\right)} \\
+            &\overset{\textcolor{violet}{%
+                \text{Es.~\ref{es:differenziale_funzione_1_forma_differenziabile}}%
+            }}{=}
+                d\!\left(\sum_I \left(\sum_{i=1}^n
+                \frac{\partial \omega_I}{\partial x^i}\, dx^i\right)
+                \wedge dx^I\right) \\
+            &\overset{\textcolor{violet}{\substack{
+                \hphantom{\text{Es.~\ref{es:differenziale_funzione_1_forma_differenziabile}}} \\
+                \mathbb{R}\text{-lin.}
+            }}}{=}
+                \sum_I \sum_{i=1}^n
+                d\!\left(
+                    \textcolor{violet}{\underbrace{\textcolor{verde}{
+                        \frac{\partial \omega_I}{\partial x^i}
+                    }}_{f \in \mathcal{F}(M)}}
+                    \,
+                    \textcolor{violet}{\underbrace{\textcolor{verde}{
+                        dx^i \wedge dx^I
+                    }}_{\substack{
+                        dx^K \text{ (non} \\ \text{nec. cresc.)}
+                    }}}
+                \right) \\
+            &\overset{\textcolor{green}{\substack{
+                \hphantom{\text{Es.~\ref{es:differenziale_funzione_1_forma_differenziabile}}} \\
+                \eqref{eq:differenziale_monomio_multiindice_arbitrario}
+            }}}{=}
+                \textcolor{violet}{\sum_I \sum_{i=1}^n
+                \underbrace{
+                    d\!\left(\frac{\partial \omega_I}{\partial x^i}\right)
+                }_{\substack{
+                    =\, \sum_{j=1}^n
+                    \frac{\partial^2 \omega_I}{\partial x^j \partial x^i}\, dx^j \\
+                    \text{(Es.~\ref{es:differenziale_funzione_1_forma_differenziabile}
+                    e Oss.~\ref{oss:derivate_parziali_seconde_schwarz})}
+                }}
+                \wedge dx^i \wedge dx^I} \\
+            &\overset{\textcolor{violet}{\substack{
+                \hphantom{\text{Es.~\ref{es:differenziale_funzione_1_forma_differenziabile}}} \\
+                \text{distr. di } \wedge
+            }}}{=}
+                \sum_I \sum_{i=1}^n \sum_{j=1}^n
+                \frac{\partial^2 \omega_I}{\partial x^j \partial x^i}\,
+                dx^j \wedge dx^i \wedge dx^I =0
+        \end{align*}
+        \textcolor{violet}{(Anche qui serve
+        \textcolor{green}{\eqref{eq:differenziale_monomio_multiindice_arbitrario}}
+        perché il multi-indice $(i, I)$ non è in generale crescente e può avere
+        ripetizioni.)}
+
+        e il risultato complessivo è nullo in virtù del fatto che
+        $\dfrac{\partial^2 \omega_I}{\partial x^j \partial x^i}
+        = \dfrac{\partial^2 \omega_I}{\partial x^i \partial x^j}$
+        \textcolor{violet}{(Teorema di Schwarz su varietà,
+        Oss.~\ref{oss:derivate_parziali_seconde_schwarz})} mentre
+        $dx^j \wedge dx^i = -dx^i \wedge dx^j$
+
+        \textcolor{violet}{Prop.~\ref{prop:proprieta_prodotto_esterno_forme_differenziabili},
+        punto 5: per $i = j$ si ha $dx^i \wedge dx^i = 0$, mentre per $i < j$
+        gli addendi $(i, j)$ e $(j, i)$ si elidono a coppie dando}
+        \textcolor{violet}{$\bigl(\frac{\partial^2 \omega_I}{\partial x^j \partial x^i}
+        - \frac{\partial^2 \omega_I}{\partial x^i \partial x^j}\bigr)
+        dx^j \wedge dx^i \wedge dx^I = 0$)}.
+
+        In conclusione il teorema è provato nel caso particolare in cui $M$
+        ammette una carta definita globalmente.
+
+        \textbf{\textcolor{red}{III. Esistenza nel caso generale}}
+
+        Consideriamo infine il caso generale, quanto appena provato garantisce
+        che su ogni carta locale $(U, \varphi)$
+        \textcolor{violet}{(riguardata come sottovarietà aperta di $M$ con
+        carta globale $(U, \varphi)$)} esiste il differenziale esterno $d^U$
+        sulla varietà $U$ univocamente determinato.
+
+        Notiamo che se $(U, \varphi)$ e $(V, \psi)$ sono due carte
+        \textcolor{violet}{(con $U \cap V \neq \emptyset$)} allora $d^U$ e $d^V$
+        devono necessariamente indurre sull'aperto $U \cap V$ in accordo con il
+        Lemma~\ref{lem:localizzabilita_differenziale_esterno} la stessa famiglia
+        di operatori coincidente con il differenziale esterno $d^{U \cap V}$
+        della varietà $U \cap V$
+        \textcolor{violet}{(per unicità della Parte~\textcolor{red}{I} applicata
+        alla sottovarietà aperta $U \cap V$)}. 
+        
+        In simboli:
+        \[
+            d^U|_{U \cap V} = d^{U \cap V} = d^V|_{U \cap V}
+        \]
+        Per definire quindi $d$ su $M$ data una $k$-forma $\omega$ poniamo
+        \[
+            \color{red} \forall p \in M \qquad
+            (d\omega)_p := \bigl(d^U(\omega|_U)\bigr)_p
+            \qquad \text{con } (U, \varphi)
+            \text{ carta locale tale che } p \in U
+        \]
+        La definizione non dipende dalla particolare carta perché se $(V, \psi)$
+        è un'altra scelta \textcolor{violet}{(con $p \in U \cap V$)} allora per
+        quanto osservato
+        \textcolor{violet}{(e per
+        \eqref{eq:restrizione_differenziale_esterno_aperto} applicata a $d^U$ e
+        $d^V$ sull'aperto $U \cap V$)}:
+        \begin{align*}
+            \bigl(d^U(\omega|_U)\bigr)_p
+            &= \bigl(d^U|_{U \cap V}(\omega|_{U \cap V})\bigr)_p
+            = \bigl(d^{U \cap V}(\omega|_{U \cap V})\bigr)_p \\
+            &= \bigl(d^V|_{U \cap V}(\omega|_{U \cap V})\bigr)_p
+            = \bigl(d^V(\omega|_V)\bigr)_p
+        \end{align*}
+        Risulta automatico che $d\omega$ è una forma differenziale
+        \textcolor{violet}{(Def.~\ref{def:campo_tensoriale_differenziabile})}
+        perché per ogni carta $(U, \varphi)$ la sua restrizione a $U$ è
+        $d^U(\omega|_U)$ \textcolor{violet}{$\in \Lambda^{k+1}(U)$}.
+
+        La famiglia di operatori così costruita soddisfa evidentemente tutte le
+        proprietà richieste perché ciascuna famiglia $d^U$ ha queste proprietà.
+        Ciò completa la dimostrazione.
+        \end{proof}
+        %FINITO <3
